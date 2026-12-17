@@ -10,7 +10,7 @@
 - Ao fim de cada etapa, atualizar `RETOMADA.md`.
 
 ## Regras do produto
-- Sem culpa: nada de vermelho, "você falhou" ou aviso de sequência perdida.
+- Sem culpa: nada de vermelho de punição (o botão SOS pode usar cor quente), "você falhou" ou aviso de sequência perdida.
 - O total acumulado nunca diminui.
 - Comida fica fora do contador: nunca contar jejum, calorias ou peso.
 - Não rotular a pessoa de viciada nem prometer cura.
@@ -20,4 +20,6 @@
 ## Design
 - Prototipar e aprovar cada tela num artefato (Design) antes de codar.
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.
-- Sem estética genérica de IA: nada de excesso de gradiente, brilho, emoji ou enfeite.
+- Sem estética genérica de IA: nada de excesso de gradiente, brilho ou enfeite.
+- Ícones de traço fino; emoji só em troféu e pódio.
+- Textos neutros: não repetir avisos como "não é tratamento".

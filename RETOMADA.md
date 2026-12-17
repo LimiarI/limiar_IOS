@@ -14,7 +14,9 @@ Atualizado em 17/12/2026.
 
 ## Onda 4: protótipo
 - Link: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn (Play na tela "Protótipo navegável").
-- 28 telas, tema claro e escuro. Fluxo em `docs/fluxo.md`.
+- Versão 2: 30 telas, tema claro e escuro, ícones de traço fino, aba Coisas boas e Lembretes. Fluxo em `docs/fluxo.md`; ideias em `docs/ideias.md`.
+- Decidir: cor do SOS (coral, âmbar ou vermelho; comparar ao lado do mapa do fluxo) e o tom principal.
+- Depois da validação: onda de identidade visual (várias versões para escolher).
 - Fonte: `design/gerar.py` gera tudo em `design/project/` (editar o gerador, nunca os arquivos gerados).
 - Dados do protótipo são de exemplo.
 - [ ] Validar com o dono do projeto e aplicar ajustes.

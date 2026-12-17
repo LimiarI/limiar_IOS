@@ -1,188 +1,347 @@
 # Gera o protótipo (Main.dc.html), o mapa e a galeria de telas. Uso: python3 design/gerar.py
 import json, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'project')
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
 
 CSS = '''
 body{margin:0}
-.tela{width:390px;height:844px;display:flex;flex-direction:column;box-sizing:border-box;padding-top:52px;font-family:-apple-system,'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden}
-.claro{--bg:#F5F6F4;--card:#FFFFFF;--tx:#14201B;--mut:#56655E;--lin:#DDE2DF;--ac:#0F6B47;--onac:#FFFFFF;--soft:#E3EFE9}
-.escuro{--bg:#0E100F;--card:#191D1B;--tx:#EEF3F0;--mut:#9DACA4;--lin:#2C322F;--ac:#4FD6A0;--onac:#07140E;--soft:#1B2E26}
-.topo{display:flex;align-items:center;gap:12px;padding:4px 24px 12px;min-height:44px}
-.corpo{flex:1;min-height:0;overflow-y:auto;padding:4px 24px 12px;display:flex;flex-direction:column;gap:16px}
-.rodape{padding:12px 24px 24px;display:flex;flex-direction:column;gap:8px}
-h1{margin:0;font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.4px}
-h2{margin:0;font-size:17px;font-weight:600}
-p{margin:0;font-size:16px;line-height:1.5;color:var(--mut)}
+.tela{width:390px;height:844px;display:flex;flex-direction:column;box-sizing:border-box;padding-top:50px;font-family:-apple-system,'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;position:relative}
+.claro{--bg:#F3F7F6;--card:#FFFFFF;--tx:#12251F;--mut:#53665F;--lin:#DCE7E3;--ac:#0F7364;--onac:#FFFFFF;--soft:#DDF0EA;--quente:#FFF0D2;--amb:#F2A516;--ceu:#E6EEFB;--sombra:0 6px 20px rgba(18,60,50,.07)}
+.escuro{--bg:#0D1110;--card:#181F1D;--tx:#EEF5F2;--mut:#9FB1AB;--lin:#2A3431;--ac:#52D6B2;--onac:#05201A;--soft:#17332C;--quente:#362B16;--amb:#FFC453;--ceu:#1B2536;--sombra:none}
+.sos-coral{--sos:#FF6F4E;--onsos:#2B0D05}
+.sos-ambar{--sos:#FFB938;--onsos:#2A1B00}
+.sos-vermelho{--sos:#D23636;--onsos:#FFFFFF}
+.topo{display:flex;align-items:center;gap:12px;padding:2px 24px 10px;min-height:48px}
+.corpo{flex:1;min-height:0;overflow-y:auto;padding:4px 24px 10px;display:flex;flex-direction:column;gap:14px}
+.corpo>*{animation:entra .45s ease both}
+.corpo>*:nth-child(2){animation-delay:.06s}.corpo>*:nth-child(3){animation-delay:.12s}.corpo>*:nth-child(4){animation-delay:.18s}.corpo>*:nth-child(n+5){animation-delay:.24s}
+.rodape{padding:10px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.5px}
+h2{margin:0;font-size:16px;font-weight:700;line-height:1.35}
+p{margin:0;font-size:15.5px;line-height:1.5;color:var(--mut)}
 .peq{font-size:13px;line-height:1.4;color:var(--mut)}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;transition:transform .12s ease,background-color .2s,border-color .2s}
+button:active{transform:scale(.96)}
 button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.pri{min-height:54px;border-radius:16px;background:var(--ac);color:var(--onac);font-weight:600;font-size:17px}
-.sec{min-height:50px;border-radius:16px;border:1px solid var(--lin);background:var(--card);font-weight:600;font-size:16px}
-.txt{min-height:44px;color:var(--mut);font-size:15px;font-weight:500}
-.ico{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--lin);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;text-align:left;width:100%;font-size:16px;border-bottom:1px solid var(--lin)}
+.pri,.sec,.sosb{min-height:52px;border-radius:26px;font-weight:700;font-size:16px}
+.pri{background:var(--ac);color:var(--onac)}
+.sec{background:var(--soft);color:var(--tx)}
+.sosb{background:var(--sos);color:var(--onsos);min-height:62px;border-radius:31px;font-size:18px;animation:pulsa 2.8s ease-in-out infinite;display:flex;align-items:center;justify-content:center;gap:10px}
+.txt{min-height:44px;color:var(--mut);font-size:14.5px;font-weight:600}
+.ico{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;color:var(--mut);background:var(--card);flex:none}
+.card{background:var(--card);border-radius:20px;padding:15px 16px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sombra);text-align:left}
+.lista{background:var(--card);border-radius:20px;padding:0 14px;display:flex;flex-direction:column;box-shadow:var(--sombra)}
+.item{display:flex;align-items:center;gap:12px;min-height:56px;text-align:left;width:100%;font-size:15.5px;border-bottom:1px solid var(--lin)}
 .item:last-child{border-bottom:0}
-.lista{background:var(--card);border:1px solid var(--lin);border-radius:18px;padding:0 16px;display:flex;flex-direction:column}
+.item .fim{margin-left:auto}
+.emo{width:36px;height:36px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--lin);background:var(--card);font-size:15px}
-.chip.on{border-color:var(--ac);background:var(--soft);font-weight:600}
+.chip{min-height:44px;padding:0 15px;border-radius:22px;border:1.5px solid var(--lin);background:var(--card);font-size:14.5px}
+.chip.on{border-color:var(--ac);background:var(--soft);font-weight:700}
+.blocos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bloco{min-height:92px;border-radius:20px;background:var(--card);border:2px solid transparent;box-shadow:var(--sombra);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:12px 14px;font-size:15px;font-weight:600;text-align:left;position:relative}
+.bloco b{display:flex;color:var(--ac)}
+.bloco.on{border-color:var(--ac);background:var(--soft)}
+.bloco.on::after{content:'✓';position:absolute;top:10px;right:12px;width:22px;height:22px;border-radius:11px;background:var(--ac);color:var(--onac);font-size:13px;display:flex;align-items:center;justify-content:center;animation:pop .3s ease both}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.faces button{min-height:66px;border-radius:18px;background:var(--card);border:2px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;color:var(--mut);box-shadow:var(--sombra)}
+.faces button span{display:flex}
+.faces button.on{border-color:var(--ac);background:var(--soft);color:var(--tx);font-weight:700}
 .num{font-variant-numeric:tabular-nums}
 .pontos{display:flex;gap:6px;flex:1}
-.pontos span{height:4px;border-radius:2px;flex:1;background:var(--lin)}
+.pontos span{height:6px;border-radius:3px;flex:1;background:var(--lin)}
 .pontos span.on{background:var(--ac)}
-.abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--lin);padding:6px 8px 20px}
-.aba{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;color:var(--mut)}
-.aba.on{color:var(--ac);font-weight:600}
+.abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);padding:6px 10px 18px}
+.aba{min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;color:var(--mut)}
+.aba i{display:flex;padding:3px 13px;border-radius:14px}
+.aba.on{color:var(--ac);font-weight:700}.aba.on i{background:var(--soft)}
 .centro{align-items:center;text-align:center;justify-content:center}
-.bola{width:220px;height:220px;border-radius:110px;background:var(--soft);display:flex;align-items:center;justify-content:center;animation:resp 10s ease-in-out infinite}
-.bola i{width:120px;height:120px;border-radius:60px;background:var(--ac);opacity:.85}
-@keyframes resp{0%,100%{transform:scale(.78)}40%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.bola{animation:none}}
-.esc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.esc button{min-height:44px;border-radius:12px;border:1px solid var(--lin);background:var(--card);font-size:15px}
-.esc button.on{background:var(--ac);color:var(--onac);border-color:var(--ac);font-weight:700}
-.campo{font:inherit;font-size:16px;color:var(--tx);background:var(--card);border:1px solid var(--lin);border-radius:14px;padding:14px;width:100%;box-sizing:border-box}
-.aviso{background:var(--soft);border-radius:14px;padding:4px 8px 4px 16px;display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.field{font:inherit;font-size:15.5px;color:var(--tx);background:var(--card);border:1.5px solid var(--lin);border-radius:16px;padding:13px 14px;width:100%;box-sizing:border-box}
+.marca{width:28px;height:28px;border-radius:14px;border:1.5px solid var(--lin);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
+.marca.on{background:var(--ac);border-color:var(--ac);color:var(--onac);animation:pop .3s ease both}
+.sw{width:50px;height:30px;border-radius:15px;background:var(--lin);position:relative;flex:none;transition:background .2s}
+.sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
+.sw.on{background:var(--ac)}.sw.on::after{left:23px}
+.toast{position:absolute;left:24px;right:24px;top:52px;z-index:5;background:var(--tx);color:var(--bg);border-radius:18px;padding:6px 8px 6px 18px;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:600;animation:desce .35s ease both}
+.respira{width:214px;height:214px;position:relative;display:flex;align-items:center;justify-content:center;align-self:center;flex:none}
+.respira i{position:absolute;inset:0;border-radius:50%;background:var(--soft);animation:resp 10s ease-in-out infinite}
+.respira i+i{inset:34px;background:var(--ac);opacity:.28}
+.respira strong{position:relative;font-size:24px}
+.onda{display:block;width:100%;overflow:hidden;flex:none}
+.onda svg{display:block;width:780px;animation:corre 6s linear infinite}
+.surf{animation:boia 3s ease-in-out infinite}
+.barras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:110px}
+.barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11px;color:var(--mut)}
+.barras i{width:100%;border-radius:8px;background:var(--soft);transform-origin:bottom;animation:sobe .7s ease both}
+.barras i.pico{background:var(--amb)}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11.5px;color:var(--mut)}
+.semana span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.semana i{width:34px;height:34px;border-radius:17px;background:var(--lin);font-style:normal;display:flex;align-items:center;justify-content:center;color:var(--tx);font-size:14px}
+.semana i.ok{background:var(--soft)}.semana i.re{background:var(--quente)}
+.festa{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none;overflow:hidden}
+.festa i{position:absolute;bottom:-14px;width:10px;height:10px;border-radius:5px;animation:voa 3.2s ease-out both}
+.medalha{color:var(--ac);width:132px;height:132px;border-radius:66px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:62px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both;flex:none}
+@keyframes entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes desce{from{transform:translateY(-20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--sos) 22%,transparent)}}
+@keyframes resp{0%{transform:scale(.62)}40%{transform:scale(1)}100%{transform:scale(.62)}}
+@keyframes corre{from{transform:translateX(0)}to{transform:translateX(-390px)}}
+@keyframes boia{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(7deg)}}
+@keyframes sobe{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes voa{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-640px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 '''
 
-WAVE = lambda w: f'<svg viewBox="0 0 200 120" width="{w}" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round"><path d="M10 60C22 10 34 10 46 60S70 108 82 60S90 40 100 60" stroke="currentColor"/><path d="M108 14V106" style="stroke:var(--ac)"/><path d="M118 60H190" style="stroke:var(--ac)"/></svg>'
-def ic(d): return f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>'
-I_X='M6 6l12 12M18 6L6 18'; I_B='M15 5l-7 7 7 7'
-FECHAR=f'<button class="ico" aria-label="Fechar" onClick="{{{{ go.inicio }}}}">{ic(I_X)}</button>'
-VOLTAR=lambda to:f'<button class="ico" aria-label="Voltar" onClick="{{{{ go.{to} }}}}" style="margin-left:-12px">{ic(I_B)}</button>'
-def pontos(n,t): return '<div class="pontos" aria-hidden="true">'+''.join(f'<span class="{"on" if i<n else ""}"></span>' for i in range(t))+'</div>'
+def C(x,y,rd): return f'M{x-rd} {y}a{rd} {rd} 0 1 0 {2*rd} 0a{rd} {rd} 0 1 0 {-2*rd} 0'
+OLHOS = 'M9 9.5h.01M15 9.5h.01'
+IC = {
+ 'relogio': C(12,12,9)+'M12 7v5l3 2', 'onda': 'M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0', 'bussola': C(12,12,9)+'M15.5 8.5l-2 5-5 2 2-5z',
+ 'vento': 'M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8', 'lapis': 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
+ 'celular': 'M7 3h10v18H7zM11 18h2', 'olho-off': 'M3 3l18 18M10 6a10 10 0 0 1 2-.2c5 0 9 6.200 9 6.2a17 17 0 0 1-3 3.500M7 7.500C4.5 9.200 3 12 3 12s4 6.2 9 6.2a9 9 0 0 0 4-1',
+ 'dado': 'M5 5h14v14H5zM9 9h.01M15 15h.01M12 12h.01', 'sacola': 'M6 8h12l1 12H5zM9 8V6a3 3 0 0 1 6 0v2', 'controle': 'M7 8h10a5 5 0 0 1 0 10l-2-3H9l-2 3A5 5 0 0 1 7 8zM8 11v3M6.5 12.500h3M16 12h.01', 'mais': 'M12 5v14M5 12h14',
+ 'lua': 'M20 14.500A8 8 0 0 1 9.500 4 8 8 0 1 0 20 14.500z', 'pessoas': C(9,8,3)+'M3 20a6 6 0 0 1 12 0'+C(17,9,2.5)+'M17 14.500a5 5 0 0 1 4 5', 'alvo': C(12,12,9)+C(12,12,5)+C(12,12,1),
+ 'coracao': 'M12 20s-8-4.500-8-10.500A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.500C20 15.500 12 20 12 20z', 'moeda': C(12,12,9)+'M15 9h-4.500a1.500 1.500 0 0 0 0 3h3a1.500 1.500 0 0 1 0 3H9M12 7v2M12 15v2', 'raio': 'M13 3L5 14h6l-1 7 8-11h-6z',
+ 'cadeado': 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3', 'broto': 'M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-4 3-6 7-6 0 4-3 6-7 6z', 'arvore': 'M12 21v-6M12 15a6 6 0 0 1-3-11 4 4 0 0 1 6 0 6 6 0 0 1-3 11z',
+ 'sino': 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', 'balao': 'M4 5h16v11H10l-5 4v-4H4z', 'telefone': 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z',
+ 'maos': 'M12 20s-8-4.500-8-10.500A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.500C20 15.500 12 20 12 20zM8 12h2l1.500-2 2 4 1-2H17', 'lixo': 'M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v5M14 11v5', 'refazer': 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4',
+ 'caderno': 'M6 3h12v18H6zM9 8h6M9 12h6M4 7h2M4 12h2M4 17h2', 'sol': C(12,12,4)+'M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5',
+ 'passo': 'M13 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M10 21l2-6-3-3 1-4 4 1 2 3h3M14 15l2 6M9 9l-3 2', 'gota': 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z', 'mao': 'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4-1.500-7-6a1.500 1.500 0 0 1 2.500-1.500L8 14',
+ 'estrela': 'M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100-5.400-2.900-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z', 'check': 'M5 13l4 4L19 7', 'maleta': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'casa': 'M4 11l8-7 8 7v9H4z', 'livro': 'M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13',
+ 'halter': 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10', 'cama': 'M3 18V7M3 12h18v6M3 18h18M7 9.500h.01M10 12V9h7a4 4 0 0 1 4 3', 'medico': 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a5 5 0 0 0 10 0v-2'+C(21,12,2),
+ 'f0': C(12,12,9)+OLHOS+'M7.500 14c2.500 4 6.500 4 9 0z', 'f1': C(12,12,9)+OLHOS+'M8.500 14.500c2 2 5 2 7 0', 'f2': C(12,12,9)+OLHOS+'M8.500 15h7', 'f3': C(12,12,9)+OLHOS+'M8.500 16c2-2 5-2 7 0', 'f4': C(12,12,9)+'M7.500 8.500l3 1.500M16.500 8.500L13.500 10M8 17c2-3 6-3 8 0',
+}
+MAPA = {'⏱️':'relogio','🌊':'onda','🧭':'bussola','🔒':'cadeado','🌱':'broto','🌿':'broto','🪴':'arvore','🌳':'arvore','🌬️':'vento','✍️':'lapis','✨':'relogio','🌟':'onda','🥱':'f2','😰':'f3','🛏️':'cama','😌':'f1','🔁':'refazer','🗑️':'lixo','📓':'caderno','🌙':'lua','🎯':'alvo','💚':'coracao','🔔':'sino','💬':'balao','🤝':'maos'}
+def sv(k, t=24, w=1.5): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{IC[k]}"/></svg>'
+def G(e, t=22): return sv(MAPA[e], t) if e in MAPA else e
+def SVH(expr, t=24): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{expr}"/></svg>'
+
+def logo(w): return f'<svg viewBox="0 0 200 120" width="{w}" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" style="flex:none"><path d="M10 60C22 10 34 10 46 60S70 108 82 60S90 40 100 60" stroke="currentColor"/><path d="M108 14V106" style="stroke:var(--ac)"/><path d="M118 60H190" style="stroke:var(--ac)"/></svg>'
+def ondas(h, cor='var(--ac)', op='.3'):
+    d = 'M0 30' + ''.join(f'Q{x+48.75} {4 if i%2==0 else 56} {x+97.5} 30' for i, x in enumerate([k*97.5 for k in range(8)]))
+    return f'<div class="onda" aria-hidden="true"><svg viewBox="0 0 780 60" height="{h}" preserveAspectRatio="none"><path d="{d}V60H0Z" style="fill:{cor};opacity:{op}"/><path d="{d}" fill="none" stroke-width="4" style="stroke:{cor}"/></svg></div>'
+def ic(d): return f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{d}"/></svg>'
+I_X = 'M6 6l12 12M18 6L6 18'; I_B = 'M15 5l-7 7 7 7'
+def btn(cls, l, fn, extra=''): return f'<button class="{cls}" onClick="{{{{ {fn} }}}}"{extra}>{l}</button>'
+def pri(l, to): return btn('pri', l, to)
+def sec(l, to): return btn('sec', l, to)
+def txt(l, to): return btn('txt', l, to)
+def voltar(fn): return btn('ico', ic(I_B), fn, ' aria-label="Voltar"')
+def fechar(fn='go.inicio'): return btn('ico', ic(I_X), fn, ' aria-label="Fechar"')
+def titulo(t, back=None, extra=''): return f'<div class="topo">{voltar(back) if back else ""}<h1 style="flex:1">{t}</h1>{extra}</div>'
+def pontos(n, t): return '<div class="pontos" aria-hidden="true">' + ''.join(f'<span class="{"on" if i < n else ""}"></span>' for i in range(t)) + '</div>'
 def chips(g): return f'<div class="chips"><sc-for list="{{{{ g.{g} }}}}" as="c" hint-placeholder-count="4"><button class="{{{{ c.cls }}}}" aria-pressed="{{{{ c.sel }}}}" onClick="{{{{ c.tap }}}}">{{{{ c.label }}}}</button></sc-for></div>'
-ESC='<div class="esc"><sc-for list="{{ escala }}" as="n" hint-placeholder-count="6"><button class="{{ n.cls }}" aria-pressed="{{ n.sel }}" onClick="{{ n.tap }}">{{ n.v }}</button></sc-for></div>'
+def blocos(g): return f'<div class="blocos"><sc-for list="{{{{ g.{g} }}}}" as="c" hint-placeholder-count="6"><button class="{{{{ c.bcls }}}}" aria-pressed="{{{{ c.sel }}}}" onClick="{{{{ c.tap }}}}"><b>{SVH("{{ c.d }}", 28)}</b>{{{{ c.texto }}}}</button></sc-for></div>'
+FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
+def abas5(a): return abas(a)
 def abas(a):
-    def b(k,l,d): return f'<button class="aba {"on" if a==k else ""}" onClick="{{{{ go.{k} }}}}">{ic(d)}{l}</button>'
-    return '<nav class="abas">'+b('inicio','Início','M4 11l8-7 8 7v9H4z')+b('diario','Diário','M6 4h12v16H6zM9 9h6M9 13h6')+b('planos','Planos','M5 6h14M5 12h14M5 18h8')+b('ajustes','Ajustes','M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4')+'</nav>'
-def tela(k,body): return f'<sc-if value="{{{{ t.{k} }}}}" hint-placeholder-val="{{{{ false }}}}">{body}</sc-if>\n'
-def sos(k,n,titulo,miolo,botoes):
-    return tela(k,f'<div class="topo">{pontos(n,4)}{FECHAR}</div><div class="corpo"><h1>{titulo}</h1>{miolo}</div><div class="rodape">{botoes}</div>')
-def pri(l,to): return f'<button class="pri" onClick="{{{{ {to} }}}}">{l}</button>'
-def sec(l,to): return f'<button class="sec" onClick="{{{{ {to} }}}}">{l}</button>'
-def txt(l,to): return f'<button class="txt" onClick="{{{{ {to} }}}}">{l}</button>'
-NAO=sec('Não vou fazer','go.vitoria')
-def row(l,r,to): return f'<button class="item" onClick="{{{{ {to} }}}}"><span>{l}</span><span class="peq">{r}</span></button>'
+    def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d)}</i>{l}</button>'
+    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('boas', 'Coisas boas', IC['estrela']) + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
+def linha(e, l, r, fn): return f'<button class="item" onClick="{{{{ {fn} }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></button>'
+def item(e, l, r): return f'<div class="item"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></div>'
+def chave(e, l, k): return f'<button class="item" role="switch" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="{{{{ sw.{k}.cls }}}} fim" aria-hidden="true"></span></button>'
 
-S=''
-S+=tela('bem',f'<div class="corpo centro">{WAVE(180)}<h1>Antes de agir,<br>atravesse a onda</h1><p>O Limiar ajuda a atravessar impulsos e mudar hábitos, sem culpa.</p><p class="peq">É um apoio, não substitui tratamento. Para maiores de 18 anos.</p></div><div class="rodape">{pri("Começar","go.habitos")}</div>')
-S+=tela('habitos',f'<div class="topo">{VOLTAR("bem")}{pontos(1,4)}</div><div class="corpo"><h1>O que você quer mudar?</h1><p>Escolha um ou mais. Dá para mudar depois.</p>{chips("habitos")}</div><div class="rodape">{pri("Continuar","go.motivos")}</div>')
-S+=tela('motivos',f'<div class="topo">{VOLTAR("habitos")}{pontos(2,4)}</div><div class="corpo"><h1>Por que isso importa?</h1><p>Seus motivos aparecem na hora da vontade.</p>{chips("motivos")}<input class="campo" aria-label="Outro motivo" placeholder="Escreva com suas palavras"></div><div class="rodape">{pri("Continuar","go.plano0")}</div>')
-S+=tela('plano0',f'<div class="topo">{VOLTAR("motivos")}{pontos(3,4)}</div><div class="corpo"><h1>Seu primeiro plano</h1><p>Decidir antes facilita na hora.</p><div class="card"><label class="peq" for="se">Se</label><textarea id="se" class="campo" rows="2" style="resize:none">eu deitar com o celular depois das 23h</textarea><label class="peq" for="entao">então eu</label><input id="entao" class="campo" value="deixo o celular na sala"></div></div><div class="rodape">{pri("Salvar plano","go.protecao")}{txt("Pular por agora","go.protecao")}</div>')
-S+=tela('protecao',f'<div class="topo">{VOLTAR("plano0")}{pontos(4,4)}</div><div class="corpo"><h1>Só você vê</h1><p>Tudo fica neste iPhone, sem conta e sem nuvem.</p><div class="card"><h2>Proteger com Face ID</h2><p class="peq">Pede o rosto ao abrir o app. Você pode mudar em Ajustes.</p></div></div><div class="rodape">{pri("Ativar Face ID","go.parado")}{txt("Agora não","go.parado")}</div>')
-S+=tela('parado',f'<div class="topo"><h1>Livre há</h1></div><div class="corpo centro">{WAVE(140)}<h2>Tudo pronto</h2><p>A contagem começa quando você decidir.</p></div><div class="rodape">{pri("Começar agora","comecar")}</div>{abas("inicio")}')
-S+=tela('inicio',f'''<div class="topo" style="justify-content:space-between"><h1>Livre há</h1><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button></div>
-<div class="corpo"><sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="aviso" role="status"><span>Nova contagem iniciada</span><button class="txt" style="color:var(--ac);font-weight:700" onClick="{{{{ desfazer }}}}">Desfazer</button></div></sc-if>
-<button onClick="{{{{ go.progresso }}}}" aria-label="Ver progresso" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:28px 0 12px"><span class="num" style="font-size:88px;font-weight:700;line-height:1;letter-spacing:-3px">{{{{ dias }}}}</span><span style="font-size:17px;color:var(--mut)">{{{{ diasRotulo }}}}</span><span class="num" style="font-size:28px;font-weight:600;margin-top:8px">{{{{ relogio }}}}</span></button>
-<button class="card" onClick="{{{{ go.progresso }}}}" style="text-align:left"><span class="peq">Próxima meta: {{{{ metaNome }}}}</span><span style="height:8px;border-radius:4px;background:var(--lin);display:block;overflow:hidden"><span style="display:block;height:8px;background:var(--ac);width:{{{{ metaPct }}}}"></span></span></button>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="peq">Recorde</span><h2 class="num">12 dias</h2></div><div class="card"><span class="peq">Total livre</span><h2 class="num">41 dias</h2></div></div></div>
-<div class="rodape" style="padding-bottom:12px"><button class="pri" style="min-height:64px" onClick="{{{{ go.sos1 }}}}">SOS · estou com vontade</button>{txt("Recaí","go.recai")}</div>{abas("inicio")}''')
-S+=sos('sos1',1,'Respire comigo','<p>Puxe o ar em 4 segundos e solte em 6.</p><div style="display:flex;justify-content:center;padding:12px 0"><div class="bola"><i></i></div></div><h2>Quão forte está a vontade?</h2>'+ESC,pri('Continuar','go.sos2')+NAO)
-S+=sos('sos2',2,'Surfe a vontade',f'<p>Ela sobe, chega ao pico e tende a descer se você não seguir.</p><div style="display:flex;justify-content:center;padding:24px 0">{WAVE(260)}</div><div class="card"><h2>Só observe</h2><p>Onde você sente? Peito, barriga, mãos? Não precisa lutar nem obedecer.</p></div>',pri('Continuar','go.sos3')+NAO)
-S+=sos('sos3',3,'Lembre por quê','<div class="card"><span class="peq">Seus motivos</span><h2>Dormir melhor</h2><h2>Estar presente com quem amo</h2></div><div class="card" style="background:var(--soft)"><span class="peq">Seu plano</span><h2 style="line-height:1.4">Se eu deitar com o celular depois das 23h, então deixo o celular na sala.</h2></div>',pri('Continuar','go.sos4')+NAO)
-S+=sos('sos4',4,'E agora, como está?','<p>Marque a vontade de novo e escolha.</p>'+ESC,pri('Não vou fazer','go.vitoria')+sec('Ainda está forte','maisCinco')+txt('Recaí','go.recai'))
-S+=tela('mais5',f'<div class="topo">{pontos(4,4)}{FECHAR}</div><div class="corpo"><h1>Mais 5 minutos</h1><span class="num" role="timer" style="font-size:56px;font-weight:700;text-align:center">{{{{ resta }}}}</span><p>Você já esperou até aqui. Mude uma coisa agora:</p><div class="lista">{row("Trocar de ambiente","levante e saia","go.sos2")}{row("Beber um copo de água","devagar","go.sos2")}{row("Chamar alguém","de confiança","ajudaSos")}</div></div><div class="rodape">{pri("Voltar a surfar","go.sos2")}{NAO}</div>')
-S+=tela('vitoria',f'<div class="corpo centro">{WAVE(180)}<h1>Você atravessou essa</h1><p>A vontade veio e você escolheu.</p><div class="card"><span class="peq">Vontades atravessadas</span><h1 class="num">18</h1></div></div><div class="rodape">{pri("Anotar o que ajudou","anotarVitoria")}{txt("Concluir","go.inicio")}</div>')
-S+=tela('recai',f'<div class="corpo centro"><h1>Recomeçar a contagem?</h1><p>Uma recaída não apaga o que você já fez.</p><div class="card" style="align-self:stretch"><span class="peq">Seu total continua seu</span><h1 class="num">41 dias</h1></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{sec("Cancelar","go.inicio")}</div>')
-S+=tela('registro',f'<div class="topo"><h2 style="flex:1">{{{{ regTitulo }}}}</h2><button class="ico" aria-label="Fechar" onClick="{{{{ fimRegistro }}}}">{ic(I_X)}</button></div><div class="corpo" style="gap:10px"><p class="peq">Leva menos de 30 segundos. Tudo é opcional.</p><h2>Onde?</h2>{chips("onde")}<h2>Com quem?</h2>{chips("quem")}<h2>Como estava?</h2>{chips("emocao")}<h2>O que passou pela cabeça?</h2><input class="campo" aria-label="Pensamento" placeholder="Ex.: só hoje não faz mal"><h2>O que essa vontade tentava suprir?</h2><input class="campo" aria-label="Necessidade" placeholder="Ex.: descanso, companhia"></div><div class="rodape">{pri("Salvar","fimRegistro")}{txt("Pular","fimRegistro")}</div>')
-S+=tela('diario',f'<div class="topo" style="justify-content:space-between"><h1>Diário</h1>{txt("Novo registro","novoRegistro")}</div><div class="corpo"><button class="card" style="background:var(--soft);text-align:left" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, quando você está entediado. Ver →</span></button><span class="peq">Hoje</span><div class="card"><h2>Atravessou · 22:40</h2><span class="peq">Cama · sozinho · tédio · vontade 7</span></div><span class="peq">Segunda</span><div class="card"><h2>Recaída · 23:15</h2><span class="peq">Cama · sozinho · ansiedade · vontade 9</span></div><div class="card"><h2>Atravessou · 14:05</h2><span class="peq">Trabalho · cansaço · vontade 5</span></div></div>{abas("diario")}')
-S+=tela('diariovazio',f'<div class="topo"><h1>Diário</h1></div><div class="corpo centro">{WAVE(130)}<h2>Nada registrado ainda</h2><p>Depois de um SOS, anote o que aconteceu. Com 3 registros, os padrões aparecem.</p></div><div class="rodape">{sec("Fazer um registro","novoRegistro")}</div>{abas("diario")}')
-S+=tela('padroes',f'<div class="topo">{VOLTAR("diario")}<h1>Padrões</h1></div><div class="corpo"><div class="card"><span class="peq">Horário mais comum</span><h2>Entre 22h e 0h</h2></div><div class="card"><span class="peq">Como você costuma estar</span><h2>Entediado e sozinho</h2></div><div class="card"><span class="peq">Quando veio "eu nunca consigo"</span><h2>Os fatos: 18 vontades atravessadas e recorde de 12 dias.</h2></div></div><div class="rodape">{pri("Criar um plano para isso","go.novoplano")}</div>')
-S+=tela('planos',f'<div class="topo"><h1>Planos</h1></div><div class="corpo"><p>Decisões tomadas com calma, para a hora difícil.</p><button class="card" style="text-align:left" onClick="{{{{ go.editarplano }}}}"><span class="peq">Se eu deitar com o celular depois das 23h</span><h2>deixo o celular na sala</h2></button><button class="card" style="text-align:left" onClick="{{{{ go.editarplano }}}}"><span class="peq">Se eu pensar "já estraguei o dia"</span><h2>recomeço o contador agora</h2></button></div><div class="rodape" style="padding-bottom:12px">{pri("Novo plano","go.novoplano")}</div>{abas("planos")}')
-S+=tela('novoplano',f'<div class="topo">{VOLTAR("planos")}<h1>Plano</h1></div><div class="corpo"><label class="peq" for="s2">Se (situação)</label><input id="s2" class="campo" placeholder="eu estiver entediado à noite"><label class="peq" for="e2">Então eu (ação pequena)</label><input id="e2" class="campo" placeholder="tomo um banho e pego um livro"><p class="peq">Escolha algo que dê para fazer em menos de 2 minutos.</p></div><div class="rodape">{pri("Salvar plano","go.planos")}</div>')
-S+=tela('progresso',f'<div class="topo">{VOLTAR("inicio")}<h1>Progresso</h1></div><div class="corpo"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div class="card"><span class="peq">Total livre</span><h2 class="num">41 dias</h2></div><div class="card"><span class="peq">Recorde</span><h2 class="num">12 dias</h2></div></div><h2>Marcos</h2><div class="lista"><div class="item"><span>1 hora</span><span class="peq">✓ alcançado</span></div><div class="item"><span>1 dia</span><span class="peq">✓ alcançado</span></div><div class="item"><span>3 dias</span><span class="peq">✓ alcançado</span></div><div class="item"><span>1 semana</span><span class="peq">próximo</span></div><div class="item"><span>1 mês</span><span class="peq">○</span></div></div><h2>Períodos anteriores</h2><div class="lista"><div class="item"><span>12 dias</span><span class="peq">recorde</span></div><div class="item"><span>6 dias</span><span class="peq">novembro</span></div></div></div>')
-S+=tela('ajustes',f'<div class="topo"><h1>Ajustes</h1></div><div class="corpo"><span class="peq">Aparência</span><div class="chips"><button class="{{{{ tc.claro }}}}" onClick="{{{{ temaClaro }}}}">Claro</button><button class="{{{{ tc.escuro }}}}" onClick="{{{{ temaEscuro }}}}">Escuro</button><button class="chip" onClick="{{{{ temaAuto }}}}">Automático</button></div><div class="lista">{row("Meus hábitos","{{ qtHabitos }}","go.meushabitos")}{row("Meus motivos","{{ qtMotivos }}","go.meusmotivos")}{row("Face ID","{{ faceTxt }}","trocarFace")}</div><div class="lista">{row("Ajuda agora","CVV 188","ajudaAjustes")}{row("Apagar meus dados","","go.apagar")}</div><p class="peq">Limiar é apoio, não tratamento. Seus dados ficam neste iPhone.</p></div>{abas("ajustes")}')
-S+=tela('ajuda',f'<div class="topo"><button class="ico" aria-label="Voltar" onClick="{{{{ voltarAjuda }}}}" style="margin-left:-12px">{ic(I_B)}</button><h1>Ajuda agora</h1></div><div class="corpo"><p>Você não precisa passar por isso sozinho.</p><div class="card"><h2>CVV · 188</h2><p>Apoio emocional gratuito, 24 horas.</p></div><div class="card"><h2>Alguém de confiança</h2><p>Mande uma mensagem curta: "Pode falar comigo agora?"</p></div><div class="card"><h2>Ajuda profissional</h2><p>Se o hábito traz prejuízo sério, procure um psicólogo ou psiquiatra.</p></div></div><div class="rodape">{pri("Ligar 188","go.ajuda")}</div>')
-S+=tela('apagar',f'<div class="corpo centro"><h1>Apagar todos os dados?</h1><p>Contadores, diário e planos serão removidos deste iPhone. Não dá para desfazer.</p></div><div class="rodape">{pri("Manter meus dados","go.ajustes")}{txt("Apagar tudo","apagarTudo")}</div>')
-S+=tela('bloqueio',f'<div class="corpo centro">{WAVE(180)}<h1>Limiar</h1><p>Toque para desbloquear.</p></div><div class="rodape">{pri("Usar Face ID","go.inicio")}</div>')
+S = ''
+TELAS = []
+def tela(k, body):
+    global S
+    TELAS.append(k)
+    S += f'<sc-if value="{{{{ t.{k} }}}}" hint-placeholder-val="{{{{ false }}}}">{body}</sc-if>\n'
 
-S+=tela('meushabitos',f'<div class="topo">{VOLTAR("ajustes")}<h1>Meus hábitos</h1></div><div class="corpo"><p>Cada hábito tem contador, recorde e planos próprios.</p>{chips("habitos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
-S+=tela('meusmotivos',f'<div class="topo">{VOLTAR("ajustes")}<h1>Meus motivos</h1></div><div class="corpo"><p>Eles aparecem na hora da vontade.</p>{chips("motivos")}<input class="campo" aria-label="Outro motivo" placeholder="Escreva com suas palavras"></div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
-S+=tela('editarplano',f'<div class="topo">{VOLTAR("planos")}<h1>Editar plano</h1></div><div class="corpo"><label class="peq" for="s3">Se (situação)</label><textarea id="s3" class="campo" rows="2" style="resize:none">eu deitar com o celular depois das 23h</textarea><label class="peq" for="e3">Então eu</label><input id="e3" class="campo" value="deixo o celular na sala"></div><div class="rodape">{pri("Salvar","go.planos")}{txt("Apagar plano","go.planos")}</div>')
-TELAS=['bem','habitos','motivos','plano0','protecao','parado','inicio','sos1','sos2','sos3','sos4','mais5','vitoria','recai','registro','diario','diariovazio','padroes','planos','novoplano','progresso','ajustes','ajuda','apagar','bloqueio','meushabitos','meusmotivos','editarplano']
-JS='''
+# ---------- primeira vez ----------
+tela('bem', f'<div class="corpo centro" style="gap:18px">{logo(170)}<h1 style="font-size:32px">Antes de agir,<br>atravesse a onda</h1><div class="lista" style="align-self:stretch;text-align:left">{item("⏱️","Veja seu tempo livre crescer","")}{item("🌊","Ajuda na hora da vontade","")}{item("🧭","Descubra seus gatilhos","")}</div></div>{ondas(56)}<div class="rodape">{pri("Vamos começar","go.habitos")}</div>')
+tela('habitos', f'<div class="topo">{voltar("go.bem")}{pontos(1,4)}</div><div class="corpo"><h1>O que você quer mudar?</h1><p>Escolha um ou mais.</p>{blocos("habitos")}</div><div class="rodape">{pri("Continuar","go.motivos")}</div>')
+tela('motivos', f'<div class="topo">{voltar("go.habitos")}{pontos(2,4)}</div><div class="corpo"><h1>O que você quer ganhar?</h1><p>Vamos lembrar você disso na hora certa.</p>{blocos("motivos")}</div><div class="rodape">{pri("Continuar","go.plano0")}</div>')
+def formplano(): return '<div class="card"><label class="peq" for="se">Quando acontecer…</label><textarea id="se" class="field" rows="2" style="resize:none" value="{{ se }}" onChange="{{ mudaSe }}" placeholder="eu deitar com o celular"></textarea><label class="peq" for="en">eu vou…</label><input id="en" class="field" value="{{ entao }}" onChange="{{ mudaEntao }}" placeholder="deixar o celular na sala"></div><span class="peq">Ideias prontas</span><div class="chips"><sc-for list="{{ ideias }}" as="i" hint-placeholder-count="3"><button class="{{ i.cls }}" onClick="{{ i.tap }}">{{ i.l }}</button></sc-for></div>'
+tela('plano0', f'<div class="topo">{voltar("go.motivos")}{pontos(3,4)}</div><div class="corpo"><h1>Seu primeiro plano</h1><p>Decidir com calma facilita na hora.</p>{formplano()}</div><div class="rodape">{pri("Salvar plano","go.protecao")}{txt("Depois eu faço","go.protecao")}</div>')
+tela('protecao', f'<div class="topo">{voltar("go.plano0")}{pontos(4,4)}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@cadeado</span><h1>Só você vê</h1><p>Tudo fica guardado neste iPhone.<br>Quer proteger o app com Face ID?</p></div><div class="rodape">{pri("Ativar Face ID","go.parado")}{txt("Agora não","go.parado")}</div>')
+tela('parado', f'{titulo("Livre há")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@broto</span><h1>Tudo pronto</h1><p>Toque quando quiser começar a contar.</p></div>{ondas(56)}<div class="rodape" style="padding-bottom:14px">{pri("Começar agora","comecar")}</div>{abas("inicio")}')
+
+# ---------- início ----------
+ANEL = '<button onClick="{{ go.progresso }}" aria-label="Ver progresso" style="position:relative;width:236px;height:236px;align-self:center;flex:none"><svg viewBox="0 0 236 236" width="236" height="236" aria-hidden="true" fill="none" stroke-width="14" stroke-linecap="round" style="display:block;transform:rotate(-90deg)"><circle cx="118" cy="118" r="108" style="stroke:var(--lin)"/><circle cx="118" cy="118" r="108" style="stroke:var(--ac);transition:stroke-dashoffset 1s linear" stroke-dasharray="678.6" stroke-dashoffset="{{ anel }}"/></svg><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:68px;font-weight:800;line-height:1;letter-spacing:-2px">{{ dias }}</span><span class="peq">{{ diasRotulo }}</span><span class="num" style="font-size:24px;font-weight:700;margin-top:4px">{{ relogio }}</span><span class="peq" style="margin-top:4px">meta: {{ metaNome }}</span></span></button>'
+def atalho(e, l, fn): return f'<button class="card" style="align-items:center;gap:2px;padding:10px 4px;min-height:70px" onClick="{{{{ {fn} }}}}"><span style="color:var(--ac)">{G(e,26)}</span><span style="font-size:12.5px;font-weight:700">{l}</span></button>'
+tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>Nova contagem iniciada</span><button class="txt" style="color:inherit;padding:0 12px;text-decoration:underline" onClick="{{{{ desfazer }}}}">Desfazer</button></div></sc-if>
+<div class="topo" style="justify-content:space-between"><h1>Livre há</h1><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button></div>
+<div class="corpo" style="gap:12px">{ANEL}
+<button class="chip" style="align-self:center;min-height:34px;border:0;display:flex;align-items:center;gap:8px" onClick="{{{{ go.boas }}}}">{sv("estrela",18)} {{{{ qtBoas }}}} coisas boas hoje · 🏆 12 dias</button>
+<div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarSos")}{atalho("🧭","Meu plano","go.planos")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
+<div class="rodape" style="padding:6px 24px 8px;gap:0">{btn("sosb",sv("mao",24,1.7)+' Estou com vontade',"comecarSos")}{txt("Registrar recaída","go.recai")}</div>{abas("inicio")}''')
+
+# ---------- coisas boas ----------
+tela('boas', f'{titulo("Coisas boas")}<div class="corpo" style="gap:12px"><div class="card" style="background:var(--quente);flex-direction:row;align-items:center;gap:14px"><h1 class="num" style="font-size:40px">{{{{ qtBoas }}}}</h1><h2>{{{{ fraseBoas }}}}</h2></div><p>Coisas simples também contam. Marque o que você fez hoje.</p><div class="lista"><sc-for list="{{{{ boasLista }}}}" as="b" hint-placeholder-count="6"><button class="item" role="checkbox" aria-checked="{{{{ b.sel }}}}" onClick="{{{{ b.tap }}}}" style="min-height:50px"><span class="emo" aria-hidden="true">{SVH("{{ b.d }}", 20)}</span><span>{{{{ b.l }}}}</span><span class="{{{{ b.cls }}}} fim" aria-hidden="true">{{{{ b.marca }}}}</span></button></sc-for></div><div style="display:flex;gap:8px"><input class="field" aria-label="Outra coisa boa" placeholder="Outra coisa que você fez" value="{{{{ nova }}}}" onChange="{{{{ mudaNova }}}}">{btn("ico", sv("mais",22,1.7), "addBoa", " aria-label=\"Adicionar\" style=\"width:52px;height:52px;border-radius:26px;background:var(--ac);color:var(--onac)\"")}</div></div>{abas("boas")}')
+
+# ---------- SOS ----------
+def sos(k, n, t, miolo, prox, rot):
+    tela(k, f'<div class="topo">{pontos(n,4)}{fechar()}</div><div class="corpo"><h1>{t}</h1>{miolo}</div><div class="rodape"><div class="lado">{sec("Estou melhor","go.vitoria")}{pri(rot,prox)}</div>{txt("Registrar recaída","go.recai")}</div>')
+sos('sos1', 1, 'Respire comigo', '<p>Siga o círculo. Puxe pelo nariz, solte devagar.</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px"><div class="respira"><i></i><i></i><strong role="status">{{ fase }}</strong></div><span class="chip num" style="display:flex;align-items:center;border:0">respiração {{ ciclo }} de 6</span></div>', 'go.sos2', 'Já respirei')
+sos('sos2', 2, 'Surfe a onda', f'<p>A vontade sobe, chega ao pico e tende a baixar. Só acompanhe.</p><div style="margin:0 -24px;padding-top:34px;position:relative"><span class="surf" aria-hidden="true" style="position:absolute;left:181px;top:22px;width:28px;height:28px;border-radius:14px;background:var(--sos)"></span>{ondas(120)}</div><h2>Como está a vontade?</h2>{FACES}<div class="card" style="background:var(--quente)"><h2>{{{{ recado }}}}</h2></div>', 'go.sos3', 'Próximo')
+sos('sos3', 3, 'Lembre por quê', '<div class="lista"><sc-for list="{{ meusMotivos }}" as="m" hint-placeholder-count="2"><div class="item"><span class="emo" aria-hidden="true">' + SVH('{{ m.d }}', 20) + '</span><h2>{{ m.texto }}</h2></div></sc-for></div><div class="card" style="background:var(--soft);gap:10px"><span class="peq">Seu plano</span><h2 style="font-size:20px">Quando eu deitar com o celular, vou deixá-lo na sala.</h2><button class="{{ feitoCls }}" style="align-self:flex-start" aria-pressed="{{ feito }}" onClick="{{ marcarFeito }}">{{ feitoTxt }}</button></div>', 'go.sos4', 'Próximo')
+def escolha(e, t, s, fn, fundo): return f'<button class="card" style="flex-direction:row;align-items:center;gap:14px;min-height:80px;background:{fundo}" onClick="{{{{ {fn} }}}}"><span style="color:var(--ac)">{G(e,34)}</span><span style="display:flex;flex-direction:column;gap:2px"><h2 style="font-size:18px">{t}</h2><span class="peq">{s}</span></span></button>'
+tela('sos4', f'<div class="topo">{pontos(4,4)}{fechar()}</div><div class="corpo"><h1>Como você está agora?</h1><p>Qualquer resposta vale.</p>{escolha("😌","Estou melhor","A vontade baixou","go.vitoria","var(--soft)")}{escolha("🌊","Ainda está forte","Quero mais 5 minutos","maisCinco","var(--card)")}{escolha("🔁","Tive uma recaída","Recomeçar a contagem","go.recai","var(--card)")}</div>')
+tela('mais5', f'<div class="topo">{pontos(4,4)}{fechar()}</div><div class="corpo"><h1>Mais 5 minutos</h1><div style="position:relative;width:150px;height:150px;align-self:center;flex:none"><svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" style="transform:rotate(-90deg)"><circle cx="75" cy="75" r="68" style="stroke:var(--lin)"/><circle cx="75" cy="75" r="68" style="stroke:var(--amb);transition:stroke-dashoffset 1s linear" stroke-dasharray="427.3" stroke-dashoffset="{{{{ anel5 }}}}"/></svg><span class="num" role="timer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800">{{{{ resta }}}}</span></div><p>Faça uma coisa diferente. Toque no que fez.</p><div class="blocos"><sc-for list="{{{{ acoes }}}}" as="a" hint-placeholder-count="4"><button class="{{{{ a.cls }}}}" aria-pressed="{{{{ a.sel }}}}" onClick="{{{{ a.tap }}}}"><b>' + SVH('{{ a.d }}', 28) + f'</b>{{{{ a.l }}}}</button></sc-for></div></div><div class="rodape"><div class="lado">{sec("Voltar à onda","go.sos2")}{pri("Estou melhor","go.vitoria")}</div>{txt("Falar com alguém","ajudaSos")}</div>')
+conf = '<div class="festa" aria-hidden="true">' + ''.join(f'<i style="left:{x}px;background:{c};animation-delay:{d}s"></i>' for x, c, d in [(30,'var(--amb)',0),(70,'var(--ac)',.5),(115,'var(--sos)',.2),(160,'var(--amb)',.8),(205,'var(--ac)',.1),(250,'var(--sos)',.6),(295,'var(--amb)',.3),(345,'var(--ac)',.9)]) + '</div>'
+tela('vitoria', f'{conf}<div class="corpo centro" style="gap:16px"><span class="medalha" aria-hidden="true">🏆</span><h1>Você atravessou!</h1><p>A vontade veio, e quem escolheu foi você.</p><div class="card" style="align-items:center;min-width:200px"><span class="peq">Ondas atravessadas</span><h1 class="num" style="font-size:40px">18</h1><span class="peq">+1 hoje</span></div></div><div class="rodape">{pri("Anotar o que ajudou","anotarVitoria")}{txt("Voltar ao início","go.inicio")}</div>')
+
+# ---------- recaída e registro ----------
+tela('recai', f'<div class="topo" style="justify-content:flex-end">{fechar()}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@broto</span><h1>Recomeçar faz parte</h1><p>Tudo o que você já conquistou continua aqui.</p><div class="lista" style="align-self:stretch;text-align:left">{item("✨","Total livre","41 dias")}{item("🏆","Recorde","12 dias")}{item("🌟","Ondas atravessadas","18")}</div><div class="card" style="align-self:stretch;background:var(--quente)"><h2>Hoje você também fez coisas boas</h2><span class="peq">{{{{ resumoBoas }}}}</span></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{txt("Cancelar","go.inicio")}</div>')
+tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<h2>Com quem?</h2>{chips("quem")}<h2>O que passou pela cabeça?</h2><input class="field" aria-label="Pensamento" placeholder="Ex.: só hoje não tem problema"><h2>Do que você precisava?</h2>{chips("precisa")}</div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
+
+# ---------- diário ----------
+def semana():
+    dias = [('S','ok','onda'),('T','ok','onda'),('Q','re','broto'),('Q','ok','onda'),('S','ok','check'),('S','',''),('D','','')]
+    return '<div class="card"><div class="semana">' + ''.join(f'<span>{d}<i class="{c}">{sv(e,18) if e else ""}</i></span>' for d, c, e in dias) + '</div></div>'
+tela('diario', f'<sc-if value="{{{{ salvou }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>✓ Registro salvo</span></div></sc-if>{titulo("Diário", extra=btn("ico", ic("M12 5v14M5 12h14"), "novoRegistro", " aria-label=\"Novo registro\""))}<div class="corpo">{semana()}<button class="card" style="background:var(--quente)" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, no tédio. Ver →</span></button><span class="peq">Hoje</span><div class="lista">{item("🌊","Atravessou","22:40 · tédio")}</div><span class="peq">Quarta</span><div class="lista">{item("🌱","Recomeçou","23:15 · ansiedade")}{item("🌊","Atravessou","14:05 · cansaço")}</div></div>{abas("diario")}')
+tela('diariovazio', f'{titulo("Diário")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@caderno</span><h2>Seu diário começa aqui</h2><p>Com 3 registros, seus padrões aparecem.</p></div><div class="rodape" style="padding-bottom:14px">{pri("Fazer um registro","novoRegistro")}</div>{abas("diario")}')
+def barras():
+    v = [('6h',12,''),('10h',20,''),('14h',34,''),('18h',46,''),('22h',84,'pico'),('2h',22,'')]
+    return '<div class="barras" role="img" aria-label="Vontades por horário, pico às 22 horas">' + ''.join(f'<div><i class="{c}" style="height:{h}px"></i>{l}</div>' for l, h, c in v) + '</div>'
+tela('padroes', f'{titulo("Padrões","go.diario")}<div class="corpo"><div class="card"><span class="peq">Horário das vontades</span>{barras()}</div><div class="lista">{item("🥱","Tédio","6 vezes")}{item("😰","Ansiedade","3 vezes")}{item("🛏️","Na cama, sozinho","5 vezes")}</div><div class="card" style="background:var(--soft)"><span class="peq">Pensou "eu nunca consigo"?</span><h2>Os fatos: 18 ondas atravessadas.</h2></div></div><div class="rodape">{pri("Criar um plano para isso","go.novoplano")}</div>')
+
+# ---------- planos ----------
+def plano(e, q, a, k): return f'<div class="card" style="flex-direction:row;align-items:center;gap:12px"><button style="display:flex;gap:12px;align-items:center;flex:1;min-height:52px;text-align:left" onClick="{{{{ go.editarplano }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span style="display:flex;flex-direction:column"><span class="peq">{q}</span><h2>{a}</h2></span></button><button role="switch" aria-label="Plano ativo" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}" style="min-height:44px"><span class="{{{{ sw.{k}.cls }}}}" style="display:block"></span></button></div>'
+tela('planos', f'{titulo("Planos")}<div class="corpo"><p>Suas respostas prontas para a hora difícil.</p>{plano("🌙","Quando eu deitar com o celular","deixo na sala","p1")}{plano("🔁","Quando pensar “já estraguei o dia”","recomeço agora","p2")}</div><div class="rodape" style="padding-bottom:14px">{pri("Novo plano","go.novoplano")}</div>{abas("planos")}')
+tela('novoplano', f'{titulo("Novo plano","go.planos")}<div class="corpo">{formplano()}</div><div class="rodape">{pri("Salvar plano","go.planos")}</div>')
+tela('editarplano', f'{titulo("Editar plano","go.planos")}<div class="corpo"><div class="card"><label class="peq" for="s3">Quando acontecer…</label><textarea id="s3" class="field" rows="2" style="resize:none">eu deitar com o celular</textarea><label class="peq" for="e3">eu vou…</label><input id="e3" class="field" value="deixar o celular na sala"></div></div><div class="rodape">{pri("Salvar","go.planos")}{txt("Apagar plano","go.planos")}</div>')
+
+# ---------- progresso e ajustes ----------
+def mini(e, v, l): return f'<div class="card" style="align-items:center;gap:0;padding:12px 4px"><span aria-hidden="true" style="color:var(--ac);display:flex">{G(e,24)}</span><h2 class="num">{v}</h2><span class="peq">{l}</span></div>'
+tela('progresso', f'{titulo("Progresso","go.inicio")}<div class="corpo"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{mini("✨","41 dias","total")}{mini("🏆","12 dias","recorde")}{mini("🌟","18","ondas")}</div><h2>Seus melhores tempos</h2><div class="lista"><div class="item"><span style="font-size:24px" aria-hidden="true">🥇</span><h2>12 dias</h2><span class="peq fim">outubro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥈</span><h2>9 dias</h2><span class="peq fim">novembro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥉</span><h2>6 dias</h2><span class="peq fim">novembro</span></div></div><h2>Marcos</h2><div class="lista">{item("🌱","1 dia","✓")}{item("🌿","3 dias","✓")}{item("🪴","1 semana","faltam 4 dias")}{item("🌳","1 mês","")}</div><div class="card"><span class="peq">Seus últimos períodos (dias)</span><div class="barras" role="img" aria-label="Períodos: 2, 5, 12, 6, 9 e 3 dias" style="height:72px">' + ''.join(f'<div><i class="{c}" style="height:{n*3}px"></i>{n}</div>' for n, c in [(2,''),(5,''),(12,'pico'),(6,''),(9,''),(3,'')]) + '</div></div></div>')
+tela('ajustes', f'{titulo("Ajustes")}<div class="corpo"><div class="chips"><button class="{{{{ tc.claro }}}}" onClick="{{{{ temaClaro }}}}">Claro</button><button class="{{{{ tc.escuro }}}}" onClick="{{{{ temaEscuro }}}}">Escuro</button><button class="chip" onClick="{{{{ temaAuto }}}}">Automático</button></div><div class="lista">{linha("🎯","Meus hábitos","{{ qtHabitos }} ›","go.meushabitos")}{linha("💚","Meus motivos","{{ qtMotivos }} ›","go.meusmotivos")}</div><div class="lista">{linha("🔔","Lembretes e horários","›","go.lembretes")}{chave("🔒","Face ID","face")}</div><div class="lista">{linha("🤝","Falar com alguém","›","ajudaAjustes")}{linha("🗑️","Apagar meus dados","›","go.apagar")}</div></div>{abas("ajustes")}')
+tela('lembretes', f'{titulo("Lembretes","go.ajustes")}<div class="corpo"><div class="card" style="flex-direction:row;gap:12px;align-items:flex-start">{logo(34)}<div style="display:flex;flex-direction:column;gap:2px"><span class="peq">Limiar · 21:30</span><h2>Você já fez {{{{ qtBoas }}}} coisas boas hoje e está livre há {{{{ dias }}}} dias.</h2></div></div><h2>Quando a vontade costuma vir?</h2>{chips("horarios")}<span class="peq">O lembrete chega um pouco antes desses horários.</span><div class="lista">{chave("✍️","Anotar coisas boas","lembrete")}{chave("💬","Frase de incentivo","frase")}{chave("🔒","Texto discreto","discreto")}</div></div>{abas("ajustes")}')
+tela('meushabitos', f'{titulo("Meus hábitos","go.ajustes")}<div class="corpo">{blocos("habitos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
+tela('meusmotivos', f'{titulo("Meus motivos","go.ajustes")}<div class="corpo">{blocos("motivos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
+tela('ajuda', f'{titulo("Falar com alguém","voltarAjuda")}<div class="corpo"><p>Uma conversa curta já muda o momento.</p><div class="card"><h2>Alguém de confiança</h2><p>“Pode falar comigo um pouco?”</p>{btn("sec","{{ msgTxt }}","copiar")}</div><div class="card"><h2>CVV · 188</h2><p>Conversa gratuita, 24 horas.</p>{btn("sec","Ligar 188","nada")}</div><div class="card"><h2>Um profissional</h2><p>Psicólogos ajudam a entender o que há por trás do hábito.</p></div></div>')
+tela('apagar', f'<div class="corpo centro"><span class="medalha" aria-hidden="true">@@lixo</span><h1>Apagar tudo?</h1><p>Contadores, diário e planos serão removidos. Não dá para desfazer.</p></div><div class="rodape">{pri("Manter meus dados","go.ajustes")}{txt("Apagar tudo","apagarTudo")}</div>')
+tela('bloqueio', f'<div class="corpo centro">{logo(170)}<h1>Limiar</h1></div>{ondas(56)}<div class="rodape">{pri("Entrar com Face ID","go.inicio")}</div>')
+
+import re
+S = re.sub(r'@@(\w+)', lambda m: sv(m.group(1), 60, 1.2), S)
+
+JS = r'''
 class Component extends DCLogic {
-  state = { sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [] }, nivel: 6 };
-  componentDidMount(){ this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.timer = setInterval(() => this.forceUpdate(), 1000); }
+  state = { boas: ['Trabalhei ou estudei','Bebi água'], extras: [], nova: '',  sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [], precisa: [], horarios: ['Noite'] }, nivel: 2, sw: { discreto: true, face: true, lembrete: true, frase: true, p1: true, p2: true }, feitas: [] };
+  componentDidMount(){ this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now(); this.timer = setInterval(() => this.forceUpdate(), 1000); }
   componentWillUnmount(){ clearInterval(this.timer); }
   renderVals(){
-    const tela = this.state.tela || this.props.inicio || 'bem';
-    const tema = this.state.tema || this.props.tema || 'claro';
-    const nomes = %s;
+    const st = this.state;
+    const ICONES = __ICONES__;
+    const tela = st.tela || this.props.inicio || 'bem';
+    const tema = st.tema || this.props.tema || 'claro';
+    const ir = (n, mais) => this.setState({ tela: n, t0: Date.now(), salvou: false, ...mais });
+    const nomes = __TELAS__;
     const t = {}, go = {};
-    nomes.forEach((n) => { t[n] = n === tela; go[n] = () => this.setState({ tela: n }); });
-    const opts = { habitos: ['Redes sociais','Pornografia','Jogos e apostas','Compras','Outro'], motivos: ['Dormir melhor','Estar presente','Ter mais foco','Cuidar de mim','Economizar'], onde: ['Casa','Trabalho','Rua','Cama'], quem: ['Sozinho','Acompanhado'], emocao: ['Tédio','Ansiedade','Tristeza','Raiva','Cansaço','Euforia'] };
+    nomes.forEach((n) => { t[n] = n === tela; go[n] = () => ir(n); });
+    const opts = {
+      horarios: [['','Manhã'],['','Tarde'],['','Noite'],['','Madrugada']],
+      habitos: [['celular','Redes sociais'],['olho-off','Pornografia'],['dado','Jogos e apostas'],['sacola','Compras'],['controle','Videogame'],['mais','Outro']],
+      motivos: [['lua','Dormir melhor'],['pessoas','Estar presente'],['alvo','Ter mais foco'],['coracao','Cuidar de mim'],['moeda','Economizar'],['raio','Ter energia']],
+      onde: [['','Casa'],['','Trabalho'],['','Rua'],['','Cama']],
+      quem: [['','Sozinho'],['','Acompanhado']],
+      emocao: [['','Tédio'],['','Ansiedade'],['','Tristeza'],['','Raiva'],['','Cansaço'],['','Euforia']],
+      precisa: [['','Descanso'],['','Companhia'],['','Diversão'],['','Alívio']] };
     const g = {};
-    Object.keys(opts).forEach((k) => { g[k] = opts[k].map((label) => { const on = this.state.sel[k].includes(label); return { label, sel: on, cls: on ? 'chip on' : 'chip', tap: () => this.setState({ sel: { ...this.state.sel, [k]: on ? this.state.sel[k].filter((x) => x !== label) : [...this.state.sel[k], label] } }) }; }); });
-    const escala = [0,2,4,6,8,10].map((v) => ({ v, sel: this.state.nivel === v, cls: this.state.nivel === v ? 'on' : '', tap: () => this.setState({ nivel: v }) }));
-    const base = this.state.base || this.base || (Date.now() - 285120000);
-    const s = Math.max(0, Math.floor((Date.now() - base) / 1000));
+    Object.keys(opts).forEach((k) => { g[k] = opts[k].map(([ico, texto]) => { const on = st.sel[k].includes(texto); return { d: ICONES[ico] || '', texto, label: texto, sel: on, cls: on ? 'chip on' : 'chip', bcls: on ? 'bloco on' : 'bloco', tap: () => this.setState({ sel: { ...st.sel, [k]: on ? st.sel[k].filter((x) => x !== texto) : [...st.sel[k], texto] } }) }; }); });
+    const faces = ['Calma','Leve','Média','Forte','Demais'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.nivel === i, cls: st.nivel === i ? 'on' : '', tap: () => this.setState({ nivel: i }) }));
+    const recados = ['Ótimo. Fique mais um instante com essa calma.','Está baixando. Continue só observando.','Onde você sente? Peito, barriga, mãos?','Está no alto. O pico passa, respire fundo.','Está difícil mesmo. Um minuto de cada vez.'];
+    const respostas = ['Que bom. Aproveite esse momento.','Boa. Um passo de cada vez.','Tudo bem estar assim.','Seu plano está aqui se precisar.','Dia pesado. Que tal respirar agora?'];
+    const humor = ['Ótimo','Bem','Mais ou menos','Mal','Muito mal'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.humor === i, fundo: st.humor === i ? 'var(--soft)' : 'transparent', tap: () => this.setState({ humor: i }) }));
+    const sw = {};
+    Object.keys(st.sw).forEach((k) => { sw[k] = { on: st.sw[k], cls: st.sw[k] ? 'sw on' : 'sw', tap: () => this.setState({ sw: { ...st.sw, [k]: !st.sw[k] } }) }; });
+    const ideias = [['Noite','eu deitar com o celular','deixar o celular na sala'],['Tédio','eu ficar sem nada para fazer','caminhar por 5 minutos'],['Ansiedade','eu me sentir ansioso','respirar 6 vezes']].map(([l, se, entao]) => ({ l, cls: st.se === se ? 'chip on' : 'chip', tap: () => this.setState({ se, entao }) }));
+    const acoes = [['passo','Mudei de lugar'],['gota','Bebi água'],['sol','Fui para o ar livre'],['telefone','Chamei alguém']].map(([ico, l]) => { const on = st.feitas.includes(l); return { d: ICONES[ico], l, sel: on, cls: on ? 'bloco on' : 'bloco', tap: () => this.setState({ feitas: on ? st.feitas.filter((x) => x !== l) : [...st.feitas, l] }) }; });
+    const base = st.base || this.base || (Date.now() - 285120000);
+    const agora = Date.now();
+    const s = Math.max(0, Math.floor((agora - base) / 1000));
     const d = Math.floor(s / 86400), p = (n) => String(n).padStart(2, '0');
     const marcos = [[3600,'1 hora'],[21600,'6 horas'],[86400,'1 dia'],[259200,'3 dias'],[604800,'1 semana'],[2592000,'1 mês']];
     const m = marcos.find((x) => x[0] > s) || marcos[marcos.length - 1];
+    const seg = Math.max(0, Math.floor((agora - (st.t0 || this.t0 || agora)) / 1000));
+    const q = st.fim5 ? Math.max(0, Math.ceil((st.fim5 - agora) / 1000)) : 300;
     return {
-      t, go, g, escala,
-      qtHabitos: this.state.sel.habitos.length, qtMotivos: this.state.sel.motivos.length,
-      faceTxt: this.state.face === false ? 'desligado' : 'ligado', trocarFace: () => this.setState({ face: this.state.face === false }),
-      ajudaSos: () => this.setState({ tela: 'ajuda', origem: 'mais5' }), ajudaAjustes: () => this.setState({ tela: 'ajuda', origem: 'ajustes' }),
-      voltarAjuda: () => this.setState({ tela: this.state.origem || 'ajustes' }),
-      maisCinco: () => this.setState({ tela: 'mais5', fim5: Date.now() + 300000 }),
-      resta: (() => { const q = this.state.fim5 ? Math.max(0, Math.ceil((this.state.fim5 - Date.now()) / 1000)) : 300; return p(Math.floor(q / 60)) + ':' + p(q %% 60); })(),
-      fimRegistro: () => this.setState({ tela: this.state.tipo === 'novo' ? 'diario' : 'inicio' }),
-      apagarTudo: () => this.setState({ tela: 'bem', anterior: null, base: null, sel: { habitos: [], motivos: [], onde: [], quem: [], emocao: [] } }),
-      classe: 'tela ' + tema,
+      t, go, g, faces, humor, sw, ideias, acoes,
+      ...(() => {
+        const base = [['maleta','Trabalhei ou estudei'],['gota','Bebi água'],['halter','Movimentei o corpo'],['lua','Dormi bem'],['maos','Ajudei alguém'],['casa','Cuidei da casa'],['balao','Conversei com alguém'],['livro','Li ou aprendi algo']];
+        const todas = base.concat(st.extras.map((l) => ['estrela', l]));
+        const boasLista = todas.map(([ico, l]) => { const on = st.boas.includes(l); return { d: ICONES[ico], l, sel: on, cls: on ? 'marca on' : 'marca', marca: on ? '✓' : '', tap: () => this.setState({ boas: on ? st.boas.filter((x) => x !== l) : [...st.boas, l] }) }; });
+        const n = st.boas.length;
+        return { boasLista, qtBoas: n, fraseBoas: n === 0 ? 'O dia ainda está começando.' : n < 3 ? 'Você já fez coisas boas hoje.' : 'Olha quanta coisa boa hoje!', resumoBoas: n ? st.boas.join(' · ') : 'Voltar aqui já é uma delas.', nova: st.nova, mudaNova: (e) => this.setState({ nova: e.target.value }), addBoa: () => { const v = st.nova.trim(); if (v) this.setState({ extras: [...st.extras, v], boas: [...st.boas, v], nova: '' }); } };
+      })(),
+      classe: 'tela ' + tema + ' sos-' + (this.props.sos || 'coral'),
       tc: { claro: tema === 'claro' ? 'chip on' : 'chip', escuro: tema === 'escuro' ? 'chip on' : 'chip' },
       temaClaro: () => this.setState({ tema: 'claro' }), temaEscuro: () => this.setState({ tema: 'escuro' }), temaAuto: () => this.setState({ tema: null }),
-      habito: this.state.habito || 'Redes sociais',
-      trocar: () => this.setState({ habito: this.state.habito === 'Pornografia' ? 'Redes sociais' : 'Pornografia' }),
+      habito: st.habito || 'Redes sociais',
+      trocar: () => this.setState({ habito: st.habito === 'Pornografia' ? 'Redes sociais' : 'Pornografia' }),
       dias: d, diasRotulo: d === 1 ? 'dia' : 'dias',
-      relogio: p(Math.floor(s / 3600) %% 24) + ':' + p(Math.floor(s / 60) %% 60) + ':' + p(s %% 60),
-      metaNome: m[1], metaPct: Math.min(100, Math.round(s / m[0] * 100)) + '%%',
-      comecar: () => this.setState({ tela: 'inicio', base: Date.now() }),
-      recair: () => this.setState({ tela: 'registro', anterior: base, base: Date.now(), tipo: 'recaida' }),
-      anotarVitoria: () => this.setState({ tela: 'registro', tipo: 'vitoria' }),
-      novoRegistro: () => this.setState({ tela: 'registro', tipo: 'novo' }),
-      regTitulo: this.state.tipo === 'vitoria' ? 'O que ajudou?' : this.state.tipo === 'novo' ? 'Novo registro' : 'O que aconteceu?',
-      desfazivel: !!this.state.anterior,
-      desfazer: () => this.setState({ base: this.state.anterior, anterior: null }),
+      relogio: p(Math.floor(s / 3600) % 24) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60),
+      metaNome: m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1),
+      pergunta: st.humor === undefined ? 'Como você está hoje?' : respostas[st.humor],
+      recado: recados[st.nivel],
+      fase: seg % 10 < 4 ? 'Puxe o ar' : 'Solte', ciclo: Math.min(6, Math.floor(seg / 10) + 1),
+      resta: p(Math.floor(q / 60)) + ':' + p(q % 60), anel5: (427.3 * (1 - q / 300)).toFixed(1),
+      comecarSos: () => ir('sos1', { feito: false, feitas: [], nivel: 2 }),
+      maisCinco: () => ir('mais5', { fim5: Date.now() + 300000 }),
+      feito: !!st.feito, feitoCls: st.feito ? 'chip on' : 'chip', feitoTxt: st.feito ? '✓ Feito' : 'Marcar como feito', marcarFeito: () => this.setState({ feito: !st.feito }),
+      meusMotivos: g.motivos.filter((x) => x.sel).slice(0, 3),
+      se: st.se || '', entao: st.entao || '', mudaSe: (e) => this.setState({ se: e.target.value }), mudaEntao: (e) => this.setState({ entao: e.target.value }),
+      qtHabitos: st.sel.habitos.length, qtMotivos: st.sel.motivos.length,
+      ajudaSos: () => ir('ajuda', { origem: 'mais5' }), ajudaAjustes: () => ir('ajuda', { origem: 'ajustes' }),
+      voltarAjuda: () => ir(st.origem || 'ajustes'),
+      msgTxt: st.copiado ? '✓ Mensagem copiada' : 'Copiar mensagem', copiar: () => this.setState({ copiado: true }), nada: () => {},
+      comecar: () => ir('inicio', { base: Date.now() }),
+      recair: () => ir('registro', { anterior: base, base: Date.now(), tipo: 'recaida' }),
+      anotarVitoria: () => ir('registro', { tipo: 'vitoria' }),
+      novoRegistro: () => ir('registro', { tipo: 'novo' }),
+      regTitulo: st.tipo === 'vitoria' ? 'O que ajudou?' : st.tipo === 'novo' ? 'Novo registro' : 'O que aconteceu?',
+      fimRegistro: () => ir(st.tipo === 'novo' ? 'diario' : 'inicio'),
+      salvarRegistro: () => this.setState({ tela: 'diario', salvou: true }),
+      salvou: !!st.salvou,
+      desfazivel: !!st.anterior,
+      desfazer: () => this.setState({ base: st.anterior, anterior: null }),
+      apagarTudo: () => ir('bem', { boas: [], extras: [], anterior: null, base: null, humor: undefined, se: '', entao: '', sel: { habitos: [], motivos: [], onde: [], quem: [], emocao: [], precisa: [], horarios: [] } }),
     };
   }
 }
-''' % json.dumps(TELAS)
+'''.replace('__TELAS__', json.dumps(TELAS)).replace('__ICONES__', json.dumps(IC))
 
 def doc(title, body, props, js):
     return f'<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n{body}\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{json.dumps(props, ensure_ascii=False)}\'>\n{js}\n</script>\n</body>\n</html>\n'
-EMPTY='class Component extends DCLogic { renderVals() { return {}; } }'
-props={"inicio":{"editor":"enum","options":TELAS,"default":"bem"},"tema":{"editor":"enum","options":["claro","escuro"],"default":"claro"},"$preview":{"width":390,"height":844}}
-open(f'{D}/Main.dc.html','w').write(doc('Limiar: protótipo navegável', f'<helmet>{FONT}<style>{CSS}</style></helmet>\n<div class="{{{{ classe }}}}">\n{S}</div>', props, JS))
+EMPTY = 'class Component extends DCLogic { renderVals() { return {}; } }'
+props = {"inicio": {"editor": "enum", "options": TELAS, "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "sos": {"editor": "enum", "options": ["coral", "ambar", "vermelho"], "default": "coral"}, "$preview": {"width": 390, "height": 844}}
+open(f'{D}/Main.dc.html', 'w').write(doc('Limiar: protótipo navegável', f'<helmet>{FONT}<style>{CSS}</style></helmet>\n<div class="{{{{ classe }}}}">\n{S}</div>', props, JS))
 
-# Mapa do fluxo
-def bloco(t,l): return f'<div style="background:#191D1B;border:1px solid #2C322F;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:16px;color:#4FD6A0">{t}</strong><span style="font-size:15px;line-height:1.45">{l}</span></div>'
-mapa=('<helmet>'+FONT+'<style>body{margin:0}</style></helmet><div style="width:520px;height:900px;box-sizing:border-box;padding:32px;background:#0E100F;color:#EEF3F0;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:12px"><h1 style="margin:0 0 8px;font-size:28px">Como as telas se ligam</h1>'
- +bloco('1. Primeira vez','Boas-vindas → Hábitos → Motivos → Primeiro plano → Face ID → Início parado → Começar')
- +bloco('2. Início','SOS · Recaí · Progresso · abas Diário, Planos e Ajustes')
- +bloco('3. SOS','Respirar → Surfar → Lembrar → Escolher. "Não vou fazer" em todos os passos.')
- +bloco('4. Saídas do SOS','Vitória → anotar ou concluir<br>Ainda forte → Mais 5 min → Surfar<br>Recaí → confirmar')
- +bloco('5. Recaída','Confirmar → recomeça na hora → Registro (pode pular) → Início com Desfazer')
- +bloco('6. Aprender','Diário → Padrões → Novo plano → Planos → aparece no SOS')
- +bloco('7. Cuidar','Ajustes → tema, hábitos, motivos, Face ID, Ajuda agora, apagar dados')+'</div>')
-open(f'{D}/Fluxo.dc.html','w').write(doc('Limiar: mapa do fluxo', mapa, {"$preview":{"width":520,"height":900}}, EMPTY))
+# ---------- mapa do fluxo ----------
+def bloco(t, l): return f'<div style="background:#181F1D;border:1px solid #2A3431;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:16px;color:#52D6B2">{t}</strong><span style="font-size:15px;line-height:1.45">{l}</span></div>'
+mapa = ('<helmet>' + FONT + '<style>body{margin:0}</style></helmet><div style="width:520px;height:900px;box-sizing:border-box;padding:32px;background:#0D1110;color:#EEF5F2;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:12px"><h1 style="margin:0 0 8px;font-size:28px">Como as telas se ligam</h1>'
+    + bloco('1. Primeira vez', 'Boas-vindas → Hábitos → Motivos → Primeiro plano → Face ID → Início parado → Começar')
+    + bloco('2. Início', 'Vontade (SOS) · Respirar · Meu plano · Anotar · Recaída · Progresso')
+    + bloco('3. SOS', 'Respirar → Surfar → Lembrar → Escolher. "Estou melhor" em todos os passos.')
+    + bloco('4. Escolher', 'Estou melhor → Vitória<br>Ainda forte → Mais 5 min<br>Recaída → confirmar')
+    + bloco('5. Recaída', 'Confirmar → recomeça na hora → Registro (pode pular) → Início com Desfazer')
+    + bloco('Coisas boas', 'Aba própria: marcar o que fez de bom. Aparece no Início e na hora da recaída.')
+    + bloco('6. Aprender', 'Diário → Padrões → Novo plano → Planos → aparece no SOS')
+    + bloco('7. Cuidar', 'Ajustes → tema, hábitos, motivos, lembretes, Face ID, falar com alguém, apagar') + '</div>')
+open(f'{D}/Fluxo.dc.html', 'w').write(doc('Limiar: mapa do fluxo', mapa, {"$preview": {"width": 520, "height": 900}}, EMPTY))
 
-NOMES={'bem':'Boas-vindas','habitos':'Hábitos','motivos':'Motivos','plano0':'Primeiro plano','protecao':'Proteção','parado':'Início parado','inicio':'Início','sos1':'SOS 1 Respirar','sos2':'SOS 2 Surfar','sos3':'SOS 3 Lembrar','sos4':'SOS 4 Escolher','mais5':'Mais 5 minutos','vitoria':'Vitória','recai':'Confirmar recaída','registro':'Registro','diario':'Diário','diariovazio':'Diário vazio','padroes':'Padrões','planos':'Planos','novoplano':'Novo plano','progresso':'Progresso','ajustes':'Ajustes','ajuda':'Ajuda agora','apagar':'Apagar dados','bloqueio':'Bloqueio','meushabitos':'Meus hábitos','meusmotivos':'Meus motivos','editarplano':'Editar plano'}
-GRUPOS=[('Primeira vez',['bem','habitos','motivos','plano0','protecao','parado']),('Início e progresso',['inicio','progresso','bloqueio']),('SOS',['sos1','sos2','sos3','sos4','mais5','vitoria']),('Recaída e registro',['recai','registro']),('Diário e planos',['diario','diariovazio','padroes','planos','novoplano','editarplano']),('Ajustes',['ajustes','meushabitos','meusmotivos','ajuda','apagar'])]
-boards={"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Protótipo navegável (toque em Play)","is_interactive":True,"page":"claro"},"Fluxo.dc.html":{"x":470,"y":0,"w":520,"h":900,"title":"Mapa do fluxo","page":"claro"}}
-notes={}
-for tema,pg,y0 in (('claro','claro',1300),('escuro','escuro',300)):
-    y=y0
-    for gi,(gn,ks) in enumerate(GRUPOS):
-        notes[f'{tema}{gi}']={"x":0,"y":y-240,"text":gn,"kind":"title1","maxW":1200,"page":pg}
-        for i,k in enumerate(ks):
-            fn=f'{tema}-{k}.dc.html'
-            open(f'{D}/{fn}','w').write(doc(f'{NOMES[k]} ({tema})', f'<helmet>{FONT}<style>body{{margin:0}}</style></helmet>\n<dc-import name="Main" inicio="{k}" tema="{tema}" hint-size="390px,844px"></dc-import>', {"$preview":{"width":390,"height":844}}, EMPTY))
-            boards[fn]={"x":i*470,"y":y,"w":390,"h":844,"title":NOMES[k],"page":pg}
-        y+=844+340
-json.dump({"v":3,"createdOnFiles":{"v":1,"at":"2026-12-17T05:50:00Z"},"title":"Limiar: protótipo do app","launch":{"view":"focused","file":"Main.dc.html"},"pages":[{"id":"claro","name":"Tema claro"},{"id":"escuro","name":"Tema escuro"}],"boards":boards,"order":list(boards),"notes":notes,"designSystems":[]},open(f'{D}/canvas.json','w'),ensure_ascii=False)
-print(len(boards))
+# ---------- galeria ----------
+NOMES = {'bem':'Boas-vindas','habitos':'Hábitos','motivos':'Motivos','plano0':'Primeiro plano','protecao':'Proteção','parado':'Início parado','inicio':'Início','sos1':'SOS 1 Respirar','sos2':'SOS 2 Surfar','sos3':'SOS 3 Lembrar','sos4':'SOS 4 Escolher','mais5':'Mais 5 minutos','vitoria':'Vitória','recai':'Confirmar recaída','registro':'Registro','diario':'Diário','diariovazio':'Diário vazio','padroes':'Padrões','planos':'Planos','novoplano':'Novo plano','editarplano':'Editar plano','progresso':'Progresso','ajustes':'Ajustes','meushabitos':'Meus hábitos','meusmotivos':'Meus motivos','ajuda':'Falar com alguém','apagar':'Apagar dados','bloqueio':'Bloqueio','boas':'Coisas boas','lembretes':'Lembretes'}
+GRUPOS = [('Primeira vez',['bem','habitos','motivos','plano0','protecao','parado']),('Início e progresso',['inicio','boas','progresso','bloqueio']),('SOS',['sos1','sos2','sos3','sos4','mais5','vitoria']),('Recaída e registro',['recai','registro']),('Diário e planos',['diario','diariovazio','padroes','planos','novoplano','editarplano']),('Ajustes',['ajustes','lembretes','meushabitos','meusmotivos','ajuda','apagar'])]
+def quadro(fn, nome, attrs):
+    open(f'{D}/{fn}', 'w').write(doc(nome, f'<helmet>{FONT}<style>body{{margin:0}}</style></helmet>\n<dc-import name="Main" {attrs} hint-size="390px,844px"></dc-import>', {"$preview": {"width": 390, "height": 844}}, EMPTY))
+boards = {"Main.dc.html": {"x":0,"y":0,"w":390,"h":844,"title":"Protótipo navegável (toque em Play)","is_interactive":True,"page":"claro"}, "Fluxo.dc.html": {"x":470,"y":0,"w":520,"h":900,"title":"Mapa do fluxo","page":"claro"}}
+for i, (cor, nome) in enumerate([('coral','SOS coral (atual)'),('ambar','SOS âmbar'),('vermelho','SOS vermelho')]):
+    quadro(f'cor-{cor}.dc.html', nome, f'inicio="inicio" tema="claro" sos="{cor}"')
+    boards[f'cor-{cor}.dc.html'] = {"x":1070+i*470,"y":0,"w":390,"h":844,"title":nome,"page":"claro"}
+notes = {}
+for tema, pg, y0 in (('claro','claro',1300), ('escuro','escuro',300)):
+    y = y0
+    for gi, (gn, ks) in enumerate(GRUPOS):
+        notes[f'{tema}{gi}'] = {"x":0,"y":y-240,"text":gn,"kind":"title1","maxW":1200,"page":pg}
+        for i, k in enumerate(ks):
+            fn = f'{tema}-{k}.dc.html'
+            quadro(fn, f'{NOMES[k]} ({tema})', f'inicio="{k}" tema="{tema}"')
+            boards[fn] = {"x":i*470,"y":y,"w":390,"h":844,"title":NOMES[k],"page":pg}
+        y += 844 + 340
+json.dump({"v":3,"createdOnFiles":{"v":1,"at":"2026-12-17T05:50:00Z"},"title":"Limiar: protótipo do app","launch":{"view":"focused","file":"Main.dc.html"},"pages":[{"id":"claro","name":"Tema claro"},{"id":"escuro","name":"Tema escuro"}],"boards":boards,"order":list(boards),"notes":notes,"designSystems":[]}, open(f'{D}/canvas.json','w'), ensure_ascii=False)
+print(len(boards), len(TELAS))

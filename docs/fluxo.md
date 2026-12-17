@@ -1,7 +1,7 @@
 # Fluxo do app (versão 1)
 
 ## Navegação
-4 abas: **Início**, **Diário**, **Planos**, **Ajustes**. O SOS abre em tela cheia por cima e sempre volta ao Início.
+5 abas: **Início**, **Coisas boas**, **Diário**, **Planos**, **Ajustes**. O SOS abre em tela cheia por cima e sempre volta ao Início.
 
 ```mermaid
 flowchart TD
@@ -9,8 +9,8 @@ flowchart TD
   A[Boas-vindas] --> B[Hábitos] --> C[Motivos] --> D[Primeiro plano] --> E[Proteção] --> P[Início parado]
   P -->|Começar| I[Início]
   I -->|SOS| S1[1 Respirar] --> S2[2 Surfar] --> S3[3 Lembrar] --> S4[4 Escolher]
-  S1 & S2 & S3 -->|Não vou fazer| V[Vitória]
-  S4 -->|Não vou fazer| V
+  S1 & S2 & S3 -->|Estou melhor| V[Vitória]
+  S4 -->|Estou melhor| V
   S4 -->|Ainda forte| M[Mais 5 min] --> S2
   S4 -->|Recaí| R
   I -->|Recaí| R[Confirmar recaída]
@@ -29,13 +29,16 @@ flowchart TD
 ## Regras de ligação
 | Regra | Motivo |
 | --- | --- |
-| "Não vou fazer" em todos os passos do SOS | Saída sempre visível |
+| "Estou melhor" em todos os passos do SOS | Saída sempre visível |
 | Fechar o SOS (X) volta ao Início sem registrar | Sem cobrança |
 | Recaída pede confirmação e permite desfazer | Evita zerar por engano |
 | Registro pode ser pulado | Menos atrito |
 | Recaída recomeça a contagem na hora | Sem esperar a meia-noite |
 | Desfazer restaura a sequência anterior | Honestidade sem punição |
 | Voltar e Salvar retornam à tela de origem (Ajuda, Registro) | Sem desvios |
+
+## Coisas boas
+Lista de sugestões e itens próprios do dia. Serve de contraprova (TCC) ao "só faço coisas ruins": aparece no Início e na tela de recaída.
 
 ## Estados
 - Contador: parado, contando, recém-reiniciado (com desfazer).
