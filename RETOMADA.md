@@ -68,9 +68,9 @@ Escolhas feitas no código (revisar no teste):
 - Ofensiva: começa com 2 dias de folga e ganha 1 a cada 7 dias (máximo 2).
 - Lembretes só ligam depois de tocar em "Ativar lembretes".
 - Nome discreto troca o nome do hábito por "Meu foco".
-- Falta do protótipo: confete na vitória e pulsar do botão SOS.
 - 0.7.2: botão volta a "SOS · estou com vontade"; progresso do guia centralizado.
 - 0.7.3: gestos (borda para voltar, puxar o topo para fechar, deslizar para apagar no Diário e nos Planos).
+- 0.7.4: bloco do SOS centralizado, recaída com contorno discreto, confete e pulsar (o artefato do protótipo ainda mostra o rodapé antigo).
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões

@@ -16,8 +16,6 @@ struct InicioView: View {
 
     private func inicio(_ habito: String, _ contagem: Contagem, _ agora: Date) -> some View {
         let atual = contagem.atual(em: agora)
-        let marco = Marcos.proximo(depoisDe: atual)
-        let dias = Int(atual / 86_400)
 
         return VStack(spacing: 0) {
             HStack {
@@ -50,9 +48,31 @@ struct InicioView: View {
             .padding(.horizontal, 18)
             .padding(.top, 12)
 
-            // Em telas menores o miolo rola; o botão de SOS fica sempre à vista.
-            ScrollView {
-            VStack(spacing: 0) {
+            // Cabendo tudo, o bloco do SOS fica no meio do espaço livre.
+            // Em telas menores o miolo rola e o SOS continua à vista.
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 0) {
+                    miolo(habito, contagem, agora)
+                    Spacer(minLength: 12)
+                    rodape(contagem, atual)
+                    Spacer(minLength: 12)
+                }
+                VStack(spacing: 0) {
+                    ScrollView { miolo(habito, contagem, agora) }
+                        .scrollBounceBehavior(.basedOnSize)
+                    rodape(contagem, atual)
+                        .padding(.vertical, 8)
+                }
+            }
+        }
+    }
+
+    private func miolo(_ habito: String, _ contagem: Contagem, _ agora: Date) -> some View {
+        let atual = contagem.atual(em: agora)
+        let marco = Marcos.proximo(depoisDe: atual)
+        let dias = Int(atual / 86_400)
+
+        return VStack(spacing: 0) {
             Button { nav.fluxo = .progresso } label: {
                 ZStack {
                     Circle().stroke(Color.linha, lineWidth: 14)
@@ -100,11 +120,12 @@ struct InicioView: View {
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
-            }
-            .padding(.top, 8)
-            }
-            .scrollBounceBehavior(.basedOnSize)
+        }
+        .padding(.top, 16)
+    }
 
+    private func rodape(_ contagem: Contagem, _ atual: TimeInterval) -> some View {
+        VStack(spacing: 10) {
             if comemora {
                 HStack {
                     Label("Ofensiva mantida: \(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")", systemImage: "flame")
@@ -149,13 +170,18 @@ struct InicioView: View {
                     .frame(maxWidth: .infinity, minHeight: 62)
                     .background(Color.sos, in: Capsule())
             }
+            .modifier(Pulsar())
             .padding(.horizontal, 24)
-            .padding(.top, 8)
 
-            Button("Registrar recaída") { nav.fluxo = .recaida }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.apagado)
-                .frame(minHeight: 44)
+            Button { nav.fluxo = .recaida } label: {
+                Label("Registrar recaída", systemImage: "arrow.counterclockwise")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.apagado)
+                    .padding(.horizontal, 20)
+                    .frame(minHeight: 44)
+                    .overlay(Capsule().stroke(Color.apagado.opacity(0.45), lineWidth: 1))
+                    .contentShape(Capsule())
+            }
         }
     }
 

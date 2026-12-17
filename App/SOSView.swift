@@ -277,6 +277,7 @@ struct SOSView: View {
             Button("Voltar ao início", action: fechar).modifier(Link2())
         }
         .padding(18)
+        .overlay { Confete() }
     }
 
     private var ajuda: some View {
