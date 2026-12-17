@@ -8,11 +8,7 @@ struct SOSView: View {
     let anotar: () -> Void
 
     @EnvironmentObject private var loja: Loja
-    @Environment(\.scenePhase) private var fase
-    @StateObject private var som = SomRespiracao()
-    @AppStorage("limiar.somDesligado") private var somDesligado = false
     @State private var passo = Passo.respirar
-    @State private var comeco = Date()
     @State private var nivel = 2
     @State private var feito = false
     @State private var fim5 = Date()
@@ -41,27 +37,13 @@ struct SOSView: View {
         .background(Color.fundo.ignoresSafeArea())
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
-            comeco = Date()
             loja.dados.respirar()
-            if !somDesligado { som.tocar(desde: 0) }
+            let hoje = Dia.chave(Date())
+            feito = loja.dados.planoFeito?.contains(hoje) == true
+            acoes = Set(loja.dados.alivioUsado?[hoje] ?? [])
         }
-        .onDisappear {
-            UIApplication.shared.isIdleTimerDisabled = false
-            som.parar()
-        }
-        .onChange(of: fase) { _, nova in
-            if nova == .background { som.parar() }
-            if nova == .active, passo == .respirar, !somDesligado, !som.tocando {
-                som.tocar(desde: Date().timeIntervalSince(comeco))
-            }
-        }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: passo) { _, novo in
-            if novo != .respirar {
-                som.parar()
-            } else {
-                comeco = Date()
-                if !somDesligado { som.tocar(desde: 0) }
-            }
             if novo == .vitoria { loja.dados.registrarOnda(em: Date()) }
         }
     }
@@ -82,45 +64,7 @@ struct SOSView: View {
     private var respirar: some View {
         moldura(1, "Respire comigo", proximo: ("Já respirei", .surfar)) {
             Text("Siga o círculo. Puxe pelo nariz, solte devagar.").modifier(Apoio())
-            TimelineView(.animation) { linha in
-                let t = linha.date.timeIntervalSince(comeco)
-                let puxando = Respiracao.puxando(em: t)
-                let p = t.truncatingRemainder(dividingBy: Respiracao.ciclo)
-                let escala = puxando ? 0.6 + 0.4 * suave(p / 4) : 1 - 0.4 * suave((p - 4) / 6)
-                VStack(spacing: 14) {
-                    ZStack {
-                        Circle().fill(Color.suave).frame(width: 230, height: 230).scaleEffect(escala)
-                        Circle().fill(Color.destaque.opacity(0.25)).frame(width: 160, height: 160).scaleEffect(escala)
-                        Text(puxando ? "Puxe o ar" : "Solte")
-                            .font(.title2.bold())
-                            .foregroundStyle(Color.texto)
-                    }
-                    .frame(height: 250)
-                    Text("respiração \(Respiracao.numero(em: t)) de \(Respiracao.ciclos)")
-                        .font(.caption)
-                        .monospacedDigit()
-                        .foregroundStyle(Color.apagado)
-                }
-                .frame(maxWidth: .infinity)
-            }
-            Button {
-                if som.tocando {
-                    som.parar()
-                    somDesligado = true
-                } else {
-                    somDesligado = false
-                    som.tocar(desde: Date().timeIntervalSince(comeco))
-                }
-            } label: {
-                Label(som.tocando ? "Som ligado" : "Ligar som",
-                      systemImage: som.tocando ? "speaker.wave.2" : "speaker.slash")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.texto)
-                    .padding(.horizontal, 18)
-                    .frame(minHeight: 44)
-                    .background(Color.cartao, in: Capsule())
-            }
-            .frame(maxWidth: .infinity)
+            Respiro()
         }
     }
 
@@ -165,7 +109,7 @@ struct SOSView: View {
     }
 
     private var lembrar: some View {
-        moldura(3, "Lembre por quê", proximo: ("Próximo", .escolher)) {
+        moldura(3, "Por que você quer mudar", proximo: ("Próximo", .escolher)) {
             let motivos = Opcoes.motivos.filter { loja.dados.motivos.contains($0.nome) }.prefix(3)
             if !motivos.isEmpty {
                 Cartao {
@@ -185,7 +129,10 @@ struct SOSView: View {
                 Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
                     .font(.title3.bold())
                     .foregroundStyle(Color.texto)
-                Button(feito ? "✓ Feito" : "Marcar como feito") { feito.toggle() }
+                Button(feito ? "✓ Feito" : "Marcar como feito") {
+                    feito.toggle()
+                    loja.dados.marcarPlanoFeito(feito)
+                }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(feito ? Color.sobreDestaque : Color.texto)
                     .padding(.horizontal, 16)
@@ -243,6 +190,7 @@ struct SOSView: View {
                     Text("Escolha uma coisa. Estas costumam ajudar você.").modifier(Apoio())
                     Blocos(opcoes: loja.dados.acoesDeAlivio, marcados: Array(acoes)) { nome in
                         if !acoes.insert(nome).inserted { acoes.remove(nome) }
+                        loja.dados.alternarAlivioUsado(nome)
                     }
                 }
                 .padding(18)

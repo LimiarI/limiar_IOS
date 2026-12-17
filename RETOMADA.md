@@ -76,8 +76,7 @@ Escolhas feitas no código (revisar no teste):
 - 0.8.0: widgets pequeno e médio com as cores do tema (App Group criado em 17/12); falta testar.
 - 0.8.1: som de mar mais suave, aprovado em 17/12 (gerado por `design/som/gerar.py`); falta testar.
 - 0.8.1 enviada ao TestFlight em 17/12 (run 13): widgets e som de mar; falta testar.
-- Para a 0.9, no protótipo e aguardando aprovação: Início (atalhos Respirar e Motivos; "próxima meta" no contador), tela Só respirar, Registro simples, Momentos difíceis em três itens (sai "Lugar", que o app não usa).
-- Pedido em 17/12, ainda sem desenho: histórico em calendário (bons hábitos, humor, respirações, registros) e remover/ocultar bons hábitos.
+- 0.9.0: Início (Respirar, Motivos, "próxima meta"), tela Respirar, Registro simples, Momentos difíceis em três itens, Calendário, Editar lista de bons hábitos, plano feito e ações do SOS guardados. Mapa em `docs/conexoes.md`. Falta testar.
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões

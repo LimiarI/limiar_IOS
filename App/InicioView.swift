@@ -90,7 +90,7 @@ struct InicioView: View {
                             .font(.title2.weight(.bold))
                             .monospacedDigit()
                         if let marco {
-                            Text(Marcos.falta(para: marco, desde: atual))
+                            Text("próxima meta: \(marco.nome)")
                                 .font(.caption)
                                 .foregroundStyle(Color.apagado)
                         }
@@ -112,8 +112,8 @@ struct InicioView: View {
                 .padding(.bottom, 14)
 
             HStack(spacing: 10) {
-                atalho("wind", "Respirar") { nav.fluxo = .sos }
-                atalho("safari", "Meu plano") { nav.aba = .planos }
+                atalho("wind", "Respirar") { nav.fluxo = .respirar }
+                atalho("heart", "Motivos") { nav.fluxo = .meusMotivos }
                 atalho("pencil", "Anotar") {
                     let registro = Registro(data: Date(), tipo: .novo, habito: habito)
                     nav.fluxo = .registro(loja.dados.preenchido(registro), novo: true)

@@ -31,6 +31,7 @@ struct DiarioView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         SemanaView(registros: registros)
+                        botaoCalendario
                         if let padroes = Padroes(registros: registros) {
                             cartaoPadrao(padroes)
                         }
@@ -60,6 +61,16 @@ struct DiarioView: View {
         }
     }
 
+    private var botaoCalendario: some View {
+        Button { nav.fluxo = .calendario } label: {
+            Label("Ver calendário", systemImage: "calendar")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.texto)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(Color.suave, in: Capsule())
+        }
+    }
+
     private var vazio: some View {
         VStack(spacing: 14) {
             Spacer()
@@ -79,6 +90,7 @@ struct DiarioView: View {
                 .modifier(Caixa())
             }
             Spacer()
+            botaoCalendario
             BotaoPrincipal(titulo: "Fazer um registro", acao: novo)
         }
         .padding(18)
@@ -163,7 +175,6 @@ struct RegistroView: View {
     @EnvironmentObject private var nav: Navegador
     @State var registro: Registro
     let novo: Bool
-    @State private var mais = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -177,19 +188,15 @@ struct RegistroView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Me conta como foi, se quiser. Já marquei o de costume.")
+                    Text("Se quiser anotar. Já marquei o que você costuma sentir; mude se precisar.")
                         .font(.caption).foregroundStyle(Color.apagado)
-                    grupo("Como você estava?", ["Tédio", "Ansiedade", "Tristeza", "Raiva", "Cansaço", "Euforia"], \.emocao)
-                    grupo("Onde?", ["Casa", "Trabalho", "Rua", "Cama"], \.onde)
-                    if mais {
-                        grupo("Com quem?", ["Sozinho", "Acompanhado"], \.quem)
-                        Text("O que passou pela cabeça?").font(.headline).foregroundStyle(Color.texto)
-                        TextField("Ex.: só hoje não tem problema", text: $registro.pensamento, axis: .vertical)
-                            .modifier(Caixa())
-                        grupo("Do que você precisava?", ["Descanso", "Companhia", "Diversão", "Alívio"], \.precisa)
-                    } else {
-                        Button("Adicionar detalhes") { mais = true }.modifier(Link2())
-                    }
+                    grupo("Como você estava?", sentimentos, \.emocao)
+                    grupo("Onde?", ["Casa", "Trabalho", "Rua", "Cama", "Banheiro"], \.onde)
+                    Text(pergunta).font(.headline).foregroundStyle(Color.texto)
+                    TextField(exemplo, text: $registro.pensamento, axis: .vertical)
+                        .lineLimit(3...6)
+                        .foregroundStyle(Color.texto)
+                        .modifier(Caixa())
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
@@ -213,15 +220,32 @@ struct RegistroView: View {
             .padding(.bottom, 8)
         }
         .puxarParaFechar(sair)
-        .onAppear { mais = !registro.pensamento.isEmpty || !registro.quem.isEmpty || !registro.precisa.isEmpty }
     }
 
     private var titulo: String {
         switch registro.tipo {
-        case .vitoria: "O que ajudou?"
+        case .vitoria: "Anotar este momento"
         case .recaida: "O que aconteceu?"
         case .novo: novo ? "Novo registro" : "Registro"
         }
+    }
+
+    /// Os da pessoa primeiro; a lista é a mesma do guia e de Momentos difíceis.
+    private var sentimentos: [String] {
+        let meus = Opcoes.gatilhos.filter(loja.dados.gatilhos.contains)
+        return meus + Opcoes.gatilhos.filter { !meus.contains($0) }
+    }
+
+    private var pergunta: String {
+        switch registro.tipo {
+        case .vitoria: "O que ajudou?"
+        case .recaida: "O que passou pela cabeça?"
+        case .novo: "Quer escrever algo?"
+        }
+    }
+
+    private var exemplo: String {
+        registro.tipo == .vitoria ? "Ex.: saí para caminhar" : "Ex.: só hoje não tem problema"
     }
 
     private func sair() {

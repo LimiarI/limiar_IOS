@@ -84,6 +84,7 @@ struct AjustesView: View {
 struct EscolhaView<Conteudo: View>: View {
     @EnvironmentObject private var nav: Navegador
     let titulo: String
+    var origem = Aba.ajustes
     let salvar: () -> Void
     @ViewBuilder let conteudo: Conteudo
 
@@ -105,7 +106,7 @@ struct EscolhaView<Conteudo: View>: View {
     // As escolhas já ficam gravadas ao tocar; voltar também conclui.
     private func voltar() {
         salvar()
-        nav.aba = .ajustes
+        nav.aba = origem
         nav.fluxo = nil
     }
 }
@@ -124,9 +125,10 @@ struct MeusHabitosView: View {
 
 struct MeusMotivosView: View {
     @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
 
     var body: some View {
-        EscolhaView(titulo: "Meus motivos", salvar: {}) {
+        EscolhaView(titulo: "Meus motivos", origem: nav.aba, salvar: {}) {
             Blocos(opcoes: Opcoes.motivos, marcados: loja.dados.motivos) {
                 loja.dados.alternar($0, em: \.motivos)
             }
@@ -135,21 +137,47 @@ struct MeusMotivosView: View {
 }
 
 struct MeusMomentosView: View {
+    private enum Item { case horarios, sentimentos, ajuda }
+
     @EnvironmentObject private var loja: Loja
+    @State private var aberto: Item?
 
     var body: some View {
         EscolhaView(titulo: "Momentos difíceis", salvar: {}) {
-            grupo("Horário", Opcoes.horarios, loja.dados.horarios) { loja.dados.alternar($0, em: \.horarios) }
-            grupo("Lugar", Opcoes.locais, loja.dados.locais ?? []) { loja.dados.alternarLocal($0) }
-            grupo("Como você está", Opcoes.gatilhos, loja.dados.gatilhos) { loja.dados.alternar($0, em: \.gatilhos) }
-            grupo("O que ajuda", Opcoes.alivio.map(\.nome), loja.dados.alivio ?? []) { loja.dados.alternarAlivio($0) }
+            Text("Três respostas que o app usa para ajudar na hora certa. Toque para mudar.").modifier(Apoio())
+            dobra(.horarios, "Quando costuma vir", "Para avisar um pouco antes.",
+                  Opcoes.horarios, loja.dados.horarios) { loja.dados.alternar($0, em: \.horarios) }
+            dobra(.sentimentos, "O que você costuma sentir", "Para montar seu plano e adiantar o registro.",
+                  Opcoes.gatilhos, loja.dados.gatilhos) { loja.dados.alternar($0, em: \.gatilhos) }
+            dobra(.ajuda, "O que ajuda você", "Aparece primeiro no SOS.",
+                  Opcoes.alivio.map(\.nome), loja.dados.alivio ?? []) { loja.dados.alternarAlivio($0) }
         }
     }
 
-    @ViewBuilder private func grupo(_ titulo: String, _ opcoes: [String], _ marcados: [String],
-                                    tocar: @escaping (String) -> Void) -> some View {
-        Text(titulo).font(.headline).foregroundStyle(Color.texto)
-        Fichas(opcoes: opcoes, marcados: marcados, tocar: tocar)
+    private func dobra(_ item: Item, _ titulo: String, _ uso: String, _ opcoes: [String], _ marcados: [String],
+                       tocar: @escaping (String) -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Button { aberto = aberto == item ? nil : item } label: {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(titulo).font(.headline).foregroundStyle(Color.texto)
+                        Text(uso).font(.caption).foregroundStyle(Color.apagado)
+                        Text(marcados.isEmpty ? "Escolher" : opcoes.filter(marcados.contains).joined(separator: ", "))
+                            .font(.subheadline.weight(.bold)).foregroundStyle(Color.destaque)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer()
+                    Image(systemName: aberto == item ? "chevron.up" : "chevron.down")
+                        .font(.caption).foregroundStyle(Color.apagado)
+                }
+                .frame(minHeight: 64)
+                .contentShape(Rectangle())
+            }
+            if aberto == item {
+                Fichas(opcoes: opcoes, marcados: marcados, tocar: tocar)
+            }
+        }
+        .modifier(Caixa())
     }
 }
 

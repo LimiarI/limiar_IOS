@@ -21,6 +21,10 @@
 - Dados só no aparelho na versão 1. Público adulto.
 - Não gravar dados pessoais de ninguém neste repositório.
 
+## Conexões
+- Tudo que a pessoa informa precisa voltar para ela (única exceção possível: texto livre do diário). Nada só para lançar.
+- Ao criar ou mudar tela, rotina ou função, atualizar `docs/conexoes.md` e a tela "Mapa do fluxo" do protótipo.
+
 ## Design
 - Prototipar e aprovar cada tela num artefato (Design) antes de codar.
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.

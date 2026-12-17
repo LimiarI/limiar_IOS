@@ -27,6 +27,9 @@ enum Aba: CaseIterable {
 /// Telas que ocupam a tela inteira, por cima das abas.
 enum Fluxo: Equatable {
     case sos
+    case respirar
+    case calendario
+    case editarBoas
     case recaida
     case progresso
     case registro(Registro, novo: Bool)
@@ -91,6 +94,8 @@ struct PrincipalView: View {
             return nil
         case .exemplos:
             return { nav.fluxo = .lembretes }
+        case .calendario:
+            return { nav.fluxo = nil; nav.aba = .diario }
         default:
             return { nav.fluxo = nil }
         }
@@ -106,6 +111,12 @@ struct PrincipalView: View {
                             nav.fluxo = .registro(loja.dados.preenchido(onda), novo: false)
                         }
                     })
+        case .respirar:
+            RespirarView { nav.fluxo = nil }
+        case .calendario:
+            CalendarioView()
+        case .editarBoas:
+            EditarBoasView()
         case .recaida:
             if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
                 RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(),

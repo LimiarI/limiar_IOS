@@ -1,7 +1,7 @@
 # Fluxo do app (versão 1)
 
 ## Navegação
-5 abas: **Início**, **Coisas boas**, **Diário**, **Planos**, **Ajustes**. O SOS abre em tela cheia por cima e sempre volta ao Início.
+5 abas: **Início**, **Planos**, **Diário**, **Bons hábitos**, **Ajustes**. Atalhos do Início: Respirar, Motivos, Anotar. Do Diário abre o Calendário; de Bons hábitos, Editar lista. Conexões entre dados e telas em `conexoes.md`. O SOS abre em tela cheia por cima e sempre volta ao Início.
 
 ```mermaid
 flowchart TD
@@ -59,7 +59,7 @@ Automático, claro e escuro (grafite).
 
 ## Momentos difíceis (v5)
 
-Guia inicial em 3 passos: Hábitos → Motivos → Momentos (horário, como está). O primeiro plano já vem montado em Início parado, com a opção de Face ID. Lugar e o que ajuda ficam em Ajustes → Meus momentos difíceis.
+Guia inicial em 3 passos: Hábitos → Motivos → Momentos (horário, como está). O primeiro plano já vem montado em Início parado, com a opção de Face ID. O que ajuda fica em Ajustes → Momentos difíceis.
 As respostas alimentam o horário dos avisos, o plano do SOS, as ações de "Mais 5 minutos" e a pré-seleção do registro.
 
 Notificações (exemplos): Ajustes → Lembretes → Ver exemplos → Início, Coisas boas, SOS ou Ofensiva.

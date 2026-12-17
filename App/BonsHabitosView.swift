@@ -2,18 +2,20 @@ import SwiftUI
 
 struct BonsHabitosView: View {
     @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
     @State private var nova = ""
 
     private var feitos: [String] { loja.dados.boasDeHoje() }
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Bons hábitos")
-                .font(.title.bold())
-                .foregroundStyle(Color.texto)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 18)
-                .padding(.top, 12)
+            HStack {
+                Text("Bons hábitos").font(.title.bold()).foregroundStyle(Color.texto)
+                Spacer()
+                Button("Editar lista") { nav.fluxo = .editarBoas }.modifier(Link2())
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 12)
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 14) {
@@ -29,7 +31,7 @@ struct BonsHabitosView: View {
                     Text("Os simples também contam. Marque o que você fez hoje.").modifier(Apoio())
 
                     Cartao {
-                        ForEach(Opcoes.boas + (loja.dados.boasExtras ?? []).map { Opcao(nome: $0, icone: "star") }) { item in
+                        ForEach(loja.dados.boasVisiveis) { item in
                             linha(item)
                         }
                     }
@@ -82,5 +84,44 @@ struct BonsHabitosView: View {
     private func adicionar() {
         loja.dados.adicionarBoa(nova)
         nova = ""
+    }
+}
+
+struct EditarBoasView: View {
+    @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Cabecalho(titulo: "Editar lista") { nav.fluxo = nil }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Oculte o que não usa. O que já foi marcado continua no calendário.").modifier(Apoio())
+                    Cartao {
+                        ForEach(Opcoes.boas) { item in
+                            let oculta = loja.dados.boasOcultas?.contains(item.nome) == true
+                            linha(item.nome, acao: oculta ? "Mostrar" : "Ocultar") { loja.dados.alternarOculta(item.nome) }
+                        }
+                        ForEach(loja.dados.boasExtras ?? [], id: \.self) { nome in
+                            linha(nome, acao: "Remover") { loja.dados.removerBoa(nome) }
+                        }
+                    }
+                }
+                .padding(18)
+            }
+            BotaoPrincipal(titulo: "Pronto") { nav.fluxo = nil }
+                .padding(.horizontal, 18)
+                .padding(.bottom, 8)
+        }
+    }
+
+    private func linha(_ nome: String, acao: String, tocar: @escaping () -> Void) -> some View {
+        HStack {
+            Text(nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+            Spacer()
+            Button(acao, action: tocar).modifier(Link2())
+                .accessibilityLabel("\(acao) \(nome)")
+        }
+        .frame(minHeight: 50)
     }
 }

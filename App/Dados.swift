@@ -30,6 +30,9 @@ struct Dados: Codable, Equatable {
     var avisoBoas: Bool?
     var avisoFrase: Bool?
     var textoDiscreto: Bool?
+    var boasOcultas: [String]?
+    var planoFeito: Set<String>?
+    var alivioUsado: [String: [String]]?
 
     mutating func alternarLocal(_ nome: String) { locais = Dados.alternado(nome, em: locais) }
     mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
@@ -52,7 +55,13 @@ struct Dados: Codable, Equatable {
     var acoesDeAlivio: [Opcao] {
         let escolhidas = (alivio?.isEmpty == false) ? alivio! : ["Respirar", "Mudar de cômodo"]
         let primeiro = Opcoes.alivio.filter { escolhidas.contains($0.nome) }
+        // Depois das escolhidas, as que a pessoa mais marcou nos dias anteriores.
+        // Hoje fica de fora, para os botões não mudarem de lugar enquanto são marcados.
+        let usos = (alivioUsado ?? [:]).filter { $0.key != Dia.chave(Date()) }.values.flatMap { $0 }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
         let resto = Opcoes.alivio.filter { !escolhidas.contains($0.nome) }
+            .enumerated()
+            .sorted { (usos[$0.element.nome] ?? 0, -$0.offset) > (usos[$1.element.nome] ?? 0, -$1.offset) }
+            .map(\.element)
         return Array((primeiro + resto).prefix(4))
     }
 
@@ -90,6 +99,7 @@ struct Dados: Codable, Equatable {
         let existentes = Opcoes.boas.map(\.nome) + (boasExtras ?? [])
         guard !nome.isEmpty else { return }
         if !existentes.contains(nome) { boasExtras = (boasExtras ?? []) + [nome] }
+        boasOcultas?.removeAll { $0 == nome }
         if !boasDeHoje().contains(nome) { alternarBoa(nome) }
     }
 
@@ -98,6 +108,29 @@ struct Dados: Codable, Equatable {
         dias.insert(Dia.chave(Date()))
         diasRespirados = dias
         participar()
+    }
+
+    /// Bons hábitos à vista: os padrão que não foram ocultados e os da pessoa.
+    var boasVisiveis: [Opcao] {
+        let todas = Opcoes.boas + (boasExtras ?? []).map { Opcao(nome: $0, icone: "star") }
+        return todas.filter { boasOcultas?.contains($0.nome) != true }
+    }
+
+    mutating func alternarOculta(_ nome: String) { boasOcultas = Dados.alternado(nome, em: boasOcultas) }
+
+    /// Sai da lista; os dias em que foi marcado continuam no calendário.
+    mutating func removerBoa(_ nome: String) { boasExtras?.removeAll { $0 == nome } }
+
+    mutating func marcarPlanoFeito(_ feito: Bool) {
+        var dias = planoFeito ?? []
+        if feito { dias.insert(Dia.chave(Date())); participar() } else { dias.remove(Dia.chave(Date())) }
+        planoFeito = dias
+    }
+
+    mutating func alternarAlivioUsado(_ nome: String) {
+        var mapa = alivioUsado ?? [:]
+        mapa[Dia.chave(Date())] = Dados.alternado(nome, em: mapa[Dia.chave(Date())])
+        alivioUsado = mapa
     }
 
     func ofensiva() -> Ofensiva { Ofensiva(ativos: diasAtivos ?? [], hoje: Date()) }
