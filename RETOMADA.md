@@ -60,3 +60,9 @@ Pronto quando: disponível na App Store.
 - 1.1.1 botão SOS estático · 1.1.2 chama cor de fogo em pílula neutra · 1.1.3 botão "SOS: Enfrentando um Impulso" · 1.1.4 widget no estilo do protótipo (alinhado à esquerda, "N dias" grande, cronômetro na cor de destaque, fundo em degradê).
 - Protótipo (design/gerar.py) atualizado ao app; pranchas em design/pranchas/ (gerar com python3 design/prancha.py claro|escuro).
 - Pendente: teste dele no iPhone (1.0.0 a 1.1.4); atualizar docs/conexoes.md e docs/fluxo.md com contexto/venci/avisos/exportar.
+
+## Pendências anotadas — 17/12/2026
+- TROCAR NOME E SLOGAN do app (Kenidy não gostou de "Livre há" nem do slogan). Nome fica no project.yml (nome de exibição) e em App Store Connect > Informações do app (editável; bundle ID e SKU não mudam). Atualizar também: tela de boas-vindas, ícone/logotipo, textos "limiar", subtítulo e palavras-chave da loja.
+- 1.1.6: tirada a linha de atalhos (Respirar/Motivos/Anotar) do Início; chama dos dias seguidos com contraste 3:1 no claro (Color.chama).
+- Revisão visual (texto da outra IA) analisada; nada aplicado além do acima. Pendentes P1/P2 abaixo (aguardam o OK dele): SOS em minúscula ("impulso"), ícone `lifepreserver`, tom do SOS, textos caption/caption2, humor cruzado com vontades.
+- TestFlight: parar de enviar a cada ajuste; enviar em lote, quando ele pedir ou ao fechar um conjunto de mudanças. Última versão no TestFlight: 1.1.5 (20).

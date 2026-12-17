@@ -68,6 +68,14 @@ extension Color {
         })
     }
 
+    /// Chama dos dias seguidos: laranja mais fechado no claro (contraste 3:1), âmbar do tema no escuro.
+    static var chama: Color {
+        let escuro = Tema.atual.escuro[9]
+        return Color(uiColor: UIColor { modo in
+            UIColor(hex: modo.userInterfaceStyle == .dark ? escuro : 0xD9600B)
+        })
+    }
+
     static var fundo: Color { cor(0) }
     static var cartao: Color { cor(1) }
     static var texto: Color { cor(2) }

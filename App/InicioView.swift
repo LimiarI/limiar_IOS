@@ -29,7 +29,7 @@ struct InicioView: View {
                 Spacer()
                 Button { nav.fluxo = .ofensiva } label: {
                     HStack(spacing: 5) {
-                        Image(systemName: "flame.fill").foregroundStyle(Color.ambar)
+                        Image(systemName: "flame.fill").foregroundStyle(Color.chama)
                         Text("\(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")")
                             .foregroundStyle(Color.texto)
                     }
@@ -37,7 +37,7 @@ struct InicioView: View {
                     .padding(.horizontal, 13)
                     .frame(minHeight: 36)
                     .background(Color.cartao, in: Capsule())
-                    .overlay(Capsule().stroke(Color.ambar.opacity(0.35), lineWidth: 1))
+                    .overlay(Capsule().stroke(Color.chama.opacity(0.35), lineWidth: 1))
                 }
                 .accessibilityLabel("Dias seguidos: \(loja.dados.ofensiva().dias)")
                 if loja.dados.habitosAtivos.count > 1 {
@@ -157,16 +157,6 @@ struct InicioView: View {
                 .padding(.bottom, 14)
             }
 
-            HStack(spacing: 10) {
-                atalho("wind", "Respirar") { nav.fluxo = .respirar }
-                atalho("heart", "Motivos") { nav.fluxo = .meusMotivos }
-                atalho("pencil", "Anotar") {
-                    let registro = Registro(data: Date(), tipo: .novo, habito: habito)
-                    nav.fluxo = .registro(registro, novo: true)
-                }
-            }
-            .padding(.horizontal, 18)
-            .padding(.bottom, 8)
         }
         .padding(.top, 20)
     }
