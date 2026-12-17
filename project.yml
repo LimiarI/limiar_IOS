@@ -6,7 +6,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.2.0"
+    MARKETING_VERSION: "0.3.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   Limiar:
@@ -14,6 +14,7 @@ targets:
     platform: iOS
     sources:
       - App
+      - Core/Sources/LimiarCore
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.limiar
@@ -34,4 +35,6 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - Sora-Variable.ttf
         NSFaceIDUsageDescription: O Limiar usa o Face ID para proteger o que você registra.

@@ -10,6 +10,21 @@ struct Dados: Codable, Equatable {
     var entaoProprio: String?
     var faceID = false
     var guiaConcluido = false
+    // Campos novos são opcionais para os dados já salvos continuarem abrindo.
+    var contagens: [String: Contagem]?
+    var habitoAtual: String?
+
+    var habitosAtivos: [String] { habitos.isEmpty ? ["Meu foco"] : habitos }
+
+    var habitoEmTela: String {
+        if let nome = habitoAtual, habitosAtivos.contains(nome) { return nome }
+        return habitosAtivos[0]
+    }
+
+    /// Cada hábito tem a própria contagem; todas começam juntas.
+    mutating func comecar(em agora: Date) {
+        contagens = Dictionary(uniqueKeysWithValues: habitosAtivos.map { ($0, Contagem(inicio: agora)) })
+    }
 
     /// "Quando <se>, vou <entao>."
     var se: String {

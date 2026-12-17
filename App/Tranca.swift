@@ -19,7 +19,7 @@ struct BloqueioView: View {
             Spacer()
             Logo(largura: 150)
             Text("limiar")
-                .font(.system(size: 40, weight: .bold))
+                .font(.marca(40))
                 .foregroundStyle(Color.destaque)
             Spacer()
             RodapeMar(titulo: "Entrar com Face ID", acao: entrar)

@@ -49,7 +49,6 @@ struct TudoProntoView: View {
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
     @State private var ajustando = false
-    @State private var avisoContador = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -109,7 +108,7 @@ struct TudoProntoView: View {
                 .padding(.top, 20)
             }
 
-            RodapeMar(titulo: "Começar agora") { avisoContador = true }
+            RodapeMar(titulo: "Começar agora") { loja.dados.comecar(em: Date()) }
         }
         .background(Color.fundo.ignoresSafeArea())
         // A folha ficaria por cima da tela de bloqueio.
@@ -117,9 +116,6 @@ struct TudoProntoView: View {
             if nova == .background && loja.dados.faceID { ajustando = false }
         }
         .sheet(isPresented: $ajustando) { PlanoView(se: loja.dados.se, entao: loja.dados.entao) }
-        .alert("O contador chega na próxima versão.", isPresented: $avisoContador) {
-            Button("Certo", role: .cancel) {}
-        }
     }
 
     /// Só muda depois que o iPhone confirma a identidade.

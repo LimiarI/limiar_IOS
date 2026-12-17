@@ -4,7 +4,7 @@ name: Compilar
 on:
   push:
     branches: [main]
-    paths: ["App/**", "project.yml", ".github/workflows/build.yml"]
+    paths: ["App/**", "Core/**", "project.yml", ".github/workflows/build.yml"]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +21,9 @@ jobs:
           LATEST=$(ls -d /Applications/Xcode_*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
           if [ -n "$LATEST" ]; then sudo xcode-select -s "$LATEST/Contents/Developer"; fi
           xcodebuild -version
+      - name: Testes da lógica pura (Core)
+        working-directory: Core
+        run: swift test
       - name: Instalar XcodeGen
         run: brew install xcodegen
       - name: Gerar o projeto
