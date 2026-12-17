@@ -56,3 +56,10 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 
 ## Temas
 Automático, claro e escuro (grafite).
+
+## Momentos difíceis (v5)
+
+Guia inicial: Hábitos → Motivos → Momentos (horário, lugar) → Gatilhos (como está, o que ajuda) → Primeiro plano (já sugerido) → Proteção. Editável em Ajustes → Meus momentos difíceis.
+As respostas alimentam o horário dos avisos, o plano do SOS, as ações de "Mais 5 minutos" e a pré-seleção do registro.
+
+Notificações (exemplos): Ajustes → Lembretes → Ver exemplos → Início, Coisas boas, SOS ou Ofensiva.

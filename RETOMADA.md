@@ -14,7 +14,7 @@ Atualizado em 17/12/2026.
 
 ## Onda 4: protótipo
 - Link: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn (Play na tela "Protótipo navegável").
-- Versão 4: 32 telas, tema claro e escuro, ícones de traço fino, Coisas boas, Lembretes, Ofensiva e metas curtas. Fluxo em `docs/fluxo.md`; ecossistema em `docs/ecossistema.md`; ideias em `docs/ideias.md`.
+- Versão 5: 35 telas, tema claro e escuro, ícones de traço fino, Coisas boas, Lembretes, Ofensiva e metas curtas. Fluxo em `docs/fluxo.md`; ecossistema em `docs/ecossistema.md`; ideias em `docs/ideias.md`.
 - Decidir: cor do SOS (coral, âmbar ou vermelho; comparar ao lado do mapa do fluxo) e o tom principal.
 - Depois da validação: onda de identidade visual (várias versões para escolher).
 - Fonte: `design/gerar.py` gera tudo em `design/project/` (editar o gerador, nunca os arquivos gerados).
@@ -40,3 +40,8 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 - Identidade: provisória, a aprimorar.
 - Nome na loja: "Limiar: Livre há". Ícone: "Limiar".
 - Todas as telas são prototipadas e aprovadas antes do código.
+
+## Para o usuário validar (17/12)
+
+1. Protótipo v5 (inclui guia de momentos difíceis): https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn
+2. Identidade visual, 4 direções (recomendação: B, Portal): https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR (gerada por `design/identidade.py`; ainda não aplicada ao protótipo; falta checar marcas parecidas já registradas)
