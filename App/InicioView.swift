@@ -81,6 +81,22 @@ struct InicioView: View {
         let dias = Int(atual / 86_400)
 
         return VStack(spacing: 0) {
+            if let meta = loja.dados.metaNova(em: agora) {
+                HStack(spacing: 8) {
+                    Text("🏆").accessibilityHidden(true)
+                    Text("Meta alcançada: \(meta.nome)").fontWeight(.bold).lineLimit(1).minimumScaleFactor(0.8)
+                    Spacer(minLength: 4)
+                    Button("Ok") { loja.dados.celebrar(meta) }
+                        .fontWeight(.bold)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+                .font(.subheadline)
+                .foregroundStyle(Color.texto)
+                .padding(.horizontal, 14)
+                .background(Color.quente, in: Capsule())
+                .padding(.horizontal, 18)
+                .padding(.bottom, 10)
+            }
             Button { nav.fluxo = .progresso } label: {
                 ZStack {
                     Circle().stroke(Color.linha, lineWidth: 12)
@@ -157,23 +173,6 @@ struct InicioView: View {
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
         VStack(spacing: 10) {
-            if let marco = loja.dados.metaNova(em: agora) {
-                HStack {
-                    Text("🏆 Meta alcançada: \(marco.nome)")
-                        .fontWeight(.bold)
-                    Spacer()
-                    Button("Ok") { loja.dados.celebrar(marco) }
-                        .fontWeight(.bold)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .font(.subheadline)
-                .foregroundStyle(Color.texto)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 4)
-                .background(Color.quente, in: RoundedRectangle(cornerRadius: 16))
-                .padding(.horizontal, 18)
-            }
-
             if contagem.podeDesfazer && atual < 3_600 {
                 HStack {
                     Text("Nova contagem iniciada")

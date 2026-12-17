@@ -161,11 +161,8 @@ struct HumorView: View {
                 if let plano = loja.dados.planoDoSOS {
                     Text("Quando \(plano.se), vou \(plano.entao).").modifier(Apoio())
                 }
-                HStack(spacing: 18) {
-                    Button("Respirar") { nav.fluxo = .respirar }.modifier(Link2())
-                    if hoje == 4 || loja.dados.semanaPesada {
-                        Button("Falar com alguém") { nav.fluxo = .ajuda }.modifier(Link2())
-                    }
+                if hoje == 4 || loja.dados.semanaPesada {
+                    Button("Falar com alguém") { nav.fluxo = .ajuda }.modifier(Link2())
                 }
             }
         }
