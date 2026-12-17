@@ -28,14 +28,39 @@ Atualizado em 17/12/2026.
 - [x] Primeiro envio ao TestFlight (v0.1.0) concluído em 17/12.
 - [x] v0.1.0 instalada pelo TestFlight; tela inicial conferida no iPhone (tema escuro).
 
-## Onda 5: próximo
-- [ ] v0.2.0: guia inicial de 3 passos e "Tudo pronto", como no protótipo.
-- [ ] Ajuste: "limiar" usa a fonte Sora no protótipo; no app está com a fonte do sistema.
-- Obs.: o convite do TestFlight chega por e-mail e precisa ser aceito por lá na primeira vez.
+## Plano das ondas (definido em 17/12)
 
-Antes da onda 5, atualizar `docs/escopo-v1.md`, que ficou menor que o protótipo.
+### Onda 5: código da versão 1
+| Passo | Versão | Entrega | Situação |
+| --- | --- | --- | --- |
+| 1 | 0.2 | Guia inicial, Tudo pronto, plano e Face ID | No TestFlight, a testar |
+| 2 | 0.3 | Contador e Início: começar, recaída, desfazer, recorde, total, metas | |
+| 3 | 0.4 | SOS completo com som da respiração e Falar com alguém | |
+| 4 | 0.5 | Registro, Diário, Padrões e Planos | |
+| 5 | 0.6 | Bons hábitos e Ofensiva | |
+| 6 | 0.7 | Ajustes, temas, lembretes e notificações, apagar dados | |
 
-Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
+Cada passo: compilar, enviar ao TestFlight, testar no iPhone e ajustar.
+
+### Onda 6: testes
+1. Uso real por 1 a 2 semanas e correções.
+2. Convidar poucas pessoas adultas pelo TestFlight.
+3. Revisar textos, acessibilidade e tema escuro.
+4. Decidir login/servidor ou só iCloud (antes do lançamento).
+
+Pronto quando: uma semana de uso sem erro grave.
+
+### Onda 7: lançamento
+1. Checar marca (INPI) e nomes parecidos.
+2. Política de privacidade, textos e imagens da loja.
+3. Envio à revisão da Apple (só com aprovação).
+
+Pronto quando: o app estiver disponível na App Store.
+
+### Depois da versão 1
+Widget, bloqueio de apps, login/servidor e Android, conforme a decisão.
+
+Pendência do passo 1: fonte Sora no nome "limiar" (baixar o arquivo depende de autorização).
 
 ## Decisões
 - Nome: **Limiar** (consultar o INPI antes de publicar).
@@ -43,7 +68,7 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 - Repositório público por enquanto (Actions padrão gratuito); fechar quando o projeto avançar.
 - Envio ao TestFlight só manual (`workflow_dispatch`), com XcodeGen.
 - Segredos só no GitHub. Nunca no código nem em chats.
-- Versão 1: contador, SOS e diário de gatilhos.
+- Versão 1: as telas do protótipo aprovado.
 - Depois: rotina, registro de pensamentos, frases, notificações, widget e, talvez, bloqueio.
 - Identidade oficial: Maré (Portal e Aurora como temas).
 - A decidir depois: login/cadastro e servidor, iguais no iOS e num futuro Android, ou só iCloud sem conta. Por enquanto o foco é nas funcionalidades.

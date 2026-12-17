@@ -17,5 +17,10 @@ SOS → registro curto → o app mostra o padrão → a pessoa escreve o plano "
 - Texto livre opcional. Menos de 30 segundos.
 - Protegido por senha ou Face ID.
 
+## Também na versão 1 (protótipo aprovado em 17/12)
+- Guia inicial em 3 passos, Face ID e nome discreto.
+- Planos, padrões, Bons hábitos, ofensiva e metas curtas.
+- Lembretes e notificações, temas e apagar dados.
+
 ## Fora da versão 1
 Bloqueio de apps, conta, nuvem, módulo de comida.
