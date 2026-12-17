@@ -6,11 +6,18 @@ Atualizado em 17/12/2026.
 | --- | --- | --- |
 | 1 | Mapa de possibilidades | Concluída |
 | 2 | Estudo de psicologia | Concluída |
-| 3 | Base do app e TestFlight | **Atual** |
-| 4 | Protótipo de todas as telas (artefato) | Pode começar em paralelo |
+| 3 | Base do app e TestFlight | **Atual** (depois da validação do protótipo) |
+| 4 | Protótipo de todas as telas (artefato) | **Pronto para validar** |
 | 5 | Código da versão 1 | Depois do protótipo aprovado |
 | 6 | Testes no TestFlight | Aguardando |
 | 7 | Lançamento na App Store | Aguardando |
+
+## Onda 4: protótipo
+- Link: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn (Play na tela "Protótipo navegável").
+- 28 telas, tema claro e escuro. Fluxo em `docs/fluxo.md`.
+- Fonte: `design/gerar.py` gera tudo em `design/project/` (editar o gerador, nunca os arquivos gerados).
+- Dados do protótipo são de exemplo.
+- [ ] Validar com o dono do projeto e aplicar ajustes.
 
 ## Onda 3: passos
 - [ ] Registrar o Bundle ID `app.limiar`.

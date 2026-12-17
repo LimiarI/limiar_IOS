@@ -1,0 +1,49 @@
+# Fluxo do app (versão 1)
+
+## Navegação
+4 abas: **Início**, **Diário**, **Planos**, **Ajustes**. O SOS abre em tela cheia por cima e sempre volta ao Início.
+
+```mermaid
+flowchart TD
+  L[Bloqueio Face ID, se ligado] --> I
+  A[Boas-vindas] --> B[Hábitos] --> C[Motivos] --> D[Primeiro plano] --> E[Proteção] --> P[Início parado]
+  P -->|Começar| I[Início]
+  I -->|SOS| S1[1 Respirar] --> S2[2 Surfar] --> S3[3 Lembrar] --> S4[4 Escolher]
+  S1 & S2 & S3 -->|Não vou fazer| V[Vitória]
+  S4 -->|Não vou fazer| V
+  S4 -->|Ainda forte| M[Mais 5 min] --> S2
+  S4 -->|Recaí| R
+  I -->|Recaí| R[Confirmar recaída]
+  R -->|Cancelar| I
+  R -->|Recomeçar| G[Registro]
+  V -->|Anotar| G
+  V -->|Concluir| I
+  G -->|Salvar ou pular| I
+  I -->|Números| H[Progresso]
+  I --> Di[Diário] --> Pa[Padrões] --> N[Novo plano] --> Pl[Planos]
+  I --> Pl --> N
+  I --> Aj[Ajustes] --> Aju[Ajuda agora]
+  Aj --> Del[Apagar dados] --> A
+```
+
+## Regras de ligação
+| Regra | Motivo |
+| --- | --- |
+| "Não vou fazer" em todos os passos do SOS | Saída sempre visível |
+| Fechar o SOS (X) volta ao Início sem registrar | Sem cobrança |
+| Recaída pede confirmação e permite desfazer | Evita zerar por engano |
+| Registro pode ser pulado | Menos atrito |
+| Recaída recomeça a contagem na hora | Sem esperar a meia-noite |
+| Desfazer restaura a sequência anterior | Honestidade sem punição |
+| Voltar e Salvar retornam à tela de origem (Ajuda, Registro) | Sem desvios |
+
+## Estados
+- Contador: parado, contando, recém-reiniciado (com desfazer).
+- Diário: vazio, com registros, com padrão (a partir de 3 registros).
+- Cada hábito tem contador, recorde, total, registros e planos próprios.
+
+## Base de UX
+Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; progresso visível nos fluxos; estados vazios que orientam; cor nunca é o único sinal; sem vermelho de punição; notificações e bloqueio discretos.
+
+## Temas
+Automático, claro e escuro (grafite).
