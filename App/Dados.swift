@@ -22,7 +22,6 @@ struct Dados: Codable, Equatable {
     var boas: [String: [String]]?
     var boasExtras: [String]?
     var diasRespirados: Set<String>?
-    var locais: [String]?
     var alivio: [String]?
     var tema: String?
     var luz: String?
@@ -34,7 +33,6 @@ struct Dados: Codable, Equatable {
     var planoFeito: Set<String>?
     var alivioUsado: [String: [String]]?
 
-    mutating func alternarLocal(_ nome: String) { locais = Dados.alternado(nome, em: locais) }
     mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
 
     private static func alternado(_ nome: String, em lista: [String]?) -> [String] {
@@ -336,7 +334,7 @@ enum Opcoes {
         Opcao(nome: "Ouvir música", icone: "music.note"),
         Opcao(nome: "Ler", icone: "book"),
     ]
-    static let locais = ["Cama", "Casa", "Trabalho", "Rua", "Banheiro"]
+    static let locais = ["Casa", "Trabalho", "Rua", "Cama", "Banheiro"]
     static let horarios = ["Manhã", "Tarde", "Noite", "Madrugada"]
     static let gatilhos = ["Tédio", "Ansiedade", "Estresse", "Solidão", "Cansaço", "Tristeza", "Raiva", "Euforia"]
 }

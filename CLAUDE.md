@@ -1,17 +1,25 @@
 # Limiar: instruções para o Claude
 
 ## Ao começar um chat
-1. Leia `RETOMADA.md`, depois `docs/escopo-v1.md`.
-2. Continue da onda atual.
+1. Leia `RETOMADA.md`, `docs/escopo-v1.md`, `docs/fluxo.md` e `docs/conexoes.md`.
+2. Continue dos "Próximos passos" da retomada.
 
 ## Como trabalhar
 - Responder em português, curto e direto (leitura no celular).
 - Trabalhar em ondas: um objetivo, 2 a 4 passos, "pronto quando" claro. Mostrar só a etapa atual e o progresso.
 - Ao fim de cada etapa, atualizar `RETOMADA.md`.
+- Não afirmar que algo está no iPhone da pessoa sem o teste dela.
 
-## Envio ao TestFlight
-- Autorizado em 17/12/2026: disparar `Enviar ao TestFlight` sempre que for preciso, sem perguntar, depois que `Compilar` passar. Avisar qual versão foi.
-- Vale só para o TestFlight. Envio para a App Store continua pedindo aprovação.
+## Compilar e enviar
+- Sem Mac: GitHub Actions. `Compilar` roda no push em `main` (testa o Core e compila). Subir `MARKETING_VERSION` em `project.yml` a cada versão.
+- Se a fila cancelar por falta de máquina, disparar `build.yml` de novo por `workflow_dispatch`.
+- `Enviar ao TestFlight` é manual. Autorizado em 17/12/2026: disparar sempre que preciso, sem perguntar, depois que `Compilar` passar. Avisar qual versão foi.
+- Envio para a App Store continua pedindo aprovação.
+- Commit só de documentos ou protótipo leva `[skip ci]`.
+
+```
+gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatches -f ref=main
+```
 
 ## Regras do produto
 - Sem culpa: nada de vermelho de punição (o botão SOS pode usar cor quente), "você falhou" ou aviso de sequência perdida.
@@ -19,14 +27,15 @@
 - Comida fica fora do contador: nunca contar jejum, calorias ou peso.
 - Não rotular a pessoa de viciada nem prometer cura.
 - Dados só no aparelho na versão 1. Público adulto.
-- Não gravar dados pessoais de ninguém neste repositório.
+- Não gravar dados pessoais de ninguém neste repositório. Segredos só no GitHub.
 
 ## Conexões
 - Tudo que a pessoa informa precisa voltar para ela (única exceção possível: texto livre do diário). Nada só para lançar.
-- Ao criar ou mudar tela, rotina ou função, atualizar `docs/conexoes.md` e a tela "Mapa do fluxo" do protótipo.
+- Ao criar ou mudar tela, rotina ou função, atualizar `docs/conexoes.md`, `docs/fluxo.md` e a tela "Mapa do fluxo" do protótipo.
+- Campos novos em `Dados` são opcionais, para os dados já salvos continuarem abrindo.
 
 ## Design
-- Prototipar e aprovar cada tela num artefato (Design) antes de codar.
+- Prototipar e aprovar cada tela num artefato (Design) antes de codar. Fonte: `design/gerar.py` (editar o gerador, nunca os arquivos em `design/project/`).
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.
 - Sem estética genérica de IA: nada de excesso de gradiente, brilho ou enfeite.
 - Ícones de traço fino; emoji só em troféu e pódio.

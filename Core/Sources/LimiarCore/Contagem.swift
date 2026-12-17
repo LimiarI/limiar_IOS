@@ -70,12 +70,6 @@ public enum Marcos {
         todos.first { $0.segundos > segundos }
     }
 
-    public static func falta(para marco: Marco, desde segundos: TimeInterval) -> String {
-        let resto = max(0, marco.segundos - segundos)
-        if resto >= 172_800 { return "faltam \(Int((resto / dia).rounded(.up))) dias para \(marco.nome)" }
-        if resto >= 3_600 { return "faltam \(Int((resto / 3_600).rounded(.up))) h para \(marco.nome)" }
-        return "faltam \(max(1, Int((resto / 60).rounded(.up)))) min para \(marco.nome)"
-    }
 }
 
 public enum Duracao {

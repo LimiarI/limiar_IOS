@@ -3,7 +3,7 @@ name: Compilar
 # Confere se o app compila, sem assinar e sem enviar nada à Apple.
 on:
   push:
-    branches: [main, widgets]
+    branches: [main]
     paths: ["App/**", "Core/**", "Widgets/**", "Compartilhado/**", "project.yml", ".github/workflows/build.yml"]
   workflow_dispatch:
 

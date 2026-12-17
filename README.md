@@ -1,18 +1,30 @@
 # Limiar
 
 App para iPhone que ajuda a atravessar impulsos e mudar hábitos, sem culpa.
-É apoio, não tratamento.
+Na loja: **Limiar: Livre há**. É apoio, não tratamento.
 
-## Versão 1
-- **Contador:** sequência atual, recorde e total acumulado.
-- **SOS:** pausa guiada antes de agir.
-- **Diário de gatilhos:** registros curtos que viram planos "se X, faço Y".
+## O que tem hoje (0.9.1, em testes no TestFlight)
+- Contador "Livre há" por hábito, com recorde, total, metas e widgets.
+- SOS em passos e tela Respirar, com som de mar.
+- Diário, calendário, padrões e planos "se X, faço Y".
+- Bons hábitos, ofensiva, lembretes, temas e Face ID.
 
 Dados só no aparelho, sem conta.
 
 ## Documentos
-- [RETOMADA.md](RETOMADA.md): onde paramos
-- [CLAUDE.md](CLAUDE.md): regras de trabalho
-- [docs/escopo-v1.md](docs/escopo-v1.md)
-- [docs/base-psicologica.md](docs/base-psicologica.md)
-- [docs/identidade.md](docs/identidade.md)
+| Arquivo | Para quê |
+| --- | --- |
+| [RETOMADA.md](RETOMADA.md) | Onde paramos e o que falta |
+| [CLAUDE.md](CLAUDE.md) | Regras de trabalho e comandos |
+| [docs/escopo-v1.md](docs/escopo-v1.md) | O que entra na versão 1 |
+| [docs/fluxo.md](docs/fluxo.md) | Telas e navegação |
+| [docs/conexoes.md](docs/conexoes.md) | O que a pessoa informa e onde volta |
+| [docs/base-psicologica.md](docs/base-psicologica.md) | Evidências e cuidados |
+| [docs/identidade.md](docs/identidade.md) | Marca, cores e fonte |
+| [docs/ideias.md](docs/ideias.md) | Ideias para depois |
+
+## Pastas
+- `App/`: o app (SwiftUI, iOS 17).
+- `Core/`: lógica pura, com testes (`swift test`).
+- `Widgets/` e `Compartilhado/`: widgets e o que dividem com o app.
+- `design/`: geradores do protótipo, da identidade e do som.

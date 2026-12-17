@@ -30,7 +30,7 @@ flowchart LR
 
 | O que informa | Onde informa | Onde volta |
 | --- | --- | --- |
-| Hábitos a mudar | Guia, Ajustes | Um contador para cada um (Início, widget) |
+| Hábitos a mudar | Guia, Ajustes | Um contador para cada um (Início); o widget mostra o hábito em tela |
 | Motivos | Guia, Ajustes, atalho Motivos | Passo 3 do SOS |
 | Horários difíceis | Guia, Momentos difíceis, Lembretes | Hora dos avisos, plano sugerido |
 | Sentimentos comuns | Guia, Momentos difíceis | Plano sugerido, pré-seleção e ordem no Registro |
@@ -39,7 +39,7 @@ flowchart LR
 | Bons hábitos | Aba Bons hábitos | Calendário, ofensiva, tela de recaída |
 | Respiração | SOS, Respirar | Calendário, ofensiva |
 | Registro (sentimento, lugar) | Diário, SOS, recaída | Diário, calendário, Padrões |
-| Registro (texto) | Registro | Calendário |
+| Registro (texto) | Registro | Calendário e o próprio registro |
 | Planos | Planos | SOS |
 | Plano marcado como feito | SOS | Calendário |
 | Ações marcadas no SOS | SOS (mais 5 minutos) | Calendário e ordem das sugestões |

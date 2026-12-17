@@ -11,10 +11,10 @@ Ajuda a atravessar a vontade, aprender com o que aconteceu e recomeçar na hora,
 - **Apps para dependências:** em 22 ensaios, 8 mostraram redução de uso. [Fonte](https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2021.622394/pdf)
 
 ## SOS (tempos a testar, não validados)
-1. 0 a 1 min: respirar, expirando devagar. Vontade de 0 a 10.
-2. 1 a 3 min: observar a vontade no corpo, como uma onda.
+1. 0 a 1 min: respirar, expirando devagar.
+2. 1 a 3 min: observar a vontade no corpo, como uma onda, medindo a intensidade.
 3. 3 a 4 min: mostrar motivos e plano se-então.
-4. 4 a 5 min: medir de novo e escolher: não vou fazer, mais 5 minutos ou recaí.
+4. 4 a 5 min: escolher: estou melhor, mais 5 minutos ou recaí.
 
 ## Diário e TCC
 - Mostrar o padrão e sugerir um plano que a pessoa edita.

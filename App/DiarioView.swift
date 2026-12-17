@@ -191,7 +191,7 @@ struct RegistroView: View {
                     Text("Se quiser anotar. Já marquei o que você costuma sentir; mude se precisar.")
                         .font(.caption).foregroundStyle(Color.apagado)
                     grupo("Como você estava?", sentimentos, \.emocao)
-                    grupo("Onde?", ["Casa", "Trabalho", "Rua", "Cama", "Banheiro"], \.onde)
+                    grupo("Onde?", Opcoes.locais, \.onde)
                     Text(pergunta).font(.headline).foregroundStyle(Color.texto)
                     TextField(exemplo, text: $registro.pensamento, axis: .vertical)
                         .lineLimit(3...6)

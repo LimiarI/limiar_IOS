@@ -5,7 +5,6 @@ build/
 .env
 *.xcodeproj
 App/Info.plist
-.DS_Store
 __pycache__/
 .build/
 Widgets/Info.plist

@@ -3,24 +3,16 @@
 ## Ciclo principal
 SOS → registro curto → o app mostra o padrão → a pessoa escreve o plano "se X, faço Y" → o próximo SOS mostra esse plano.
 
-## Contador
-- Sequência atual, recorde e total acumulado.
-- Na recaída, a nova contagem começa na hora.
-- Começar, zerar e desfazer.
+## Entra
+- **Início:** contador por hábito (começar, recaída, desfazer, recorde, total, próxima meta), humor do dia, atalhos Respirar, Motivos e Anotar.
+- **SOS:** respirar, surfar a onda, motivos, plano e ações, "mais 5 minutos", falar com alguém (CVV 188).
+- **Registro:** como estava, onde e texto opcional. Menos de 30 segundos.
+- **Diário:** lista, calendário e padrões (a partir de 3 registros).
+- **Planos:** criar, editar e apagar.
+- **Bons hábitos:** sugestões e itens próprios, com edição da lista.
+- **Ofensiva:** dias de participação, folgas, missões e prêmios.
+- **Ajustes:** escolhas do guia, lembretes, temas (Maré, Portal, Aurora; claro, escuro, automático), nome discreto, Face ID e apagar dados.
+- **Widgets:** pequeno e médio.
 
-## SOS
-- Respiração, tempo de espera e plano pessoal.
-- Saída "não vou fazer" sempre visível.
-
-## Diário de gatilhos
-- Resistiu ou recaiu, onde, com quem, emoção, vontade de 0 a 10.
-- Texto livre opcional. Menos de 30 segundos.
-- Protegido por senha ou Face ID.
-
-## Também na versão 1 (protótipo aprovado em 17/12)
-- Guia inicial em 3 passos, Face ID e nome discreto.
-- Planos, padrões, Bons hábitos, ofensiva e metas curtas.
-- Lembretes e notificações, temas e apagar dados.
-
-## Fora da versão 1
-Bloqueio de apps, conta, nuvem, módulo de comida.
+## Fora
+Bloqueio de apps, conta, nuvem, módulo de comida, Android.
