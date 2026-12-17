@@ -15,7 +15,7 @@ Caminhos principais (SOS, recaída, bons hábitos, humor) se explicam. Conceitos
 | Texto discreto | Não diz onde | "Avisos sem citar o hábito" |
 | Como você está e ofensiva | Confuso | "Lembrar de manhã e à noite" |
 | Marcar bons hábitos (lembrete) | Parece ação | "Lembrar dos bons hábitos (15 h)" |
-| Voltar à onda | Obscuro | "Voltar ao passo anterior" (leva ao passo 2) |
+| Voltar à onda | Obscuro | "Observar de novo" |
 | Luz | Vago | "Claro ou escuro" |
 
 ## Frases vagas
