@@ -14,9 +14,70 @@ struct Dados: Codable, Equatable {
     var contagens: [String: Contagem]?
     var habitoAtual: String?
     var ondas: [Date]?
+    var registros: [Registro]?
+    var planos: [Plano]?
 
     mutating func registrarOnda(em data: Date) {
         ondas = (ondas ?? []) + [data]
+        registros = (registros ?? []) + [Registro(data: data, tipo: .vitoria, habito: habitoEmTela)]
+    }
+
+    /// Recomeça a contagem do hábito em tela e já anota no diário.
+    mutating func recair(em agora: Date) -> Registro {
+        let habito = habitoEmTela
+        contagens?[habito]?.recair(em: agora)
+        let registro = Registro(data: contagens?[habito]?.inicio ?? agora, tipo: .recaida, habito: habito)
+        registros = (registros ?? []) + [registro]
+        return registro
+    }
+
+    /// Desfaz a última recaída, inclusive a anotação dela.
+    mutating func desfazer() {
+        let habito = habitoEmTela
+        guard let momento = contagens?[habito]?.inicio, contagens?[habito]?.podeDesfazer == true else { return }
+        contagens?[habito]?.desfazer()
+        registros?.removeAll { $0.tipo == .recaida && $0.habito == habito && $0.data == momento }
+    }
+
+    /// Marca o de costume num registro ainda em branco.
+    func preenchido(_ registro: Registro) -> Registro {
+        var r = registro
+        if r.emocao.isEmpty, let comum = gatilhos.first { r.emocao = [comum] }
+        if r.onde.isEmpty, let ultimo = registros?.last(where: { !$0.onde.isEmpty }) { r.onde = ultimo.onde }
+        return r
+    }
+
+    mutating func salvar(_ registro: Registro) {
+        var lista = registros ?? []
+        if let i = lista.firstIndex(where: { $0.id == registro.id }) {
+            lista[i] = registro
+        } else {
+            lista.append(registro)
+        }
+        registros = lista
+    }
+
+    private static let idPrimeiroPlano = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+
+    /// Antes de qualquer edição, a lista é só o primeiro plano montado no guia.
+    var listaPlanos: [Plano] {
+        planos ?? [Plano(id: Dados.idPrimeiroPlano, se: seSugerido, entao: entaoSugerido)]
+    }
+
+    var planoDoSOS: Plano? { listaPlanos.first(where: \.ativo) }
+
+    mutating func salvar(_ plano: Plano) {
+        var lista = listaPlanos
+        if let i = lista.firstIndex(where: { $0.id == plano.id }) {
+            lista[i] = plano
+        } else {
+            lista.append(plano)
+        }
+        planos = lista
+    }
+
+    mutating func apagar(_ plano: Plano) {
+        planos = listaPlanos.filter { $0.id != plano.id }
     }
 
     var habitosAtivos: [String] { habitos.isEmpty ? ["Meu foco"] : habitos }
@@ -32,14 +93,17 @@ struct Dados: Codable, Equatable {
     }
 
     /// "Quando <se>, vou <entao>."
-    var se: String {
+    var se: String { planoDoSOS?.se ?? seSugerido }
+    var entao: String { planoDoSOS?.entao ?? entaoSugerido }
+
+    private var seSugerido: String {
         if let texto = seProprio, !texto.isEmpty { return texto }
         let horario = Opcoes.horarios.first(where: horarios.contains) ?? "Noite"
         let gatilho = Opcoes.gatilhos.first(where: gatilhos.contains) ?? "Tédio"
         return "for de \(horario.lowercased()) e bater \(gatilho.lowercased())"
     }
 
-    var entao: String {
+    private var entaoSugerido: String {
         if let texto = entaoProprio, !texto.isEmpty { return texto }
         return "respirar 6 vezes"
     }

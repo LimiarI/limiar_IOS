@@ -1,32 +1,16 @@
 import SwiftUI
 
 struct InicioView: View {
-    private enum Tela { case inicio, recaida, progresso, sos }
-
     @EnvironmentObject private var loja: Loja
-    @State private var tela = Tela.inicio
+    @EnvironmentObject private var nav: Navegador
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { relogio in
-            let agora = relogio.date
             let habito = loja.dados.habitoEmTela
             if let contagem = loja.dados.contagens?[habito] {
-                switch tela {
-                case .inicio:
-                    inicio(habito, contagem, agora)
-                case .recaida:
-                    RecaidaView(contagem: contagem, agora: agora, fechar: { tela = .inicio }) {
-                        loja.dados.contagens?[habito]?.recair(em: Date())
-                        tela = .inicio
-                    }
-                case .sos:
-                    SOSView(fechar: { tela = .inicio }, recaida: { tela = .recaida })
-                case .progresso:
-                    ProgressoView(habito: habito, contagem: contagem, agora: agora) { tela = .inicio }
-                }
+                inicio(habito, contagem, relogio.date)
             }
         }
-        .background(Color.fundo.ignoresSafeArea())
     }
 
     private func inicio(_ habito: String, _ contagem: Contagem, _ agora: Date) -> some View {
@@ -58,7 +42,7 @@ struct InicioView: View {
 
             Spacer()
 
-            Button { tela = .progresso } label: {
+            Button { nav.fluxo = .progresso } label: {
                 ZStack {
                     Circle().stroke(Color.linha, lineWidth: 14)
                     Circle()
@@ -82,22 +66,33 @@ struct InicioView: View {
                     }
                     .foregroundStyle(Color.texto)
                 }
-                .frame(width: 260, height: 260)
+                .frame(width: 236, height: 236)
             }
             .accessibilityHint("Abre o progresso")
 
-            Button { tela = .progresso } label: {
+            Button { nav.fluxo = .progresso } label: {
                 Ficha(texto: "🏆 recorde \(Duracao.curta(contagem.recorde(em: agora)))")
             }
-            .padding(.top, 20)
+            .padding(.top, 14)
 
             Spacer()
+
+            HStack(spacing: 10) {
+                atalho("wind", "Respirar") { nav.fluxo = .sos }
+                atalho("safari", "Meu plano") { nav.aba = .planos }
+                atalho("pencil", "Anotar") {
+                    let registro = Registro(data: Date(), tipo: .novo, habito: habito)
+                    nav.fluxo = .registro(loja.dados.preenchido(registro), novo: true)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 8)
 
             if contagem.podeDesfazer && atual < 3_600 {
                 HStack {
                     Text("Nova contagem iniciada")
                     Spacer()
-                    Button("Desfazer") { loja.dados.contagens?[habito]?.desfazer() }
+                    Button("Desfazer") { loja.dados.desfazer() }
                         .fontWeight(.bold)
                         .underline()
                         .frame(minHeight: 44)
@@ -110,7 +105,7 @@ struct InicioView: View {
                 .padding(.horizontal, 18)
             }
 
-            Button { tela = .sos } label: {
+            Button { nav.fluxo = .sos } label: {
                 Label("Estou com vontade", systemImage: "hand.raised")
                     .font(.title3.bold())
                     .foregroundStyle(Color.sobreSos)
@@ -120,11 +115,23 @@ struct InicioView: View {
             .padding(.horizontal, 24)
             .padding(.top, 8)
 
-            Button("Registrar recaída") { tela = .recaida }
+            Button("Registrar recaída") { nav.fluxo = .recaida }
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.apagado)
-                .frame(minHeight: 48)
-                .padding(.bottom, 8)
+                .frame(minHeight: 44)
+        }
+    }
+
+    private func atalho(_ icone: String, _ nome: String, acao: @escaping () -> Void) -> some View {
+        Button(action: acao) {
+            VStack(spacing: 4) {
+                Image(systemName: icone)
+                    .font(.system(size: 22, weight: .light))
+                    .foregroundStyle(Color.destaque)
+                Text(nome).font(.caption.weight(.bold)).foregroundStyle(Color.texto)
+            }
+            .frame(maxWidth: .infinity, minHeight: 66)
+            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 18))
         }
     }
 }

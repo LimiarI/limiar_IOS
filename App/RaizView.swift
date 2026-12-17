@@ -31,7 +31,7 @@ struct RaizView: View {
 
     @ViewBuilder private var tela: some View {
         if loja.dados.contagens != nil {
-            InicioView()
+            PrincipalView()
         } else if loja.dados.guiaConcluido {
             TudoProntoView()
         } else {

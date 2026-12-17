@@ -5,6 +5,7 @@ struct SOSView: View {
 
     let fechar: () -> Void
     let recaida: () -> Void
+    let anotar: () -> Void
 
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
@@ -157,7 +158,8 @@ struct SOSView: View {
                     }
                 }
             }
-            VStack(alignment: .leading, spacing: 10) {
+            if loja.dados.planoDoSOS != nil {
+                VStack(alignment: .leading, spacing: 10) {
                 Text("Seu plano").font(.caption).foregroundStyle(Color.apagado)
                 Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
                     .font(.title3.bold())
@@ -172,6 +174,7 @@ struct SOSView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)
             .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
+            }
         }
     }
 
@@ -252,7 +255,8 @@ struct SOSView: View {
             .padding(14)
             .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
             Spacer()
-            BotaoPrincipal(titulo: "Voltar ao início", acao: fechar)
+            BotaoPrincipal(titulo: "Anotar o que ajudou", acao: anotar)
+            Button("Voltar ao início", action: fechar).modifier(Link2())
         }
         .padding(18)
     }

@@ -1,0 +1,120 @@
+import SwiftUI
+
+enum Aba: CaseIterable {
+    case inicio, planos, diario
+
+    var nome: String {
+        switch self {
+        case .inicio: "Início"
+        case .planos: "Planos"
+        case .diario: "Diário"
+        }
+    }
+
+    var icone: String {
+        switch self {
+        case .inicio: "house"
+        case .planos: "square.stack.3d.up"
+        case .diario: "book.closed"
+        }
+    }
+}
+
+/// Telas que ocupam a tela inteira, por cima das abas.
+enum Fluxo: Equatable {
+    case sos
+    case recaida
+    case progresso
+    case registro(Registro, novo: Bool)
+    case padroes
+    case plano(Plano, novo: Bool)
+}
+
+final class Navegador: ObservableObject {
+    @Published var aba = Aba.inicio
+    @Published var fluxo: Fluxo?
+}
+
+/// O app depois que a contagem começou.
+struct PrincipalView: View {
+    @EnvironmentObject private var loja: Loja
+    @StateObject private var nav = Navegador()
+
+    var body: some View {
+        Group {
+            if let fluxo = nav.fluxo {
+                destino(fluxo)
+            } else {
+                VStack(spacing: 0) {
+                    switch nav.aba {
+                    case .inicio: InicioView()
+                    case .planos: PlanosView()
+                    case .diario: DiarioView()
+                    }
+                    BarraAbas()
+                }
+            }
+        }
+        .background(Color.fundo.ignoresSafeArea())
+        .environmentObject(nav)
+    }
+
+    @ViewBuilder private func destino(_ fluxo: Fluxo) -> some View {
+        switch fluxo {
+        case .sos:
+            SOSView(fechar: { nav.fluxo = nil },
+                    recaida: { nav.fluxo = .recaida },
+                    anotar: {
+                        if let onda = loja.dados.registros?.last(where: { $0.tipo == .vitoria }) {
+                            nav.fluxo = .registro(loja.dados.preenchido(onda), novo: false)
+                        }
+                    })
+        case .recaida:
+            if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
+                RecaidaView(contagem: contagem, agora: Date(), fechar: { nav.fluxo = nil }) {
+                    let registro = loja.dados.recair(em: Date())
+                    nav.fluxo = .registro(loja.dados.preenchido(registro), novo: false)
+                }
+            }
+        case .progresso:
+            if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
+                ProgressoView(habito: loja.dados.habitoEmTela, contagem: contagem, agora: Date()) { nav.fluxo = nil }
+            }
+        case let .registro(registro, novo):
+            RegistroView(registro: registro, novo: novo)
+        case .padroes:
+            PadroesView()
+        case let .plano(plano, novo):
+            PlanoEdicaoView(plano: plano, novo: novo)
+        }
+    }
+}
+
+struct BarraAbas: View {
+    @EnvironmentObject private var nav: Navegador
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(Aba.allCases, id: \.self) { aba in
+                let ativa = nav.aba == aba
+                Button { nav.aba = aba } label: {
+                    VStack(spacing: 3) {
+                        Image(systemName: aba.icone)
+                            .font(.system(size: 19, weight: .light))
+                            .frame(width: 48, height: 28)
+                            .background(ativa ? Color.suave : .clear, in: Capsule())
+                        Text(aba.nome)
+                            .font(.caption2.weight(ativa ? .bold : .regular))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
+                    }
+                    .foregroundStyle(ativa ? Color.destaque : Color.apagado)
+                    .frame(maxWidth: .infinity, minHeight: 52)
+                }
+                .accessibilityAddTraits(ativa ? .isSelected : [])
+            }
+        }
+        .padding(.top, 4)
+        .background(Color.cartao.ignoresSafeArea(edges: .bottom))
+    }
+}

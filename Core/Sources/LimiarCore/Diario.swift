@@ -1,0 +1,80 @@
+import Foundation
+
+public struct Registro: Codable, Equatable, Identifiable {
+    public enum Tipo: String, Codable {
+        case recaida, vitoria, novo
+    }
+
+    public var id: UUID
+    public var data: Date
+    public var tipo: Tipo
+    public var habito: String
+    public var emocao: [String]
+    public var onde: [String]
+    public var quem: [String]
+    public var precisa: [String]
+    public var pensamento: String
+
+    public init(id: UUID = UUID(), data: Date, tipo: Tipo, habito: String, emocao: [String] = [],
+                onde: [String] = [], quem: [String] = [], precisa: [String] = [], pensamento: String = "") {
+        self.id = id
+        self.data = data
+        self.tipo = tipo
+        self.habito = habito
+        self.emocao = emocao
+        self.onde = onde
+        self.quem = quem
+        self.precisa = precisa
+        self.pensamento = pensamento
+    }
+}
+
+public struct Plano: Codable, Equatable, Identifiable {
+    public var id: UUID
+    public var se: String
+    public var entao: String
+    public var ativo: Bool
+
+    public init(id: UUID = UUID(), se: String, entao: String, ativo: Bool = true) {
+        self.id = id
+        self.se = se
+        self.entao = entao
+        self.ativo = ativo
+    }
+}
+
+/// O que se repete nos registros. Só aparece a partir de três.
+public struct Padroes: Equatable {
+    public static let minimo = 3
+    public static let faixas = ["6h", "10h", "14h", "18h", "22h", "2h"]
+
+    /// Quantos registros caíram em cada faixa de quatro horas.
+    public let porHorario: [Int]
+    public let emocoes: [(nome: String, vezes: Int)]
+    public let lugares: [(nome: String, vezes: Int)]
+
+    public var pico: Int { porHorario.indices.max { porHorario[$0] < porHorario[$1] } ?? 0 }
+
+    public init?(registros: [Registro], calendario: Calendar = .current) {
+        guard registros.count >= Padroes.minimo else { return nil }
+        var horas = Array(repeating: 0, count: Padroes.faixas.count)
+        for r in registros {
+            // As faixas começam às 4 h: 4–8 é "6h", ..., 0–4 é "2h".
+            let hora = calendario.component(.hour, from: r.data)
+            horas[((hora + 20) % 24) / 4] += 1
+        }
+        porHorario = horas
+        emocoes = Padroes.contar(registros.flatMap(\.emocao))
+        lugares = Padroes.contar(registros.flatMap(\.onde))
+    }
+
+    private static func contar(_ nomes: [String]) -> [(nome: String, vezes: Int)] {
+        Dictionary(grouping: nomes, by: { $0 })
+            .map { (nome: $0.key, vezes: $0.value.count) }
+            .sorted { $0.vezes != $1.vezes ? $0.vezes > $1.vezes : $0.nome < $1.nome }
+    }
+
+    public static func == (a: Padroes, b: Padroes) -> Bool {
+        a.porHorario == b.porHorario
+    }
+}

@@ -1,0 +1,114 @@
+import SwiftUI
+
+struct PlanosView: View {
+    @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text("Planos")
+                .font(.title.bold())
+                .foregroundStyle(Color.texto)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 18)
+                .padding(.top, 12)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("Suas respostas prontas para a hora difícil.").modifier(Apoio())
+                    ForEach(loja.dados.listaPlanos) { plano in
+                        HStack(spacing: 12) {
+                            Button { nav.fluxo = .plano(plano, novo: false) } label: {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text("Quando \(plano.se)").font(.caption).foregroundStyle(Color.apagado)
+                                    Text("vou \(plano.entao)").font(.headline).foregroundStyle(Color.texto)
+                                }
+                                .multilineTextAlignment(.leading)
+                                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                            }
+                            Toggle("Plano ativo", isOn: ativo(plano))
+                                .labelsHidden()
+                                .tint(Color.destaque)
+                        }
+                        .modifier(Caixa())
+                    }
+                }
+                .padding(18)
+            }
+            BotaoPrincipal(titulo: "Novo plano") {
+                nav.fluxo = .plano(Plano(se: "", entao: ""), novo: true)
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 10)
+        }
+    }
+
+    private func ativo(_ plano: Plano) -> Binding<Bool> {
+        Binding(get: { plano.ativo }, set: { novo in
+            var alterado = plano
+            alterado.ativo = novo
+            loja.dados.salvar(alterado)
+        })
+    }
+}
+
+struct PlanoEdicaoView: View {
+    @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+    @State var plano: Plano
+    let novo: Bool
+
+    private let ideias = [("Noite", "eu deitar com o celular", "deixar o celular na sala"),
+                          ("Tédio", "eu ficar sem nada para fazer", "caminhar por 5 minutos"),
+                          ("Ansiedade", "eu me sentir ansioso", "respirar 6 vezes")]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Cabecalho(titulo: novo ? "Novo plano" : "Editar plano", voltar: sair)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Quando acontecer…").font(.caption).foregroundStyle(Color.apagado)
+                        TextField("eu deitar com o celular", text: $plano.se, axis: .vertical)
+                        Divider().overlay(Color.linha)
+                        Text("eu vou…").font(.caption).foregroundStyle(Color.apagado)
+                        TextField("deixar o celular na sala", text: $plano.entao, axis: .vertical)
+                    }
+                    .foregroundStyle(Color.texto)
+                    .modifier(Caixa())
+                    if novo {
+                        Text("Ideias prontas").font(.caption).foregroundStyle(Color.apagado)
+                        Fichas(opcoes: ideias.map(\.0), marcados: ideias.filter { $0.1 == plano.se }.map(\.0)) { nome in
+                            if let ideia = ideias.first(where: { $0.0 == nome }) {
+                                plano.se = ideia.1
+                                plano.entao = ideia.2
+                            }
+                        }
+                    }
+                }
+                .padding(18)
+            }
+            VStack(spacing: 4) {
+                BotaoPrincipal(titulo: novo ? "Salvar plano" : "Salvar") {
+                    plano.se = plano.se.trimmingCharacters(in: .whitespacesAndNewlines)
+                    plano.entao = plano.entao.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !plano.se.isEmpty && !plano.entao.isEmpty { loja.dados.salvar(plano) }
+                    sair()
+                }
+                if !novo {
+                    Button("Apagar plano") {
+                        loja.dados.apagar(plano)
+                        sair()
+                    }
+                    .modifier(Link2())
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 8)
+        }
+    }
+
+    private func sair() {
+        nav.aba = .planos
+        nav.fluxo = nil
+    }
+}
