@@ -144,7 +144,7 @@ FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-c
 def abas5(a): return abas(a)
 def abas(a):
     def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d)}</i>{l}</button>'
-    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('boas', 'Bons hábitos', IC['estrela']) + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
+    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('boas', 'Bons hábitos', IC['estrela']) + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
 def linha(e, l, r, fn): return f'<button class="item" onClick="{{{{ {fn} }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></button>'
 def item(e, l, r): return f'<div class="item"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></div>'
 def chave(e, l, k): return f'<button class="item" role="switch" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="{{{{ sw.{k}.cls }}}} fim" aria-hidden="true"></span></button>'
