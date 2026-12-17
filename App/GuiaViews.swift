@@ -41,6 +41,7 @@ struct PassoGuia<Conteudo: View>: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
         }
+        .voltarComGesto(voltar)
         .background(Color.fundo.ignoresSafeArea())
     }
 }

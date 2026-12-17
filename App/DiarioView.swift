@@ -3,6 +3,7 @@ import SwiftUI
 struct DiarioView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    @State private var paraApagar: Registro?
 
     private var registros: [Registro] {
         (loja.dados.registros ?? []).sorted { $0.data > $1.data }
@@ -37,8 +38,10 @@ struct DiarioView: View {
                             Text(nome(grupo.dia)).font(.caption).foregroundStyle(Color.apagado)
                             Cartao {
                                 ForEach(grupo.itens) { registro in
-                                    Button { nav.fluxo = .registro(registro, novo: false) } label: {
-                                        linha(registro)
+                                    Deslizavel(fundo: .cartao, apagar: { paraApagar = registro }) {
+                                        Button { nav.fluxo = .registro(registro, novo: false) } label: {
+                                            linha(registro)
+                                        }
                                     }
                                 }
                             }
@@ -46,6 +49,13 @@ struct DiarioView: View {
                     }
                     .padding(18)
                 }
+            }
+        }
+        .alert("Apagar este registro?", isPresented: Binding(
+            get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {
+            Button("Manter", role: .cancel) {}
+            Button("Apagar", role: .destructive) {
+                if let registro = paraApagar { loja.dados.apagar(registro) }
             }
         }
     }
@@ -202,6 +212,7 @@ struct RegistroView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
         }
+        .puxarParaFechar(sair)
         .onAppear { mais = !registro.pensamento.isEmpty || !registro.quem.isEmpty || !registro.precisa.isEmpty }
     }
 

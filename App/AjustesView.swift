@@ -99,6 +99,7 @@ struct EscolhaView<Conteudo: View>: View {
                 .padding(.horizontal, 18)
                 .padding(.bottom, 8)
         }
+        .voltarComGesto(voltar)
     }
 
     // As escolhas já ficam gravadas ao tocar; voltar também conclui.

@@ -150,6 +150,10 @@ struct Dados: Codable, Equatable {
         registros = lista
     }
 
+    mutating func apagar(_ registro: Registro) {
+        registros?.removeAll { $0.id == registro.id }
+    }
+
     private static let idPrimeiroPlano = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
 
     /// Antes de qualquer edição, a lista é só o primeiro plano montado no guia.

@@ -3,6 +3,7 @@ import SwiftUI
 struct PlanosView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    @State private var paraApagar: Plano?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -16,6 +17,7 @@ struct PlanosView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Suas respostas prontas para a hora difícil.").modifier(Apoio())
                     ForEach(loja.dados.listaPlanos) { plano in
+                        Deslizavel(fundo: .fundo, apagar: { paraApagar = plano }) {
                         HStack(spacing: 12) {
                             Button { nav.fluxo = .plano(plano, novo: false) } label: {
                                 VStack(alignment: .leading, spacing: 3) {
@@ -30,6 +32,7 @@ struct PlanosView: View {
                                 .tint(Color.destaque)
                         }
                         .modifier(Caixa())
+                        }
                     }
                 }
                 .padding(18)
@@ -39,6 +42,13 @@ struct PlanosView: View {
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 10)
+        }
+        .alert("Apagar este plano?", isPresented: Binding(
+            get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {
+            Button("Manter", role: .cancel) {}
+            Button("Apagar", role: .destructive) {
+                if let plano = paraApagar { loja.dados.apagar(plano) }
+            }
         }
     }
 
@@ -105,6 +115,7 @@ struct PlanoEdicaoView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
         }
+        .voltarComGesto(sair)
     }
 
     private func sair() {

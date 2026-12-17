@@ -248,6 +248,7 @@ struct RecaidaView: View {
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 8)
+        .puxarParaFechar(fechar)
     }
 }
 

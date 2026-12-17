@@ -37,6 +37,7 @@ struct SOSView: View {
             case .ajuda: ajuda
             }
         }
+        .voltarComGesto(passoAnterior.map { anterior in { passo = anterior } })
         .background(Color.fundo.ignoresSafeArea())
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
@@ -52,8 +53,24 @@ struct SOSView: View {
             if nova == .background { som.parar() }
         }
         .onChange(of: passo) { _, novo in
-            if novo != .respirar { som.parar() }
+            if novo != .respirar {
+                som.parar()
+            } else {
+                comeco = Date()
+                if !somDesligado { som.tocar(desde: 0) }
+            }
             if novo == .vitoria { loja.dados.registrarOnda(em: Date()) }
+        }
+    }
+
+    private var passoAnterior: Passo? {
+        switch passo {
+        case .respirar, .vitoria: nil
+        case .surfar: .respirar
+        case .lembrar: .surfar
+        case .escolher: .lembrar
+        case .mais5: .escolher
+        case .ajuda: .mais5
         }
     }
 

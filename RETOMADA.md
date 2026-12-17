@@ -69,6 +69,9 @@ Escolhas feitas no código (revisar no teste):
 - Lembretes só ligam depois de tocar em "Ativar lembretes".
 - Nome discreto troca o nome do hábito por "Meu foco".
 - Falta do protótipo: confete na vitória e pulsar do botão SOS.
+- 0.7.2: botão volta a "SOS · estou com vontade"; progresso do guia centralizado.
+- 0.7.3: gestos (borda para voltar, puxar o topo para fechar, deslizar para apagar no Diário e nos Planos).
+- Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões
 - Nome: **Limiar** (consultar o INPI antes de publicar).

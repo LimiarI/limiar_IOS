@@ -52,6 +52,7 @@ struct PrincipalView: View {
         Group {
             if let fluxo = nav.fluxo {
                 destino(fluxo)
+                    .voltarComGesto(voltar(de: fluxo))
             } else {
                 VStack(spacing: 0) {
                     switch nav.aba {
@@ -79,6 +80,18 @@ struct PrincipalView: View {
             default: nav.aba = .inicio; nav.fluxo = nil
             }
             avisos.destino = nil
+        }
+    }
+
+    /// Telas que têm regra própria para voltar (SOS, escolhas, plano) cuidam do gesto sozinhas.
+    private func voltar(de fluxo: Fluxo) -> (() -> Void)? {
+        switch fluxo {
+        case .sos, .meusHabitos, .meusMotivos, .meusMomentos, .plano:
+            return nil
+        case .exemplos:
+            return { nav.fluxo = .lembretes }
+        default:
+            return { nav.fluxo = nil }
         }
     }
 
