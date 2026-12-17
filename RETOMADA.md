@@ -66,3 +66,8 @@ Pronto quando: disponível na App Store.
 - 1.1.6: tirada a linha de atalhos (Respirar/Motivos/Anotar) do Início; chama dos dias seguidos com contraste 3:1 no claro (Color.chama).
 - Revisão visual (texto da outra IA) analisada; nada aplicado além do acima. Pendentes P1/P2 abaixo (aguardam o OK dele): SOS em minúscula ("impulso"), ícone `lifepreserver`, tom do SOS, textos caption/caption2, humor cruzado com vontades.
 - TestFlight: parar de enviar a cada ajuste; enviar em lote, quando ele pedir ou ao fechar um conjunto de mudanças. Última versão no TestFlight: 1.1.5 (20).
+
+## 1.1.7 — 17/12/2026 (aprovado por ele: pacote de design)
+- SOS: "SOS: Enfrentando um impulso", ícone lifepreserver, laranja #F4805F (Maré claro). Início: sem atalhos, blocos com respiro flexível. Textos caption→footnote (caption2→caption). Humor x vontades (Core/Humor.swift) em Padrões. Rótulo do contador "Firme há" (provisório, em Compartilhado/Resumo.swift: Rotulos.contador). Chama com Color.chama.
+- Protótipo e pranchas atualizados (design/gerar.py, design/prancha.py). REGRA: a cada mudança de tela no app, atualizar o protótipo na mesma versão.
+- Nome e slogan ainda a trocar.
