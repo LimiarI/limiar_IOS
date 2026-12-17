@@ -69,4 +69,7 @@ for i, d in enumerate(DIRS):
     fn = f'{d["k"]}.dc.html'
     open(f'{D}/{fn}','w').write(doc(f'{d["letra"]} · {d["nome"]}', prancha(d), 1200, 900))
     boards[fn] = {"x":i*1280,"y":780,"w":1200,"h":900,"title":f'{d["letra"]} · {d["nome"]}'}
-json.dump({"v":3,"createdOnFiles":{"v":1,"at":"2026-12-17T05:38:00Z"},"title":"Limiar: identidade visual","launch":{"view":"canvas"},"pages":[],"boards":boards,"order":list(boards),"notes":{},"designSystems":[]}, open(f'{D}/canvas.json','w'), ensure_ascii=False)
+# posições ajustadas pelo usuário na própria página
+boards["Main.dc.html"].update({"x":-135,"y":-410,"w":1335,"h":1012})
+boards["aurora.dc.html"].update({"x":0,"y":1760}); boards["mare.dc.html"].update({"x":0,"y":780}); boards["portal.dc.html"].update({"x":1280,"y":780})
+json.dump({"v":3,"attachments":{},"createdOnFiles":{"v":1,"at":"2026-12-17T05:38:00Z"},"title":"Limiar: identidade visual","launch":{"view":"canvas"},"pages":[],"boards":boards,"order":list(boards),"notes":{},"designSystems":[]}, open(f'{D}/canvas.json','w'), ensure_ascii=False)
