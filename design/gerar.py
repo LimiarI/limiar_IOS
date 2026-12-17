@@ -193,7 +193,7 @@ def dias_of():
         miolo = sv(ico,18,1.8) if ico else ('{{ hojeMarca }}' if v == 0 else '')
         extra = ' style="outline:2px solid var(--amb)"' if v == 0 else ''
         out += f'<span>{l}<i class="{cls}"{extra}>{miolo}</i></span>'
-    return '<div class="card"><div class="semana">' + out + '</div><span class="peq">Na quarta você usou um dia de folga. A ofensiva continuou.</span></div>'
+    return '<div class="card"><div class="semana">' + out + '</div><span class="peq">Na quarta você usou um dia de folga. Os dias seguidos continuam.</span></div>'
 tela('ofensiva', f'''{titulo("Dias seguidos","go.inicio")}<div class="corpo" style="gap:12px"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="medalha" aria-hidden="true" style="width:96px;height:96px;background:var(--quente);color:var(--amb)">{sv("chama",54,1.4)}</span><div><span class="num" style="font-size:56px;font-weight:800;line-height:1">{{{{ ofensiva }}}}</span><p>dias seguidos</p></div></div>{dias_of()}<h2>Missões de hoje · {{{{ feitas3 }}}} de 3</h2><div class="lista"><sc-for list="{{{{ missoes }}}}" as="q" hint-placeholder-count="3"><button class="item" onClick="{{{{ q.tap }}}}"><span class="emo" aria-hidden="true">{SVH("{{ q.d }}", 20)}</span><span>{{{{ q.l }}}}</span><span class="{{{{ q.cls }}}} fim" aria-hidden="true">{{{{ q.marca }}}}</span></button></sc-for></div><div class="card" style="flex-direction:row;align-items:center;justify-content:space-between"><div style="display:flex;flex-direction:column"><h2>Dias de folga guardados: 2</h2><span class="peq">Usados sozinhos quando você não entra.</span></div></div><div class="card" style="background:var(--quente)"><h2>Próximo prêmio: 14 dias 🏆</h2><span class="peq">Entrar e ser sincero conta, mesmo num dia de recaída.</span></div></div>''')
 
 # ---------- coisas boas ----------
@@ -221,7 +221,7 @@ tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regT
 def semana():
     dias = [('S','ok','onda'),('T','ok','onda'),('Q','re','refazer'),('Q','ok','onda'),('S','ok','check'),('S','',''),('D','','')]
     return '<div class="card"><div class="semana">' + ''.join(f'<span>{d}<i class="{c}">{sv(e,18) if e else ""}</i></span>' for d, c, e in dias) + '</div></div>'
-tela('diario', f'<sc-if value="{{{{ salvou }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>✓ Anotação salva</span></div></sc-if>{titulo("Diário", extra=btn("ico", ic("M12 5v14M5 12h14"), "novoRegistro", " aria-label=\"Nova anotação\""))}<div class="corpo">{semana()}{btn("sec","Ver calendário","go.calendario")}<button class="card" style="background:var(--quente)" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, no tédio. Ver →</span></button><span class="peq">Hoje</span><div class="lista">{item("🌊","Atravessou","22:40 · tédio")}</div><span class="peq">Quarta</span><div class="lista">{item("🔁","Recomeçou","23:15 · ansiedade")}{item("🌊","Atravessou","14:05 · cansaço")}</div></div>{abas("diario")}')
+tela('diario', f'<sc-if value="{{{{ salvou }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>✓ Anotação salva</span></div></sc-if>{titulo("Diário", extra=btn("ico", ic("M12 5v14M5 12h14"), "novoRegistro", " aria-label=\"Nova anotação\""))}<div class="corpo">{semana()}{btn("sec","Ver calendário","go.calendario")}<button class="card" style="background:var(--quente)" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, no tédio. Ver →</span></button><span class="peq">Hoje</span><div class="lista">{item("🌊","Venceu a vontade","22:40 · tédio")}</div><span class="peq">Quarta</span><div class="lista">{item("🔁","Recomeçou","23:15 · ansiedade")}{item("🌊","Venceu a vontade","14:05 · cansaço")}</div></div>{abas("diario")}')
 tela('diariovazio', f'{titulo("Diário")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@caderno</span><h2>Seu diário começa aqui</h2><p>Com 3 anotações, seus padrões aparecem.</p><div class="card" style="align-self:stretch"><span class="peq">Pelo que você contou</span><h2>{{ resumoRisco }}</h2></div></div><div class="rodape" style="padding-bottom:14px">{pri("Fazer uma anotação","novoRegistro")}</div>{abas("diario")}')
 def calendario():
     return ('<div class="card" style="gap:6px"><div style="display:flex;align-items:center;justify-content:space-between">' + btn("ico", ic(I_B), "nada", ' aria-label="Mês anterior"') + '<h2>Dezembro 2026</h2><span style="width:44px"></span></div>'
@@ -356,7 +356,7 @@ class Component extends DCLogic {
           ? [['Como você estava', st.humor === undefined ? '' : ['Ótimo','Bem','Mais ou menos','Mal','Muito mal'][st.humor]], ['Bons hábitos', st.boas.join(', ')], ['Respiração', st.respirou ? 'Fez' : ''], ['Registros', '']]
           : com.includes(sel) ? [['Como você estava', 'Bem'], ['Bons hábitos', 'Bebi água, Dormi bem'], ['Plano', 'Feito'], ['Registros', rec.includes(sel) ? '23:15 · Recomeçou · ansiedade' : '14:05 · Atravessou · cansaço']] : [];
         const diaItens = linhas.filter((x) => x[1]).map(([r, v]) => ({ r, v }));
-        return { cal, diaTitulo: 'Dia ' + sel, diaItens: diaItens.length ? diaItens : [{ r: 'Sem anotações', v: 'Nada marcado neste dia.' }], mesResumo: com.length + ' dias com anotações · 9 ondas atravessadas' };
+        return { cal, diaTitulo: 'Dia ' + sel, diaItens: diaItens.length ? diaItens : [{ r: 'Sem anotações', v: 'Nada marcado neste dia.' }], mesResumo: com.length + ' dias com anotações · 9 vontades vencidas' };
       })(),
       classe: 'tela ' + marca + ' ' + tema,
       marcaNome: { mare: 'Maré', portal: 'Portal', aurora: 'Aurora' }[marca],
@@ -416,10 +416,10 @@ open(f'{D}/Main.dc.html', 'w').write(doc('Limiar: protótipo navegável', f'<hel
 def bloco(t, l): return f'<div style="background:#181F1D;border:1px solid #2A3431;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px"><strong style="font-size:16px;color:#52D6B2">{t}</strong><span style="font-size:15px;line-height:1.45">{l}</span></div>'
 mapa = ('<helmet>' + FONT + '<style>body{margin:0}</style></helmet><div style="width:520px;height:900px;box-sizing:border-box;padding:32px;background:#0D1110;color:#EEF5F2;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:12px"><h1 style="margin:0 0 8px;font-size:28px">O que você informa e onde volta</h1>'
     + bloco('Guia e Ajustes', 'Hábitos → contadores<br>Motivos → SOS passo 3 e atalho Motivos<br>Horários → avisos e plano<br>Sentimentos → plano e registro<br>O que ajuda → SOS (mais 5 min) e plano')
-    + bloco('Início', 'Humor → calendário e ofensiva<br>Respirar → calendário e ofensiva<br>Anotar → Diário<br>Recaída → contador, Diário, Padrões')
+    + bloco('Início', 'Humor → calendário e dias seguidos<br>Respirar → calendário e dias seguidos<br>Anotar → Diário<br>Recaída → contador, Diário, Padrões')
     + bloco('SOS', 'Histórico → linha no passo 1 e 3 (3 níveis)<br>“A vontade passou?” → vontades vencidas, Diário, calendário<br>Plano feito → calendário<br>Ações que ajudaram → ordem das sugestões')
     + bloco('Anotação', 'Sentimento e lugar → Padrões<br>Texto → Diário e calendário')
-    + bloco('Bons hábitos', 'Marcas → ofensiva, recaída e calendário<br>Editar lista → o que aparece')
+    + bloco('Bons hábitos', 'Marcas → dias seguidos, recaída e calendário<br>Editar lista → o que aparece')
     + bloco('Diário', 'Calendário (tudo do dia) · Padrões → Novo plano → SOS') + '</div>')
 open(f'{D}/Fluxo.dc.html', 'w').write(doc('Limiar: mapa do fluxo', mapa, {"$preview": {"width": 520, "height": 900}}, EMPTY))
 
