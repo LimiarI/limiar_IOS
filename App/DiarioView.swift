@@ -33,7 +33,7 @@ struct DiarioView: View {
                         SemanaView(registros: registros)
                         ResumoSemana()
                         botaoCalendario
-                        if let padroes = Padroes(registros: loja.dados.registrosDoHabito) {
+                        if let padroes = Padroes(registros: loja.dados.registrosDoHabito), padroes.temPico {
                             cartaoPadrao(padroes)
                         }
                         ForEach(dias, id: \.dia) { grupo in
@@ -115,7 +115,7 @@ struct DiarioView: View {
         Button { nav.fluxo = .padroes } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Um padrão apareceu").font(.headline).foregroundStyle(Color.texto)
-                Text("Mais anotações por volta das \(Padroes.faixas[padroes.pico])\(padroes.emocoes.first.map { ", com \($0.nome.lowercased())" } ?? ""). Ver →")
+                Text("\(loja.dados.registrosDoHabito.filter(\.informa).count >= 6 ? "Por volta das \(Padroes.faixas[padroes.pico]) aparece com frequência nas suas anotações" : "Você anotou mais momentos por volta das \(Padroes.faixas[padroes.pico])")\(padroes.emocoes.first.map { ", com \($0.nome.lowercased())" } ?? ""). Ver →")
                     .modifier(Apoio())
                     .multilineTextAlignment(.leading)
             }
@@ -149,10 +149,13 @@ struct ResumoSemana: View {
 
     var body: some View {
         let semana = loja.dados.semana()
-        if !semana.vazia {
+        if !semana.vazia || !loja.dados.revisaoSemanal.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Seus últimos 7 dias").font(.headline).foregroundStyle(Color.texto)
                 ForEach(linhas(semana), id: \.self) { Text($0).modifier(Apoio()) }
+                ForEach(loja.dados.revisaoSemanal, id: \.self) {
+                    Text($0).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                }
             }
             .modifier(Caixa())
             .accessibilityElement(children: .combine)
@@ -208,6 +211,7 @@ struct RegistroView: View {
     @State var registro: Registro
     let novo: Bool
     @State private var confirmar = false
+    @State private var venci = false
 
     /// Já está salva: pode ser apagada.
     private var salva: Bool { loja.dados.registros?.contains { $0.id == registro.id } == true }
@@ -224,8 +228,29 @@ struct RegistroView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
+                    if registro.tipo == .recaida {
+                        let linhas = loja.dados.contexto(em: registro.data).linhasRecaida()
+                        if !linhas.isEmpty {
+                            VStack(alignment: .leading, spacing: 4) {
+                                ForEach(linhas, id: \.self) { Text($0).font(.subheadline.weight(.semibold)) }
+                            }
+                            .foregroundStyle(Color.texto)
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
+                        }
+                    }
                     Text("Se quiser anotar. O que você costuma sentir vem primeiro.")
                         .font(.caption).foregroundStyle(Color.apagado)
+                    if registro.tipo == .vitoria, let feitas = registro.ajudou, !feitas.isEmpty {
+                        Text("O que você fez ajudou?").font(.headline).foregroundStyle(Color.texto)
+                        Fichas(opcoes: feitas, marcados: registro.ajudou ?? []) { nome in
+                            var atuais = registro.ajudou ?? []
+                            if let i = atuais.firstIndex(of: nome) { atuais.remove(at: i) } else { atuais.append(nome) }
+                            registro.ajudou = atuais
+                        }
+                        Text("Toque para tirar o que não ajudou.").modifier(Apoio())
+                    }
                     grupo("Como você estava?", sentimentos, \.emocao)
                     grupo("Onde?", Opcoes.locais, \.onde)
                     Text(pergunta).font(.headline).foregroundStyle(Color.texto)
@@ -242,6 +267,13 @@ struct RegistroView: View {
                             .foregroundStyle(Color.texto)
                             .modifier(Caixa())
                         Text("Sua resposta aparece no próximo SOS.").modifier(Apoio())
+                    }
+                    if novo && registro.tipo == .novo {
+                        Toggle("Venci uma vontade agora", isOn: $venci)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.texto)
+                            .tint(Color.destaque)
+                            .modifier(Caixa())
                     }
                     if salva {
                         Button("Apagar anotação") { confirmar = true }
@@ -262,7 +294,11 @@ struct RegistroView: View {
                         .background(Color.suave, in: Capsule())
                 }
                 BotaoPrincipal(titulo: "Salvar") {
-                    loja.dados.salvar(registro)
+                    if venci {
+                        loja.dados.venci(registro)
+                    } else {
+                        loja.dados.salvar(registro)
+                    }
                     loja.avisar(mensagem)
                     nav.aba = .diario
                     nav.fluxo = nil
@@ -284,6 +320,10 @@ struct RegistroView: View {
 
     /// Diz onde o que foi salvo vai voltar.
     private var mensagem: String {
+        if venci { return "Vontade vencida registrada. Entra no resumo e no calendário." }
+        if registro.tipo == .vitoria && !(registro.ajudou ?? []).isEmpty && registro.baixou {
+            return "Salvo. Isso aparece no SOS quando a vontade vier."
+        }
         if registro.tipo != .vitoria && !registro.pensamento.isEmpty && !(registro.resposta ?? "").isEmpty {
             return "Salvo. Sua resposta aparece no SOS."
         }
@@ -358,6 +398,12 @@ struct PadroesView: View {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Horário das anotações").font(.caption).foregroundStyle(Color.apagado)
                             barras(padroes)
+                            Text(padroes.temPico
+                                 ? (loja.dados.registrosDoHabito.filter(\.informa).count >= 6
+                                    ? "Este horário se repete nas suas anotações."
+                                    : "Poucas anotações: isto ainda pode mudar.")
+                                 : "Os horários ainda estão espalhados. Com mais anotações, isso fica mais claro.")
+                                .font(.caption).foregroundStyle(Color.apagado)
                         }
                         .modifier(Caixa())
                         Cartao {

@@ -29,6 +29,7 @@ struct AjustesView: View {
                         chave("eye.slash", "Esconder o nome do hábito", Binding(
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
+                        item("square.and.arrow.up", "Exportar meus dados") { nav.fluxo = .exportar }
                         item("trash", "Apagar meus dados") { nav.fluxo = .apagar }
                     }
                     grupo("Apoio") {
@@ -261,6 +262,7 @@ struct LembretesView: View {
                     }
                     Cartao {
                         chave("Lembrar dos bons hábitos (15 h)", \.avisoBoas)
+                        chave("Avisar nos horários difíceis das suas anotações", \.avisoPadrao)
                         chave("Lembrar de manhã e à noite", \.avisoFrase)
                         chave("Ocultar os dias nos avisos", \.textoDiscreto)
                     }

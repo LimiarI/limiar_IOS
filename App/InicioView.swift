@@ -105,14 +105,37 @@ struct InicioView: View {
             }
             .accessibilityHint("Abre o progresso")
 
-            Button("Ver progresso ›") { nav.fluxo = .progresso }
-                .modifier(Link2())
-                .padding(.top, 4)
+            Button { nav.fluxo = .progresso } label: {
+                Text(contagem.periodos.isEmpty
+                     ? "Ver progresso ›"
+                     : "Somado: \(Duracao.curta(contagem.total(em: agora))) · Ver progresso ›")
+            }
+            .modifier(Link2())
+            .padding(.top, 4)
 
             HumorView()
                 .padding(.horizontal, 18)
                 .padding(.top, 20)
                 .padding(.bottom, 14)
+
+            if let convite = loja.dados.convitePlano(em: agora) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(convite).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                    HStack(spacing: 18) {
+                        Button("Criar plano") { nav.fluxo = .plano(loja.dados.planoDoPadrao, novo: true) }
+                            .font(.subheadline.weight(.bold))
+                            .foregroundStyle(Color.destaque)
+                            .frame(minHeight: 44)
+                        Button("Agora não") { loja.dados.dispensarConvite(em: agora) }
+                            .modifier(Link2())
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(14)
+                .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
+                .padding(.horizontal, 18)
+                .padding(.bottom, 14)
+            }
 
             HStack(spacing: 10) {
                 atalho("wind", "Respirar") { nav.fluxo = .respirar }

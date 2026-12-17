@@ -33,7 +33,10 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
         let agora = Date()
         let discreto = dados.textoDiscreto ?? true
         let ofensiva = dados.ofensiva().dias
-        let dificeis = horas.filter { dados.horarios.contains($0.nome) }.map { (hora: $0.hora, minuto: $0.minuto) }
+        // Os horários que a pessoa escolheu e, se ela permitir, os que as anotações mostram.
+        var nomes = Set(dados.horarios)
+        if dados.avisoPadrao ?? true { nomes.formUnion(dados.horariosDosRegistros) }
+        let dificeis = horas.filter { nomes.contains($0.nome) }.map { (hora: $0.hora, minuto: $0.minuto) }
 
         func agendar(_ adiante: Int, _ hora: Int, _ minuto: Int, _ titulo: String, _ texto: String, _ destino: String) {
             guard let dia = calendario.date(byAdding: .day, value: adiante, to: agora) else { return }

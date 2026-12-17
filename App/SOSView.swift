@@ -52,10 +52,16 @@ struct SOSView: View {
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: passo) { _, novo in
-            guard novo == .vitoria, onda == nil, Date().timeIntervalSince(comeco) >= RegraDaOnda.tempoMinimo else { return }
-            onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
-            loja.avisar("Vitória registrada no diário e no calendário.")
+            // Depois de 1 minuto no SOS, "Estou melhor" já vale. Antes disso, a pessoa confirma.
+            guard novo == .vitoria, Date().timeIntervalSince(comeco) >= RegraDaOnda.tempoMinimo else { return }
+            registrar()
         }
+    }
+
+    private func registrar() {
+        guard onda == nil else { return }
+        onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
+        loja.avisar("Vitória registrada no diário e no calendário.")
     }
 
     private var passoAnterior: Passo? {
@@ -75,6 +81,9 @@ struct SOSView: View {
         moldura(1, "Respire comigo", proximo: ("Já respirei", .surfar)) {
             Text("Siga o círculo. Soltar o ar devagar ajuda o corpo a desacelerar.").modifier(Apoio())
             Respiro()
+            if let linha = loja.dados.contexto().linhaCurta() {
+                Text(linha).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+            }
             Text("Quão forte está a vontade? (opcional)").font(.headline).foregroundStyle(Color.texto)
             Intensidade(marcado: antes) { antes = $0 }
             apoio((antes ?? 0) >= 3)
@@ -136,14 +145,15 @@ struct SOSView: View {
                     }
                 }
             }
+            let linhas = loja.dados.contexto().linhasSOS()
+            if !linhas.isEmpty {
+                destaque("Pelo seu histórico", linhas.joined(separator: "\n"))
+            }
             if let resposta = loja.dados.pensamentoRespondido {
                 destaque("Se vier o pensamento “\(resposta.pensamento)”", "Você responde: “\(resposta.resposta)”")
             }
-            let funcionou = loja.dados.jaFuncionou
-            if funcionou.frase != nil || !funcionou.acoes.isEmpty {
-                destaque("Já funcionou com você",
-                         [funcionou.frase.map { "“\($0)”" }, funcionou.acoes.isEmpty ? nil : funcionou.acoes.joined(separator: " · ")]
-                            .compactMap { $0 }.joined(separator: "\n"))
+            if let frase = loja.dados.jaFuncionou.frase {
+                destaque("Você anotou numa vontade vencida", "“\(frase)”")
             }
             let planos = loja.dados.planosAtivos.prefix(3)
             if !planos.isEmpty {
@@ -252,45 +262,53 @@ struct SOSView: View {
         }
     }
 
-    private var vitoria: some View {
-        VStack(spacing: 16) {
-            Spacer()
-            if onda != nil {
+    @ViewBuilder private var vitoria: some View {
+        if onda == nil {
+            VStack(spacing: 16) {
+                Spacer()
+                Text("A vontade passou?").modifier(Titulo())
+                Text("Você decide se conta como vontade vencida.")
+                    .modifier(Apoio())
+                    .multilineTextAlignment(.center)
+                Spacer()
+                BotaoPrincipal(titulo: "Sim, venci a vontade") { registrar() }
+                secundario("Ainda não") { passo = .escolher }
+                Button("Voltar ao início", action: fechar).modifier(Link2())
+            }
+            .padding(18)
+        } else {
+            VStack(spacing: 16) {
+                Spacer()
                 Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
                 Text("Você venceu a vontade").modifier(Titulo())
                 Text("Você sentiu a vontade e não agiu por ela.").modifier(Apoio())
-            } else {
-                Text("Que bom que passou").modifier(Titulo())
-                Text("Com 1 minuto ou mais no SOS, ela conta como vontade vencida.")
-                    .modifier(Apoio())
-                    .multilineTextAlignment(.center)
-            }
-            if let antes, let depois {
-                Text("Vontade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
-                    .font(.title3.bold())
-                    .foregroundStyle(Color.texto)
-            } else if let onda {
-                Text("Como ficou a vontade?").font(.headline).foregroundStyle(Color.texto)
-                Intensidade(marcado: depois) {
-                    depois = $0
-                    loja.dados.medirDepois($0, em: onda)
+                if let antes, let depois {
+                    Text("Vontade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
+                        .font(.title3.bold())
+                        .foregroundStyle(Color.texto)
+                } else if let onda {
+                    Text("Como ficou a vontade?").font(.headline).foregroundStyle(Color.texto)
+                    Intensidade(marcado: depois) {
+                        depois = $0
+                        loja.dados.medirDepois($0, em: onda)
+                    }
                 }
+                VStack(spacing: 2) {
+                    Text("Vontades vencidas").font(.caption).foregroundStyle(Color.apagado)
+                    Text("\(loja.dados.ondas?.count ?? 0)")
+                        .font(.system(size: 40, weight: .bold))
+                        .foregroundStyle(Color.texto)
+                }
+                .frame(minWidth: 200)
+                .padding(14)
+                .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                Spacer()
+                BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }
+                Button("Voltar ao início", action: fechar).modifier(Link2())
             }
-            VStack(spacing: 2) {
-                Text("Vontades vencidas").font(.caption).foregroundStyle(Color.apagado)
-                Text("\(loja.dados.ondas?.count ?? 0)")
-                    .font(.system(size: 40, weight: .bold))
-                    .foregroundStyle(Color.texto)
-            }
-            .frame(minWidth: 200)
-            .padding(14)
-            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
-            Spacer()
-            BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }
-            Button("Voltar ao início", action: fechar).modifier(Link2())
+            .padding(18)
+            .overlay { Confete() }
         }
-        .padding(18)
-        .overlay { if onda != nil { Confete() } }
     }
 
     private var ajuda: some View {

@@ -24,6 +24,9 @@ public struct Registro: Codable, Equatable, Identifiable {
     public var resposta: String?
 
     /// Só registros com alguma informação entram nos padrões.
+    /// Quando foi alterado, para sincronizar no futuro.
+    public var atualizado: Date?
+
     public var informa: Bool { !emocao.isEmpty || !onde.isEmpty || tipo == .recaida }
 
     public init(id: UUID = UUID(), data: Date, tipo: Tipo, habito: String, emocao: [String] = [],
@@ -70,6 +73,13 @@ public struct Padroes: Equatable {
     public let lugares: [(nome: String, vezes: Int)]
 
     public var pico: Int { porHorario.indices.max { porHorario[$0] < porHorario[$1] } ?? 0 }
+
+    /// Só há horário de destaque quando ele se repete e pesa bastante no total.
+    public var temPico: Bool {
+        let maior = porHorario.max() ?? 0
+        let soma = porHorario.reduce(0, +)
+        return maior >= 2 && maior * 10 >= soma * 4
+    }
 
     public init?(registros todos: [Registro], calendario: Calendar = .current) {
         let registros = todos.filter(\.informa)

@@ -38,6 +38,12 @@ struct Dados: Codable, Equatable {
     var contatoNome: String?
     var contatoFone: String?
     var marcoCelebrado: [String: Double]?
+    var avisoPadrao: Bool?
+    /// Faixa em que a sugestão de plano foi dispensada hoje ("aaaa-mm-dd|faixa").
+    var conviteDispensado: String?
+    /// Para sincronizar no futuro: versão do formato e o que foi apagado.
+    var versao: Int?
+    var apagados: [String: Date]?
 
     mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
 
@@ -160,18 +166,52 @@ struct Dados: Codable, Equatable {
         if let i = registros?.firstIndex(where: { $0.id == id }) { registros?[i].depois = nivel }
     }
 
-    /// O que a pessoa escreveu e fez nas ondas que atravessou.
+    /// O que a pessoa escreveu numa vontade vencida e o que foi seguido de queda da vontade, só do hábito em tela.
     var jaFuncionou: (frase: String?, acoes: [String]) {
-        let vitorias = (registros ?? []).filter { $0.tipo == .vitoria }.sorted { $0.data < $1.data }
-        let frase = vitorias.last { !$0.pensamento.isEmpty }?.pensamento
-        let usos = vitorias.flatMap { $0.ajudou ?? [] }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
-        let acoes = usos.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(2).map(\.key)
-        return (frase, acoes)
+        let vitorias = registrosDoHabito.filter { $0.tipo == .vitoria }.sorted { $0.data < $1.data }
+        return (vitorias.last { !$0.pensamento.isEmpty }?.pensamento, Contexto.ranking(vitorias))
+    }
+
+    /// O que o histórico diz sobre o momento de agora.
+    func contexto(em agora: Date = Date()) -> Contexto {
+        Contexto(registros: registros ?? [], habito: habitoEmTela, faixa: Faixa.de(agora), agora: agora)
+    }
+
+    /// A pessoa declarou ter vencido a vontade, sem passar pelo SOS.
+    mutating func venci(_ registro: Registro) {
+        var r = registro
+        r.tipo = .vitoria
+        r.atualizado = Date()
+        participar(em: r.data)
+        if registros?.contains(where: { $0.id == r.id }) != true { ondas = (ondas ?? []) + [r.data] }
+        salvar(r)
+    }
+
+    var revisaoSemanal: [String] {
+        Revisao.linhas(registros: registros ?? [], habito: habitoEmTela, agora: Date())
+    }
+
+    /// Horários (nomes dos lembretes) em que os registros mostram momentos difíceis.
+    var horariosDosRegistros: [String] {
+        Contexto.frequentes(registros: registros ?? [], habito: habitoEmTela).map(\.nome)
+    }
+
+    /// Convite a criar um plano, enquanto não houver um para esta parte do dia.
+    func convitePlano(em agora: Date = Date()) -> String? {
+        let ctx = contexto(em: agora)
+        guard let texto = ctx.convitePlano() else { return nil }
+        if planosAtivos.contains(where: { $0.se.lowercased().contains(ctx.faixa.chave) }) { return nil }
+        if conviteDispensado == "\(Dia.chave(agora))|\(ctx.faixa.nome)" { return nil }
+        return texto
+    }
+
+    mutating func dispensarConvite(em agora: Date = Date()) {
+        conviteDispensado = "\(Dia.chave(agora))|\(Faixa.de(agora).nome)"
     }
 
     /// O último pensamento que a pessoa já respondeu.
     var pensamentoRespondido: (pensamento: String, resposta: String)? {
-        let ultimo = (registros ?? []).filter { !$0.pensamento.isEmpty && ($0.resposta ?? "").isEmpty == false }
+        let ultimo = registrosDoHabito.filter { !$0.pensamento.isEmpty && ($0.resposta ?? "").isEmpty == false }
             .max { $0.data < $1.data }
         return ultimo.map { ($0.pensamento, $0.resposta ?? "") }
     }
@@ -181,16 +221,21 @@ struct Dados: Codable, Equatable {
                diasBons: Set((boas ?? [:]).filter { !$0.value.isEmpty }.keys), agora: agora)
     }
 
-    /// Registros do hábito em tela, para os padrões.
+    /// Registros do hábito em tela. Hábitos diferentes não se misturam.
     var registrosDoHabito: [Registro] {
-        let todos = registros ?? []
-        return habitosAtivos.count > 1 ? todos.filter { $0.habito == habitoEmTela } : todos
+        (registros ?? []).filter { $0.habito == habitoEmTela }
     }
 
+    /// Plano sugerido pelo horário que mais se repete nas anotações, ou em branco.
     var planoDoPadrao: Plano {
-        guard let padroes = Padroes(registros: registrosDoHabito) else { return Plano(se: "", entao: "") }
-        let sentimento = padroes.emocoes.first.map { " e eu sentir \($0.nome.lowercased())" } ?? ""
-        return Plano(se: "for por volta das \(Padroes.faixas[padroes.pico])\(sentimento)", entao: entaoSugerido)
+        guard let faixa = Contexto.maisFrequente(registros: registros ?? [], habito: habitoEmTela) else {
+            return Plano(se: "", entao: "")
+        }
+        let sentimentos = registrosDoHabito.filter { Faixa.de($0.data) == faixa }.flatMap(\.emocao)
+        let comum = Dictionary(grouping: sentimentos, by: { $0 })
+            .max { ($0.value.count, $1.key) < ($1.value.count, $0.key) }?.key
+        let sentimento = comum.map { " e eu sentir \($0.lowercased())" } ?? ""
+        return Plano(se: "for \(faixa.quando)\(sentimento)", entao: entaoSugerido)
     }
 
     /// "Outro" aparece com o nome que a pessoa deu.
@@ -252,6 +297,8 @@ struct Dados: Codable, Equatable {
 
     mutating func salvar(_ registro: Registro) {
         participar()
+        var registro = registro
+        registro.atualizado = Date()
         var lista = registros ?? []
         if let i = lista.firstIndex(where: { $0.id == registro.id }) {
             lista[i] = registro
@@ -262,7 +309,16 @@ struct Dados: Codable, Equatable {
     }
 
     mutating func apagar(_ registro: Registro) {
+        // Apagar uma vontade vencida tira ela também da contagem.
+        if registro.tipo == .vitoria, let i = ondas?.firstIndex(of: registro.data) { ondas?.remove(at: i) }
         registros?.removeAll { $0.id == registro.id }
+        marcarApagado(registro.id)
+    }
+
+    private mutating func marcarApagado(_ id: UUID) {
+        var mapa = apagados ?? [:]
+        mapa[id.uuidString] = Date()
+        apagados = mapa
     }
 
     private static let idPrimeiroPlano = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
@@ -288,6 +344,7 @@ struct Dados: Codable, Equatable {
 
     mutating func apagar(_ plano: Plano) {
         planos = listaPlanos.filter { $0.id != plano.id }
+        marcarApagado(plano.id)
     }
 
     var habitosAtivos: [String] { habitos.isEmpty ? ["Meu foco"] : habitos }
@@ -347,8 +404,8 @@ final class Loja: ObservableObject {
     @Published var retorno: Retorno?
 
     /// Um formato só para todo retorno: o que aconteceu e onde isso volta.
-    func avisar(_ texto: String) {
-        retorno = Retorno(texto: texto, extra: ofensivaDoDia)
+    func avisar(_ texto: String, ofensiva: Bool = true) {
+        retorno = Retorno(texto: texto, extra: ofensiva ? ofensivaDoDia : nil)
         ofensivaDoDia = nil
     }
 
@@ -373,9 +430,14 @@ final class Loja: ObservableObject {
     }
 
     init() {
-        if let bytes = UserDefaults.standard.data(forKey: chave),
-           let salvos = try? JSONDecoder().decode(Dados.self, from: bytes) {
-            dados = salvos
+        if let bytes = UserDefaults.standard.data(forKey: chave) {
+            if let salvos = try? JSONDecoder().decode(Dados.self, from: bytes) {
+                dados = salvos
+            } else {
+                // Não lemos, mas não perdemos: a cópia fica guardada antes de qualquer gravação nova.
+                UserDefaults.standard.set(bytes, forKey: chave + ".copia")
+                dados = Dados()
+            }
         } else {
             dados = Dados()
         }
@@ -394,6 +456,7 @@ final class Loja: ObservableObject {
         retorno = nil
         ofensivaDoDia = nil
         UserDefaults.standard.removeObject(forKey: chave)
+        UserDefaults.standard.removeObject(forKey: chave + ".copia")
         Avisos.reagendar(dados)
     }
 }

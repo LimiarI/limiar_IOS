@@ -36,7 +36,7 @@ enum Fluxo: Equatable {
     case padroes
     case ofensiva
     case meusHabitos, meusMotivos, meusMomentos
-    case aparencia, lembretes, apagar, ajuda
+    case aparencia, lembretes, apagar, ajuda, exportar
     case plano(Plano, novo: Bool)
 }
 
@@ -123,7 +123,7 @@ struct PrincipalView: View {
                 RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(),
                             ondas: loja.dados.ondas?.count ?? 0, fechar: { nav.fluxo = nil }) {
                     let registro = loja.dados.recair(em: Date())
-                    loja.avisar("Nova contagem. Seu total continua seu.")
+                    loja.avisar("Nova contagem. Seu total continua seu.", ofensiva: false)
                     nav.fluxo = .registro(registro, novo: false)
                 }
             }
@@ -149,6 +149,8 @@ struct PrincipalView: View {
             LembretesView()
         case .apagar:
             ApagarView()
+        case .exportar:
+            ExportarView()
         case .ajuda:
             AjudaView { nav.fluxo = nil }
         case let .plano(plano, novo):
