@@ -9,7 +9,7 @@ Atualizado em 17/12/2026.
 
 ## Próximos passos
 1. **Testar a 1.0.0 no iPhone** (roteiro passado no chat: retorno, SOS, registro, avisos, widgets).
-2. **Revisar frases vagas** no app: listar todas de uma vez para aprovação (prometido, ainda não feito).
+2. **Aprovar os textos** de `docs/compreensao.md` (termos, frases vagas e uso escondido).
 3. Ajustes que saírem do teste.
 
 ## Pendências e pontos em aberto
