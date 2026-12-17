@@ -73,6 +73,7 @@ Escolhas feitas no código (revisar no teste):
 - 0.7.4: bloco do SOS centralizado, recaída com contorno discreto, confete e pulsar (o artefato do protótipo ainda mostra o rodapé antigo).
 - 0.7.5: contador menor, mais espaço no Início e Maré claro como padrão.
 - 0.7.6: "Limiar" com L maiúsculo, slogan na tela de bloqueio e Face ID chamado sozinho ao voltar ao app.
+- Widgets (0.8.0) prontos e compilando no ramo `widgets`. Falta o Kenidy criar o App Group `group.app.limiar` e o ID `app.limiar.widget`; depois unir ao `main` e enviar.
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões
