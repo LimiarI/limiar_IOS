@@ -197,7 +197,6 @@ struct InicioView: View {
                     .frame(maxWidth: .infinity, minHeight: 62)
                     .background(Color.sos, in: Capsule())
             }
-            .modifier(Pulsar())
             .padding(.horizontal, 24)
 
             Button { nav.fluxo = .recaida } label: {
