@@ -1,4 +1,5 @@
 import Foundation
+import WidgetKit
 
 /// Tudo o que a pessoa escolhe fica só no aparelho (UserDefaults).
 struct Dados: Codable, Equatable {
@@ -231,6 +232,7 @@ final class Loja: ObservableObject {
             if let bytes = try? JSONEncoder().encode(dados) {
                 UserDefaults.standard.set(bytes, forKey: chave)
             }
+            atualizarWidget()
         }
     }
 
@@ -242,6 +244,13 @@ final class Loja: ObservableObject {
             dados = Dados()
         }
         Tema.atual = Tema(rawValue: dados.tema ?? "") ?? .mare
+        atualizarWidget()
+    }
+
+    private func atualizarWidget() {
+        let resumo = Resumo(inicio: dados.contagens?[dados.habitoEmTela]?.inicio,
+                            tema: dados.tema ?? "mare", luz: dados.luz ?? "claro")
+        if resumo.gravar() { WidgetCenter.shared.reloadAllTimelines() }
     }
 
     func apagarTudo() {

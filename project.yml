@@ -6,7 +6,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.7.6"
+    MARKETING_VERSION: "0.8.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   Limiar:
@@ -15,6 +15,14 @@ targets:
     sources:
       - App
       - Core/Sources/LimiarCore
+      - Compartilhado
+    dependencies:
+      - target: LimiarWidgets
+    entitlements:
+      path: App/Limiar.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.limiar
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.limiar
@@ -38,3 +46,32 @@ targets:
         UIAppFonts:
           - Sora-Variable.ttf
         NSFaceIDUsageDescription: O Limiar usa o Face ID para proteger o que você registra.
+        CFBundleURLTypes:
+          - CFBundleURLName: app.limiar
+            CFBundleURLSchemes:
+              - limiar
+  LimiarWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widgets
+      - Compartilhado
+      - App/Cores.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.limiar.widget
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+    entitlements:
+      path: Widgets/LimiarWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.app.limiar
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Limiar
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

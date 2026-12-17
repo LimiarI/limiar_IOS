@@ -76,6 +76,14 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" 2>&1 | tee archive.log
 
+      # Sem assinatura o arquivo perde as permissões (grupo do widget). Uma assinatura
+      # provisória as guarda; a exportação troca pela de distribuição.
+      - name: Guardar as permissões no arquivo
+        run: |
+          APP="$RUNNER_TEMP/Limiar.xcarchive/Products/Applications/Limiar.app"
+          codesign --force --sign - --entitlements Widgets/LimiarWidgets.entitlements "$APP/PlugIns/LimiarWidgets.appex"
+          codesign --force --sign - --entitlements App/Limiar.entitlements "$APP"
+
       - name: Assinar (distribuição), exportar e enviar ao TestFlight
         run: |
           set -o pipefail

@@ -21,6 +21,8 @@ struct RaizView: View {
         .onChange(of: loja.dados.guiaConcluido) { _, concluido in
             if !concluido { passo = .boasVindas }
         }
+        // Toques no widget: limiar://sos, limiar://recaida ou limiar://inicio.
+        .onOpenURL { url in Avisos.atual.destino = url.host }
         .onAppear {
             Luz.aplicar(loja.dados.luz)
             guard !iniciado else { return }
