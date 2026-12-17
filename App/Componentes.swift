@@ -73,6 +73,9 @@ struct TopoGuia: View {
             }
             .accessibilityElement()
             .accessibilityLabel("Passo \(passo) de 3")
+            // Mesmo espaço do botão voltar, para o progresso ficar no centro.
+            Color.clear.frame(width: 44, height: 44)
+                .accessibilityHidden(true)
         }
     }
 }

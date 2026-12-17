@@ -174,7 +174,7 @@ tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{
 <button class="chip" style="align-self:center;min-height:36px;border:0" onClick="{{{{ go.progresso }}}}">🏆 recorde 12 dias</button>
 <div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarSos")}{atalho("🧭","Meu plano","go.planos")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
-<div class="rodape" style="padding:6px 24px 8px;gap:0">{btn("sosb",sv("mao",24,1.7)+' Estou com vontade',"comecarSos")}{txt("Registrar recaída","go.recai")}</div>{abas("inicio")}''')
+<div class="rodape" style="padding:6px 24px 8px;gap:0">{btn("sosb",sv("mao",24,1.7)+' SOS · estou com vontade',"comecarSos")}{txt("Registrar recaída","go.recai")}</div>{abas("inicio")}''')
 
 # ---------- ofensiva ----------
 def dias_of():

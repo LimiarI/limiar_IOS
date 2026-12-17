@@ -143,7 +143,7 @@ struct InicioView: View {
             }
 
             Button { nav.fluxo = .sos } label: {
-                Label("Estou com vontade", systemImage: "hand.raised")
+                Label("SOS · estou com vontade", systemImage: "hand.raised")
                     .font(.title3.bold())
                     .foregroundStyle(Color.sobreSos)
                     .frame(maxWidth: .infinity, minHeight: 62)
