@@ -11,6 +11,8 @@
 | Identidade visual profissional: marca, símbolo (rever a onda), ícone, nome e cores, em várias versões com justificativa | Próxima onda |
 | Ofensiva diária estilo Duolingo, com missões e dias de folga | No protótipo v3 |
 | Metas curtas (próximo dia) para valorizar pequenas vitórias | No protótipo v3 |
+| Notificações que motivam e puxam a ofensiva; resposta com um toque | Exemplos no protótipo v4 |
+| Pouco preenchimento: a pessoa só interage | Regra do produto (ver ecossistema.md) |
 
 ## Cuidados
 - Notificação discreta por padrão: a tela bloqueada não pode revelar o hábito.
