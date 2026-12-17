@@ -67,7 +67,10 @@ struct BonsHabitosView: View {
 
     private func linha(_ item: Opcao) -> some View {
         let marcado = feitos.contains(item.nome)
-        return Button { loja.dados.alternarBoa(item.nome) } label: {
+        return Button {
+            loja.dados.alternarBoa(item.nome)
+            if !marcado { loja.avisar("Marcado. Fica no seu calendário.") }
+        } label: {
             HStack(spacing: 12) {
                 Selo(icone: item.icone)
                 Text(item.nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
@@ -82,7 +85,9 @@ struct BonsHabitosView: View {
     }
 
     private func adicionar() {
+        guard !nova.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         loja.dados.adicionarBoa(nova)
+        loja.avisar("Adicionado e marcado hoje.")
         nova = ""
     }
 }
@@ -100,10 +105,16 @@ struct EditarBoasView: View {
                     Cartao {
                         ForEach(Opcoes.boas) { item in
                             let oculta = loja.dados.boasOcultas?.contains(item.nome) == true
-                            linha(item.nome, acao: oculta ? "Mostrar" : "Ocultar") { loja.dados.alternarOculta(item.nome) }
+                            linha(item.nome, acao: oculta ? "Mostrar" : "Ocultar") {
+                                loja.dados.alternarOculta(item.nome)
+                                loja.avisar(oculta ? "De volta à sua lista." : "Oculto. Pode mostrar de novo aqui.")
+                            }
                         }
                         ForEach(loja.dados.boasExtras ?? [], id: \.self) { nome in
-                            linha(nome, acao: "Remover") { loja.dados.removerBoa(nome) }
+                            linha(nome, acao: "Remover") {
+                                loja.dados.removerBoa(nome)
+                                loja.avisar("Removido. O que foi marcado continua no calendário.")
+                            }
                         }
                     }
                 }

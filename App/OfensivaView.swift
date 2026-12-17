@@ -39,7 +39,7 @@ struct OfensivaView: View {
                             nav.aba = .boas
                             nav.fluxo = nil
                         }
-                        missao("wind", "Respirar uma vez", missoes[2]) { nav.fluxo = .sos }
+                        missao("wind", "Respirar uma vez", missoes[2]) { nav.fluxo = .respirar }
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
@@ -125,16 +125,15 @@ struct OfensivaView: View {
     }
 }
 
-/// "Como você está hoje?" no Início.
+/// "Como você está hoje?" no Início. A resposta muda conforme o dia.
 struct HumorView: View {
     @EnvironmentObject private var loja: Loja
-    /// Chamado na primeira participação do dia.
-    var mantida: () -> Void = {}
+    @EnvironmentObject private var nav: Navegador
 
     private let nomes = ["Ótimo", "Bem", "Mais ou menos", "Mal", "Muito mal"]
     private let respostas = ["Que bom. Aproveite esse momento.", "Boa. Um passo de cada vez.",
-                             "Tudo bem estar assim.", "Seu plano está aqui se precisar.",
-                             "Dia pesado. Que tal respirar agora?"]
+                             "Tudo bem estar assim.", "Tudo bem. Tenha seu plano por perto.",
+                             "Dia pesado. Você não precisa passar por ele só."]
 
     var body: some View {
         let hoje = loja.dados.humor?[Dia.chave(Date())]
@@ -145,9 +144,8 @@ struct HumorView: View {
             HStack {
                 ForEach(0..<5, id: \.self) { i in
                     Button {
-                        let primeira = loja.dados.diasAtivos?.contains(Dia.chave(Date())) != true
                         loja.dados.anotarHumor(i)
-                        if primeira { mantida() }
+                        loja.avisar("Anotado. Fica no seu calendário.")
                     } label: {
                         Rosto(nivel: i)
                             .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
@@ -157,6 +155,17 @@ struct HumorView: View {
                     }
                     .accessibilityLabel(nomes[i])
                     .accessibilityAddTraits(hoje == i ? .isSelected : [])
+                }
+            }
+            if let hoje, hoje >= 3 {
+                if let plano = loja.dados.planoDoSOS {
+                    Text("Quando \(plano.se), vou \(plano.entao).").modifier(Apoio())
+                }
+                HStack(spacing: 18) {
+                    Button("Respirar") { nav.fluxo = .respirar }.modifier(Link2())
+                    if hoje == 4 || loja.dados.semanaPesada {
+                        Button("Falar com alguém") { nav.fluxo = .ajuda }.modifier(Link2())
+                    }
                 }
             }
         }

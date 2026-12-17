@@ -85,8 +85,11 @@ struct EscolhaView<Conteudo: View>: View {
     @EnvironmentObject private var nav: Navegador
     let titulo: String
     var origem = Aba.ajustes
+    var retorno = "Salvo."
     let salvar: () -> Void
     @ViewBuilder let conteudo: Conteudo
+    @EnvironmentObject private var loja: Loja
+    @State private var antes: Dados?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -101,11 +104,13 @@ struct EscolhaView<Conteudo: View>: View {
                 .padding(.bottom, 8)
         }
         .voltarComGesto(voltar)
+        .onAppear { if antes == nil { antes = loja.dados } }
     }
 
     // As escolhas já ficam gravadas ao tocar; voltar também conclui.
     private func voltar() {
         salvar()
+        if let antes, antes != loja.dados { loja.avisar(retorno) }
         nav.aba = origem
         nav.fluxo = nil
     }
@@ -115,9 +120,13 @@ struct MeusHabitosView: View {
     @EnvironmentObject private var loja: Loja
 
     var body: some View {
-        EscolhaView(titulo: "O que quero mudar", salvar: { loja.dados.completarContagens(em: Date()) }) {
+        EscolhaView(titulo: "O que quero mudar", retorno: "Salvo. Cada hábito tem o próprio contador.",
+                    salvar: { loja.dados.completarContagens(em: Date()) }) {
             Blocos(opcoes: Opcoes.habitos, marcados: loja.dados.habitos) {
                 loja.dados.alternar($0, em: \.habitos)
+            }
+            if loja.dados.habitos.contains("Outro") {
+                CampoProprio(exemplo: "Qual? (opcional)", campo: \.habitoOutro)
             }
         }
     }
@@ -128,10 +137,11 @@ struct MeusMotivosView: View {
     @EnvironmentObject private var nav: Navegador
 
     var body: some View {
-        EscolhaView(titulo: "Meus motivos", origem: nav.aba, salvar: {}) {
+        EscolhaView(titulo: "Meus motivos", origem: nav.aba, retorno: "Salvo. Seus motivos aparecem no SOS.", salvar: {}) {
             Blocos(opcoes: Opcoes.motivos, marcados: loja.dados.motivos) {
                 loja.dados.alternar($0, em: \.motivos)
             }
+            CampoProprio(exemplo: "Com suas palavras (opcional)", campo: \.motivoProprio)
         }
     }
 }
@@ -143,7 +153,7 @@ struct MeusMomentosView: View {
     @State private var aberto: Item?
 
     var body: some View {
-        EscolhaView(titulo: "Momentos difíceis", salvar: {}) {
+        EscolhaView(titulo: "Momentos difíceis", retorno: "Salvo. Usamos nos avisos e no SOS.", salvar: {}) {
             Text("Três respostas que o app usa para ajudar na hora certa. Toque para mudar.").modifier(Apoio())
             dobra(.horarios, "Quando costuma vir", "Para avisar um pouco antes.",
                   Opcoes.horarios, loja.dados.horarios) { loja.dados.alternar($0, em: \.horarios) }
@@ -251,16 +261,8 @@ struct LembretesView: View {
                     }
                     Cartao {
                         chave("Marcar bons hábitos", \.avisoBoas)
-                        chave("Frase de incentivo", \.avisoFrase)
+                        chave("Como você está e ofensiva", \.avisoFrase)
                         chave("Texto discreto", \.textoDiscreto)
-                        Button { nav.fluxo = .exemplos } label: {
-                            HStack {
-                                Text("Ver exemplos").font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
-                                Spacer()
-                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.apagado)
-                            }
-                            .frame(minHeight: 50)
-                        }
                     }
                 }
                 .padding(18)
@@ -364,52 +366,5 @@ struct ApagarView: View {
             .modifier(Link2())
         }
         .padding(18)
-    }
-}
-
-struct ExemplosView: View {
-    @EnvironmentObject private var loja: Loja
-    @EnvironmentObject private var nav: Navegador
-
-    var body: some View {
-        let contagem = loja.dados.contagens?[loja.dados.habitoEmTela]
-        let dias = Int((contagem?.atual(em: Date()) ?? 0) / 86_400)
-        let ofensiva = loja.dados.ofensiva().dias
-        return VStack(spacing: 0) {
-            Cabecalho(titulo: "Seu dia") { nav.fluxo = .lembretes }
-            ScrollView {
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("Exemplos de avisos. Toque para responder.").modifier(Apoio())
-                    aviso("08:00", "Como você acordou hoje?", "Um toque e pronto.") {
-                        nav.aba = .inicio
-                        nav.fluxo = nil
-                    }
-                    aviso("15:00", "Algum bom hábito até agora?", "Os pequenos contam.") {
-                        nav.aba = .boas
-                        nav.fluxo = nil
-                    }
-                    aviso("21:30", "Você está livre há \(dias) \(dias == 1 ? "dia" : "dias").",
-                          "Cheguei um pouco antes. Respiramos um minuto?") { nav.fluxo = .sos }
-                    aviso("22:00", "\(ofensiva) \(ofensiva == 1 ? "dia" : "dias") de ofensiva",
-                          "Passe por aqui quando puder.") { nav.fluxo = .ofensiva }
-                }
-                .padding(18)
-            }
-        }
-    }
-
-    private func aviso(_ hora: String, _ titulo: String, _ texto: String, acao: @escaping () -> Void) -> some View {
-        Button(action: acao) {
-            HStack(alignment: .top, spacing: 12) {
-                Logo(largura: 34)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Limiar · \(hora)").font(.caption).foregroundStyle(Color.apagado)
-                    Text(titulo).font(.headline).foregroundStyle(Color.texto)
-                    Text(texto).modifier(Apoio())
-                }
-                .multilineTextAlignment(.leading)
-            }
-            .modifier(Caixa())
-        }
     }
 }

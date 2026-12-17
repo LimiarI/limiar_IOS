@@ -47,7 +47,10 @@ struct PlanosView: View {
             get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {
             Button("Manter", role: .cancel) {}
             Button("Apagar", role: .destructive) {
-                if let plano = paraApagar { loja.dados.apagar(plano) }
+                if let plano = paraApagar {
+                    loja.dados.apagar(plano)
+                    loja.avisar("Plano apagado.")
+                }
             }
         }
     }
@@ -57,6 +60,7 @@ struct PlanosView: View {
             var alterado = plano
             alterado.ativo = novo
             loja.dados.salvar(alterado)
+            loja.avisar(novo ? "Ativado. Aparece no SOS." : "Desligado. Sai do SOS.")
         })
     }
 }
@@ -101,12 +105,18 @@ struct PlanoEdicaoView: View {
                 BotaoPrincipal(titulo: novo ? "Salvar plano" : "Salvar") {
                     plano.se = plano.se.trimmingCharacters(in: .whitespacesAndNewlines)
                     plano.entao = plano.entao.trimmingCharacters(in: .whitespacesAndNewlines)
-                    if !plano.se.isEmpty && !plano.entao.isEmpty { loja.dados.salvar(plano) }
+                    if !plano.se.isEmpty && !plano.entao.isEmpty {
+                        loja.dados.salvar(plano)
+                        loja.avisar(plano.ativo ? "Plano salvo. Ele aparece no SOS." : "Plano salvo.")
+                    } else {
+                        loja.avisar("Plano não salvo: preencha os dois campos.")
+                    }
                     sair()
                 }
                 if !novo {
                     Button("Apagar plano") {
                         loja.dados.apagar(plano)
+                        loja.avisar("Plano apagado.")
                         sair()
                     }
                     .modifier(Link2())

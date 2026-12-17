@@ -23,7 +23,7 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
         }
     }
 
-    /// Recria os avisos dos próximos 9 dias (o iOS guarda no máximo 64).
+    /// Recria os avisos: até 4 por dia em 14 dias, e reforços leves até 60 dias.
     static func reagendar(_ dados: Dados) {
         let centro = UNUserNotificationCenter.current()
         centro.removeAllPendingNotificationRequests()
@@ -33,44 +33,53 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
         let agora = Date()
         let discreto = dados.textoDiscreto ?? true
         let ofensiva = dados.ofensiva().dias
+        let dificeis = horas.filter { dados.horarios.contains($0.nome) }.map { (hora: $0.hora, minuto: $0.minuto) }
 
-        for adiante in 0..<9 {
-            guard let dia = calendario.date(byAdding: .day, value: adiante, to: agora) else { continue }
-            var itens: [(hora: Int, minuto: Int, titulo: String, texto: String, destino: String)] = []
-            for horario in horas where dados.horarios.contains(horario.nome) {
-                let momento = calendario.date(bySettingHour: horario.hora, minute: horario.minuto, second: 0, of: dia) ?? dia
-                let livres = Int(contagem.atual(em: momento) / 86_400)
-                let titulo = discreto || livres < 1
-                    ? "Cheguei um pouco antes."
-                    : "Você está livre há \(livres) \(livres == 1 ? "dia" : "dias")."
-                let texto = discreto || livres < 1 ? "Respiramos um minuto?" : "Cheguei um pouco antes. Respiramos um minuto?"
-                itens.append((horario.hora, horario.minuto, titulo, texto, "sos"))
-            }
-            if dados.avisoFrase ?? true {
-                itens.append((8, 0, "Como você acordou hoje?", "Um toque e pronto.", "inicio"))
-                // Só hoje e amanhã: depois disso o número já não seria verdade.
-                if ofensiva > 0 && adiante < 2 {
-                    itens.append((22, 0, "\(ofensiva) \(ofensiva == 1 ? "dia" : "dias") de ofensiva", "Passe por aqui quando puder.", "ofensiva"))
+        func agendar(_ adiante: Int, _ hora: Int, _ minuto: Int, _ titulo: String, _ texto: String, _ destino: String) {
+            guard let dia = calendario.date(byAdding: .day, value: adiante, to: agora) else { return }
+            var quando = calendario.dateComponents([.year, .month, .day], from: dia)
+            quando.hour = hora
+            quando.minute = minuto
+            guard let data = calendario.date(from: quando), data > agora else { return }
+            let conteudo = UNMutableNotificationContent()
+            conteudo.title = titulo
+            conteudo.body = texto
+            conteudo.sound = .default
+            conteudo.userInfo = ["destino": destino]
+            centro.add(UNNotificationRequest(
+                identifier: "limiar.\(adiante).\(hora).\(minuto)",
+                content: conteudo,
+                trigger: UNCalendarNotificationTrigger(dateMatching: quando, repeats: false)))
+        }
+
+        for adiante in 0..<Agenda.diasCheios {
+            // Depois de amanhã o número da ofensiva já não seria verdade.
+            let lista = Agenda.dia(dificeis: dificeis, frase: dados.avisoFrase ?? true,
+                                   boas: dados.avisoBoas ?? true, ofensiva: ofensiva > 0 && adiante < 2)
+            for item in lista {
+                switch item.tipo {
+                case .antes:
+                    let dia = calendario.date(byAdding: .day, value: adiante, to: agora) ?? agora
+                    let momento = calendario.date(bySettingHour: item.hora, minute: item.minuto, second: 0, of: dia) ?? dia
+                    let livres = Int(contagem.atual(em: momento) / 86_400)
+                    let generico = discreto || livres < 1
+                    agendar(adiante, item.hora, item.minuto,
+                            generico ? "Cheguei um pouco antes." : "Você está livre há \(livres) \(livres == 1 ? "dia" : "dias").",
+                            generico ? "Respiramos um minuto?" : "Cheguei um pouco antes. Respiramos um minuto?", "sos")
+                case .humor:
+                    agendar(adiante, item.hora, item.minuto, "Como você acordou hoje?", "Um toque e pronto.", "inicio")
+                case .boas:
+                    agendar(adiante, item.hora, item.minuto, "Algum bom hábito até agora?", "Os pequenos contam.", "boas")
+                case .ofensiva:
+                    agendar(adiante, item.hora, item.minuto, "\(ofensiva) \(ofensiva == 1 ? "dia" : "dias") de ofensiva",
+                            "Passe por aqui quando puder.", "ofensiva")
                 }
             }
-            if dados.avisoBoas ?? true {
-                itens.append((15, 0, "Algum bom hábito até agora?", "Os pequenos contam.", "boas"))
-            }
-
-            for item in itens {
-                var quando = calendario.dateComponents([.year, .month, .day], from: dia)
-                quando.hour = item.hora
-                quando.minute = item.minuto
-                guard let data = calendario.date(from: quando), data > agora else { continue }
-                let conteudo = UNMutableNotificationContent()
-                conteudo.title = item.titulo
-                conteudo.body = item.texto
-                conteudo.sound = .default
-                conteudo.userInfo = ["destino": item.destino]
-                centro.add(UNNotificationRequest(
-                    identifier: "limiar.\(adiante).\(item.hora).\(item.minuto)",
-                    content: conteudo,
-                    trigger: UNCalendarNotificationTrigger(dateMatching: quando, repeats: false)))
+        }
+        // Quem escolheu receber algum aviso não fica sem notícia depois de 14 dias.
+        if !dificeis.isEmpty || (dados.avisoFrase ?? true) || (dados.avisoBoas ?? true) {
+            for adiante in Agenda.reforcos {
+                agendar(adiante, 19, 0, "Seu plano continua aqui.", "Passe quando quiser.", "inicio")
             }
         }
     }

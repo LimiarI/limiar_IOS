@@ -31,8 +31,9 @@ struct DiarioView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
                         SemanaView(registros: registros)
+                        ResumoSemana()
                         botaoCalendario
-                        if let padroes = Padroes(registros: registros) {
+                        if let padroes = Padroes(registros: loja.dados.registrosDoHabito) {
                             cartaoPadrao(padroes)
                         }
                         ForEach(dias, id: \.dia) { grupo in
@@ -56,7 +57,10 @@ struct DiarioView: View {
             get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {
             Button("Manter", role: .cancel) {}
             Button("Apagar", role: .destructive) {
-                if let registro = paraApagar { loja.dados.apagar(registro) }
+                if let registro = paraApagar {
+                    loja.dados.apagar(registro)
+                    loja.avisar("Registro apagado.")
+                }
             }
         }
     }
@@ -82,6 +86,7 @@ struct DiarioView: View {
                 .accessibilityHidden(true)
             Text("Seu diário começa aqui").font(.headline).foregroundStyle(Color.texto)
             Text("Com 3 registros, seus padrões aparecem.").modifier(Apoio())
+            ResumoSemana()
             if !contado.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Pelo que você contou").font(.caption).foregroundStyle(Color.apagado)
@@ -103,7 +108,7 @@ struct DiarioView: View {
 
     private func novo() {
         let registro = Registro(data: Date(), tipo: .novo, habito: loja.dados.habitoEmTela)
-        nav.fluxo = .registro(loja.dados.preenchido(registro), novo: true)
+        nav.fluxo = .registro(registro, novo: true)
     }
 
     private func cartaoPadrao(_ padroes: Padroes) -> some View {
@@ -135,6 +140,33 @@ struct DiarioView: View {
         if Calendar.current.isDateInToday(dia) { return "Hoje" }
         if Calendar.current.isDateInYesterday(dia) { return "Ontem" }
         return dia.formatted(.dateTime.weekday(.wide).day().month(.abbreviated).locale(Locale(identifier: "pt_BR")))
+    }
+}
+
+/// O que os últimos 7 dias mostram. Só aparece o que existe.
+struct ResumoSemana: View {
+    @EnvironmentObject private var loja: Loja
+
+    var body: some View {
+        let semana = loja.dados.semana()
+        if !semana.vazia {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Seus últimos 7 dias").font(.headline).foregroundStyle(Color.texto)
+                ForEach(linhas(semana), id: \.self) { Text($0).modifier(Apoio()) }
+            }
+            .modifier(Caixa())
+            .accessibilityElement(children: .combine)
+        }
+    }
+
+    private func linhas(_ s: Semana) -> [String] {
+        var saida: [String] = []
+        if s.sos > 0 { saida.append("SOS usado: \(s.sos) \(s.sos == 1 ? "vez" : "vezes")") }
+        if s.ondas > 0 { saida.append("Ondas atravessadas: \(s.ondas)") }
+        if s.baixou > 0 { saida.append("A vontade baixou em \(s.baixou) de \(s.medidas)") }
+        if s.diasBons > 0 { saida.append("Dias com bons hábitos: \(s.diasBons)") }
+        if s.anotacoes > 0 { saida.append("Anotações: \(s.anotacoes)") }
+        return saida
     }
 }
 
@@ -188,7 +220,7 @@ struct RegistroView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Se quiser anotar. Já marquei o que você costuma sentir; mude se precisar.")
+                    Text("Se quiser anotar. O que você costuma sentir vem primeiro.")
                         .font(.caption).foregroundStyle(Color.apagado)
                     grupo("Como você estava?", sentimentos, \.emocao)
                     grupo("Onde?", Opcoes.locais, \.onde)
@@ -197,6 +229,16 @@ struct RegistroView: View {
                         .lineLimit(3...6)
                         .foregroundStyle(Color.texto)
                         .modifier(Caixa())
+                    if registro.tipo != .vitoria && !registro.pensamento.isEmpty {
+                        Text("O que você responderia a esse pensamento?").font(.headline).foregroundStyle(Color.texto)
+                        TextField("Ex.: já senti isso antes e passou", text: Binding(
+                            get: { registro.resposta ?? "" },
+                            set: { registro.resposta = $0 }), axis: .vertical)
+                            .lineLimit(2...5)
+                            .foregroundStyle(Color.texto)
+                            .modifier(Caixa())
+                        Text("Sua resposta aparece no próximo SOS.").modifier(Apoio())
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
@@ -212,6 +254,7 @@ struct RegistroView: View {
                 }
                 BotaoPrincipal(titulo: "Salvar") {
                     loja.dados.salvar(registro)
+                    loja.avisar(mensagem)
                     nav.aba = .diario
                     nav.fluxo = nil
                 }
@@ -220,6 +263,21 @@ struct RegistroView: View {
             .padding(.bottom, 8)
         }
         .puxarParaFechar(sair)
+    }
+
+    /// Diz onde o que foi salvo vai voltar.
+    private var mensagem: String {
+        if registro.tipo != .vitoria && !registro.pensamento.isEmpty && !(registro.resposta ?? "").isEmpty {
+            return "Salvo. Sua resposta aparece no SOS."
+        }
+        if registro.tipo == .vitoria && !registro.pensamento.isEmpty {
+            return "Salvo. Vai aparecer no próximo SOS."
+        }
+        let faltam = Padroes.minimo - loja.dados.registrosDoHabito.filter(\.informa).count
+        if faltam > 0 {
+            return "Salvo. \(faltam == 1 ? "Falta 1 registro" : "Faltam \(faltam) registros") para ver padrões."
+        }
+        return "Salvo. Entra no calendário e nos padrões."
     }
 
     private var titulo: String {
@@ -274,9 +332,12 @@ struct PadroesView: View {
     var body: some View {
         VStack(spacing: 0) {
             Cabecalho(titulo: "Padrões") { nav.fluxo = nil }
-            if let padroes = Padroes(registros: loja.dados.registros ?? []) {
+            if let padroes = Padroes(registros: loja.dados.registrosDoHabito) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
+                        if loja.dados.habitosAtivos.count > 1 {
+                            Text("Hábito: \(loja.dados.nome(de: loja.dados.habitoEmTela))").modifier(Apoio())
+                        }
                         VStack(alignment: .leading, spacing: 10) {
                             Text("Horário dos registros").font(.caption).foregroundStyle(Color.apagado)
                             barras(padroes)
@@ -305,7 +366,7 @@ struct PadroesView: View {
                     .padding(18)
                 }
                 BotaoPrincipal(titulo: "Criar um plano para isso") {
-                    nav.fluxo = .plano(Plano(se: "", entao: ""), novo: true)
+                    nav.fluxo = .plano(loja.dados.planoDoPadrao, novo: true)
                 }
                 .padding(.horizontal, 18)
                 .padding(.bottom, 8)

@@ -162,7 +162,12 @@ struct CalendarioView: View {
     }
 
     private func resumo(_ r: Registro) -> String {
-        let partes = r.emocao + r.onde + (r.pensamento.isEmpty ? [] : ["“\(r.pensamento)”"])
+        var partes = r.emocao + r.onde + (r.pensamento.isEmpty ? [] : ["“\(r.pensamento)”"])
+        if let resposta = r.resposta, !resposta.isEmpty { partes.append("Resposta: “\(resposta)”") }
+        if let antes = r.antes, let depois = r.depois {
+            partes.append("Vontade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
+        }
+        partes += r.ajudou ?? []
         return partes.isEmpty ? "Sem detalhes" : partes.joined(separator: " · ")
     }
 }

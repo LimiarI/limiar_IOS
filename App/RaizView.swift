@@ -14,6 +14,7 @@ struct RaizView: View {
     var body: some View {
         ZStack {
             tela
+            RetornoView()
             if trancado {
                 BloqueioView(entrar: destrancar)
             }
@@ -58,6 +59,9 @@ struct RaizView: View {
                     Blocos(opcoes: Opcoes.habitos, marcados: loja.dados.habitos) {
                         loja.dados.alternar($0, em: \.habitos)
                     }
+                    if loja.dados.habitos.contains("Outro") {
+                        CampoProprio(exemplo: "Qual? (opcional)", campo: \.habitoOutro)
+                    }
                 }
             case .motivos:
                 PassoGuia(passo: 2, titulo: "O que você quer ganhar?", texto: "Vamos lembrar você disso na hora certa.",
@@ -65,6 +69,7 @@ struct RaizView: View {
                     Blocos(opcoes: Opcoes.motivos, marcados: loja.dados.motivos) {
                         loja.dados.alternar($0, em: \.motivos)
                     }
+                    CampoProprio(exemplo: "Com suas palavras (opcional)", campo: \.motivoProprio)
                 }
             case .momentos:
                 PassoGuia(passo: 3, titulo: "Quando é mais difícil?", texto: "Vamos agir antes.",

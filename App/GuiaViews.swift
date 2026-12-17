@@ -50,6 +50,7 @@ struct TudoProntoView: View {
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
     @State private var ajustando = false
+    @State private var avisando = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -101,6 +102,25 @@ struct TudoProntoView: View {
                     .padding(.vertical, 10)
                     .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
 
+                    Button {
+                        Avisos.pedir { avisando = $0 }
+                    } label: {
+                        HStack(spacing: 12) {
+                            Selo(icone: "bell")
+                            Text(avisando ? "Lembretes ativados" : "Ativar lembretes")
+                                .font(.subheadline)
+                                .foregroundStyle(Color.texto)
+                            Spacer()
+                            if avisando {
+                                Image(systemName: "checkmark").foregroundStyle(Color.destaque)
+                            }
+                        }
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                    }
+                    .disabled(avisando)
+
                     Text("Tudo fica só neste iPhone.")
                         .font(.caption)
                         .foregroundStyle(Color.apagado)
@@ -109,7 +129,11 @@ struct TudoProntoView: View {
                 .padding(.top, 20)
             }
 
-            RodapeMar(titulo: "Começar agora") { loja.dados.comecar(em: Date()) }
+            RodapeMar(titulo: "Começar agora") {
+                loja.dados.comecar(em: Date())
+                Avisos.reagendar(loja.dados)
+                loja.avisar("Contagem iniciada.")
+            }
         }
         .background(Color.fundo.ignoresSafeArea())
         // A folha ficaria por cima da tela de bloqueio.

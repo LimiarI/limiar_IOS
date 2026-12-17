@@ -5,21 +5,26 @@ struct SOSView: View {
 
     let fechar: () -> Void
     let recaida: () -> Void
-    let anotar: () -> Void
+    let anotar: (UUID?) -> Void
 
     @EnvironmentObject private var loja: Loja
     @State private var passo = Passo.respirar
-    @State private var nivel = 2
+    @State private var antes: Int?
+    @State private var depois: Int?
+    @State private var comeco = Date()
+    @State private var iniciado = false
+    @State private var onda: UUID?
+    @State private var origemAjuda = Passo.mais5
     @State private var feito = false
     @State private var fim5 = Date()
     @State private var acoes: Set<String> = []
+    @State private var acoesAgora: [String] = []
 
     private let recados = ["Ótimo. Fique mais um instante com essa calma.",
                            "Está baixando. Continue só observando.",
                            "Onde você sente? Peito, barriga, mãos?",
                            "Está no alto. O pico passa, respire fundo.",
                            "Está difícil mesmo. Um minuto de cada vez."]
-    private let niveis = ["Calma", "Leve", "Média", "Forte", "Demais"]
 
     var body: some View {
         Group {
@@ -37,14 +42,19 @@ struct SOSView: View {
         .background(Color.fundo.ignoresSafeArea())
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
-            loja.dados.respirar()
+            guard !iniciado else { return }
+            iniciado = true
+            comeco = Date()
+            loja.dados.abrirSOS()
             let hoje = Dia.chave(Date())
             feito = loja.dados.planoFeito?.contains(hoje) == true
             acoes = Set(loja.dados.alivioUsado?[hoje] ?? [])
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: passo) { _, novo in
-            if novo == .vitoria { loja.dados.registrarOnda(em: Date()) }
+            guard novo == .vitoria, onda == nil, Date().timeIntervalSince(comeco) >= Onda.tempoMinimo else { return }
+            onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
+            loja.avisar("Onda anotada no seu diário e calendário.")
         }
     }
 
@@ -55,7 +65,7 @@ struct SOSView: View {
         case .lembrar: .surfar
         case .escolher: .lembrar
         case .mais5: .escolher
-        case .ajuda: .mais5
+        case .ajuda: origemAjuda
         }
     }
 
@@ -63,8 +73,11 @@ struct SOSView: View {
 
     private var respirar: some View {
         moldura(1, "Respire comigo", proximo: ("Já respirei", .surfar)) {
-            Text("Siga o círculo. Puxe pelo nariz, solte devagar.").modifier(Apoio())
+            Text("Siga o círculo. Soltar o ar devagar ajuda o corpo a desacelerar.").modifier(Apoio())
             Respiro()
+            Text("Quão forte está a vontade? (opcional)").font(.headline).foregroundStyle(Color.texto)
+            Intensidade(marcado: antes) { antes = $0 }
+            apoio((antes ?? 0) >= 3)
         }
     }
 
@@ -83,34 +96,34 @@ struct SOSView: View {
             }
             .padding(.horizontal, -18)
             .accessibilityHidden(true)
-            Text("Como está a vontade?").font(.headline).foregroundStyle(Color.texto)
-            HStack {
-                ForEach(0..<5, id: \.self) { i in
-                    Button { nivel = i } label: {
-                        VStack(spacing: 4) {
-                            Rosto(nivel: i)
-                                .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
-                                .frame(width: 30, height: 30)
-                            Text(niveis[i]).font(.caption2).foregroundStyle(Color.texto)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 58)
-                        .background(nivel == i ? Color.suave : .clear, in: RoundedRectangle(cornerRadius: 14))
-                    }
-                    .accessibilityAddTraits(nivel == i ? .isSelected : [])
-                }
+            Text("E agora, como está?").font(.headline).foregroundStyle(Color.texto)
+            Intensidade(marcado: depois) { depois = $0 }
+            if let depois {
+                Text(recados[depois])
+                    .font(.headline)
+                    .foregroundStyle(Color.texto)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
             }
-            Text(recados[nivel])
-                .font(.headline)
-                .foregroundStyle(Color.texto)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(14)
-                .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
+            apoio((depois ?? 0) >= 3)
+        }
+    }
+
+    @ViewBuilder private func apoio(_ mostrar: Bool) -> some View {
+        if mostrar {
+            Button("Falar com alguém") {
+                origemAjuda = passo
+                passo = .ajuda
+            }
+            .modifier(Link2())
+            .frame(maxWidth: .infinity)
         }
     }
 
     private var lembrar: some View {
         moldura(3, "Por que você quer mudar", proximo: ("Próximo", .escolher)) {
-            let motivos = Opcoes.motivos.filter { loja.dados.motivos.contains($0.nome) }.prefix(3)
+            let motivos = loja.dados.motivosDaPessoa.prefix(3)
             if !motivos.isEmpty {
                 Cartao {
                     ForEach(motivos) { motivo in
@@ -123,27 +136,50 @@ struct SOSView: View {
                     }
                 }
             }
-            if loja.dados.planoDoSOS != nil {
+            if let resposta = loja.dados.pensamentoRespondido {
+                destaque("Se vier o pensamento “\(resposta.pensamento)”", "Você responde: “\(resposta.resposta)”")
+            }
+            let funcionou = loja.dados.jaFuncionou
+            if funcionou.frase != nil || !funcionou.acoes.isEmpty {
+                destaque("Já funcionou com você",
+                         [funcionou.frase.map { "“\($0)”" }, funcionou.acoes.isEmpty ? nil : funcionou.acoes.joined(separator: " · ")]
+                            .compactMap { $0 }.joined(separator: "\n"))
+            }
+            let planos = loja.dados.planosAtivos.prefix(3)
+            if !planos.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                Text("Seu plano").font(.caption).foregroundStyle(Color.apagado)
-                Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
-                    .font(.title3.bold())
-                    .foregroundStyle(Color.texto)
-                Button(feito ? "✓ Feito" : "Marcar como feito") {
-                    feito.toggle()
-                    loja.dados.marcarPlanoFeito(feito)
-                }
+                    Text(planos.count == 1 ? "Seu plano" : "Seus planos").font(.caption).foregroundStyle(Color.apagado)
+                    ForEach(Array(planos)) { plano in
+                        Text("Quando \(plano.se), vou \(plano.entao).")
+                            .font(.headline)
+                            .foregroundStyle(Color.texto)
+                    }
+                    Button(feito ? "✓ Feito" : "Marcar como feito") {
+                        feito.toggle()
+                        loja.dados.marcarPlanoFeito(feito)
+                        if feito { loja.avisar("Plano feito. Fica no seu calendário.") }
+                    }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(feito ? Color.sobreDestaque : Color.texto)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 44)
                     .background(feito ? Color.destaque : Color.cartao, in: Capsule())
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14)
-            .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(14)
+                .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
             }
         }
+    }
+
+    private func destaque(_ titulo: String, _ texto: String) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(titulo).font(.caption).foregroundStyle(Color.apagado)
+            Text(texto).font(.headline).foregroundStyle(Color.texto)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
     }
 
     private var escolher: some View {
@@ -189,7 +225,13 @@ struct SOSView: View {
                     }
                     Text("Escolha uma coisa. Estas costumam ajudar você.").modifier(Apoio())
                     Blocos(opcoes: loja.dados.acoesDeAlivio, marcados: Array(acoes)) { nome in
-                        if !acoes.insert(nome).inserted { acoes.remove(nome) }
+                        if acoes.insert(nome).inserted {
+                            acoesAgora.append(nome)
+                            loja.avisar("Anotado. Vai aparecer primeiro quando ajudar de novo.")
+                        } else {
+                            acoes.remove(nome)
+                            acoesAgora.removeAll { $0 == nome }
+                        }
                         loja.dados.alternarAlivioUsado(nome)
                     }
                 }
@@ -200,8 +242,11 @@ struct SOSView: View {
                     secundario("Voltar à onda") { passo = .surfar }
                     BotaoPrincipal(titulo: "Estou melhor") { passo = .vitoria }
                 }
-                Button("Falar com alguém") { passo = .ajuda }
-                    .modifier(Link2())
+                Button("Falar com alguém") {
+                    origemAjuda = .mais5
+                    passo = .ajuda
+                }
+                .modifier(Link2())
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
@@ -211,9 +256,27 @@ struct SOSView: View {
     private var vitoria: some View {
         VStack(spacing: 16) {
             Spacer()
-            Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
-            Text("Você atravessou!").modifier(Titulo())
-            Text("A vontade veio, e quem escolheu foi você.").modifier(Apoio())
+            if onda != nil {
+                Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
+                Text("Você atravessou!").modifier(Titulo())
+                Text("A vontade veio, e quem escolheu foi você.").modifier(Apoio())
+            } else {
+                Text("Que bom que passou").modifier(Titulo())
+                Text("Na próxima, fique ao menos 1 minuto: aí ela conta como onda atravessada.")
+                    .modifier(Apoio())
+                    .multilineTextAlignment(.center)
+            }
+            if let antes, let depois {
+                Text("Vontade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
+                    .font(.title3.bold())
+                    .foregroundStyle(Color.texto)
+            } else if let onda {
+                Text("Como ficou a vontade?").font(.headline).foregroundStyle(Color.texto)
+                Intensidade(marcado: depois) {
+                    depois = $0
+                    loja.dados.medirDepois($0, em: onda)
+                }
+            }
             VStack(spacing: 2) {
                 Text("Ondas atravessadas").font(.caption).foregroundStyle(Color.apagado)
                 Text("\(loja.dados.ondas?.count ?? 0)")
@@ -224,16 +287,16 @@ struct SOSView: View {
             .padding(14)
             .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
             Spacer()
-            BotaoPrincipal(titulo: "Anotar o que ajudou", acao: anotar)
+            BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }
             Button("Voltar ao início", action: fechar).modifier(Link2())
         }
         .padding(18)
-        .overlay { Confete() }
+        .overlay { if onda != nil { Confete() } }
     }
 
     private var ajuda: some View {
         VStack(spacing: 0) {
-            AjudaView { passo = .mais5 }
+            AjudaView { passo = origemAjuda }
         }
     }
 
@@ -315,6 +378,7 @@ struct SOSView: View {
 }
 
 struct AjudaView: View {
+    @EnvironmentObject private var loja: Loja
     let voltar: () -> Void
 
     var body: some View {
@@ -336,6 +400,23 @@ struct AjudaView: View {
                     }
                     .modifier(Caixa())
                     VStack(alignment: .leading, spacing: 8) {
+                        Text("Sua pessoa de confiança").font(.headline).foregroundStyle(Color.texto)
+                        CampoProprio(exemplo: "Nome", campo: \.contatoNome)
+                        CampoProprio(exemplo: "Telefone com DDD", campo: \.contatoFone)
+                            .keyboardType(.phonePad)
+                        if let fone = URL(string: "tel:\((loja.dados.contatoFone ?? "").filter { $0.isNumber || $0 == "+" })"),
+                           (loja.dados.contatoFone ?? "").filter(\.isNumber).count >= 8 {
+                            Link(destination: fone) {
+                                Text("Ligar para \(loja.dados.contatoNome.flatMap { $0.isEmpty ? nil : $0 } ?? "essa pessoa")")
+                                    .font(.headline)
+                                    .foregroundStyle(Color.texto)
+                                    .frame(maxWidth: .infinity, minHeight: 50)
+                                    .background(Color.suave, in: Capsule())
+                            }
+                        }
+                    }
+                    .modifier(Caixa())
+                    VStack(alignment: .leading, spacing: 8) {
                         Text("Um profissional").font(.headline).foregroundStyle(Color.texto)
                         Text("Psicólogos ajudam a entender o que há por trás do hábito.").modifier(Apoio())
                     }
@@ -343,6 +424,7 @@ struct AjudaView: View {
                 }
                 .padding(18)
             }
+            .scrollDismissesKeyboard(.interactively)
         }
         .background(Color.fundo.ignoresSafeArea())
     }

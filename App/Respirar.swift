@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Círculo, contagem e botão de som da respiração. Usado no SOS e na tela Respirar.
 struct Respiro: View {
+    @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
     @StateObject private var som = SomRespiracao()
     @AppStorage("limiar.somDesligado") private var somDesligado = false
@@ -53,6 +54,13 @@ struct Respiro: View {
             comeco = Date()
             if !somDesligado { som.tocar(desde: 0) }
         }
+        // Só conta depois de 3 respirações de verdade na tela.
+        .task {
+            try? await Task.sleep(for: .seconds(Respiracao.ciclo * 3))
+            guard !Task.isCancelled else { return }
+            loja.dados.respirar()
+            loja.avisar("Respiração feita. Fica no seu calendário.")
+        }
         .onDisappear { som.parar() }
         .onChange(of: fase) { _, nova in
             if nova == .background { som.parar() }
@@ -71,7 +79,6 @@ struct Respiro: View {
 /// Só a respiração, sem os passos do SOS.
 struct RespirarView: View {
     let fechar: () -> Void
-    @EnvironmentObject private var loja: Loja
 
     var body: some View {
         VStack(spacing: 0) {
@@ -94,10 +101,7 @@ struct RespirarView: View {
                 .padding(.bottom, 8)
         }
         .background(Color.fundo.ignoresSafeArea())
-        .onAppear {
-            UIApplication.shared.isIdleTimerDisabled = true
-            loja.dados.respirar()
-        }
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 }

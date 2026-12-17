@@ -3,13 +3,17 @@ import SwiftUI
 struct InicioView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
-    @State private var comemora = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { relogio in
             let habito = loja.dados.habitoEmTela
             if let contagem = loja.dados.contagens?[habito] {
                 inicio(habito, contagem, relogio.date)
+                    .overlay {
+                        if let marco = loja.dados.metaNova(em: relogio.date) {
+                            Confete().id(marco.segundos)
+                        }
+                    }
             }
         }
     }
@@ -35,7 +39,7 @@ struct InicioView: View {
                 if loja.dados.habitosAtivos.count > 1 {
                     Menu {
                         ForEach(loja.dados.habitosAtivos, id: \.self) { nome in
-                            Button(nome) { loja.dados.habitoAtual = nome }
+                            Button(loja.dados.nome(de: nome)) { loja.dados.habitoAtual = nome }
                         }
                     } label: {
                         Ficha(texto: "\(nomeNaTela(habito)) ▾")
@@ -54,13 +58,13 @@ struct InicioView: View {
                 VStack(spacing: 0) {
                     miolo(habito, contagem, agora)
                     Spacer(minLength: 12)
-                    rodape(contagem, atual)
+                    rodape(contagem, atual, agora)
                     Spacer(minLength: 12)
                 }
                 VStack(spacing: 0) {
                     ScrollView { miolo(habito, contagem, agora) }
                         .scrollBounceBehavior(.basedOnSize)
-                    rodape(contagem, atual)
+                    rodape(contagem, atual, agora)
                         .padding(.vertical, 8)
                 }
             }
@@ -101,12 +105,7 @@ struct InicioView: View {
             }
             .accessibilityHint("Abre o progresso")
 
-            Button { nav.fluxo = .progresso } label: {
-                Ficha(texto: "🏆 recorde \(Duracao.curta(contagem.recorde(em: agora)))")
-            }
-            .padding(.top, 16)
-
-            HumorView { comemora = true }
+            HumorView()
                 .padding(.horizontal, 18)
                 .padding(.top, 20)
                 .padding(.bottom, 14)
@@ -116,7 +115,7 @@ struct InicioView: View {
                 atalho("heart", "Motivos") { nav.fluxo = .meusMotivos }
                 atalho("pencil", "Anotar") {
                     let registro = Registro(data: Date(), tipo: .novo, habito: habito)
-                    nav.fluxo = .registro(loja.dados.preenchido(registro), novo: true)
+                    nav.fluxo = .registro(registro, novo: true)
                 }
             }
             .padding(.horizontal, 18)
@@ -125,15 +124,16 @@ struct InicioView: View {
         .padding(.top, 20)
     }
 
-    private func rodape(_ contagem: Contagem, _ atual: TimeInterval) -> some View {
+    private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
         VStack(spacing: 10) {
-            if comemora {
+            if let marco = loja.dados.metaNova(em: agora) {
                 HStack {
-                    Label("Ofensiva mantida: \(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")", systemImage: "flame")
-                    Spacer()
-                    Button("Ver") { nav.fluxo = .ofensiva }
+                    Text("🏆 Meta alcançada: \(marco.nome)")
                         .fontWeight(.bold)
-                        .frame(minHeight: 44)
+                    Spacer()
+                    Button("Ok") { loja.dados.celebrar(marco) }
+                        .fontWeight(.bold)
+                        .frame(minWidth: 44, minHeight: 44)
                 }
                 .font(.subheadline)
                 .foregroundStyle(Color.texto)
@@ -141,17 +141,16 @@ struct InicioView: View {
                 .padding(.vertical, 4)
                 .background(Color.quente, in: RoundedRectangle(cornerRadius: 16))
                 .padding(.horizontal, 18)
-                .task {
-                    try? await Task.sleep(for: .seconds(4))
-                    comemora = false
-                }
             }
 
             if contagem.podeDesfazer && atual < 3_600 {
                 HStack {
                     Text("Nova contagem iniciada")
                     Spacer()
-                    Button("Desfazer") { loja.dados.desfazer() }
+                    Button("Desfazer") {
+                        loja.dados.desfazer()
+                        loja.avisar("Recaída desfeita. Sua contagem voltou.")
+                    }
                         .fontWeight(.bold)
                         .underline()
                         .frame(minHeight: 44)
@@ -187,7 +186,7 @@ struct InicioView: View {
     }
 
     private func nomeNaTela(_ habito: String) -> String {
-        loja.dados.nomeDiscreto == true ? "Meu foco" : habito
+        loja.dados.nomeDiscreto == true ? "Meu foco" : loja.dados.nome(de: habito)
     }
 
     private func atalho(_ icone: String, _ nome: String, acao: @escaping () -> Void) -> some View {
@@ -218,6 +217,7 @@ struct Ficha: View {
 }
 
 struct RecaidaView: View {
+    @EnvironmentObject private var loja: Loja
     let contagem: Contagem
     let agora: Date
     var boasDeHoje: [String] = []
@@ -251,6 +251,15 @@ struct RecaidaView: View {
                 .font(.subheadline)
                 .foregroundStyle(Color.apagado)
                 .multilineTextAlignment(.center)
+            // Com mais de um hábito, fica claro qual contagem vai recomeçar.
+            if loja.dados.habitosAtivos.count > 1 {
+                VStack(spacing: 8) {
+                    Text("Qual contagem vai recomeçar?").font(.headline).foregroundStyle(Color.texto)
+                    Fichas(opcoes: loja.dados.habitosAtivos, marcados: [loja.dados.habitoEmTela]) {
+                        loja.dados.habitoAtual = $0
+                    }
+                }
+            }
             Cartao {
                 Linha(icone: "clock", nome: "Total livre", valor: Duracao.curta(contagem.total(em: agora)))
                 Divider().overlay(Color.linha)

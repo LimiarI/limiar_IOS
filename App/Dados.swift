@@ -32,6 +32,12 @@ struct Dados: Codable, Equatable {
     var boasOcultas: [String]?
     var planoFeito: Set<String>?
     var alivioUsado: [String: [String]]?
+    var sos: [Date]?
+    var habitoOutro: String?
+    var motivoProprio: String?
+    var contatoNome: String?
+    var contatoFone: String?
+    var marcoCelebrado: [String: Double]?
 
     mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
 
@@ -139,10 +145,85 @@ struct Dados: Codable, Equatable {
         return [humor?[hoje] != nil, !boasDeHoje().isEmpty, diasRespirados?.contains(hoje) == true]
     }
 
-    mutating func registrarOnda(em data: Date) {
+    mutating func abrirSOS(em data: Date = Date()) { sos = (sos ?? []) + [data] }
+
+    mutating func registrarOnda(em data: Date, antes: Int?, depois: Int?, ajudou: [String]) -> Registro {
         participar(em: data)
         ondas = (ondas ?? []) + [data]
-        registros = (registros ?? []) + [Registro(data: data, tipo: .vitoria, habito: habitoEmTela)]
+        let registro = Registro(data: data, tipo: .vitoria, habito: habitoEmTela, antes: antes, depois: depois,
+                                ajudou: ajudou.isEmpty ? nil : ajudou)
+        registros = (registros ?? []) + [registro]
+        return registro
+    }
+
+    mutating func medirDepois(_ nivel: Int, em id: UUID) {
+        if let i = registros?.firstIndex(where: { $0.id == id }) { registros?[i].depois = nivel }
+    }
+
+    /// O que a pessoa escreveu e fez nas ondas que atravessou.
+    var jaFuncionou: (frase: String?, acoes: [String]) {
+        let vitorias = (registros ?? []).filter { $0.tipo == .vitoria }.sorted { $0.data < $1.data }
+        let frase = vitorias.last { !$0.pensamento.isEmpty }?.pensamento
+        let usos = vitorias.flatMap { $0.ajudou ?? [] }.reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }
+        let acoes = usos.sorted { $0.value != $1.value ? $0.value > $1.value : $0.key < $1.key }.prefix(2).map(\.key)
+        return (frase, acoes)
+    }
+
+    /// O último pensamento que a pessoa já respondeu.
+    var pensamentoRespondido: (pensamento: String, resposta: String)? {
+        let ultimo = (registros ?? []).filter { !$0.pensamento.isEmpty && ($0.resposta ?? "").isEmpty == false }
+            .max { $0.data < $1.data }
+        return ultimo.map { ($0.pensamento, $0.resposta ?? "") }
+    }
+
+    func semana(em agora: Date = Date()) -> Semana {
+        Semana(registros: registros ?? [], sos: sos ?? [],
+               diasBons: Set((boas ?? [:]).filter { !$0.value.isEmpty }.keys), agora: agora)
+    }
+
+    /// Registros do hábito em tela, para os padrões.
+    var registrosDoHabito: [Registro] {
+        let todos = registros ?? []
+        return habitosAtivos.count > 1 ? todos.filter { $0.habito == habitoEmTela } : todos
+    }
+
+    var planoDoPadrao: Plano {
+        guard let padroes = Padroes(registros: registrosDoHabito) else { return Plano(se: "", entao: "") }
+        let sentimento = padroes.emocoes.first.map { " e bater \($0.nome.lowercased())" } ?? ""
+        return Plano(se: "for por volta das \(Padroes.faixas[padroes.pico])\(sentimento)", entao: entaoSugerido)
+    }
+
+    /// "Outro" aparece com o nome que a pessoa deu.
+    func nome(de habito: String) -> String {
+        let proprio = habitoOutro?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return habito == "Outro" && !proprio.isEmpty ? proprio : habito
+    }
+
+    /// O motivo escrito pela pessoa e os marcados, na ordem em que ela marcou.
+    var motivosDaPessoa: [Opcao] {
+        let proprio = motivoProprio?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let meus = proprio.isEmpty ? [] : [Opcao(nome: proprio, icone: "star")]
+        return meus + motivos.compactMap { nome in Opcoes.motivos.first { $0.nome == nome } }
+    }
+
+    /// Meta alcançada que ainda não foi comemorada.
+    func metaNova(em agora: Date) -> Marco? {
+        guard let atual = contagens?[habitoEmTela]?.atual(em: agora),
+              let marco = Marcos.todos.last(where: { $0.segundos <= atual }),
+              marco.segundos > (marcoCelebrado?[habitoEmTela] ?? 0) else { return nil }
+        return marco
+    }
+
+    mutating func celebrar(_ marco: Marco) {
+        var mapa = marcoCelebrado ?? [:]
+        mapa[habitoEmTela] = marco.segundos
+        marcoCelebrado = mapa
+    }
+
+    /// Três dias difíceis nos últimos cinco.
+    var semanaPesada: Bool {
+        let dias = (0..<5).compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: Date()) }
+        return dias.filter { (humor?[Dia.chave($0)] ?? 0) >= 3 }.count >= 3
     }
 
     /// Recomeça a contagem do hábito em tela e já anota no diário.
@@ -150,6 +231,7 @@ struct Dados: Codable, Equatable {
         let habito = habitoEmTela
         participar(em: agora)
         contagens?[habito]?.recair(em: agora)
+        marcoCelebrado?[habito] = nil
         let registro = Registro(data: contagens?[habito]?.inicio ?? agora, tipo: .recaida, habito: habito)
         registros = (registros ?? []) + [registro]
         return registro
@@ -160,15 +242,12 @@ struct Dados: Codable, Equatable {
         let habito = habitoEmTela
         guard let momento = contagens?[habito]?.inicio, contagens?[habito]?.podeDesfazer == true else { return }
         contagens?[habito]?.desfazer()
+        // O que já tinha sido comemorado não se repete.
+        if let atual = contagens?[habito]?.atual(em: Date()),
+           let marco = Marcos.todos.last(where: { $0.segundos <= atual }) {
+            celebrar(marco)
+        }
         registros?.removeAll { $0.tipo == .recaida && $0.habito == habito && $0.data == momento }
-    }
-
-    /// Marca o de costume num registro ainda em branco.
-    func preenchido(_ registro: Registro) -> Registro {
-        var r = registro
-        if r.emocao.isEmpty, let comum = gatilhos.first { r.emocao = [comum] }
-        if r.onde.isEmpty, let ultimo = registros?.last(where: { !$0.onde.isEmpty }) { r.onde = ultimo.onde }
-        return r
     }
 
     mutating func salvar(_ registro: Registro) {
@@ -193,7 +272,9 @@ struct Dados: Codable, Equatable {
         planos ?? [Plano(id: Dados.idPrimeiroPlano, se: seSugerido, entao: entaoSugerido)]
     }
 
-    var planoDoSOS: Plano? { listaPlanos.first(where: \.ativo) }
+    var planoDoSOS: Plano? { planosAtivos.first }
+
+    var planosAtivos: [Plano] { listaPlanos.filter(\.ativo) }
 
     mutating func salvar(_ plano: Plano) {
         var lista = listaPlanos
@@ -232,7 +313,7 @@ struct Dados: Codable, Equatable {
         return "for de \(horario.lowercased()) e bater \(gatilho.lowercased())"
     }
 
-    private var entaoSugerido: String {
+    var entaoSugerido: String {
         if let texto = entaoProprio, !texto.isEmpty { return texto }
         let fazer = ["Respirar": "respirar 6 vezes", "Caminhar": "caminhar por 5 minutos",
                      "Beber água": "beber um copo de água", "Tomar um banho": "tomar um banho",
@@ -251,8 +332,25 @@ struct Dados: Codable, Equatable {
     }
 }
 
+/// A resposta do app ao que a pessoa acabou de informar.
+struct Retorno: Equatable, Identifiable {
+    let id = UUID()
+    let texto: String
+    var extra: String?
+}
+
 final class Loja: ObservableObject {
     private let chave = "limiar.dados"
+    /// Preenchido quando a ação da vez foi a primeira participação do dia.
+    private var ofensivaDoDia: String?
+
+    @Published var retorno: Retorno?
+
+    /// Um formato só para todo retorno: o que aconteceu e onde isso volta.
+    func avisar(_ texto: String) {
+        retorno = Retorno(texto: texto, extra: ofensivaDoDia)
+        ofensivaDoDia = nil
+    }
 
     @Published var dados: Dados {
         willSet {
@@ -260,6 +358,13 @@ final class Loja: ObservableObject {
         }
         didSet {
             if oldValue.luz != dados.luz { Luz.aplicar(dados.luz) }
+            let hoje = Dia.chave(Date())
+            if oldValue.diasAtivos?.contains(hoje) != true && dados.diasAtivos?.contains(hoje) == true {
+                let dias = dados.ofensiva().dias
+                ofensivaDoDia = Ofensiva.premios.contains(dias)
+                    ? "Prêmio: \(dias) dias de ofensiva 🏆"
+                    : "Ofensiva: \(dias) \(dias == 1 ? "dia" : "dias")"
+            }
             if let bytes = try? JSONEncoder().encode(dados) {
                 UserDefaults.standard.set(bytes, forKey: chave)
             }
@@ -286,6 +391,8 @@ final class Loja: ObservableObject {
 
     func apagarTudo() {
         dados = Dados()
+        retorno = nil
+        ofensivaDoDia = nil
         UserDefaults.standard.removeObject(forKey: chave)
         Avisos.reagendar(dados)
     }

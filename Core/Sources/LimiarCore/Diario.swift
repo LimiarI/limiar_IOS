@@ -14,9 +14,21 @@ public struct Registro: Codable, Equatable, Identifiable {
     public var quem: [String]
     public var precisa: [String]
     public var pensamento: String
+    // Opcionais: registros antigos continuam abrindo.
+    /// Intensidade da vontade no SOS (0 = calma, 4 = demais).
+    public var antes: Int?
+    public var depois: Int?
+    /// O que a pessoa fez naquela onda.
+    public var ajudou: [String]?
+    /// O que a pessoa responderia ao pensamento.
+    public var resposta: String?
+
+    /// Só registros com alguma informação entram nos padrões.
+    public var informa: Bool { !emocao.isEmpty || !onde.isEmpty || tipo == .recaida }
 
     public init(id: UUID = UUID(), data: Date, tipo: Tipo, habito: String, emocao: [String] = [],
-                onde: [String] = [], quem: [String] = [], precisa: [String] = [], pensamento: String = "") {
+                onde: [String] = [], quem: [String] = [], precisa: [String] = [], pensamento: String = "",
+                antes: Int? = nil, depois: Int? = nil, ajudou: [String]? = nil, resposta: String? = nil) {
         self.id = id
         self.data = data
         self.tipo = tipo
@@ -26,6 +38,10 @@ public struct Registro: Codable, Equatable, Identifiable {
         self.quem = quem
         self.precisa = precisa
         self.pensamento = pensamento
+        self.antes = antes
+        self.depois = depois
+        self.ajudou = ajudou
+        self.resposta = resposta
     }
 }
 
@@ -55,7 +71,8 @@ public struct Padroes: Equatable {
 
     public var pico: Int { porHorario.indices.max { porHorario[$0] < porHorario[$1] } ?? 0 }
 
-    public init?(registros: [Registro], calendario: Calendar = .current) {
+    public init?(registros todos: [Registro], calendario: Calendar = .current) {
+        let registros = todos.filter(\.informa)
         guard registros.count >= Padroes.minimo else { return nil }
         var horas = Array(repeating: 0, count: Padroes.faixas.count)
         for r in registros {

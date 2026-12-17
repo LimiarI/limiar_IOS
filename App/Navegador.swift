@@ -36,7 +36,7 @@ enum Fluxo: Equatable {
     case padroes
     case ofensiva
     case meusHabitos, meusMotivos, meusMomentos
-    case aparencia, lembretes, exemplos, apagar, ajuda
+    case aparencia, lembretes, apagar, ajuda
     case plano(Plano, novo: Bool)
 }
 
@@ -92,8 +92,6 @@ struct PrincipalView: View {
         switch fluxo {
         case .sos, .meusHabitos, .meusMotivos, .meusMomentos, .plano:
             return nil
-        case .exemplos:
-            return { nav.fluxo = .lembretes }
         case .calendario:
             return { nav.fluxo = nil; nav.aba = .diario }
         default:
@@ -106,9 +104,12 @@ struct PrincipalView: View {
         case .sos:
             SOSView(fechar: { nav.fluxo = nil },
                     recaida: { nav.fluxo = .recaida },
-                    anotar: {
-                        if let onda = loja.dados.registros?.last(where: { $0.tipo == .vitoria }) {
-                            nav.fluxo = .registro(loja.dados.preenchido(onda), novo: false)
+                    anotar: { id in
+                        if let onda = loja.dados.registros?.first(where: { $0.id == id }) {
+                            nav.fluxo = .registro(onda, novo: false)
+                        } else {
+                            let registro = Registro(data: Date(), tipo: .novo, habito: loja.dados.habitoEmTela)
+                            nav.fluxo = .registro(registro, novo: true)
                         }
                     })
         case .respirar:
@@ -122,7 +123,8 @@ struct PrincipalView: View {
                 RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(),
                             ondas: loja.dados.ondas?.count ?? 0, fechar: { nav.fluxo = nil }) {
                     let registro = loja.dados.recair(em: Date())
-                    nav.fluxo = .registro(loja.dados.preenchido(registro), novo: false)
+                    loja.avisar("Nova contagem. Seu total continua seu.")
+                    nav.fluxo = .registro(registro, novo: false)
                 }
             }
         case .progresso:
@@ -145,8 +147,6 @@ struct PrincipalView: View {
             AparenciaView()
         case .lembretes:
             LembretesView()
-        case .exemplos:
-            ExemplosView()
         case .apagar:
             ApagarView()
         case .ajuda:
