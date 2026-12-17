@@ -1,0 +1,18 @@
+# Limiar: instruções para o Claude
+
+## Ao começar um chat
+1. Leia `RETOMADA.md`, depois `docs/escopo-v1.md`.
+2. Continue da onda atual.
+
+## Como trabalhar
+- Responder em português, curto e direto (leitura no celular).
+- Trabalhar em ondas: um objetivo, 2 a 4 passos, "pronto quando" claro. Mostrar só a etapa atual e o progresso.
+- Ao fim de cada etapa, atualizar `RETOMADA.md`.
+
+## Regras do produto
+- Sem culpa: nada de vermelho, "você falhou" ou aviso de sequência perdida.
+- O total acumulado nunca diminui.
+- Comida fica fora do contador: nunca contar jejum, calorias ou peso.
+- Não rotular a pessoa de viciada nem prometer cura.
+- Dados só no aparelho na versão 1. Público adulto.
+- Não gravar dados pessoais de ninguém neste repositório.
