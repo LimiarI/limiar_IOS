@@ -48,3 +48,10 @@ Pronto quando: disponível na App Store.
 ## Links
 - Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn
 - Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR
+
+## 1.1.0 (build 18, TestFlight run 18) — 17/12/2026
+- Contexto do momento (Core/Contexto.swift): faixa do dia, 3 níveis (<3 genérico, 3–5 cauteloso, ≥6 firme); aparece no SOS, na recaída e no convite de plano.
+- "Vontade vencida" declarada pela pessoa (SOS <1 min pergunta; anotação tem "Venci uma vontade agora").
+- Correções: apagar vitória baixa o total; hábitos não se misturam; padrão só com pico; recaída sem "dias seguidos"; cópia de segurança se os dados não abrirem.
+- Avisos nos horários difíceis das anotações (opção em Ajustes); revisão semanal; "Somado" no início; Exportar meus dados.
+- Pendente: teste dele no iPhone; atualizar protótipo (design/gerar.py), Mapa do fluxo, docs/conexoes.md e docs/fluxo.md com as funções novas.
