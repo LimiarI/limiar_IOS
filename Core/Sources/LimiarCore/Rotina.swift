@@ -33,7 +33,7 @@ public enum Agenda {
     }
 }
 
-public enum Onda {
+public enum RegraDaOnda {
     /// Conta como atravessada quando a pessoa ficou ao menos este tempo no SOS.
     public static let tempoMinimo: TimeInterval = 60
 }

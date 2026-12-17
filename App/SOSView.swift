@@ -52,7 +52,7 @@ struct SOSView: View {
         }
         .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
         .onChange(of: passo) { _, novo in
-            guard novo == .vitoria, onda == nil, Date().timeIntervalSince(comeco) >= Onda.tempoMinimo else { return }
+            guard novo == .vitoria, onda == nil, Date().timeIntervalSince(comeco) >= RegraDaOnda.tempoMinimo else { return }
             onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
             loja.avisar("Onda anotada no seu diário e calendário.")
         }
