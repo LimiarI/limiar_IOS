@@ -37,7 +37,8 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 - Segredos só no GitHub. Nunca no código nem em chats.
 - Versão 1: contador, SOS e diário de gatilhos.
 - Depois: rotina, registro de pensamentos, frases, notificações, widget e, talvez, bloqueio.
-- Identidade: provisória, a aprimorar.
+- Identidade oficial: Maré (Portal e Aurora como temas).
+- A decidir depois: login/cadastro e servidor, iguais no iOS e num futuro Android, ou só iCloud sem conta. Por enquanto o foco é nas funcionalidades.
 - Nome na loja: "Limiar: Livre há". Ícone: "Limiar".
 - Todas as telas são prototipadas e aprovadas antes do código.
 
