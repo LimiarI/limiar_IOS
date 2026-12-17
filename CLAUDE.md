@@ -9,6 +9,10 @@
 - Trabalhar em ondas: um objetivo, 2 a 4 passos, "pronto quando" claro. Mostrar só a etapa atual e o progresso.
 - Ao fim de cada etapa, atualizar `RETOMADA.md`.
 
+## Envio ao TestFlight
+- Autorizado em 17/12/2026: disparar `Enviar ao TestFlight` sempre que for preciso, sem perguntar, depois que `Compilar` passar. Avisar qual versão foi.
+- Vale só para o TestFlight. Envio para a App Store continua pedindo aprovação.
+
 ## Regras do produto
 - Sem culpa: nada de vermelho de punição (o botão SOS pode usar cor quente), "você falhou" ou aviso de sequência perdida.
 - O total acumulado nunca diminui.
