@@ -33,7 +33,7 @@ Atualizado em 17/12/2026.
 ### Onda 5: código da versão 1
 | Passo | Versão | Entrega | Situação |
 | --- | --- | --- | --- |
-| 1 | 0.2 | Guia inicial, Tudo pronto, plano e Face ID | No TestFlight, a testar |
+| 1 | 0.2 | Guia inicial, Tudo pronto, plano e Face ID | Concluído (testado no iPhone em 17/12) |
 | 2 | 0.3 | Contador e Início: começar, recaída, desfazer, recorde, total, metas | |
 | 3 | 0.4 | SOS completo com som da respiração e Falar com alguém | |
 | 4 | 0.5 | Registro, Diário, Padrões e Planos | |
@@ -41,6 +41,8 @@ Atualizado em 17/12/2026.
 | 6 | 0.7 | Ajustes, temas, lembretes e notificações, apagar dados | |
 
 Cada passo: compilar, enviar ao TestFlight, testar no iPhone e ajustar.
+
+Antes de abril/2027: compilar com o SDK do iOS 27 (Xcode 27); aviso ITMS-90725 da Apple.
 
 ### Onda 6: testes
 1. Uso real por 1 a 2 semanas e correções.
