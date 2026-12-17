@@ -8,6 +8,8 @@ struct RaizView: View {
     @State private var passo = Passo.boasVindas
     @State private var trancado = false
     @State private var iniciado = false
+    /// Uma chamada automática ao Face ID por abertura; se a pessoa cancelar, fica o botão.
+    @State private var pedir = false
 
     var body: some View {
         ZStack {
@@ -25,11 +27,16 @@ struct RaizView: View {
             iniciado = true
             if loja.dados.faceID {
                 trancado = true
-                destrancar()
+                pedir = true
+                pedirSeAtivo()
             }
         }
         .onChange(of: fase) { _, nova in
-            if nova == .background && loja.dados.faceID { trancado = true }
+            if nova == .background && loja.dados.faceID {
+                trancado = true
+                pedir = true
+            }
+            if nova == .active { pedirSeAtivo() }
             if nova != .inactive { Avisos.reagendar(loja.dados) }
         }
     }
@@ -75,6 +82,16 @@ struct RaizView: View {
 
     private func concluir() {
         loja.dados.guiaConcluido = true
+    }
+
+    /// Só pede com o app já na frente: antes disso o iOS ignora o Face ID.
+    private func pedirSeAtivo() {
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            guard pedir, trancado, UIApplication.shared.applicationState == .active else { return }
+            pedir = false
+            destrancar()
+        }
     }
 
     private func destrancar() {

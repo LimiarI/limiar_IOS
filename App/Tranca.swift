@@ -18,9 +18,12 @@ struct BloqueioView: View {
         VStack(spacing: 0) {
             Spacer()
             Logo(largura: 150)
-            Text("limiar")
+            Text("Limiar")
                 .font(.marca(40))
                 .foregroundStyle(Color.destaque)
+            Text("Sua pausa antes de agir.")
+                .font(.callout)
+                .foregroundStyle(Color.apagado)
             Spacer()
             RodapeMar(titulo: "Entrar com Face ID", acao: entrar)
         }

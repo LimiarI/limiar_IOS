@@ -14,7 +14,7 @@ struct BoasVindasView: View {
             Spacer(minLength: 24)
             VStack(spacing: 6) {
                 Logo(largura: 124)
-                Text("limiar")
+                Text("Limiar")
                     .font(.marca(38))
                     .foregroundStyle(Color.destaque)
                 Text("Sua pausa antes de agir.")
