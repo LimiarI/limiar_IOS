@@ -16,3 +16,8 @@
 - Não rotular a pessoa de viciada nem prometer cura.
 - Dados só no aparelho na versão 1. Público adulto.
 - Não gravar dados pessoais de ninguém neste repositório.
+
+## Design
+- Prototipar e aprovar cada tela num artefato (Design) antes de codar.
+- Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.
+- Sem estética genérica de IA: nada de excesso de gradiente, brilho, emoji ou enfeite.

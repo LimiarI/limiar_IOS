@@ -7,7 +7,10 @@ Atualizado em 17/12/2026.
 | 1 | Mapa de possibilidades | Concluída |
 | 2 | Estudo de psicologia | Concluída |
 | 3 | Base do app e TestFlight | **Atual** |
-| 4 | Telas e código da versão 1 | Aguardando |
+| 4 | Protótipo de todas as telas (artefato) | Pode começar em paralelo |
+| 5 | Código da versão 1 | Depois do protótipo aprovado |
+| 6 | Testes no TestFlight | Aguardando |
+| 7 | Lançamento na App Store | Aguardando |
 
 ## Onda 3: passos
 - [ ] Registrar o Bundle ID `app.limiar`.
@@ -26,3 +29,5 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 - Versão 1: contador, SOS e diário de gatilhos.
 - Depois: rotina, registro de pensamentos, frases, notificações, widget e, talvez, bloqueio.
 - Identidade: provisória, a aprimorar.
+- Nome na loja: "Limiar: Livre há". Ícone: "Limiar".
+- Todas as telas são prototipadas e aprovadas antes do código.
