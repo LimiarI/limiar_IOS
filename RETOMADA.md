@@ -6,8 +6,8 @@ Atualizado em 17/12/2026.
 | --- | --- | --- |
 | 1 | Mapa de possibilidades | Concluída |
 | 2 | Estudo de psicologia | Concluída |
-| 3 | Base do app e TestFlight | **Atual** (depois da validação do protótipo) |
-| 4 | Protótipo de todas as telas (artefato) | **Pronto para validar** |
+| 3 | Base do app e TestFlight | **Atual** |
+| 4 | Protótipo de todas as telas (artefato) | Concluída (primeiro protótipo aprovado em 17/12; ajustes depois) |
 | 5 | Código da versão 1 | Depois do protótipo aprovado |
 | 6 | Testes no TestFlight | Aguardando |
 | 7 | Lançamento na App Store | Aguardando |
@@ -19,13 +19,15 @@ Atualizado em 17/12/2026.
 - Depois da validação: onda de identidade visual (várias versões para escolher).
 - Fonte: `design/gerar.py` gera tudo em `design/project/` (editar o gerador, nunca os arquivos gerados).
 - Dados do protótipo são de exemplo.
-- [ ] Validar com o dono do projeto e aplicar ajustes.
+- [x] Primeiro protótipo aprovado em 17/12/2026: 33 telas, guia inicial em 3 passos, menu Início, Planos, Diário, Bons hábitos, Ajustes. Novos ajustes podem vir depois.
 
 ## Onda 3: passos
 - [ ] Registrar o Bundle ID `app.limiar`.
 - [ ] Criar o app "Limiar" no App Store Connect.
 - [ ] Criar os 4 segredos no GitHub: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`, `ASC_KEY_P8`.
 - [ ] App mínimo + fluxo de envio ao TestFlight.
+
+Próximo passo: Bundle ID e criação do app (com o dono do projeto). Antes da onda 5, atualizar `docs/escopo-v1.md`, que ficou menor que o protótipo.
 
 Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 
@@ -42,8 +44,6 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 - Nome na loja: "Limiar: Livre há". Ícone: "Limiar".
 - Todas as telas são prototipadas e aprovadas antes do código.
 
-## Para o usuário validar (v6)
-
-- Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn (som da respiração, temas em Ajustes → Aparência, "Bons hábitos").
-- Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR. Maré é a oficial; slogan "Sua pausa antes de agir." (pode encurtar) e checar marcas parecidas já registradas.
-- Depois de aprovado: configuração da Apple e primeira versão no TestFlight.
+## Links
+- Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn
+- Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR (Maré oficial; checar marcas parecidas registradas).
