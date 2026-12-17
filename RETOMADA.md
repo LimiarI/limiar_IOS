@@ -3,32 +3,20 @@
 Atualizado em 17/12/2026.
 
 ## Situação
-- **Versão atual:** 0.9.1, no TestFlight (run 15). Compilou e passou nos testes do Core.
-- **Ainda não testada no iPhone.** Último teste confirmado: 0.2 (guia, plano e Face ID). Depois disso houve só retornos pontuais de tela.
-- **Onda 5 (código da versão 1):** telas feitas; falta o teste.
-
-| Onda | Tema | Situação |
-| --- | --- | --- |
-| 1 a 4 | Possibilidades, psicologia, base/TestFlight, protótipo | Concluídas |
-| 5 | Código da versão 1 | **Atual** |
-| 6 | Testes no TestFlight | Próxima |
-| 7 | Lançamento na App Store | Aguardando |
+- **Versão atual:** 1.0.0, com as quatro ondas da revisão (`docs/revisao-0.9.1.md`).
+- **Ainda não testada no iPhone.** Último teste confirmado: 0.2.
+- **Onda 6 (testes):** atual.
 
 ## Próximos passos
-1. **Testar a 0.9.1 no iPhone:**
-   - texto dentro do círculo; atalhos Respirar, Motivos e Anotar;
-   - registro e Diário → Ver calendário;
-   - Bons hábitos → Editar lista (ocultar e mostrar);
-   - SOS: marcar plano feito e uma ação, conferir no calendário;
-   - som de mar e widgets; gestos.
+1. **Testar a 1.0.0 no iPhone** (roteiro passado no chat: retorno, SOS, registro, avisos, widgets).
 2. **Revisar frases vagas** no app: listar todas de uma vez para aprovação (prometido, ainda não feito).
 3. Ajustes que saírem do teste.
-4. Aprovar as ondas da revisão (`docs/revisao-0.9.1.md`).
 
 ## Pendências e pontos em aberto
-- Contador já iniciado na primeira abertura: relatado, não reproduzido no código. Testar com "Apagar meus dados".
-- O texto do registro aparece no calendário, não na lista do Diário.
-- `Registro.quem` e `Registro.precisa` seguem no modelo sem tela.
+- Protótipo ainda mostra as telas antigas: a 1.0.0 foi codificada antes da aprovação, a pedido. Atualizar `design/gerar.py` (inclusive "Mapa do fluxo") depois do teste.
+- Sem tela "Seu dia" e sem recorde no Início (cortes).
+- O registro não vem mais pré-marcado; os sentimentos da pessoa só aparecem primeiro.
+- Contador já iniciado na primeira abertura: relatado, não reproduzido.
 - Antes de abril/2027: compilar com o SDK do iOS 27 (aviso ITMS-90725).
 
 ## Ondas 6 e 7
@@ -55,6 +43,7 @@ Pronto quando: disponível na App Store.
 | 0.8.x | Widgets (pequeno e médio) e som de mar |
 | 0.9.0 | Respirar, Motivos no Início, registro simples, calendário, editar lista, conexões |
 | 0.9.1 | Nova escala de metas |
+| 1.0.0 | Retorno ao usuário, antes e depois no SOS, pensamento e resposta, resumo de 7 dias, avisos, correções |
 
 ## Links
 - Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn

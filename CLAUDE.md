@@ -34,6 +34,9 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - Ao criar ou mudar tela, rotina ou função, atualizar `docs/conexoes.md`, `docs/fluxo.md` e a tela "Mapa do fluxo" do protótipo.
 - Campos novos em `Dados` são opcionais, para os dados já salvos continuarem abrindo.
 
+- Todo dado informado responde na hora com `loja.avisar(...)`.
+- Função nova declara a técnica e o que medir na tabela de `docs/conexoes.md`.
+
 ## Design
 - Prototipar e aprovar cada tela num artefato (Design) antes de codar. Fonte: `design/gerar.py` (editar o gerador, nunca os arquivos em `design/project/`).
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.

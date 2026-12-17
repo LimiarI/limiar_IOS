@@ -14,6 +14,9 @@ flowchart LR
   end
   H --> C
   Mo --> S
+  Pe[Pensamento e resposta] --> S & Cal
+  In[Intensidade] --> Cal & S
+  Pc[Pessoa de confiança] --> S
   Ho --> Av & P
   Se --> P & Rg
   Aj --> S & P
@@ -28,20 +31,25 @@ flowchart LR
   P --> S
 ```
 
-| O que informa | Onde informa | Onde volta |
-| --- | --- | --- |
-| Hábitos a mudar | Guia, Ajustes | Um contador para cada um (Início); o widget mostra o hábito em tela |
-| Motivos | Guia, Ajustes, atalho Motivos | Passo 3 do SOS |
-| Horários difíceis | Guia, Momentos difíceis, Lembretes | Hora dos avisos, plano sugerido |
-| Sentimentos comuns | Guia, Momentos difíceis | Plano sugerido, pré-seleção e ordem no Registro |
-| O que ajuda | Momentos difíceis | Sugestões do SOS e plano sugerido |
-| Humor do dia | Início | Calendário, ofensiva |
-| Bons hábitos | Aba Bons hábitos | Calendário, ofensiva, tela de recaída |
-| Respiração | SOS, Respirar | Calendário, ofensiva |
-| Registro (sentimento, lugar) | Diário, SOS, recaída | Diário, calendário, Padrões |
-| Registro (texto) | Registro | Calendário e o próprio registro |
-| Planos | Planos | SOS |
-| Plano marcado como feito | SOS | Calendário |
-| Ações marcadas no SOS | SOS (mais 5 minutos) | Calendário e ordem das sugestões |
-| Onda atravessada | SOS | Total na vitória, Diário, calendário |
-| Recaída | Início, SOS | Contador (total não diminui), Diário, Padrões, calendário |
+| O que informa | Onde informa | Onde volta | Técnica | O que medir |
+| --- | --- | --- | --- | --- |
+| Hábitos a mudar (e nome do "Outro") | Guia, Ajustes | Um contador para cada um; recaída pergunta qual | Definição de meta | Metas alcançadas |
+| Motivos (lista e com as próprias palavras) | Guia, Ajustes, atalho Motivos | Passo 3 do SOS, na ordem da pessoa | Motivação e valores | — |
+| Horários difíceis | Guia, Momentos difíceis, Lembretes | Hora dos avisos, plano sugerido | Antecipação de gatilho | SOS aberto por aviso (ainda não medido) |
+| Sentimentos comuns | Guia, Momentos difíceis | Plano sugerido, ordem no Registro | Análise funcional | — |
+| O que ajuda | Momentos difíceis | Sugestões do SOS e plano sugerido | Enfrentamento | Ações marcadas |
+| Humor do dia | Início | Resposta na hora, plano ou apoio se ruim, calendário | Automonitoramento | Dias difíceis |
+| Bons hábitos | Aba Bons hábitos | Calendário, resumo de 7 dias, recaída | Ativação comportamental | Dias marcados |
+| Respiração (3 ciclos) | SOS, Respirar | Calendário, ofensiva | Regulação | — |
+| Abertura do SOS | automático | Resumo de 7 dias | Automonitoramento | Uso do SOS |
+| Intensidade antes e depois | SOS | Vitória, calendário, resumo de 7 dias | Surfar a onda | A vontade baixou? |
+| Onda (1 min ou mais no SOS) | SOS | Vitória, Diário, calendário | Prevenção de recaída | Ondas |
+| O que ajudou | Registro da onda | Próximo SOS ("Já funcionou com você") | Reforço de estratégia | — |
+| Pensamento e resposta | Registro | Próximo SOS, calendário | Reestruturação cognitiva | — |
+| Registro (sentimento, lugar) | Diário, SOS, recaída | Diário, calendário, Padrões do hábito | Análise funcional | Registros |
+| Planos | Planos, Padrões | SOS (ativos) | Plano se-então | Plano feito |
+| Ações marcadas no SOS | Mais 5 minutos | Calendário, ordem das sugestões, "Já funcionou" | Enfrentamento | — |
+| Pessoa de confiança | Falar com alguém | Botão de ligar | Apoio social | — |
+| Recaída | Início, SOS, widget | Contador (total não diminui), Diário, Padrões | Sem culpa | Volta no dia |
+
+Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`): o que aconteceu e onde volta.

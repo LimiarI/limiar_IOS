@@ -37,13 +37,17 @@ flowchart TD
 | Registro pode ser pulado | Menos atrito |
 | Voltar e Salvar retornam à tela de origem | Sem desvios |
 
+## Retorno
+Um só formato no alto da tela, por 3,5 s. Meta alcançada aparece no Início com confete até tocar em Ok.
+No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Demais.
+
 ## Metas e ofensiva
 - Metas: 1 h, 3 h, 6 h, 12 h; 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias; 1 ano, 1 ano e meio, 2 anos.
 - Ofensiva: dias de participação, separada do contador. Recaída não zera. Folgas: começa com 2, ganha 1 a cada 7 dias (máximo 2). Prêmios em 3, 7, 14, 30, 60, 90, 180 e 365 dias.
 - Nunca avisar "você perdeu".
 
 ## Lembretes
-Ligados só por escolha. Antes dos horários difíceis (abrem o SOS), de manhã, à tarde (bons hábitos) e à noite (ofensiva). Texto discreto por padrão. Tudo agendado no aparelho.
+Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias; depois, reforços leves até 60 dias. Antes dos horários difíceis (abrem o SOS), de manhã, à tarde (bons hábitos) e à noite (ofensiva). Texto discreto por padrão. Tudo agendado no aparelho.
 
 ## Base de UX
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição.

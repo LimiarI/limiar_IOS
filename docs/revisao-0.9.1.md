@@ -1,6 +1,7 @@
 # Revisão da 0.9.1 (17/12/2026)
 
 Feita por leitura do código e dos documentos. Não substitui o teste no iPhone.
+As quatro ondas foram codificadas na 1.0.0 (falta o teste).
 
 ## O que está bom (manter)
 - Ciclo SOS → registro → padrão → plano: a espinha está certa.
