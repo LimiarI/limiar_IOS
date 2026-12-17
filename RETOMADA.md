@@ -6,18 +6,23 @@ Atualizado em 17/12/2026.
 | --- | --- | --- |
 | 1 | Mapa de possibilidades | Concluída |
 | 2 | Estudo de psicologia | Concluída |
-| 3 | Arquitetura e telas | **Próxima** |
-| 4 | Código | Aguardando |
+| 3 | Base do app e TestFlight | **Atual** |
+| 4 | Telas e código da versão 1 | Aguardando |
+
+## Onda 3: passos
+- [ ] Registrar o Bundle ID `app.limiar`.
+- [ ] Criar o app "Limiar" no App Store Connect.
+- [ ] Criar os 4 segredos no GitHub: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`, `ASC_KEY_P8`.
+- [ ] App mínimo + fluxo de envio ao TestFlight.
+
+Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 
 ## Decisões
 - Nome: **Limiar** (consultar o INPI antes de publicar).
-- Plataforma: iPhone.
+- Plataforma: iPhone. Sem Mac: compilação pelo GitHub Actions.
+- Repositório público por enquanto (Actions padrão gratuito); fechar quando o projeto avançar.
+- Envio ao TestFlight só manual (`workflow_dispatch`), com XcodeGen.
+- Segredos só no GitHub. Nunca no código nem em chats.
 - Versão 1: contador, SOS e diário de gatilhos.
 - Depois: rotina, registro de pensamentos, frases, notificações, widget e, talvez, bloqueio.
 - Identidade: provisória, a aprimorar.
-
-## Próximo passo
-Onda 3: decidir a tecnologia, o modelo de dados e desenhar as telas do contador, do SOS e do diário.
-
-## A decidir
-- Como compilar e instalar no iPhone (há Mac disponível ou não).
