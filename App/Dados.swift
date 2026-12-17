@@ -16,8 +16,66 @@ struct Dados: Codable, Equatable {
     var ondas: [Date]?
     var registros: [Registro]?
     var planos: [Plano]?
+    var diasAtivos: Set<String>?
+    var humor: [String: Int]?
+    var boas: [String: [String]]?
+    var boasExtras: [String]?
+    var diasRespirados: Set<String>?
+
+    /// Qualquer participação conta para a ofensiva.
+    mutating func participar(em data: Date = Date()) {
+        var dias = diasAtivos ?? []
+        dias.insert(Dia.chave(data))
+        diasAtivos = dias
+    }
+
+    mutating func anotarHumor(_ nivel: Int) {
+        var mapa = humor ?? [:]
+        mapa[Dia.chave(Date())] = nivel
+        humor = mapa
+        participar()
+    }
+
+    func boasDeHoje() -> [String] { boas?[Dia.chave(Date())] ?? [] }
+
+    mutating func alternarBoa(_ nome: String) {
+        var hoje = boasDeHoje()
+        if let i = hoje.firstIndex(of: nome) {
+            hoje.remove(at: i)
+        } else {
+            hoje.append(nome)
+            participar()
+        }
+        var mapa = boas ?? [:]
+        mapa[Dia.chave(Date())] = hoje
+        boas = mapa
+    }
+
+    mutating func adicionarBoa(_ texto: String) {
+        let nome = texto.trimmingCharacters(in: .whitespacesAndNewlines)
+        let existentes = Opcoes.boas.map(\.nome) + (boasExtras ?? [])
+        guard !nome.isEmpty else { return }
+        if !existentes.contains(nome) { boasExtras = (boasExtras ?? []) + [nome] }
+        if !boasDeHoje().contains(nome) { alternarBoa(nome) }
+    }
+
+    mutating func respirar() {
+        var dias = diasRespirados ?? []
+        dias.insert(Dia.chave(Date()))
+        diasRespirados = dias
+        participar()
+    }
+
+    func ofensiva() -> Ofensiva { Ofensiva(ativos: diasAtivos ?? [], hoje: Date()) }
+
+    /// Humor, bom hábito e respiração de hoje.
+    func missoes() -> [Bool] {
+        let hoje = Dia.chave(Date())
+        return [humor?[hoje] != nil, !boasDeHoje().isEmpty, diasRespirados?.contains(hoje) == true]
+    }
 
     mutating func registrarOnda(em data: Date) {
+        participar(em: data)
         ondas = (ondas ?? []) + [data]
         registros = (registros ?? []) + [Registro(data: data, tipo: .vitoria, habito: habitoEmTela)]
     }
@@ -25,6 +83,7 @@ struct Dados: Codable, Equatable {
     /// Recomeça a contagem do hábito em tela e já anota no diário.
     mutating func recair(em agora: Date) -> Registro {
         let habito = habitoEmTela
+        participar(em: agora)
         contagens?[habito]?.recair(em: agora)
         let registro = Registro(data: contagens?[habito]?.inicio ?? agora, tipo: .recaida, habito: habito)
         registros = (registros ?? []) + [registro]
@@ -48,6 +107,7 @@ struct Dados: Codable, Equatable {
     }
 
     mutating func salvar(_ registro: Registro) {
+        participar()
         var lista = registros ?? []
         if let i = lista.firstIndex(where: { $0.id == registro.id }) {
             lista[i] = registro
@@ -160,6 +220,16 @@ enum Opcoes {
         Opcao(nome: "Cuidar de mim", icone: "heart"),
         Opcao(nome: "Economizar", icone: "dollarsign.circle"),
         Opcao(nome: "Ter energia", icone: "bolt"),
+    ]
+    static let boas = [
+        Opcao(nome: "Trabalhei ou estudei", icone: "briefcase"),
+        Opcao(nome: "Bebi água", icone: "drop"),
+        Opcao(nome: "Movimentei o corpo", icone: "dumbbell"),
+        Opcao(nome: "Dormi bem", icone: "moon"),
+        Opcao(nome: "Ajudei alguém", icone: "heart"),
+        Opcao(nome: "Cuidei da casa", icone: "house"),
+        Opcao(nome: "Conversei com alguém", icone: "bubble.left"),
+        Opcao(nome: "Li ou aprendi algo", icone: "book"),
     ]
     static let alivio = [
         Opcao(nome: "Respirar", icone: "wind"),

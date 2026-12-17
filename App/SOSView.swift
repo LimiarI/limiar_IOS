@@ -41,6 +41,7 @@ struct SOSView: View {
         .onAppear {
             UIApplication.shared.isIdleTimerDisabled = true
             comeco = Date()
+            loja.dados.respirar()
             if !somDesligado { som.tocar(desde: 0) }
         }
         .onDisappear {

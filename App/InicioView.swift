@@ -3,6 +3,7 @@ import SwiftUI
 struct InicioView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    @State private var comemora = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { relogio in
@@ -24,6 +25,15 @@ struct InicioView: View {
                     .font(.title.bold())
                     .foregroundStyle(Color.texto)
                 Spacer()
+                Button { nav.fluxo = .ofensiva } label: {
+                    Label("\(loja.dados.ofensiva().dias)", systemImage: "flame")
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(Color.texto)
+                        .padding(.horizontal, 13)
+                        .frame(minHeight: 36)
+                        .background(Color.quente, in: Capsule())
+                }
+                .accessibilityLabel("Sua ofensiva: \(loja.dados.ofensiva().dias) dias")
                 if loja.dados.habitosAtivos.count > 1 {
                     Menu {
                         ForEach(loja.dados.habitosAtivos, id: \.self) { nome in
@@ -40,8 +50,9 @@ struct InicioView: View {
             .padding(.horizontal, 18)
             .padding(.top, 12)
 
-            Spacer()
-
+            // Em telas menores o miolo rola; o botão de SOS fica sempre à vista.
+            ScrollView {
+            VStack(spacing: 0) {
             Button { nav.fluxo = .progresso } label: {
                 ZStack {
                     Circle().stroke(Color.linha, lineWidth: 14)
@@ -73,9 +84,11 @@ struct InicioView: View {
             Button { nav.fluxo = .progresso } label: {
                 Ficha(texto: "🏆 recorde \(Duracao.curta(contagem.recorde(em: agora)))")
             }
-            .padding(.top, 14)
+            .padding(.top, 10)
 
-            Spacer()
+            HumorView { comemora = true }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
 
             HStack(spacing: 10) {
                 atalho("wind", "Respirar") { nav.fluxo = .sos }
@@ -87,6 +100,30 @@ struct InicioView: View {
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
+            }
+            .padding(.top, 8)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+
+            if comemora {
+                HStack {
+                    Label("Ofensiva mantida: \(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")", systemImage: "flame")
+                    Spacer()
+                    Button("Ver") { nav.fluxo = .ofensiva }
+                        .fontWeight(.bold)
+                        .frame(minHeight: 44)
+                }
+                .font(.subheadline)
+                .foregroundStyle(Color.texto)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
+                .background(Color.quente, in: RoundedRectangle(cornerRadius: 16))
+                .padding(.horizontal, 18)
+                .task {
+                    try? await Task.sleep(for: .seconds(4))
+                    comemora = false
+                }
+            }
 
             if contagem.podeDesfazer && atual < 3_600 {
                 HStack {
@@ -152,6 +189,7 @@ struct Ficha: View {
 struct RecaidaView: View {
     let contagem: Contagem
     let agora: Date
+    var boasDeHoje: [String] = []
     let fechar: () -> Void
     let recomecar: () -> Void
 
@@ -186,6 +224,14 @@ struct RecaidaView: View {
                 Divider().overlay(Color.linha)
                 Linha(icone: "trophy", nome: "Recorde", valor: Duracao.curta(contagem.recorde(em: agora)))
             }
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Seus bons hábitos de hoje").font(.headline).foregroundStyle(Color.texto)
+                Text(boasDeHoje.isEmpty ? "Voltar aqui já é uma delas." : boasDeHoje.joined(separator: " · "))
+                    .modifier(Apoio())
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
             Spacer()
             BotaoPrincipal(titulo: "Recomeçar agora", acao: recomecar)
             Button("Cancelar", action: fechar)

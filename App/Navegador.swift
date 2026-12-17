@@ -1,13 +1,14 @@
 import SwiftUI
 
 enum Aba: CaseIterable {
-    case inicio, planos, diario
+    case inicio, planos, diario, boas
 
     var nome: String {
         switch self {
         case .inicio: "Início"
         case .planos: "Planos"
         case .diario: "Diário"
+        case .boas: "Bons hábitos"
         }
     }
 
@@ -16,6 +17,7 @@ enum Aba: CaseIterable {
         case .inicio: "house"
         case .planos: "square.stack.3d.up"
         case .diario: "book.closed"
+        case .boas: "star"
         }
     }
 }
@@ -27,6 +29,7 @@ enum Fluxo: Equatable {
     case progresso
     case registro(Registro, novo: Bool)
     case padroes
+    case ofensiva
     case plano(Plano, novo: Bool)
 }
 
@@ -50,6 +53,7 @@ struct PrincipalView: View {
                     case .inicio: InicioView()
                     case .planos: PlanosView()
                     case .diario: DiarioView()
+                    case .boas: BonsHabitosView()
                     }
                     BarraAbas()
                 }
@@ -71,7 +75,7 @@ struct PrincipalView: View {
                     })
         case .recaida:
             if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
-                RecaidaView(contagem: contagem, agora: Date(), fechar: { nav.fluxo = nil }) {
+                RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(), fechar: { nav.fluxo = nil }) {
                     let registro = loja.dados.recair(em: Date())
                     nav.fluxo = .registro(loja.dados.preenchido(registro), novo: false)
                 }
@@ -84,6 +88,8 @@ struct PrincipalView: View {
             RegistroView(registro: registro, novo: novo)
         case .padroes:
             PadroesView()
+        case .ofensiva:
+            OfensivaView()
         case let .plano(plano, novo):
             PlanoEdicaoView(plano: plano, novo: novo)
         }
