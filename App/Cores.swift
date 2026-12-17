@@ -22,4 +22,7 @@ extension Color {
     static let sobreDestaque = mare(0xFFFFFF, 0x05201A)
     static let suave = mare(0xDCEEE8, 0x15332C)
     static let ambar = mare(0xF2A516, 0xFFC453)
+    static let quente = mare(0xFFF0D2, 0x352B17)
+    static let sos = mare(0xFF6F4E, 0xFF7D60)
+    static let sobreSos = mare(0x2B0D05, 0x2B0D05)
 }

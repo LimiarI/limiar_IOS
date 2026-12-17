@@ -13,6 +13,11 @@ struct Dados: Codable, Equatable {
     // Campos novos são opcionais para os dados já salvos continuarem abrindo.
     var contagens: [String: Contagem]?
     var habitoAtual: String?
+    var ondas: [Date]?
+
+    mutating func registrarOnda(em data: Date) {
+        ondas = (ondas ?? []) + [data]
+    }
 
     var habitosAtivos: [String] { habitos.isEmpty ? ["Meu foco"] : habitos }
 
@@ -91,6 +96,12 @@ enum Opcoes {
         Opcao(nome: "Cuidar de mim", icone: "heart"),
         Opcao(nome: "Economizar", icone: "dollarsign.circle"),
         Opcao(nome: "Ter energia", icone: "bolt"),
+    ]
+    static let alivio = [
+        Opcao(nome: "Respirar", icone: "wind"),
+        Opcao(nome: "Mudar de cômodo", icone: "house"),
+        Opcao(nome: "Caminhar", icone: "figure.walk"),
+        Opcao(nome: "Beber água", icone: "drop"),
     ]
     static let horarios = ["Manhã", "Tarde", "Noite", "Madrugada"]
     static let gatilhos = ["Tédio", "Ansiedade", "Estresse", "Solidão", "Cansaço", "Tristeza", "Raiva", "Euforia"]

@@ -138,3 +138,63 @@ struct Fichas: View {
         }
     }
 }
+
+struct Titulo: ViewModifier {
+    func body(content: Content) -> some View {
+        content.font(.title2.bold()).foregroundStyle(Color.texto).accessibilityAddTraits(.isHeader)
+    }
+}
+
+struct Apoio: ViewModifier {
+    func body(content: Content) -> some View {
+        content.font(.subheadline).foregroundStyle(Color.apagado)
+    }
+}
+
+struct Link2: ViewModifier {
+    func body(content: Content) -> some View {
+        content.font(.subheadline.weight(.semibold)).foregroundStyle(Color.apagado).frame(minHeight: 44)
+    }
+}
+
+struct Caixa: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+    }
+}
+
+struct BotaoIcone: View {
+    let icone: String
+    let nome: String
+    let acao: () -> Void
+
+    var body: some View {
+        Button(action: acao) {
+            Image(systemName: icone)
+                .foregroundStyle(Color.texto)
+                .frame(width: 44, height: 44)
+                .background(Color.cartao, in: Circle())
+        }
+        .accessibilityLabel(nome)
+    }
+}
+
+/// Título com botão de voltar opcional.
+struct Cabecalho: View {
+    let titulo: String
+    var voltar: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 14) {
+            if let voltar { BotaoIcone(icone: "chevron.left", nome: "Voltar", acao: voltar) }
+            Text(titulo).font(.title2.bold()).foregroundStyle(Color.texto)
+                .accessibilityAddTraits(.isHeader)
+            Spacer()
+        }
+        .padding(.horizontal, 18)
+        .padding(.top, 8)
+    }
+}

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct InicioView: View {
-    private enum Tela { case inicio, recaida, progresso }
+    private enum Tela { case inicio, recaida, progresso, sos }
 
     @EnvironmentObject private var loja: Loja
     @State private var tela = Tela.inicio
@@ -19,6 +19,8 @@ struct InicioView: View {
                         loja.dados.contagens?[habito]?.recair(em: Date())
                         tela = .inicio
                     }
+                case .sos:
+                    SOSView(fechar: { tela = .inicio }, recaida: { tela = .recaida })
                 case .progresso:
                     ProgressoView(habito: habito, contagem: contagem, agora: agora) { tela = .inicio }
                 }
@@ -107,6 +109,16 @@ struct InicioView: View {
                 .background(Color.suave, in: RoundedRectangle(cornerRadius: 16))
                 .padding(.horizontal, 18)
             }
+
+            Button { tela = .sos } label: {
+                Label("Estou com vontade", systemImage: "hand.raised")
+                    .font(.title3.bold())
+                    .foregroundStyle(Color.sobreSos)
+                    .frame(maxWidth: .infinity, minHeight: 62)
+                    .background(Color.sos, in: Capsule())
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 8)
 
             Button("Registrar recaída") { tela = .recaida }
                 .font(.subheadline.weight(.semibold))

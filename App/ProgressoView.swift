@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct ProgressoView: View {
+    @EnvironmentObject private var loja: Loja
+
     let habito: String
     let contagem: Contagem
     let agora: Date
@@ -21,27 +23,14 @@ struct ProgressoView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 14) {
-                Button(action: voltar) {
-                    Image(systemName: "chevron.left")
-                        .foregroundStyle(Color.texto)
-                        .frame(width: 44, height: 44)
-                        .background(Color.cartao, in: Circle())
-                }
-                .accessibilityLabel("Voltar")
-                Text("Progresso")
-                    .font(.title2.bold())
-                    .foregroundStyle(Color.texto)
-                Spacer()
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 8)
+            Cabecalho(titulo: "Progresso", voltar: voltar)
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 10) {
                         numero("clock", Duracao.curta(contagem.total(em: agora)), "total")
                         numero("trophy", Duracao.curta(contagem.recorde(em: agora)), "recorde")
+                        numero("water.waves", "\(loja.dados.ondas?.count ?? 0)", "ondas")
                     }
 
                     titulo("Seus melhores tempos")
