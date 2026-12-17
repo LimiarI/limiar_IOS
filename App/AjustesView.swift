@@ -224,6 +224,14 @@ struct LembretesView: View {
                         chave("Marcar bons hábitos", \.avisoBoas)
                         chave("Frase de incentivo", \.avisoFrase)
                         chave("Texto discreto", \.textoDiscreto)
+                        Button { nav.fluxo = .exemplos } label: {
+                            HStack {
+                                Text("Ver exemplos").font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                                Spacer()
+                                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.apagado)
+                            }
+                            .frame(minHeight: 50)
+                        }
                     }
                 }
                 .padding(18)
@@ -327,5 +335,52 @@ struct ApagarView: View {
             .modifier(Link2())
         }
         .padding(18)
+    }
+}
+
+struct ExemplosView: View {
+    @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+
+    var body: some View {
+        let contagem = loja.dados.contagens?[loja.dados.habitoEmTela]
+        let dias = Int((contagem?.atual(em: Date()) ?? 0) / 86_400)
+        let ofensiva = loja.dados.ofensiva().dias
+        return VStack(spacing: 0) {
+            Cabecalho(titulo: "Seu dia") { nav.fluxo = .lembretes }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Exemplos de avisos. Toque para responder.").modifier(Apoio())
+                    aviso("08:00", "Como você acordou hoje?", "Um toque e pronto.") {
+                        nav.aba = .inicio
+                        nav.fluxo = nil
+                    }
+                    aviso("15:00", "Algum bom hábito até agora?", "Os pequenos contam.") {
+                        nav.aba = .boas
+                        nav.fluxo = nil
+                    }
+                    aviso("21:30", "Você está livre há \(dias) \(dias == 1 ? "dia" : "dias").",
+                          "Cheguei um pouco antes. Respiramos um minuto?") { nav.fluxo = .sos }
+                    aviso("22:00", "\(ofensiva) \(ofensiva == 1 ? "dia" : "dias") de ofensiva",
+                          "Passe por aqui quando puder.") { nav.fluxo = .ofensiva }
+                }
+                .padding(18)
+            }
+        }
+    }
+
+    private func aviso(_ hora: String, _ titulo: String, _ texto: String, acao: @escaping () -> Void) -> some View {
+        Button(action: acao) {
+            HStack(alignment: .top, spacing: 12) {
+                Logo(largura: 34)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Limiar · \(hora)").font(.caption).foregroundStyle(Color.apagado)
+                    Text(titulo).font(.headline).foregroundStyle(Color.texto)
+                    Text(texto).modifier(Apoio())
+                }
+                .multilineTextAlignment(.leading)
+            }
+            .modifier(Caixa())
+        }
     }
 }

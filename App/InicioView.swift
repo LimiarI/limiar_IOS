@@ -194,6 +194,7 @@ struct RecaidaView: View {
     let contagem: Contagem
     let agora: Date
     var boasDeHoje: [String] = []
+    var ondas = 0
     let fechar: () -> Void
     let recomecar: () -> Void
 
@@ -227,6 +228,8 @@ struct RecaidaView: View {
                 Linha(icone: "clock", nome: "Total livre", valor: Duracao.curta(contagem.total(em: agora)))
                 Divider().overlay(Color.linha)
                 Linha(icone: "trophy", nome: "Recorde", valor: Duracao.curta(contagem.recorde(em: agora)))
+                Divider().overlay(Color.linha)
+                Linha(icone: "water.waves", nome: "Ondas atravessadas", valor: "\(ondas)")
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text("Seus bons hábitos de hoje").font(.headline).foregroundStyle(Color.texto)

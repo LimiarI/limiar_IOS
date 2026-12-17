@@ -33,7 +33,7 @@ enum Fluxo: Equatable {
     case padroes
     case ofensiva
     case meusHabitos, meusMotivos, meusMomentos
-    case aparencia, lembretes, apagar, ajuda
+    case aparencia, lembretes, exemplos, apagar, ajuda
     case plano(Plano, novo: Bool)
 }
 
@@ -94,7 +94,8 @@ struct PrincipalView: View {
                     })
         case .recaida:
             if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
-                RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(), fechar: { nav.fluxo = nil }) {
+                RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(),
+                            ondas: loja.dados.ondas?.count ?? 0, fechar: { nav.fluxo = nil }) {
                     let registro = loja.dados.recair(em: Date())
                     nav.fluxo = .registro(loja.dados.preenchido(registro), novo: false)
                 }
@@ -119,6 +120,8 @@ struct PrincipalView: View {
             AparenciaView()
         case .lembretes:
             LembretesView()
+        case .exemplos:
+            ExemplosView()
         case .apagar:
             ApagarView()
         case .ajuda:

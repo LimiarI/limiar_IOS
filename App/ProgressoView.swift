@@ -55,10 +55,37 @@ struct ProgressoView: View {
                             Linha(icone: estado == "feito" ? "checkmark" : "target", nome: marco.nome, valor: estado)
                         }
                     }
+
+                    if !contagem.periodos.isEmpty {
+                        periodos
+                    }
                 }
                 .padding(18)
             }
         }
+    }
+
+    /// Os seis períodos mais recentes, em dias.
+    private var periodos: some View {
+        let ultimos = (contagem.periodos.map(\.duracao) + [contagem.atual(em: agora)])
+            .suffix(6)
+            .map { Int($0 / 86_400) }
+        let maior = max(1, ultimos.max() ?? 1)
+        return VStack(alignment: .leading, spacing: 10) {
+            Text("Seus últimos períodos (dias)").font(.caption).foregroundStyle(Color.apagado)
+            HStack(alignment: .bottom) {
+                ForEach(Array(ultimos.enumerated()), id: \.offset) { _, dias in
+                    VStack(spacing: 6) {
+                        Capsule()
+                            .fill(dias == maior ? Color.ambar : Color.destaque.opacity(0.35))
+                            .frame(width: 22, height: max(6, CGFloat(dias) / CGFloat(maior) * 64))
+                        Text("\(dias)").font(.caption2).foregroundStyle(Color.apagado)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+            }
+        }
+        .modifier(Caixa())
     }
 
     private func titulo(_ texto: String) -> some View {

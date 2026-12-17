@@ -34,11 +34,11 @@ Atualizado em 17/12/2026.
 | Passo | Versão | Entrega | Situação |
 | --- | --- | --- | --- |
 | 1 | 0.2 | Guia inicial, Tudo pronto, plano e Face ID | Concluído (testado no iPhone em 17/12) |
-| 2 | 0.3 | Contador e Início: começar, recaída, desfazer, recorde, total, metas | |
-| 3 | 0.4 | SOS completo com som da respiração e Falar com alguém | |
-| 4 | 0.5 | Registro, Diário, Padrões e Planos | |
-| 5 | 0.6 | Bons hábitos e Ofensiva | |
-| 6 | 0.7 | Ajustes, temas, lembretes e notificações, apagar dados | |
+| 2 | 0.3 | Contador e Início: começar, recaída, desfazer, recorde, total, metas | Enviado ao TestFlight; falta testar |
+| 3 | 0.4 | SOS completo com som da respiração e Falar com alguém | Enviado ao TestFlight; falta testar |
+| 4 | 0.5 | Registro, Diário, Padrões e Planos | Enviado ao TestFlight; falta testar |
+| 5 | 0.6 | Bons hábitos e Ofensiva | Incluído na 0.7 (sem envio próprio); falta testar |
+| 6 | 0.7 | Ajustes, temas, lembretes e notificações, apagar dados | Enviado ao TestFlight (0.7.1 com acertos); falta testar |
 
 Cada passo: compilar, enviar ao TestFlight, testar no iPhone e ajustar.
 
@@ -62,7 +62,13 @@ Pronto quando: o app estiver disponível na App Store.
 ### Depois da versão 1
 Widget, bloqueio de apps, login/servidor e Android, conforme a decisão.
 
-Pendência do passo 1: fonte Sora no nome "limiar" (baixar o arquivo depende de autorização).
+Escolhas feitas no código (revisar no teste):
+- Cada hábito tem a própria contagem.
+- O som da respiração respeita o botão silencioso.
+- Ofensiva: começa com 2 dias de folga e ganha 1 a cada 7 dias (máximo 2).
+- Lembretes só ligam depois de tocar em "Ativar lembretes".
+- Nome discreto troca o nome do hábito por "Meu foco".
+- Falta do protótipo: confete na vitória e pulsar do botão SOS.
 
 ## Decisões
 - Nome: **Limiar** (consultar o INPI antes de publicar).

@@ -61,10 +61,22 @@ struct DiarioView: View {
                 .accessibilityHidden(true)
             Text("Seu diário começa aqui").font(.headline).foregroundStyle(Color.texto)
             Text("Com 3 registros, seus padrões aparecem.").modifier(Apoio())
+            if !contado.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Pelo que você contou").font(.caption).foregroundStyle(Color.apagado)
+                    Text(contado).font(.headline).foregroundStyle(Color.texto)
+                }
+                .modifier(Caixa())
+            }
             Spacer()
             BotaoPrincipal(titulo: "Fazer um registro", acao: novo)
         }
         .padding(18)
+    }
+
+    /// Horário e gatilho ditos no guia.
+    private var contado: String {
+        [loja.dados.horarios.first, loja.dados.gatilhos.first].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func novo() {
