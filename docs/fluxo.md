@@ -37,6 +37,12 @@ flowchart TD
 | Desfazer restaura a sequência anterior | Honestidade sem punição |
 | Voltar e Salvar retornam à tela de origem (Ajuda, Registro) | Sem desvios |
 
+## Ofensiva e metas
+- Ofensiva: dias seguidos usando o app (uma ação no dia basta). Separada do contador "Livre há": recaída não zera a ofensiva.
+- Dias de folga usados sozinhos; 3 missões curtas por dia; prêmios em 7, 14, 30 dias.
+- Nunca avisar "você perdeu". Sem pressa, contagem regressiva ou cobrança.
+- Metas curtas: 1 h, 6 h, 12 h, 1 a 7 dias, 10, 14, 21, 30. O anel mostra o tempo que falta para a próxima.
+
 ## Coisas boas
 Lista de sugestões e itens próprios do dia. Serve de contraprova (TCC) ao "só faço coisas ruins": aparece no Início e na tela de recaída.
 

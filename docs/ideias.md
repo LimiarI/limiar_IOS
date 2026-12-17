@@ -9,6 +9,8 @@
 | Frases de incentivo com o que a pessoa já fez e o tempo livre | No protótipo v2 (exemplo) |
 | Ranking de melhores tempos com troféus e medalhas | No protótipo v2 |
 | Identidade visual profissional: marca, símbolo (rever a onda), ícone, nome e cores, em várias versões com justificativa | Próxima onda |
+| Ofensiva diária estilo Duolingo, com missões e dias de folga | No protótipo v3 |
+| Metas curtas (próximo dia) para valorizar pequenas vitórias | No protótipo v3 |
 
 ## Cuidados
 - Notificação discreta por padrão: a tela bloqueada não pode revelar o hábito.
