@@ -340,7 +340,7 @@ class Component extends DCLogic {
       trocar: () => { const h = st.sel.habitos; if (h.length) this.setState({ habito: h[(Math.max(0, h.indexOf(st.habito)) + 1) % h.length] }); },
       dias: d, diasRotulo: d === 1 ? 'dia' : 'dias',
       relogio: p(Math.floor(s / 3600) % 24) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60),
-      metaTxt: 'faltam ' + (m[0] - s >= 3600 ? Math.ceil((m[0] - s) / 3600) + ' h' : Math.max(1, Math.ceil((m[0] - s) / 60)) + ' min') + ' para ' + m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1),
+      metaTxt: 'próxima meta: ' + m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1),
       pergunta: st.humor === undefined ? 'Como você está hoje?' : respostas[st.humor],
       recado: recados[st.nivel],
       fase: seg % 10 < 4 ? 'Puxe o ar' : 'Solte', ciclo: Math.min(6, Math.floor(seg / 10) + 1),
