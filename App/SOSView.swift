@@ -51,6 +51,9 @@ struct SOSView: View {
         }
         .onChange(of: fase) { _, nova in
             if nova == .background { som.parar() }
+            if nova == .active, passo == .respirar, !somDesligado, !som.tocando {
+                som.tocar(desde: Date().timeIntervalSince(comeco))
+            }
         }
         .onChange(of: passo) { _, novo in
             if novo != .respirar {

@@ -64,7 +64,7 @@ Widget, bloqueio de apps, login/servidor e Android, conforme a decisão.
 
 Escolhas feitas no código (revisar no teste):
 - Cada hábito tem a própria contagem.
-- O som da respiração respeita o botão silencioso.
+- O som da respiração (mar) toca mesmo no silencioso; o botão desliga e o app lembra.
 - Ofensiva: começa com 2 dias de folga e ganha 1 a cada 7 dias (máximo 2).
 - Lembretes só ligam depois de tocar em "Ativar lembretes".
 - Nome discreto troca o nome do hábito por "Meu foco".
@@ -74,6 +74,7 @@ Escolhas feitas no código (revisar no teste):
 - 0.7.5: contador menor, mais espaço no Início e Maré claro como padrão.
 - 0.7.6: "Limiar" com L maiúsculo, slogan na tela de bloqueio e Face ID chamado sozinho ao voltar ao app.
 - 0.8.0: widgets pequeno e médio com as cores do tema (App Group criado em 17/12); falta testar.
+- 0.8.1: som de mar mais suave, aprovado em 17/12 (gerado por `design/som/gerar.py`); falta testar.
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões
