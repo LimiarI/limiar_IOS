@@ -44,5 +44,5 @@ Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 ## Para o usuário validar (v6)
 
 - Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn (som da respiração, temas em Ajustes → Aparência, "Bons hábitos").
-- Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR. Maré é a oficial; falta escolher o slogan e checar marcas parecidas já registradas.
+- Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR. Maré é a oficial; slogan "Sua pausa antes de agir." (pode encurtar) e checar marcas parecidas já registradas.
 - Depois de aprovado: configuração da Apple e primeira versão no TestFlight.

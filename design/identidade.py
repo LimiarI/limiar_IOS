@@ -12,7 +12,7 @@ def marca(f, px, t, a, w=None): return f'<svg viewBox="0 0 100 100" width="{px}"
 def icone(f, px, bg, t, a, w=None): return f'<span style="width:{px}px;height:{px}px;border-radius:{round(px*.225)}px;background:{bg};display:flex;align-items:center;justify-content:center;flex:none">{marca(f, round(px*.76), t, a, w)}</span>'
 
 DIRS = [
- dict(k='mare', letra='Oficial', nome='Maré', f=onda, fonte='Sora', palavra='limiar', frase='Antes de agir, respire.',
+ dict(k='mare', letra='Oficial', nome='Maré', f=onda, fonte='Sora', palavra='limiar', frase='Sua pausa antes de agir.',
       ideia='A onda que você já viu, redesenhada: um traço só, que começa alta, perde força e vira linha calma. É a vontade passando.',
       pri='#0E6B62', escuro='#0A1F1C', claro='#F1F7F5', ac='#F2A516', sos='#FF6F4E', onsos='#2B0D05',
       cores=[('Verde-mar','#0E6B62','Calma sem parecer hospital. Continua o que você já viu.'),('Noite verde','#0A1F1C','Tema escuro, confortável à noite.'),('Névoa','#F1F7F5','Fundo claro, descansa a vista.'),('Âmbar','#F2A516','Conquista e ofensiva.'),('Coral','#FF6F4E','Só no SOS: chama sem punir.')],
@@ -55,7 +55,7 @@ def prancha(d):
 def resumo():
     cols = ''.join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;background:#F5F7F7;border-radius:24px;padding:24px 14px">{icone(d["f"],150,d["pri"],"#FFFFFF",d["ac"])}<b style="font-size:22px">{d["nome"]}</b><span style="font-size:14px;color:#4A5357">{t}</span></div>' for d, t in zip(DIRS, ['Oficial','Tema do app','Tema do app']))
     m = DIRS[0]
-    fr = ''.join(f'<div style="background:#FFFFFF;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;color:{m["pri"]}">{t}</b><span style="font-size:13px;color:#4A5357">{p}</span></div>' for t, p in [('Antes de agir, respire.','Recomendado: curto e diz o que o app pede. Já está no protótipo.'),('A vontade passa. Você fica.','Mais emocional.'),('Um respiro antes de agir.','Mais suave.'),('Sua pausa antes do impulso.','Mais descritivo, bom para a loja.')])
+    fr = ''.join(f'<div style="background:#FFFFFF;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px"><b style="font-size:18px;color:{m["pri"]}">{t}</b><span style="font-size:13px;color:#4A5357">{p}</span></div>' for t, p in [('Sua pausa antes de agir.','Escolhido por enquanto. Já está no protótipo.'),('Pause. Depois decida.','Curto, devolve a escolha à pessoa.'),('Respire antes.','O mais curto.'),('Sua pausa.','Mínimo, funciona junto do logo.')])
     return (f'<div style="width:1200px;height:680px;box-sizing:border-box;padding:40px;background:#FFFFFF;color:#141B1F;font-family:Inter,sans-serif;display:flex;flex-direction:column;gap:24px">'
       f'<div style="font-size:36px;font-weight:700;letter-spacing:-1px">Limiar: identidade oficial Maré</div>'
       f'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">{cols}</div>'
