@@ -23,7 +23,7 @@ p.s{{font:500 28px Inter,system-ui;margin:0 0 50px;color:#52665F}}
 h2.g{{font:800 34px Inter,system-ui;margin:60px 0 24px;color:#0E6B62;letter-spacing:-.3px}}
 .linha{{display:flex;gap:44px;flex-wrap:nowrap}}
 .q{{display:flex;flex-direction:column;gap:14px;align-items:center}}
-.q span{{font:700 24px Inter,system-ui;color:#11241F}}
+.q > span{{font:700 24px Inter,system-ui;color:#11241F}}
 .q .moldura{{width:390px;height:844px;border-radius:44px;overflow:hidden;box-shadow:0 18px 50px rgba(17,36,31,.22);border:1px solid rgba(0,0,0,.08);position:relative}}
 .corpo>*,.festa i{{animation:none!important}}*{{animation:none!important}}
 </style><div id="prancha"></div>
@@ -63,7 +63,7 @@ P.innerHTML = '<h1 class="t">Limiar — todas as telas</h1><p class="s">Protóti
 for (const [gn, ks] of GRUPOS) {{
   const h = document.createElement('h2'); h.className = 'g'; h.textContent = gn; P.appendChild(h);
   const l = document.createElement('div'); l.className = 'linha'; P.appendChild(l);
-  for (const k of ks) {{ const q = document.createElement('div'); q.className = 'q'; q.appendChild(tela(k, TEMA)); const s = document.createElement('span'); s.textContent = NOMES[k] || k; q.appendChild(s); l.appendChild(q); }}
+  for (const k of ks) {{ const q = document.createElement('div'); q.className = 'q'; q.dataset.k = k; q.appendChild(tela(k, TEMA)); const s = document.createElement('span'); s.textContent = NOMES[k] || k; q.appendChild(s); l.appendChild(q); }}
 }}
 document.body.dataset.pronto = '1';
 </script>'''
@@ -76,5 +76,7 @@ with sync_playwright() as p:
     pg.goto('file:///tmp/prancha.html'); pg.wait_for_selector('body[data-pronto]')
     pg.wait_for_timeout(500)
     pg.locator('#prancha').screenshot(path=f'/tmp/prancha-{tema}.png')
+    for k in os.environ.get('CHAVES', '').split(','):
+        if k: pg.locator(f'.q[data-k="{k}"] .moldura').screenshot(path=f'/tmp/{os.environ.get("ROTULO","x")}-{k}.png')
     b.close()
 print('ok')

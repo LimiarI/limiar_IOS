@@ -6,12 +6,12 @@ FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;
 CSS = '''
 body{margin:0}
 .tela{width:390px;height:844px;display:flex;flex-direction:column;box-sizing:border-box;padding-top:50px;font-family:-apple-system,'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;position:relative}
-.mare.claro{--bg:#F1F7F5;--card:#FFFFFF;--tx:#11241F;--mut:#52665F;--lin:#DAE7E3;--ac:#0E6B62;--onac:#FFFFFF;--soft:#DCEEE8;--quente:#FFF0D2;--amb:#F2A516;--sos:#FF6F4E;--onsos:#2B0D05;--sombra:0 6px 20px rgba(20,40,50,.07)}
-.mare.escuro{--bg:#0B1614;--card:#15221F;--tx:#EEF5F2;--mut:#9DB2AB;--lin:#263833;--ac:#4FD1B5;--onac:#05201A;--soft:#15332C;--quente:#352B17;--amb:#FFC453;--sos:#FF7D60;--onsos:#2B0D05;--sombra:none}
-.portal.claro{--bg:#F5F4FB;--card:#FFFFFF;--tx:#17183A;--mut:#5A5C7A;--lin:#E2E0F0;--ac:#35398F;--onac:#FFFFFF;--soft:#E6E5F7;--quente:#FFEFD4;--amb:#E99A1F;--sos:#FF6B57;--onsos:#2E0B06;--sombra:0 6px 20px rgba(20,40,50,.07)}
-.portal.escuro{--bg:#111329;--card:#1B1E3B;--tx:#F0F0FA;--mut:#A6A8C9;--lin:#2E3158;--ac:#A9ADFF;--onac:#12143A;--soft:#272B55;--quente:#3A2F1F;--amb:#FFB547;--sos:#FF7B69;--onsos:#2E0B06;--sombra:none}
-.aurora.claro{--bg:#FFF6EE;--card:#FFFFFF;--tx:#0F2733;--mut:#5C6A70;--lin:#F0E2D6;--ac:#14506B;--onac:#FFFFFF;--soft:#DFEDF2;--quente:#FFE6D6;--amb:#E8702F;--sos:#C93A27;--onsos:#FFFFFF;--sombra:0 6px 20px rgba(20,40,50,.07)}
-.aurora.escuro{--bg:#0A1B23;--card:#132933;--tx:#F3F1EC;--mut:#9FB4BC;--lin:#243D48;--ac:#7CC7E4;--onac:#062230;--soft:#153746;--quente:#3A2A22;--amb:#FF9361;--sos:#E5533D;--onsos:#210603;--sombra:none}
+.mare.claro{--bg:#F1F7F5;--card:#FFFFFF;--tx:#11241F;--mut:#52665F;--lin:#DAE7E3;--ac:#0E6B62;--onac:#FFFFFF;--soft:#DCEEE8;--quente:#FFF0D2;--amb:#F2A516;--chama:#D9600B;--sos:#F4805F;--onsos:#2B0D05;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.mare.escuro{--bg:#0B1614;--card:#15221F;--tx:#EEF5F2;--mut:#9DB2AB;--lin:#263833;--ac:#4FD1B5;--onac:#05201A;--soft:#15332C;--quente:#352B17;--amb:#FFC453;--chama:#FFC453;--sos:#FF7D60;--onsos:#2B0D05;--sombra:none}
+.portal.claro{--bg:#F5F4FB;--card:#FFFFFF;--tx:#17183A;--mut:#5A5C7A;--lin:#E2E0F0;--ac:#35398F;--onac:#FFFFFF;--soft:#E6E5F7;--quente:#FFEFD4;--amb:#E99A1F;--chama:#D9600B;--sos:#FF6B57;--onsos:#2E0B06;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.portal.escuro{--bg:#111329;--card:#1B1E3B;--tx:#F0F0FA;--mut:#A6A8C9;--lin:#2E3158;--ac:#A9ADFF;--onac:#12143A;--soft:#272B55;--quente:#3A2F1F;--amb:#FFB547;--chama:#FFB547;--sos:#FF7B69;--onsos:#2E0B06;--sombra:none}
+.aurora.claro{--bg:#FFF6EE;--card:#FFFFFF;--tx:#0F2733;--mut:#5C6A70;--lin:#F0E2D6;--ac:#14506B;--onac:#FFFFFF;--soft:#DFEDF2;--quente:#FFE6D6;--amb:#E8702F;--chama:#D9600B;--sos:#C93A27;--onsos:#FFFFFF;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.aurora.escuro{--bg:#0A1B23;--card:#132933;--tx:#F3F1EC;--mut:#9FB4BC;--lin:#243D48;--ac:#7CC7E4;--onac:#062230;--soft:#153746;--quente:#3A2A22;--amb:#FF9361;--chama:#FF9361;--sos:#E5533D;--onsos:#210603;--sombra:none}
 .topo{display:flex;align-items:center;gap:12px;padding:2px 24px 10px;min-height:48px}
 .corpo{flex:1;min-height:0;overflow-y:auto;padding:4px 24px 10px;display:flex;flex-direction:column;gap:14px}
 .corpo>*{animation:entra .45s ease both}
@@ -75,7 +75,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .onda svg{display:block;width:780px;animation:corre 6s linear infinite}
 .surf{animation:boia 3s ease-in-out infinite}
 .barras{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:110px}
-.barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:11px;color:var(--mut)}
+.barras div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;font-size:12px;color:var(--mut)}
 .barras i{width:100%;border-radius:8px;background:var(--soft);transform-origin:bottom;animation:sobe .7s ease both}
 .barras i.pico{background:var(--amb)}
 .semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11.5px;color:var(--mut)}
@@ -111,7 +111,7 @@ IC = {
  'sino': 'M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4', 'balao': 'M4 5h16v11H10l-5 4v-4H4z', 'telefone': 'M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z',
  'maos': 'M12 20s-8-4.500-8-10.500A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.500C20 15.500 12 20 12 20zM8 12h2l1.500-2 2 4 1-2H17', 'lixo': 'M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v5M14 11v5', 'refazer': 'M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4',
  'caderno': 'M6 3h12v18H6zM9 8h6M9 12h6M4 7h2M4 12h2M4 17h2', 'sol': C(12,12,4)+'M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5',
- 'passo': 'M13 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M10 21l2-6-3-3 1-4 4 1 2 3h3M14 15l2 6M9 9l-3 2', 'gota': 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z', 'mao': 'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4-1.500-7-6a1.500 1.500 0 0 1 2.500-1.500L8 14',
+ 'passo': 'M13 5a1 1 0 1 0 2 0a1 1 0 1 0-2 0M10 21l2-6-3-3 1-4 4 1 2 3h3M14 15l2 6M9 9l-3 2', 'gota': 'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z', 'boia': C(12,12,9)+C(12,12,3.500)+'M5.600 5.600l3.900 3.900M14.500 14.500l3.900 3.900M18.400 5.600l-3.900 3.900M9.500 14.500l-3.900 3.900', 'mao': 'M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V6a1.500 1.500 0 0 1 3 0v8a7 7 0 0 1-7 7c-3 0-4-1.500-7-6a1.500 1.500 0 0 1 2.500-1.500L8 14',
  'estrela': 'M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100-5.400-2.900-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z', 'check': 'M5 13l4 4L19 7', 'maleta': 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', 'casa': 'M4 11l8-7 8 7v9H4z', 'livro': 'M12 6c-2-2-5-2-8-1v13c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zM12 6v13',
  'halter': 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10', 'cama': 'M3 18V7M3 12h18v6M3 18h18M7 9.500h.01M10 12V9h7a4 4 0 0 1 4 3', 'medico': 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a5 5 0 0 0 10 0v-2'+C(21,12,2),
  'f0': C(12,12,9)+OLHOS+'M7.500 14c2.500 4 6.500 4 9 0z', 'f1': C(12,12,9)+OLHOS+'M8.500 14.500c2 2 5 2 7 0', 'f2': C(12,12,9)+OLHOS+'M8.500 15h7', 'f3': C(12,12,9)+OLHOS+'M8.500 16c2-2 5-2 7 0', 'f4': C(12,12,9)+'M7.500 8.500l3 1.500M16.500 8.500L13.500 10M8 17c2-3 6-3 8 0',
@@ -171,16 +171,16 @@ def atalho(e, l, fn): return f'<button class="card" style="align-items:center;ga
 CONVITE = '<div class="card" style="background:var(--quente);gap:8px"><h2 style="font-size:15px">Você anotou 3 vezes de madrugada. Quer um plano para esse horário?</h2><div style="display:flex;gap:18px;align-items:center"><button class="txt" style="color:var(--ac);font-weight:700">Criar plano</button><button class="txt">Agora não</button></div></div>'
 tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>Nova contagem iniciada</span><button class="txt" style="color:inherit;padding:0 12px;text-decoration:underline" onClick="{{{{ desfazer }}}}">Desfazer</button></div></sc-if>
 <sc-if value="{{{{ comemora }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span style="display:flex;align-items:center;gap:10px"><span style="color:var(--amb);display:flex">{sv("chama",24,1.8)}</span>Dias seguidos: {{{{ ofensiva }}}}</span>{btn("txt","Ver","go.ofensiva"," style=\"color:inherit;padding:0 12px\"")}</div></sc-if>
-<div class="topo" style="gap:8px"><h1 style="flex:1">Livre há</h1><button class="chip" aria-label="Dias seguidos: {{{{ ofensiva }}}}" onClick="{{{{ go.ofensiva }}}}" style="display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--amb) 40%,transparent);background:var(--card);font-weight:800;padding:0 13px"><span style="color:var(--amb);display:flex">{sv("chama",20,2.2).replace("fill=\"none\"","fill=\"currentColor\"")}</span>{{{{ ofensiva }}}}</button><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button></div>
+<div class="topo" style="gap:8px"><h1 style="flex:1">Livre há</h1><button class="chip" aria-label="Dias seguidos: {{{{ ofensiva }}}}" onClick="{{{{ go.ofensiva }}}}" style="display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--chama) 40%,transparent);background:var(--card);font-weight:800;padding:0 13px"><span style="color:var(--chama);display:flex">{sv("chama",20,2.2).replace("fill=\"none\"","fill=\"currentColor\"")}</span>{{{{ ofensiva }}}}</button><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button></div>
 <div class="corpo" style="gap:12px;flex:none;padding-top:20px">{ANEL}
 <button class="chip" style="align-self:center;min-height:36px;border:0" onClick="{{{{ go.progresso }}}}">🏆 recorde 12 dias</button>
-<span class="peq" style="align-self:center;margin-top:-6px">Somado: 41 dias · Ver progresso ›</span>
+<span style="align-self:center;margin-top:-6px;font-size:13px;font-weight:600;color:var(--mut)">Somado: 41 dias · Ver progresso ›</span>
 <div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarRespirar")}{atalho("💚","Motivos","motivosInicio")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
-<div style="flex:1"></div><div class="rodape" style="padding:6px 24px 0;gap:10px">{btn("sosb",sv("mao",24,1.7)+' SOS: Enfrentando um Impulso',"comecarSos"," style=\"font-size:20px\"")}{btn("txt",RECAIR+' Registrar recaída',"go.recai"," style=\"align-self:center;display:flex;align-items:center;gap:7px;padding:0 20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--mut) 45%,transparent)\"")}</div><div style="flex:1"></div>{abas("inicio")}''')
+<i hidden></i></div>
+<div style="flex:1"></div><div class="rodape" style="padding:6px 24px 0;gap:10px">{btn("sosb",sv("boia",24,1.7)+' SOS: Enfrentando um impulso',"comecarSos"," style=\"font-size:20px\"")}{btn("txt",RECAIR+' Registrar recaída',"go.recai"," style=\"align-self:center;display:flex;align-items:center;gap:7px;padding:0 20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--mut) 45%,transparent)\"")}</div><div style="flex:1"></div>{abas("inicio")}''')
 
 _blk = S[S.rindex('<sc-if value="{{ t.inicio }}"'):]
-_novo = _blk.replace('t.inicio', 't.iniciocomconvite', 1).replace('<div style="display:grid;grid-template-columns:repeat(3', CONVITE + '<div style="display:grid;grid-template-columns:repeat(3', 1)
+_novo = _blk.replace('t.inicio', 't.iniciocomconvite', 1).replace('<i hidden></i>', CONVITE, 1)
 assert _novo != _blk
 TELAS.append('iniciocomconvite'); S += _novo
 # ---------- ofensiva ----------
@@ -233,7 +233,7 @@ tela('editarboas', f'{titulo("Editar lista","go.boas")}<div class="corpo" style=
 def barras():
     v = [('6h',12,''),('10h',20,''),('14h',34,''),('18h',46,''),('22h',84,'pico'),('2h',22,'')]
     return '<div class="barras" role="img" aria-label="Vontades por horário, pico às 22 horas">' + ''.join(f'<div><i class="{c}" style="height:{h}px"></i>{l}</div>' for l, h, c in v) + '</div>'
-tela('padroes', f'{titulo("Padrões","go.diario")}<div class="corpo"><div class="card"><span class="peq">Horário das vontades</span>{barras()}</div><div class="lista">{item("🥱","Tédio","6 vezes")}{item("😰","Ansiedade","3 vezes")}{item("🛏️","Na cama, sozinho","5 vezes")}</div><div class="card" style="background:var(--soft)"><span class="peq">Pensou "eu nunca consigo"?</span><h2>Os fatos: 18 vontades vencidas.</h2></div></div><div class="rodape">{pri("Criar um plano para isso","go.novoplano")}</div>')
+tela('padroes', f'{titulo("Padrões","go.diario")}<div class="corpo"><div class="card"><span class="peq">Horário das vontades</span>{barras()}</div><div class="lista">{item("🥱","Tédio","6 vezes")}{item("😰","Ansiedade","3 vezes")}{item("🛏️","Na cama, sozinho","5 vezes")}</div><div class="card"><span class="peq">Humor e vontades</span><h2>Nos dias em que você marcou “mal”, anotou mais vontades: 5 de 7.</h2><span class="peq">Com poucos dias marcados, o texto fica mais cauteloso.</span></div><div class="card" style="background:var(--soft)"><span class="peq">Pensou "eu nunca consigo"?</span><h2>Os fatos: 18 vontades vencidas.</h2></div></div><div class="rodape">{pri("Criar um plano para isso","go.novoplano")}</div>')
 
 # ---------- planos ----------
 def plano(e, q, a, k): return f'<div class="card" style="flex-direction:row;align-items:center;gap:12px"><button style="display:flex;gap:12px;align-items:center;flex:1;min-height:52px;text-align:left" onClick="{{{{ go.editarplano }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span style="display:flex;flex-direction:column"><span class="peq">{q}</span><h2>{a}</h2></span></button><button role="switch" aria-label="Plano ativo" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}" style="min-height:44px"><span class="{{{{ sw.{k}.cls }}}}" style="display:block"></span></button></div>'
