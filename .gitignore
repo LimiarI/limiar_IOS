@@ -3,3 +3,7 @@ xcuserdata/
 DerivedData/
 build/
 .env
+*.xcodeproj
+App/Info.plist
+.DS_Store
+__pycache__/
