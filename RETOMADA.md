@@ -6,9 +6,9 @@ Atualizado em 17/12/2026.
 | --- | --- | --- |
 | 1 | Mapa de possibilidades | Concluída |
 | 2 | Estudo de psicologia | Concluída |
-| 3 | Base do app e TestFlight | **Atual** |
+| 3 | Base do app e TestFlight | Concluída (17/12) |
 | 4 | Protótipo de todas as telas (artefato) | Concluída (primeiro protótipo aprovado em 17/12; ajustes depois) |
-| 5 | Código da versão 1 | Depois do protótipo aprovado |
+| 5 | Código da versão 1 | **Atual** |
 | 6 | Testes no TestFlight | Aguardando |
 | 7 | Lançamento na App Store | Aguardando |
 
@@ -26,7 +26,12 @@ Atualizado em 17/12/2026.
 - [x] Fluxos `Compilar` (automático) e `Enviar ao TestFlight` (manual) criados.
 - [x] Bundle ID, app no App Store Connect e segredos criados (17/12).
 - [x] Primeiro envio ao TestFlight (v0.1.0) concluído em 17/12.
-- [ ] Instalar pelo TestFlight e conferir a tela inicial no iPhone.
+- [x] v0.1.0 instalada pelo TestFlight; tela inicial conferida no iPhone (tema escuro).
+
+## Onda 5: próximo
+- [ ] v0.2.0: guia inicial de 3 passos e "Tudo pronto", como no protótipo.
+- [ ] Ajuste: "limiar" usa a fonte Sora no protótipo; no app está com a fonte do sistema.
+- Obs.: o convite do TestFlight chega por e-mail e precisa ser aceito por lá na primeira vez.
 
 Antes da onda 5, atualizar `docs/escopo-v1.md`, que ficou menor que o protótipo.
 
