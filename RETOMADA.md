@@ -55,3 +55,8 @@ Pronto quando: disponível na App Store.
 - Correções: apagar vitória baixa o total; hábitos não se misturam; padrão só com pico; recaída sem "dias seguidos"; cópia de segurança se os dados não abrirem.
 - Avisos nos horários difíceis das anotações (opção em Ajustes); revisão semanal; "Somado" no início; Exportar meus dados.
 - Pendente: teste dele no iPhone; atualizar protótipo (design/gerar.py), Mapa do fluxo, docs/conexoes.md e docs/fluxo.md com as funções novas.
+
+## 1.1.4 (TestFlight run 19) — 17/12/2026
+- 1.1.1 botão SOS estático · 1.1.2 chama cor de fogo em pílula neutra · 1.1.3 botão "SOS: Enfrentando um Impulso" · 1.1.4 widget no estilo do protótipo (alinhado à esquerda, "N dias" grande, cronômetro na cor de destaque, fundo em degradê).
+- Protótipo (design/gerar.py) atualizado ao app; pranchas em design/pranchas/ (gerar com python3 design/prancha.py claro|escuro).
+- Pendente: teste dele no iPhone (1.0.0 a 1.1.4); atualizar docs/conexoes.md e docs/fluxo.md com contexto/venci/avisos/exportar.
