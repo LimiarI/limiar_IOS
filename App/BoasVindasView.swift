@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct BoasVindasView: View {
+    let comecar: () -> Void
+
     private let itens = [
         ("clock", "Veja seu tempo livre crescer"),
         ("water.waves", "Ajuda na hora da vontade"),
@@ -27,12 +29,7 @@ struct BoasVindasView: View {
                         Divider().overlay(Color.linha).padding(.leading, 46)
                     }
                     HStack(spacing: 12) {
-                        Image(systemName: item.0)
-                            .font(.system(size: 17, weight: .light))
-                            .foregroundStyle(Color.destaque)
-                            .frame(width: 34, height: 34)
-                            .background(Color.suave, in: RoundedRectangle(cornerRadius: 11))
-                            .accessibilityHidden(true)
+                        Selo(icone: item.0)
                         Text(item.1)
                             .font(.subheadline)
                             .foregroundStyle(Color.texto)
@@ -48,26 +45,7 @@ struct BoasVindasView: View {
 
             Spacer(minLength: 24)
 
-            // O guia inicial entra na próxima etapa; por enquanto o botão ainda não abre nada.
-            Button {
-            } label: {
-                Text("Vamos começar")
-                    .font(.headline)
-                    .foregroundStyle(Color.sobreDestaque)
-                    .frame(maxWidth: .infinity, minHeight: 54)
-                    .background(Color.destaque, in: Capsule())
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 80)
-            .padding(.bottom, 12)
-            .background {
-                ZStack {
-                    Mar().fill(Color.destaque.opacity(0.22))
-                    Mar(fechado: false).stroke(Color.destaque, lineWidth: 3)
-                }
-                .ignoresSafeArea(edges: .bottom)
-                .accessibilityHidden(true)
-            }
+            RodapeMar(titulo: "Vamos começar", acao: comecar)
         }
         .background(Color.fundo.ignoresSafeArea())
     }

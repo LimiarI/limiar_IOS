@@ -1,0 +1,168 @@
+import SwiftUI
+
+/// Moldura dos três passos: topo, conteúdo rolável e botões.
+struct PassoGuia<Conteudo: View>: View {
+    let passo: Int
+    let titulo: String
+    let texto: String
+    let voltar: () -> Void
+    let seguir: () -> Void
+    var pular: (() -> Void)?
+    @ViewBuilder let conteudo: Conteudo
+
+    var body: some View {
+        VStack(spacing: 0) {
+            TopoGuia(passo: passo, voltar: voltar)
+                .padding(.horizontal, 18)
+                .padding(.top, 8)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text(titulo)
+                        .font(.title2.bold())
+                        .foregroundStyle(Color.texto)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(texto)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.apagado)
+                    conteudo
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(18)
+            }
+            VStack(spacing: 4) {
+                BotaoPrincipal(titulo: "Continuar", acao: seguir)
+                if let pular {
+                    Button("Ainda não sei", action: pular)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.apagado)
+                        .frame(minHeight: 44)
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 8)
+        }
+        .background(Color.fundo.ignoresSafeArea())
+    }
+}
+
+struct TudoProntoView: View {
+    @EnvironmentObject private var loja: Loja
+    @Environment(\.scenePhase) private var fase
+    @State private var ajustando = false
+    @State private var avisoContador = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Text("Livre há")
+                .font(.title.bold())
+                .foregroundStyle(Color.texto)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 18)
+                .padding(.top, 12)
+
+            ScrollView {
+                VStack(spacing: 14) {
+                    Text("Tudo pronto")
+                        .font(.title2.bold())
+                        .foregroundStyle(Color.texto)
+                    Text("Quando você quiser, a gente começa a contar.")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.apagado)
+                        .multilineTextAlignment(.center)
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Seu primeiro plano")
+                            .font(.caption)
+                            .foregroundStyle(Color.apagado)
+                        Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
+                            .font(.headline)
+                            .foregroundStyle(Color.texto)
+                        Button("Ajustar") { ajustando = true }
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.texto)
+                            .padding(.horizontal, 16)
+                            .frame(minHeight: 44)
+                            .background(Color.cartao, in: Capsule())
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(14)
+                    .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
+
+                    Toggle(isOn: faceID) {
+                        HStack(spacing: 12) {
+                            Selo(icone: "lock")
+                            Text("Proteger com Face ID")
+                                .font(.subheadline)
+                                .foregroundStyle(Color.texto)
+                        }
+                    }
+                    .tint(Color.destaque)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+
+                    Text("Tudo fica só neste iPhone.")
+                        .font(.caption)
+                        .foregroundStyle(Color.apagado)
+                }
+                .padding(18)
+                .padding(.top, 20)
+            }
+
+            RodapeMar(titulo: "Começar agora") { avisoContador = true }
+        }
+        .background(Color.fundo.ignoresSafeArea())
+        // A folha ficaria por cima da tela de bloqueio.
+        .onChange(of: fase) { _, nova in
+            if nova == .background && loja.dados.faceID { ajustando = false }
+        }
+        .sheet(isPresented: $ajustando) { PlanoView(se: loja.dados.se, entao: loja.dados.entao) }
+        .alert("O contador chega na próxima versão.", isPresented: $avisoContador) {
+            Button("Certo", role: .cancel) {}
+        }
+    }
+
+    /// Só muda depois que o iPhone confirma a identidade.
+    private var faceID: Binding<Bool> {
+        Binding(get: { loja.dados.faceID }, set: { novo in
+            Tranca.confirmar(motivo: novo ? "Proteger o Limiar" : "Desativar a proteção") { ok in
+                if ok { loja.dados.faceID = novo }
+            }
+        })
+    }
+}
+
+struct PlanoView: View {
+    @EnvironmentObject private var loja: Loja
+    @Environment(\.dismiss) private var fechar
+    @State var se: String
+    @State var entao: String
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Quando acontecer…") {
+                    TextField("eu deitar com o celular", text: $se, axis: .vertical)
+                }
+                Section("eu vou…") {
+                    TextField("deixar o celular na sala", text: $entao, axis: .vertical)
+                }
+            }
+            .navigationTitle("Editar plano")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancelar") { fechar() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Salvar") {
+                        loja.dados.seProprio = se.trimmingCharacters(in: .whitespacesAndNewlines)
+                        loja.dados.entaoProprio = entao.trimmingCharacters(in: .whitespacesAndNewlines)
+                        fechar()
+                    }
+                }
+            }
+        }
+        .tint(Color.destaque)
+    }
+}
