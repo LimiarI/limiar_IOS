@@ -22,14 +22,13 @@ Atualizado em 17/12/2026.
 - [x] Primeiro protótipo aprovado em 17/12/2026: 33 telas, guia inicial em 3 passos, menu Início, Planos, Diário, Bons hábitos, Ajustes. Novos ajustes podem vir depois.
 
 ## Onda 3: passos
-- [ ] Registrar o Bundle ID `app.limiar`.
-- [ ] Criar o app "Limiar" no App Store Connect.
-- [ ] Criar os 4 segredos no GitHub: `ASC_KEY_ID`, `ASC_ISSUER_ID`, `APPLE_TEAM_ID`, `ASC_KEY_P8`.
 - [x] App mínimo (tela inicial e ícone) compilando no GitHub (v0.1.0, em `App/`).
 - [x] Fluxos `Compilar` (automático) e `Enviar ao TestFlight` (manual) criados.
-- [ ] Primeiro envio ao TestFlight (depende do Bundle ID, do app e dos segredos).
+- [x] Bundle ID, app no App Store Connect e segredos criados (17/12).
+- [x] Primeiro envio ao TestFlight (v0.1.0) concluído em 17/12.
+- [ ] Instalar pelo TestFlight e conferir a tela inicial no iPhone.
 
-Próximo passo: Bundle ID e criação do app (com o dono do projeto). Antes da onda 5, atualizar `docs/escopo-v1.md`, que ficou menor que o protótipo.
+Antes da onda 5, atualizar `docs/escopo-v1.md`, que ficou menor que o protótipo.
 
 Pronto quando: o app mínimo abrir no iPhone pelo TestFlight.
 
