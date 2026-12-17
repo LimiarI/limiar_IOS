@@ -69,7 +69,7 @@ Escolhas feitas no código (revisar no teste):
 - Lembretes só ligam depois de tocar em "Ativar lembretes".
 - Nome discreto troca o nome do hábito por "Meu foco".
 - 0.7.2: botão volta a "SOS · estou com vontade"; progresso do guia centralizado.
-- 0.7.3: gestos (borda para voltar, puxar o topo para fechar, deslizar para apagar no Diário e nos Planos).
+- 0.7.3: gestos (borda para voltar, puxar o topo para fechar, deslizar para apagar no Diário e nos Planos). Enviada ao TestFlight em 17/12 (run 15); falta testar.
 - 0.7.4: bloco do SOS centralizado, recaída com contorno discreto, confete e pulsar (o artefato do protótipo ainda mostra o rodapé antigo).
 - 0.7.5: contador menor, mais espaço no Início e Maré claro como padrão.
 - 0.7.6: "Limiar" com L maiúsculo, slogan na tela de bloqueio e Face ID chamado sozinho ao voltar ao app.
@@ -77,7 +77,7 @@ Escolhas feitas no código (revisar no teste):
 - 0.8.1: som de mar mais suave, aprovado em 17/12 (gerado por `design/som/gerar.py`); falta testar.
 - 0.8.1 enviada ao TestFlight em 17/12 (run 13): widgets e som de mar; falta testar.
 - 0.9.0: Início (Respirar, Motivos, "próxima meta"), tela Respirar, Registro simples, Momentos difíceis em três itens, Calendário, Editar lista de bons hábitos, plano feito e ações do SOS guardados. Mapa em `docs/conexoes.md`. Enviada em 17/12 (run 14). Falta testar.
-- 0.9.1: nova escala de metas (1 h, 3 h, 6 h, 12 h, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias, 1 ano, 1 ano e meio, 2 anos).
+- 0.9.1: nova escala de metas (1 h, 3 h, 6 h, 12 h, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias, 1 ano, 1 ano e meio, 2 anos). Enviada ao TestFlight em 17/12 (run 15); falta testar.
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões
