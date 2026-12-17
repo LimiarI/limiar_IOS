@@ -118,7 +118,7 @@ IC = {
 }
 MAPA = {'🎨':'sol','✅':'check','⏱️':'relogio','🌊':'onda','🧭':'bussola','🔒':'cadeado','🌱':'broto','🌿':'broto','🪴':'arvore','🌳':'arvore','🌬️':'vento','✍️':'lapis','✨':'relogio','🌟':'onda','🥱':'f2','😰':'f3','🛏️':'cama','😌':'f1','🔁':'refazer','🗑️':'lixo','📓':'caderno','🌙':'lua','🎯':'alvo','💚':'coracao','🔔':'sino','💬':'balao','🤝':'maos'}
 def sv(k, t=24, w=1.5): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{IC[k]}"/></svg>'
-def G(e, t=22): return sv(MAPA[e], t) if e in MAPA else e
+def G(e, t=22): return sv(MAPA[e], t) if e in MAPA else sv(e, t) if e in IC else e
 def SVH(expr, t=24): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{expr}"/></svg>'
 
 def logo(w): return f'<svg viewBox="0 12 100 76" width="{w}" aria-hidden="true" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 50C13 12 25 12 31 50S45 78 51 50S61 36 67 50" style="stroke:var(--ac)"/><path d="M67 50H92" style="stroke:var(--amb)"/></svg>'
@@ -173,7 +173,7 @@ tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{
 <div class="corpo" style="gap:12px">{ANEL}
 <button class="chip" style="align-self:center;min-height:36px;border:0" onClick="{{{{ go.progresso }}}}">🏆 recorde 12 dias</button>
 <div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarSos")}{atalho("🧭","Meu plano","go.planos")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarSos")}{atalho("balao","Ajuda","ajudaInicio")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
 <div class="rodape" style="padding:6px 24px 8px;gap:0">{btn("sosb",sv("mao",24,1.7)+' SOS · estou com vontade',"comecarSos")}{txt("Registrar recaída","go.recai")}</div>{abas("inicio")}''')
 
 # ---------- ofensiva ----------
@@ -197,7 +197,7 @@ def sos(k, n, t, miolo, prox, rot):
     tela(k, f'<div class="topo">{pontos(n,4)}{fechar()}</div><div class="corpo"><h1>{t}</h1>{miolo}</div><div class="rodape"><div class="lado">{sec("Estou melhor","go.vitoria")}{pri(rot,prox)}</div>{txt("Registrar recaída","go.recai")}</div>')
 sos('sos1', 1, 'Respire comigo', '<p>Siga o círculo. Puxe pelo nariz, solte devagar.</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px"><div class="respira"><i></i><i></i><strong role="status">{{ fase }}</strong></div><span class="peq num">respiração {{ ciclo }} de 6</span><button class="chip" style="display:flex;align-items:center;gap:8px" aria-pressed="{{ tocando }}" onClick="{{ alternarSom }}">' + sv('som',20,1.7) + '{{ somTxt }}</button></div>', 'go.sos2', 'Já respirei')
 sos('sos2', 2, 'Surfe a onda', f'<p>A vontade sobe, chega ao pico e tende a baixar. Só acompanhe.</p><div style="margin:0 -24px;padding-top:34px;position:relative"><span class="surf" aria-hidden="true" style="position:absolute;left:181px;top:22px;width:28px;height:28px;border-radius:14px;background:var(--sos)"></span>{ondas(120)}</div><h2>Como está a vontade?</h2>{FACES}<div class="card" style="background:var(--quente)"><h2>{{{{ recado }}}}</h2></div>', 'go.sos3', 'Próximo')
-sos('sos3', 3, 'Lembre por quê', '<div class="lista"><sc-for list="{{ meusMotivos }}" as="m" hint-placeholder-count="2"><div class="item"><span class="emo" aria-hidden="true">' + SVH('{{ m.d }}', 20) + '</span><h2>{{ m.texto }}</h2></div></sc-for></div><div class="card" style="background:var(--soft);gap:10px"><span class="peq">Seu plano</span><h2 style="font-size:20px">Quando {{ se }}, vou {{ entao }}.</h2><button class="{{ feitoCls }}" style="align-self:flex-start" aria-pressed="{{ feito }}" onClick="{{ marcarFeito }}">{{ feitoTxt }}</button></div>', 'go.sos4', 'Próximo')
+sos('sos3', 3, 'Por que você quer mudar', '<div class="lista"><sc-for list="{{ meusMotivos }}" as="m" hint-placeholder-count="2"><div class="item"><span class="emo" aria-hidden="true">' + SVH('{{ m.d }}', 20) + '</span><h2>{{ m.texto }}</h2></div></sc-for></div><div class="card" style="background:var(--soft);gap:10px"><span class="peq">Seu plano</span><h2 style="font-size:20px">Quando {{ se }}, vou {{ entao }}.</h2><button class="{{ feitoCls }}" style="align-self:flex-start" aria-pressed="{{ feito }}" onClick="{{ marcarFeito }}">{{ feitoTxt }}</button></div>', 'go.sos4', 'Próximo')
 def escolha(e, t, s, fn, fundo): return f'<button class="card" style="flex-direction:row;align-items:center;gap:14px;min-height:80px;background:{fundo}" onClick="{{{{ {fn} }}}}"><span style="color:var(--ac)">{G(e,34)}</span><span style="display:flex;flex-direction:column;gap:2px"><h2 style="font-size:18px">{t}</h2><span class="peq">{s}</span></span></button>'
 tela('sos4', f'<div class="topo">{pontos(4,4)}{fechar()}</div><div class="corpo"><h1>Como você está agora?</h1><p>Qualquer resposta vale.</p>{escolha("😌","Estou melhor","A vontade baixou","go.vitoria","var(--soft)")}{escolha("🌊","Ainda está forte","Quero mais 5 minutos","maisCinco","var(--card)")}{escolha("🔁","Tive uma recaída","Recomeçar a contagem","go.recai","var(--card)")}</div>')
 tela('mais5', f'<div class="topo">{pontos(4,4)}{fechar()}</div><div class="corpo"><h1>Mais 5 minutos</h1><div style="position:relative;width:150px;height:150px;align-self:center;flex:none"><svg viewBox="0 0 150 150" width="150" height="150" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" style="transform:rotate(-90deg)"><circle cx="75" cy="75" r="68" style="stroke:var(--lin)"/><circle cx="75" cy="75" r="68" style="stroke:var(--amb);transition:stroke-dashoffset 1s linear" stroke-dasharray="427.3" stroke-dashoffset="{{{{ anel5 }}}}"/></svg><span class="num" role="timer" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800">{{{{ resta }}}}</span></div><p>Escolha uma coisa. Estas costumam ajudar você.</p><div class="blocos"><sc-for list="{{{{ acoes }}}}" as="a" hint-placeholder-count="4"><button class="{{{{ a.cls }}}}" aria-pressed="{{{{ a.sel }}}}" onClick="{{{{ a.tap }}}}"><b>' + SVH('{{ a.d }}', 28) + f'</b>{{{{ a.l }}}}</button></sc-for></div></div><div class="rodape"><div class="lado">{sec("Voltar à onda","go.sos2")}{pri("Estou melhor","go.vitoria")}</div>{txt("Falar com alguém","ajudaSos")}</div>')
@@ -206,7 +206,7 @@ tela('vitoria', f'{conf}<div class="corpo centro" style="gap:16px"><span class="
 
 # ---------- recaída e registro ----------
 tela('recai', f'<div class="topo" style="justify-content:flex-end">{fechar()}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@refazer</span><h1>Recomeçar faz parte</h1><p>Que bom que você veio contar. Tudo o que você conquistou continua aqui.</p><div class="lista" style="align-self:stretch;text-align:left">{item("✨","Total livre","41 dias")}{item("🏆","Recorde","12 dias")}{item("🌟","Ondas atravessadas","18")}</div><div class="card" style="align-self:stretch;background:var(--quente)"><h2>Seus bons hábitos de hoje</h2><span class="peq">{{{{ resumoBoas }}}}</span></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{txt("Cancelar","go.inicio")}</div>')
-tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Me conta como foi, se quiser. Já marquei o de costume.</span><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<sc-if value="{{{{ mais }}}}" hint-placeholder-val="{{{{ false }}}}"><h2>Com quem?</h2>{chips("quem")}<h2>O que passou pela cabeça?</h2><input class="field" aria-label="Pensamento" placeholder="Ex.: só hoje não tem problema"><h2>Do que você precisava?</h2>{chips("precisa")}</sc-if><sc-if value="{{{{ menos }}}}" hint-placeholder-val="{{{{ true }}}}">{btn("txt","Adicionar detalhes","abrirMais")}</sc-if></div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
+tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Se quiser anotar. Já marquei o que você costuma sentir; mude se precisar.</span><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<label for="nota" style="font-weight:700;font-size:17px">{{{{ notaTitulo }}}}</label><textarea id="nota" class="field" rows="3" style="resize:none" placeholder="{{{{ notaEx }}}}"></textarea></div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
 
 # ---------- diário ----------
 def semana():
@@ -286,7 +286,7 @@ class Component extends DCLogic {
       motivos: [['lua','Dormir melhor'],['pessoas','Estar presente'],['alvo','Ter mais foco'],['coracao','Cuidar de mim'],['moeda','Economizar'],['raio','Ter energia']],
       onde: [['','Casa'],['','Trabalho'],['','Rua'],['','Cama']],
       quem: [['','Sozinho'],['','Acompanhado']],
-      emocao: [['','Tédio'],['','Ansiedade'],['','Tristeza'],['','Raiva'],['','Cansaço'],['','Euforia']],
+      emocao: [['','Tédio'],['','Ansiedade'],['','Estresse'],['','Solidão'],['','Cansaço'],['','Tristeza'],['','Raiva'],['','Euforia']],
       precisa: [['','Descanso'],['','Companhia'],['','Diversão'],['','Alívio']],
       locais: [['','Cama'],['','Casa'],['','Trabalho'],['','Rua'],['','Banheiro']],
       gatilhos: [['','Tédio'],['','Ansiedade'],['','Estresse'],['','Solidão'],['','Cansaço'],['','Tristeza'],['','Raiva'],['','Euforia']],
@@ -351,14 +351,16 @@ class Component extends DCLogic {
       meusMotivos: g.motivos.filter((x) => x.sel).slice(0, 3),
       se: st.se ?? sugSe, entao: st.entao ?? sugEntao, horaRisco: horas[0] || '21:30', horasAviso: horas.join(' e ') || '21:30', resumoRisco: [st.sel.horarios[0] || 'Noite', primeiro('gatilhos', 'Tédio').toLowerCase()].join(' · '), mudaSe: (e) => this.setState({ se: e.target.value }), mudaEntao: (e) => this.setState({ entao: e.target.value }),
       qtHabitos: st.sel.habitos.length, qtMotivos: st.sel.motivos.length,
-      ajudaSos: () => ir('ajuda', { origem: 'mais5' }), ajudaAjustes: () => ir('ajuda', { origem: 'ajustes' }),
+      ajudaSos: () => ir('ajuda', { origem: 'mais5' }), ajudaInicio: () => ir('ajuda', { origem: 'inicio' }), ajudaAjustes: () => ir('ajuda', { origem: 'ajustes' }),
       voltarAjuda: () => ir(st.origem || 'ajustes'),
       msgTxt: st.copiado ? '✓ Mensagem copiada' : 'Copiar mensagem', copiar: () => this.setState({ copiado: true }), nada: () => {},
       comecar: () => ir('inicio', { base: Date.now() }),
       recair: () => ir('registro', doCostume({ anterior: base, base: Date.now(), tipo: 'recaida' })),
       anotarVitoria: () => ir('registro', doCostume({ tipo: 'vitoria' })),
       novoRegistro: () => ir('registro', doCostume({ tipo: 'novo' })),
-      regTitulo: st.tipo === 'vitoria' ? 'O que ajudou?' : st.tipo === 'novo' ? 'Novo registro' : 'O que aconteceu?',
+      regTitulo: st.tipo === 'vitoria' ? 'Anotar este momento' : st.tipo === 'novo' ? 'Novo registro' : 'O que aconteceu?',
+      notaTitulo: st.tipo === 'vitoria' ? 'O que ajudou?' : st.tipo === 'novo' ? 'Quer escrever algo?' : 'O que passou pela cabeça?',
+      notaEx: st.tipo === 'vitoria' ? 'Ex.: saí para caminhar' : 'Ex.: só hoje não tem problema',
       fimRegistro: () => ir(st.tipo === 'novo' ? 'diario' : 'inicio'),
       salvarRegistro: () => this.setState({ tela: 'diario', salvou: true }),
       salvou: !!st.salvou,
