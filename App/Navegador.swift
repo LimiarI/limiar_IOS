@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum Aba: CaseIterable {
-    case inicio, planos, diario, boas
+    case inicio, planos, diario, boas, ajustes
 
     var nome: String {
         switch self {
@@ -9,6 +9,7 @@ enum Aba: CaseIterable {
         case .planos: "Planos"
         case .diario: "Diário"
         case .boas: "Bons hábitos"
+        case .ajustes: "Ajustes"
         }
     }
 
@@ -18,6 +19,7 @@ enum Aba: CaseIterable {
         case .planos: "square.stack.3d.up"
         case .diario: "book.closed"
         case .boas: "star"
+        case .ajustes: "slider.horizontal.3"
         }
     }
 }
@@ -30,6 +32,8 @@ enum Fluxo: Equatable {
     case registro(Registro, novo: Bool)
     case padroes
     case ofensiva
+    case meusHabitos, meusMotivos, meusMomentos
+    case aparencia, lembretes, apagar, ajuda
     case plano(Plano, novo: Bool)
 }
 
@@ -42,6 +46,7 @@ final class Navegador: ObservableObject {
 struct PrincipalView: View {
     @EnvironmentObject private var loja: Loja
     @StateObject private var nav = Navegador()
+    @ObservedObject private var avisos = Avisos.atual
 
     var body: some View {
         Group {
@@ -54,13 +59,27 @@ struct PrincipalView: View {
                     case .planos: PlanosView()
                     case .diario: DiarioView()
                     case .boas: BonsHabitosView()
+                    case .ajustes: AjustesView()
                     }
                     BarraAbas()
                 }
             }
         }
+        // Redesenha tudo quando o tema muda.
+        .id(Tema.atual)
         .background(Color.fundo.ignoresSafeArea())
+        .tint(Color.destaque)
         .environmentObject(nav)
+        .onReceive(avisos.$destino) { destino in
+            guard let destino else { return }
+            switch destino {
+            case "sos": nav.fluxo = .sos
+            case "ofensiva": nav.fluxo = .ofensiva
+            case "boas": nav.aba = .boas; nav.fluxo = nil
+            default: nav.aba = .inicio; nav.fluxo = nil
+            }
+            avisos.destino = nil
+        }
     }
 
     @ViewBuilder private func destino(_ fluxo: Fluxo) -> some View {
@@ -90,6 +109,20 @@ struct PrincipalView: View {
             PadroesView()
         case .ofensiva:
             OfensivaView()
+        case .meusHabitos:
+            MeusHabitosView()
+        case .meusMotivos:
+            MeusMotivosView()
+        case .meusMomentos:
+            MeusMomentosView()
+        case .aparencia:
+            AparenciaView()
+        case .lembretes:
+            LembretesView()
+        case .apagar:
+            ApagarView()
+        case .ajuda:
+            AjudaView { nav.fluxo = nil }
         case let .plano(plano, novo):
             PlanoEdicaoView(plano: plano, novo: novo)
         }

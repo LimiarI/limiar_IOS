@@ -21,6 +21,39 @@ struct Dados: Codable, Equatable {
     var boas: [String: [String]]?
     var boasExtras: [String]?
     var diasRespirados: Set<String>?
+    var locais: [String]?
+    var alivio: [String]?
+    var tema: String?
+    var luz: String?
+    var nomeDiscreto: Bool?
+    var avisoBoas: Bool?
+    var avisoFrase: Bool?
+    var textoDiscreto: Bool?
+
+    mutating func alternarLocal(_ nome: String) { locais = Dados.alternado(nome, em: locais) }
+    mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
+
+    private static func alternado(_ nome: String, em lista: [String]?) -> [String] {
+        var nova = lista ?? []
+        if let i = nova.firstIndex(of: nome) { nova.remove(at: i) } else { nova.append(nome) }
+        return nova
+    }
+
+    /// Hábito novo ganha a própria contagem; o que saiu guarda o histórico.
+    mutating func completarContagens(em agora: Date) {
+        guard contagens != nil else { return }
+        for nome in habitosAtivos where contagens?[nome] == nil {
+            contagens?[nome] = Contagem(inicio: agora)
+        }
+    }
+
+    /// As quatro ações dos "Mais 5 minutos": primeiro as escolhidas.
+    var acoesDeAlivio: [Opcao] {
+        let escolhidas = (alivio?.isEmpty == false) ? alivio! : ["Respirar", "Mudar de cômodo"]
+        let primeiro = Opcoes.alivio.filter { escolhidas.contains($0.nome) }
+        let resto = Opcoes.alivio.filter { !escolhidas.contains($0.nome) }
+        return Array((primeiro + resto).prefix(4))
+    }
 
     /// Qualquer participação conta para a ofensiva.
     mutating func participar(em data: Date = Date()) {
@@ -165,7 +198,12 @@ struct Dados: Codable, Equatable {
 
     private var entaoSugerido: String {
         if let texto = entaoProprio, !texto.isEmpty { return texto }
-        return "respirar 6 vezes"
+        let fazer = ["Respirar": "respirar 6 vezes", "Caminhar": "caminhar por 5 minutos",
+                     "Beber água": "beber um copo de água", "Tomar um banho": "tomar um banho",
+                     "Falar com alguém": "chamar alguém", "Mudar de cômodo": "mudar de cômodo",
+                     "Ouvir música": "ouvir uma música", "Ler": "ler uma página"]
+        let primeiro = Opcoes.alivio.first { alivio?.contains($0.nome) == true }
+        return primeiro.flatMap { fazer[$0.nome] } ?? "respirar 6 vezes"
     }
 
     mutating func alternar(_ valor: String, em lista: WritableKeyPath<Dados, [String]>) {
@@ -181,7 +219,11 @@ final class Loja: ObservableObject {
     private let chave = "limiar.dados"
 
     @Published var dados: Dados {
+        willSet {
+            Tema.atual = Tema(rawValue: newValue.tema ?? "") ?? .mare
+        }
         didSet {
+            if oldValue.luz != dados.luz { Luz.aplicar(dados.luz) }
             if let bytes = try? JSONEncoder().encode(dados) {
                 UserDefaults.standard.set(bytes, forKey: chave)
             }
@@ -195,6 +237,13 @@ final class Loja: ObservableObject {
         } else {
             dados = Dados()
         }
+        Tema.atual = Tema(rawValue: dados.tema ?? "") ?? .mare
+    }
+
+    func apagarTudo() {
+        dados = Dados()
+        UserDefaults.standard.removeObject(forKey: chave)
+        Avisos.reagendar(dados)
     }
 }
 
@@ -236,7 +285,12 @@ enum Opcoes {
         Opcao(nome: "Mudar de cômodo", icone: "house"),
         Opcao(nome: "Caminhar", icone: "figure.walk"),
         Opcao(nome: "Beber água", icone: "drop"),
+        Opcao(nome: "Tomar um banho", icone: "shower"),
+        Opcao(nome: "Falar com alguém", icone: "phone"),
+        Opcao(nome: "Ouvir música", icone: "music.note"),
+        Opcao(nome: "Ler", icone: "book"),
     ]
+    static let locais = ["Cama", "Casa", "Trabalho", "Rua", "Banheiro"]
     static let horarios = ["Manhã", "Tarde", "Noite", "Madrugada"]
     static let gatilhos = ["Tédio", "Ansiedade", "Estresse", "Solidão", "Cansaço", "Tristeza", "Raiva", "Euforia"]
 }

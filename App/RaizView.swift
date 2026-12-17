@@ -16,7 +16,11 @@ struct RaizView: View {
                 BloqueioView(entrar: destrancar)
             }
         }
+        .onChange(of: loja.dados.guiaConcluido) { _, concluido in
+            if !concluido { passo = .boasVindas }
+        }
         .onAppear {
+            Luz.aplicar(loja.dados.luz)
             guard !iniciado else { return }
             iniciado = true
             if loja.dados.faceID {
@@ -26,6 +30,7 @@ struct RaizView: View {
         }
         .onChange(of: fase) { _, nova in
             if nova == .background && loja.dados.faceID { trancado = true }
+            if nova != .inactive { Avisos.reagendar(loja.dados) }
         }
     }
 

@@ -40,11 +40,11 @@ struct InicioView: View {
                             Button(nome) { loja.dados.habitoAtual = nome }
                         }
                     } label: {
-                        Ficha(texto: "\(habito) ▾")
+                        Ficha(texto: "\(nomeNaTela(habito)) ▾")
                     }
-                    .accessibilityLabel("Trocar hábito: \(habito)")
+                    .accessibilityLabel("Trocar hábito: \(nomeNaTela(habito))")
                 } else {
-                    Ficha(texto: habito)
+                    Ficha(texto: nomeNaTela(habito))
                 }
             }
             .padding(.horizontal, 18)
@@ -157,6 +157,10 @@ struct InicioView: View {
                 .foregroundStyle(Color.apagado)
                 .frame(minHeight: 44)
         }
+    }
+
+    private func nomeNaTela(_ habito: String) -> String {
+        loja.dados.nomeDiscreto == true ? "Meu foco" : habito
     }
 
     private func atalho(_ icone: String, _ nome: String, acao: @escaping () -> Void) -> some View {

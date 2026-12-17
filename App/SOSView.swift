@@ -221,7 +221,7 @@ struct SOSView: View {
                         .frame(maxWidth: .infinity)
                     }
                     Text("Escolha uma coisa. Estas costumam ajudar você.").modifier(Apoio())
-                    Blocos(opcoes: Opcoes.alivio, marcados: Array(acoes)) { nome in
+                    Blocos(opcoes: loja.dados.acoesDeAlivio, marcados: Array(acoes)) { nome in
                         if !acoes.insert(nome).inserted { acoes.remove(nome) }
                     }
                 }
