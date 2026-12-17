@@ -28,12 +28,16 @@ struct InicioView: View {
                     .foregroundStyle(Color.texto)
                 Spacer()
                 Button { nav.fluxo = .ofensiva } label: {
-                    Label("\(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")", systemImage: "flame")
-                        .font(.subheadline.weight(.heavy))
-                        .foregroundStyle(Color.texto)
-                        .padding(.horizontal, 13)
-                        .frame(minHeight: 36)
-                        .background(Color.quente, in: Capsule())
+                    HStack(spacing: 5) {
+                        Image(systemName: "flame.fill").foregroundStyle(Color.ambar)
+                        Text("\(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")")
+                            .foregroundStyle(Color.texto)
+                    }
+                    .font(.subheadline.weight(.heavy))
+                    .padding(.horizontal, 13)
+                    .frame(minHeight: 36)
+                    .background(Color.cartao, in: Capsule())
+                    .overlay(Capsule().stroke(Color.ambar.opacity(0.35), lineWidth: 1))
                 }
                 .accessibilityLabel("Dias seguidos: \(loja.dados.ofensiva().dias)")
                 if loja.dados.habitosAtivos.count > 1 {
