@@ -1,21 +1,24 @@
 # Gera o protótipo (Main.dc.html), o mapa e a galeria de telas. Uso: python3 design/gerar.py
 import json, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'project')
-FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">'
+FONT = '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700&display=swap" rel="stylesheet">'
 
 CSS = '''
 body{margin:0}
 .tela{width:390px;height:844px;display:flex;flex-direction:column;box-sizing:border-box;padding-top:50px;font-family:-apple-system,'Inter',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;position:relative}
-.claro{--bg:#F3F7F6;--card:#FFFFFF;--tx:#12251F;--mut:#53665F;--lin:#DCE7E3;--ac:#0F7364;--onac:#FFFFFF;--soft:#DDF0EA;--quente:#FFF0D2;--amb:#F2A516;--ceu:#E6EEFB;--sombra:0 6px 20px rgba(18,60,50,.07)}
-.escuro{--bg:#0D1110;--card:#181F1D;--tx:#EEF5F2;--mut:#9FB1AB;--lin:#2A3431;--ac:#52D6B2;--onac:#05201A;--soft:#17332C;--quente:#362B16;--amb:#FFC453;--ceu:#1B2536;--sombra:none}
-.sos-coral{--sos:#FF6F4E;--onsos:#2B0D05}
-.sos-ambar{--sos:#FFB938;--onsos:#2A1B00}
-.sos-vermelho{--sos:#D23636;--onsos:#FFFFFF}
+.mare.claro{--bg:#F1F7F5;--card:#FFFFFF;--tx:#11241F;--mut:#52665F;--lin:#DAE7E3;--ac:#0E6B62;--onac:#FFFFFF;--soft:#DCEEE8;--quente:#FFF0D2;--amb:#F2A516;--sos:#FF6F4E;--onsos:#2B0D05;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.mare.escuro{--bg:#0B1614;--card:#15221F;--tx:#EEF5F2;--mut:#9DB2AB;--lin:#263833;--ac:#4FD1B5;--onac:#05201A;--soft:#15332C;--quente:#352B17;--amb:#FFC453;--sos:#FF7D60;--onsos:#2B0D05;--sombra:none}
+.portal.claro{--bg:#F5F4FB;--card:#FFFFFF;--tx:#17183A;--mut:#5A5C7A;--lin:#E2E0F0;--ac:#35398F;--onac:#FFFFFF;--soft:#E6E5F7;--quente:#FFEFD4;--amb:#E99A1F;--sos:#FF6B57;--onsos:#2E0B06;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.portal.escuro{--bg:#111329;--card:#1B1E3B;--tx:#F0F0FA;--mut:#A6A8C9;--lin:#2E3158;--ac:#A9ADFF;--onac:#12143A;--soft:#272B55;--quente:#3A2F1F;--amb:#FFB547;--sos:#FF7B69;--onsos:#2E0B06;--sombra:none}
+.aurora.claro{--bg:#FFF6EE;--card:#FFFFFF;--tx:#0F2733;--mut:#5C6A70;--lin:#F0E2D6;--ac:#14506B;--onac:#FFFFFF;--soft:#DFEDF2;--quente:#FFE6D6;--amb:#E8702F;--sos:#C93A27;--onsos:#FFFFFF;--sombra:0 6px 20px rgba(20,40,50,.07)}
+.aurora.escuro{--bg:#0A1B23;--card:#132933;--tx:#F3F1EC;--mut:#9FB4BC;--lin:#243D48;--ac:#7CC7E4;--onac:#062230;--soft:#153746;--quente:#3A2A22;--amb:#FF9361;--sos:#E5533D;--onsos:#210603;--sombra:none}
 .topo{display:flex;align-items:center;gap:12px;padding:2px 24px 10px;min-height:48px}
 .corpo{flex:1;min-height:0;overflow-y:auto;padding:4px 24px 10px;display:flex;flex-direction:column;gap:14px}
 .corpo>*{animation:entra .45s ease both}
 .corpo>*:nth-child(2){animation-delay:.06s}.corpo>*:nth-child(3){animation-delay:.12s}.corpo>*:nth-child(4){animation-delay:.18s}.corpo>*:nth-child(n+5){animation-delay:.24s}
 .rodape{padding:10px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.mar{background:color-mix(in srgb,var(--ac) 30%,var(--bg));margin-top:-1px}
+.card.escolhido{outline:2px solid var(--ac)}
 .lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.5px}
 h2{margin:0;font-size:16px;font-weight:700;line-height:1.35}
@@ -97,6 +100,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 def C(x,y,rd): return f'M{x-rd} {y}a{rd} {rd} 0 1 0 {2*rd} 0a{rd} {rd} 0 1 0 {-2*rd} 0'
 OLHOS = 'M9 9.5h.01M15 9.5h.01'
 IC = {
+ 'som': 'M5 9v6h3l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.500 6.500a8 8 0 0 1 0 11',
  'relogio': C(12,12,9)+'M12 7v5l3 2', 'chama': 'M12 3c1 4 6 5.500 6 11a6 6 0 0 1-12 0c0-3 1.500-4.500 3-6 0 2 1 3 2 3 1.500-2 0-5 1-8z', 'onda': 'M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0', 'bussola': C(12,12,9)+'M15.5 8.5l-2 5-5 2 2-5z',
  'vento': 'M3 8h10a2.5 2.5 0 1 0-2.5-2.5M3 12h15a2.5 2.5 0 1 1-2.5 2.5M3 16h8', 'lapis': 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
  'celular': 'M7 3h10v18H7zM11 18h2', 'olho-off': 'M3 3l18 18M10 6a10 10 0 0 1 2-.2c5 0 9 6.200 9 6.2a17 17 0 0 1-3 3.500M7 7.500C4.5 9.200 3 12 3 12s4 6.2 9 6.2a9 9 0 0 0 4-1',
@@ -112,12 +116,12 @@ IC = {
  'halter': 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10', 'cama': 'M3 18V7M3 12h18v6M3 18h18M7 9.500h.01M10 12V9h7a4 4 0 0 1 4 3', 'medico': 'M6 3v6a5 5 0 0 0 10 0V3M11 14v2a5 5 0 0 0 10 0v-2'+C(21,12,2),
  'f0': C(12,12,9)+OLHOS+'M7.500 14c2.500 4 6.500 4 9 0z', 'f1': C(12,12,9)+OLHOS+'M8.500 14.500c2 2 5 2 7 0', 'f2': C(12,12,9)+OLHOS+'M8.500 15h7', 'f3': C(12,12,9)+OLHOS+'M8.500 16c2-2 5-2 7 0', 'f4': C(12,12,9)+'M7.500 8.500l3 1.500M16.500 8.500L13.500 10M8 17c2-3 6-3 8 0',
 }
-MAPA = {'⏱️':'relogio','🌊':'onda','🧭':'bussola','🔒':'cadeado','🌱':'broto','🌿':'broto','🪴':'arvore','🌳':'arvore','🌬️':'vento','✍️':'lapis','✨':'relogio','🌟':'onda','🥱':'f2','😰':'f3','🛏️':'cama','😌':'f1','🔁':'refazer','🗑️':'lixo','📓':'caderno','🌙':'lua','🎯':'alvo','💚':'coracao','🔔':'sino','💬':'balao','🤝':'maos'}
+MAPA = {'🎨':'sol','✅':'check','⏱️':'relogio','🌊':'onda','🧭':'bussola','🔒':'cadeado','🌱':'broto','🌿':'broto','🪴':'arvore','🌳':'arvore','🌬️':'vento','✍️':'lapis','✨':'relogio','🌟':'onda','🥱':'f2','😰':'f3','🛏️':'cama','😌':'f1','🔁':'refazer','🗑️':'lixo','📓':'caderno','🌙':'lua','🎯':'alvo','💚':'coracao','🔔':'sino','💬':'balao','🤝':'maos'}
 def sv(k, t=24, w=1.5): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{IC[k]}"/></svg>'
 def G(e, t=22): return sv(MAPA[e], t) if e in MAPA else e
 def SVH(expr, t=24): return f'<svg viewBox="0 0 24 24" width="{t}" height="{t}" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="{expr}"/></svg>'
 
-def logo(w): return f'<svg viewBox="0 0 200 120" width="{w}" aria-hidden="true" fill="none" stroke-width="10" stroke-linecap="round" style="flex:none"><path d="M10 60C22 10 34 10 46 60S70 108 82 60S90 40 100 60" stroke="currentColor"/><path d="M108 14V106" style="stroke:var(--ac)"/><path d="M118 60H190" style="stroke:var(--ac)"/></svg>'
+def logo(w): return f'<svg viewBox="0 12 100 76" width="{w}" aria-hidden="true" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 50C13 12 25 12 31 50S45 78 51 50S61 36 67 50" style="stroke:var(--ac)"/><path d="M67 50H92" style="stroke:var(--amb)"/></svg>'
 def ondas(h, cor='var(--ac)', op='.3'):
     d = 'M0 30' + ''.join(f'Q{x+48.75} {4 if i%2==0 else 56} {x+97.5} 30' for i, x in enumerate([k*97.5 for k in range(8)]))
     return f'<div class="onda" aria-hidden="true"><svg viewBox="0 0 780 60" height="{h}" preserveAspectRatio="none"><path d="{d}V60H0Z" style="fill:{cor};opacity:{op}"/><path d="{d}" fill="none" stroke-width="4" style="stroke:{cor}"/></svg></div>'
@@ -137,7 +141,7 @@ FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-c
 def abas5(a): return abas(a)
 def abas(a):
     def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d)}</i>{l}</button>'
-    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('boas', 'Coisas boas', IC['estrela']) + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
+    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('boas', 'Bons hábitos', IC['estrela']) + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
 def linha(e, l, r, fn): return f'<button class="item" onClick="{{{{ {fn} }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></button>'
 def item(e, l, r): return f'<div class="item"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></div>'
 def chave(e, l, k): return f'<button class="item" role="switch" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="{{{{ sw.{k}.cls }}}} fim" aria-hidden="true"></span></button>'
@@ -150,7 +154,7 @@ def tela(k, body):
     S += f'<sc-if value="{{{{ t.{k} }}}}" hint-placeholder-val="{{{{ false }}}}">{body}</sc-if>\n'
 
 # ---------- primeira vez ----------
-tela('bem', f'<div class="corpo centro" style="gap:18px">{logo(170)}<h1 style="font-size:32px">Antes de agir,<br>atravesse a onda</h1><div class="lista" style="align-self:stretch;text-align:left">{item("⏱️","Veja seu tempo livre crescer","")}{item("🌊","Ajuda na hora da vontade","")}{item("🧭","Descubra seus gatilhos","")}</div></div>{ondas(56)}<div class="rodape">{pri("Vamos começar","go.habitos")}</div>')
+tela('bem', f'<div class="corpo centro" style="gap:18px">{logo(150)}<span style="font-family:Sora,Inter,sans-serif;font-weight:700;font-size:40px;color:var(--ac);letter-spacing:-1px;margin-top:-12px">limiar</span><h1 style="font-size:28px">Antes de agir,<br>respire.</h1><div class="lista" style="align-self:stretch;text-align:left">{item("⏱️","Veja seu tempo livre crescer","")}{item("🌊","Ajuda na hora da vontade","")}{item("🧭","Descubra seus gatilhos","")}</div></div>{ondas(56)}<div class="rodape mar">{pri("Vamos começar","go.habitos")}</div>')
 tela('habitos', f'<div class="topo">{voltar("go.bem")}{pontos(1,6)}</div><div class="corpo"><h1>O que você quer mudar?</h1><p>Escolha um ou mais.</p>{blocos("habitos")}</div><div class="rodape">{pri("Continuar","go.motivos")}</div>')
 tela('motivos', f'<div class="topo">{voltar("go.habitos")}{pontos(2,6)}</div><div class="corpo"><h1>O que você quer ganhar?</h1><p>Vamos lembrar você disso na hora certa.</p>{blocos("motivos")}</div><div class="rodape">{pri("Continuar","go.momentos")}</div>')
 tela('momentos', f'<div class="topo">{voltar("go.motivos")}{pontos(3,6)}</div><div class="corpo"><h1>Quando é mais difícil?</h1><p>Marque o que costuma acontecer. Vamos agir antes.</p><h2>Em que horário?</h2>{chips("horarios")}<h2>Onde você costuma estar?</h2>{chips("locais")}</div><div class="rodape">{pri("Continuar","go.gatilhos")}{txt("Ainda não sei","go.gatilhos")}</div>')
@@ -158,7 +162,7 @@ tela('gatilhos', f'<div class="topo">{voltar("go.momentos")}{pontos(4,6)}</div><
 def formplano(): return '<div class="card"><label class="peq" for="se">Quando acontecer…</label><textarea id="se" class="field" rows="2" style="resize:none" value="{{ se }}" onChange="{{ mudaSe }}" placeholder="eu deitar com o celular"></textarea><label class="peq" for="en">eu vou…</label><input id="en" class="field" value="{{ entao }}" onChange="{{ mudaEntao }}" placeholder="deixar o celular na sala"></div><span class="peq">Ideias prontas</span><div class="chips"><sc-for list="{{ ideias }}" as="i" hint-placeholder-count="3"><button class="{{ i.cls }}" onClick="{{ i.tap }}">{{ i.l }}</button></sc-for></div>'
 tela('plano0', f'<div class="topo">{voltar("go.gatilhos")}{pontos(5,6)}</div><div class="corpo"><h1>Seu primeiro plano</h1><p>Montamos com o que você marcou. Ajuste se quiser.</p>{formplano()}</div><div class="rodape">{pri("Salvar plano","go.protecao")}{txt("Depois eu faço","go.protecao")}</div>')
 tela('protecao', f'<div class="topo">{voltar("go.plano0")}{pontos(6,6)}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@cadeado</span><h1>Só você vê</h1><p>Tudo fica guardado neste iPhone.<br>Quer proteger o app com Face ID?</p></div><div class="rodape">{pri("Ativar Face ID","go.parado")}{txt("Agora não","go.parado")}</div>')
-tela('parado', f'{titulo("Livre há")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@broto</span><h1>Tudo pronto</h1><p>Toque quando quiser começar a contar.</p><div class="lista" style="align-self:stretch;text-align:left">{item("🔔","Aviso antes da hora difícil","{{ horaRisco }}")}{item("🧭","Seu plano aparece no SOS","")}{item("✨","Responder leva um toque","")}</div></div>{ondas(56)}<div class="rodape" style="padding-bottom:14px">{pri("Começar agora","comecar")}</div>{abas("inicio")}')
+tela('parado', f'{titulo("Livre há")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@relogio</span><h1>Tudo pronto</h1><p>Toque quando quiser começar a contar.</p><div class="lista" style="align-self:stretch;text-align:left">{item("🔔","Aviso antes da hora difícil","{{ horaRisco }}")}{item("🧭","Seu plano aparece no SOS","")}{item("✨","Responder leva um toque","")}</div></div>{ondas(56)}<div class="rodape mar" style="padding-bottom:14px">{pri("Começar agora","comecar")}</div>{abas("inicio")}')
 
 # ---------- início ----------
 ANEL = '<button onClick="{{ go.progresso }}" aria-label="Ver progresso" style="position:relative;width:236px;height:236px;align-self:center;flex:none"><svg viewBox="0 0 236 236" width="236" height="236" aria-hidden="true" fill="none" stroke-width="14" stroke-linecap="round" style="display:block;transform:rotate(-90deg)"><circle cx="118" cy="118" r="108" style="stroke:var(--lin)"/><circle cx="118" cy="118" r="108" style="stroke:var(--ac);transition:stroke-dashoffset 1s linear" stroke-dasharray="678.6" stroke-dashoffset="{{ anel }}"/></svg><span style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:68px;font-weight:800;line-height:1;letter-spacing:-2px">{{ dias }}</span><span class="peq">{{ diasRotulo }}</span><span class="num" style="font-size:24px;font-weight:700;margin-top:4px">{{ relogio }}</span><span class="peq" style="margin-top:4px;font-weight:700;color:var(--ac)">{{ metaTxt }}</span></span></button>'
@@ -167,7 +171,7 @@ tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{
 <sc-if value="{{{{ comemora }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span style="display:flex;align-items:center;gap:10px"><span style="color:var(--amb);display:flex">{sv("chama",24,1.8)}</span>Ofensiva mantida: {{{{ ofensiva }}}} dias</span>{btn("txt","Ver","go.ofensiva"," style=\"color:inherit;padding:0 12px\"")}</div></sc-if>
 <div class="topo" style="gap:8px"><h1 style="flex:1">Livre há</h1><button class="chip" aria-label="Sua ofensiva: {{{{ ofensiva }}}} dias" onClick="{{{{ go.ofensiva }}}}" style="display:flex;align-items:center;gap:5px;border:0;background:var(--quente);font-weight:800;padding:0 13px"><span style="color:var(--amb);display:flex">{sv("chama",20,1.8)}</span>{{{{ ofensiva }}}}</button><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button></div>
 <div class="corpo" style="gap:12px">{ANEL}
-<div style="display:flex;justify-content:center;gap:8px"><button class="chip" style="min-height:36px;border:0;display:flex;align-items:center;gap:8px" onClick="{{{{ go.boas }}}}">{sv("estrela",18)} {{{{ qtBoas }}}} coisas boas</button><button class="chip" style="min-height:36px;border:0" onClick="{{{{ go.progresso }}}}">🏆 recorde 12 dias</button></div>
+<button class="chip" style="align-self:center;min-height:36px;border:0" onClick="{{{{ go.progresso }}}}">🏆 recorde 12 dias</button>
 <div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
 <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{atalho("🌬️","Respirar","comecarSos")}{atalho("🧭","Meu plano","go.planos")}{atalho("✍️","Anotar","novoRegistro")}</div></div>
 <div class="rodape" style="padding:6px 24px 8px;gap:0">{btn("sosb",sv("mao",24,1.7)+' Estou com vontade',"comecarSos")}{txt("Registrar recaída","go.recai")}</div>{abas("inicio")}''')
@@ -186,12 +190,12 @@ def dias_of():
 tela('ofensiva', f'''{titulo("Sua ofensiva","go.inicio")}<div class="corpo" style="gap:12px"><div style="display:flex;align-items:center;justify-content:center;gap:16px"><span class="medalha" aria-hidden="true" style="width:96px;height:96px;background:var(--quente);color:var(--amb)">{sv("chama",54,1.4)}</span><div><span class="num" style="font-size:56px;font-weight:800;line-height:1">{{{{ ofensiva }}}}</span><p>dias seguidos</p></div></div>{dias_of()}<h2>Missões de hoje · {{{{ feitas3 }}}} de 3</h2><div class="lista"><sc-for list="{{{{ missoes }}}}" as="q" hint-placeholder-count="3"><button class="item" onClick="{{{{ q.tap }}}}"><span class="emo" aria-hidden="true">{SVH("{{ q.d }}", 20)}</span><span>{{{{ q.l }}}}</span><span class="{{{{ q.cls }}}} fim" aria-hidden="true">{{{{ q.marca }}}}</span></button></sc-for></div><div class="card" style="flex-direction:row;align-items:center;justify-content:space-between"><div style="display:flex;flex-direction:column"><h2>Dias de folga guardados: 2</h2><span class="peq">Usados sozinhos quando você não entra.</span></div></div><div class="card" style="background:var(--quente)"><h2>Próximo prêmio: 14 dias 🏆</h2><span class="peq">Entrar e ser sincero conta, mesmo num dia de recaída.</span></div></div>''')
 
 # ---------- coisas boas ----------
-tela('boas', f'{titulo("Coisas boas")}<div class="corpo" style="gap:12px"><div class="card" style="background:var(--quente);flex-direction:row;align-items:center;gap:14px"><h1 class="num" style="font-size:40px">{{{{ qtBoas }}}}</h1><h2>{{{{ fraseBoas }}}}</h2></div><p>Coisas simples também contam. Marque o que você fez hoje.</p><div class="lista"><sc-for list="{{{{ boasLista }}}}" as="b" hint-placeholder-count="6"><button class="item" role="checkbox" aria-checked="{{{{ b.sel }}}}" onClick="{{{{ b.tap }}}}" style="min-height:50px"><span class="emo" aria-hidden="true">{SVH("{{ b.d }}", 20)}</span><span>{{{{ b.l }}}}</span><span class="{{{{ b.cls }}}} fim" aria-hidden="true">{{{{ b.marca }}}}</span></button></sc-for></div><div style="display:flex;gap:8px"><input class="field" aria-label="Outra coisa boa" placeholder="Outra coisa que você fez" value="{{{{ nova }}}}" onChange="{{{{ mudaNova }}}}">{btn("ico", sv("mais",22,1.7), "addBoa", " aria-label=\"Adicionar\" style=\"width:52px;height:52px;border-radius:26px;background:var(--ac);color:var(--onac)\"")}</div></div>{abas("boas")}')
+tela('boas', f'{titulo("Bons hábitos")}<div class="corpo" style="gap:12px"><div class="card" style="background:var(--quente);flex-direction:row;align-items:center;gap:14px"><h1 class="num" style="font-size:40px">{{{{ qtBoas }}}}</h1><h2>{{{{ fraseBoas }}}}</h2></div><p>Os simples também contam. Marque o que você fez hoje.</p><div class="lista"><sc-for list="{{{{ boasLista }}}}" as="b" hint-placeholder-count="6"><button class="item" role="checkbox" aria-checked="{{{{ b.sel }}}}" onClick="{{{{ b.tap }}}}" style="min-height:50px"><span class="emo" aria-hidden="true">{SVH("{{ b.d }}", 20)}</span><span>{{{{ b.l }}}}</span><span class="{{{{ b.cls }}}} fim" aria-hidden="true">{{{{ b.marca }}}}</span></button></sc-for></div><div style="display:flex;gap:8px"><input class="field" aria-label="Outro bom hábito" placeholder="Outro bom hábito" value="{{{{ nova }}}}" onChange="{{{{ mudaNova }}}}">{btn("ico", sv("mais",22,1.7), "addBoa", " aria-label=\"Adicionar\" style=\"width:52px;height:52px;border-radius:26px;background:var(--ac);color:var(--onac)\"")}</div></div>{abas("boas")}')
 
 # ---------- SOS ----------
 def sos(k, n, t, miolo, prox, rot):
     tela(k, f'<div class="topo">{pontos(n,4)}{fechar()}</div><div class="corpo"><h1>{t}</h1>{miolo}</div><div class="rodape"><div class="lado">{sec("Estou melhor","go.vitoria")}{pri(rot,prox)}</div>{txt("Registrar recaída","go.recai")}</div>')
-sos('sos1', 1, 'Respire comigo', '<p>Siga o círculo. Puxe pelo nariz, solte devagar.</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px"><div class="respira"><i></i><i></i><strong role="status">{{ fase }}</strong></div><span class="chip num" style="display:flex;align-items:center;border:0">respiração {{ ciclo }} de 6</span></div>', 'go.sos2', 'Já respirei')
+sos('sos1', 1, 'Respire comigo', '<p>Siga o círculo. Puxe pelo nariz, solte devagar.</p><div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px"><div class="respira"><i></i><i></i><strong role="status">{{ fase }}</strong></div><span class="peq num">respiração {{ ciclo }} de 6</span><button class="chip" style="display:flex;align-items:center;gap:8px" aria-pressed="{{ tocando }}" onClick="{{ alternarSom }}">' + sv('som',20,1.7) + '{{ somTxt }}</button></div>', 'go.sos2', 'Já respirei')
 sos('sos2', 2, 'Surfe a onda', f'<p>A vontade sobe, chega ao pico e tende a baixar. Só acompanhe.</p><div style="margin:0 -24px;padding-top:34px;position:relative"><span class="surf" aria-hidden="true" style="position:absolute;left:181px;top:22px;width:28px;height:28px;border-radius:14px;background:var(--sos)"></span>{ondas(120)}</div><h2>Como está a vontade?</h2>{FACES}<div class="card" style="background:var(--quente)"><h2>{{{{ recado }}}}</h2></div>', 'go.sos3', 'Próximo')
 sos('sos3', 3, 'Lembre por quê', '<div class="lista"><sc-for list="{{ meusMotivos }}" as="m" hint-placeholder-count="2"><div class="item"><span class="emo" aria-hidden="true">' + SVH('{{ m.d }}', 20) + '</span><h2>{{ m.texto }}</h2></div></sc-for></div><div class="card" style="background:var(--soft);gap:10px"><span class="peq">Seu plano</span><h2 style="font-size:20px">Quando {{ se }}, vou {{ entao }}.</h2><button class="{{ feitoCls }}" style="align-self:flex-start" aria-pressed="{{ feito }}" onClick="{{ marcarFeito }}">{{ feitoTxt }}</button></div>', 'go.sos4', 'Próximo')
 def escolha(e, t, s, fn, fundo): return f'<button class="card" style="flex-direction:row;align-items:center;gap:14px;min-height:80px;background:{fundo}" onClick="{{{{ {fn} }}}}"><span style="color:var(--ac)">{G(e,34)}</span><span style="display:flex;flex-direction:column;gap:2px"><h2 style="font-size:18px">{t}</h2><span class="peq">{s}</span></span></button>'
@@ -201,14 +205,14 @@ conf = '<div class="festa" aria-hidden="true">' + ''.join(f'<i style="left:{x}px
 tela('vitoria', f'{conf}<div class="corpo centro" style="gap:16px"><span class="medalha" aria-hidden="true">🏆</span><h1>Você atravessou!</h1><p>A vontade veio, e quem escolheu foi você.</p><div class="card" style="align-items:center;min-width:200px"><span class="peq">Ondas atravessadas</span><h1 class="num" style="font-size:40px">18</h1><span class="peq">+1 hoje</span></div></div><div class="rodape">{pri("Anotar o que ajudou","anotarVitoria")}{txt("Voltar ao início","go.inicio")}</div>')
 
 # ---------- recaída e registro ----------
-tela('recai', f'<div class="topo" style="justify-content:flex-end">{fechar()}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@broto</span><h1>Recomeçar faz parte</h1><p>Tudo o que você já conquistou continua aqui.</p><div class="lista" style="align-self:stretch;text-align:left">{item("✨","Total livre","41 dias")}{item("🏆","Recorde","12 dias")}{item("🌟","Ondas atravessadas","18")}</div><div class="card" style="align-self:stretch;background:var(--quente)"><h2>Hoje você também fez coisas boas</h2><span class="peq">{{{{ resumoBoas }}}}</span></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{txt("Cancelar","go.inicio")}</div>')
-tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Já marcamos o de costume. Tudo aqui é opcional.</span><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<h2>Com quem?</h2>{chips("quem")}<h2>O que passou pela cabeça?</h2><input class="field" aria-label="Pensamento" placeholder="Ex.: só hoje não tem problema"><h2>Do que você precisava?</h2>{chips("precisa")}</div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
+tela('recai', f'<div class="topo" style="justify-content:flex-end">{fechar()}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@refazer</span><h1>Recomeçar faz parte</h1><p>Tudo o que você já conquistou continua aqui.</p><div class="lista" style="align-self:stretch;text-align:left">{item("✨","Total livre","41 dias")}{item("🏆","Recorde","12 dias")}{item("🌟","Ondas atravessadas","18")}</div><div class="card" style="align-self:stretch;background:var(--quente)"><h2>Seus bons hábitos de hoje</h2><span class="peq">{{{{ resumoBoas }}}}</span></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{txt("Cancelar","go.inicio")}</div>')
+tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Já marcamos o de costume. Tudo aqui é opcional.</span><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<sc-if value="{{{{ mais }}}}" hint-placeholder-val="{{{{ false }}}}"><h2>Com quem?</h2>{chips("quem")}<h2>O que passou pela cabeça?</h2><input class="field" aria-label="Pensamento" placeholder="Ex.: só hoje não tem problema"><h2>Do que você precisava?</h2>{chips("precisa")}</sc-if><sc-if value="{{{{ menos }}}}" hint-placeholder-val="{{{{ true }}}}">{btn("txt","Adicionar detalhes","abrirMais")}</sc-if></div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
 
 # ---------- diário ----------
 def semana():
-    dias = [('S','ok','onda'),('T','ok','onda'),('Q','re','broto'),('Q','ok','onda'),('S','ok','check'),('S','',''),('D','','')]
+    dias = [('S','ok','onda'),('T','ok','onda'),('Q','re','refazer'),('Q','ok','onda'),('S','ok','check'),('S','',''),('D','','')]
     return '<div class="card"><div class="semana">' + ''.join(f'<span>{d}<i class="{c}">{sv(e,18) if e else ""}</i></span>' for d, c, e in dias) + '</div></div>'
-tela('diario', f'<sc-if value="{{{{ salvou }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>✓ Registro salvo</span></div></sc-if>{titulo("Diário", extra=btn("ico", ic("M12 5v14M5 12h14"), "novoRegistro", " aria-label=\"Novo registro\""))}<div class="corpo">{semana()}<button class="card" style="background:var(--quente)" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, no tédio. Ver →</span></button><span class="peq">Hoje</span><div class="lista">{item("🌊","Atravessou","22:40 · tédio")}</div><span class="peq">Quarta</span><div class="lista">{item("🌱","Recomeçou","23:15 · ansiedade")}{item("🌊","Atravessou","14:05 · cansaço")}</div></div>{abas("diario")}')
+tela('diario', f'<sc-if value="{{{{ salvou }}}}" hint-placeholder-val="{{{{ false }}}}"><div class="toast" role="status"><span>✓ Registro salvo</span></div></sc-if>{titulo("Diário", extra=btn("ico", ic("M12 5v14M5 12h14"), "novoRegistro", " aria-label=\"Novo registro\""))}<div class="corpo">{semana()}<button class="card" style="background:var(--quente)" onClick="{{{{ go.padroes }}}}"><h2>Um padrão apareceu</h2><span class="peq">A vontade costuma vir à noite, no tédio. Ver →</span></button><span class="peq">Hoje</span><div class="lista">{item("🌊","Atravessou","22:40 · tédio")}</div><span class="peq">Quarta</span><div class="lista">{item("🔁","Recomeçou","23:15 · ansiedade")}{item("🌊","Atravessou","14:05 · cansaço")}</div></div>{abas("diario")}')
 tela('diariovazio', f'{titulo("Diário")}<div class="corpo centro"><span class="medalha" aria-hidden="true">@@caderno</span><h2>Seu diário começa aqui</h2><p>Com 3 registros, seus padrões aparecem.</p><div class="card" style="align-self:stretch"><span class="peq">Pelo que você contou</span><h2>{{ resumoRisco }}</h2></div></div><div class="rodape" style="padding-bottom:14px">{pri("Fazer um registro","novoRegistro")}</div>{abas("diario")}')
 def barras():
     v = [('6h',12,''),('10h',20,''),('14h',34,''),('18h',46,''),('22h',84,'pico'),('2h',22,'')]
@@ -223,32 +227,55 @@ tela('editarplano', f'{titulo("Editar plano","go.planos")}<div class="corpo"><di
 
 # ---------- progresso e ajustes ----------
 def mini(e, v, l): return f'<div class="card" style="align-items:center;gap:0;padding:12px 4px"><span aria-hidden="true" style="color:var(--ac);display:flex">{G(e,24)}</span><h2 class="num">{v}</h2><span class="peq">{l}</span></div>'
-tela('progresso', f'{titulo("Progresso","go.inicio")}<div class="corpo"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{mini("✨","41 dias","total")}{mini("🏆","12 dias","recorde")}{mini("🌟","18","ondas")}</div><h2>Seus melhores tempos</h2><div class="lista"><div class="item"><span style="font-size:24px" aria-hidden="true">🥇</span><h2>12 dias</h2><span class="peq fim">outubro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥈</span><h2>9 dias</h2><span class="peq fim">novembro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥉</span><h2>6 dias</h2><span class="peq fim">novembro</span></div></div><h2>Marcos</h2><div class="lista">{item("🌱","1 dia","✓")}{item("🌿","3 dias","✓")}{item("🪴","4 dias","quase lá")}{item("🌳","5 dias","")}{item("🌳","1 semana","")}</div><div class="card"><span class="peq">Seus últimos períodos (dias)</span><div class="barras" role="img" aria-label="Períodos: 2, 5, 12, 6, 9 e 3 dias" style="height:72px">' + ''.join(f'<div><i class="{c}" style="height:{n*3}px"></i>{n}</div>' for n, c in [(2,''),(5,''),(12,'pico'),(6,''),(9,''),(3,'')]) + '</div></div></div>')
-tela('ajustes', f'{titulo("Ajustes")}<div class="corpo"><div class="chips"><button class="{{{{ tc.claro }}}}" onClick="{{{{ temaClaro }}}}">Claro</button><button class="{{{{ tc.escuro }}}}" onClick="{{{{ temaEscuro }}}}">Escuro</button><button class="chip" onClick="{{{{ temaAuto }}}}">Automático</button></div><div class="lista">{linha("🎯","Meus hábitos","{{ qtHabitos }} ›","go.meushabitos")}{linha("💚","Meus motivos","{{ qtMotivos }} ›","go.meusmotivos")}{linha("🌊","Meus momentos difíceis","›","go.meusmomentos")}</div><div class="lista">{linha("🔔","Lembretes e horários","›","go.lembretes")}{chave("🔒","Face ID","face")}{chave("🔒","Nome discreto no Início","nome")}</div><div class="lista">{linha("🤝","Falar com alguém","›","ajudaAjustes")}{linha("🗑️","Apagar meus dados","›","go.apagar")}</div></div>{abas("ajustes")}')
-tela('lembretes', f'{titulo("Lembretes","go.ajustes")}<div class="corpo"><div class="card" style="flex-direction:row;gap:12px;align-items:flex-start">{logo(34)}<div style="display:flex;flex-direction:column;gap:2px"><span class="peq">Limiar · 21:30</span><h2>Você já fez {{{{ qtBoas }}}} coisas boas hoje e está livre há {{{{ dias }}}} dias.</h2></div></div><h2>Quando a vontade costuma vir?</h2>{chips("horarios")}<span class="peq">Avisamos às {{{{ horasAviso }}}}, um pouco antes.</span><div class="lista">{chave("✍️","Anotar coisas boas","lembrete")}{chave("💬","Frase de incentivo","frase")}{chave("🔒","Texto discreto","discreto")}{linha("🔔","Ver exemplos","›","go.notificacoes")}</div></div>{abas("ajustes")}')
+tela('progresso', f'{titulo("Progresso","go.inicio")}<div class="corpo"><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">{mini("✨","41 dias","total")}{mini("🏆","12 dias","recorde")}{mini("🌟","18","ondas")}</div><h2>Seus melhores tempos</h2><div class="lista"><div class="item"><span style="font-size:24px" aria-hidden="true">🥇</span><h2>12 dias</h2><span class="peq fim">outubro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥈</span><h2>9 dias</h2><span class="peq fim">novembro</span></div><div class="item"><span style="font-size:24px" aria-hidden="true">🥉</span><h2>6 dias</h2><span class="peq fim">novembro</span></div></div><h2>Marcos</h2><div class="lista">{item("✅","1 dia","feito")}{item("✅","3 dias","feito")}{item("🎯","4 dias","quase lá")}{item("🎯","5 dias","")}{item("🎯","1 semana","")}</div><div class="card"><span class="peq">Seus últimos períodos (dias)</span><div class="barras" role="img" aria-label="Períodos: 2, 5, 12, 6, 9 e 3 dias" style="height:72px">' + ''.join(f'<div><i class="{c}" style="height:{n*3}px"></i>{n}</div>' for n, c in [(2,''),(5,''),(12,'pico'),(6,''),(9,''),(3,'')]) + '</div></div></div>')
+tela('ajustes', f'{titulo("Ajustes")}<div class="corpo"><div class="lista">{linha("🎨","Aparência","{{ marcaNome }} ›","go.aparencia")}{linha("🎯","O que quero mudar","{{ qtHabitos }} ›","go.meushabitos")}{linha("💚","Meus motivos","{{ qtMotivos }} ›","go.meusmotivos")}{linha("🌊","Meus momentos difíceis","›","go.meusmomentos")}</div><div class="lista">{linha("🔔","Lembretes e horários","›","go.lembretes")}{chave("🔒","Face ID","face")}{chave("🔒","Nome discreto no Início","nome")}</div><div class="lista">{linha("🤝","Falar com alguém","›","ajudaAjustes")}{linha("🗑️","Apagar meus dados","›","go.apagar")}</div></div>{abas("ajustes")}')
+tela('lembretes', f'{titulo("Lembretes","go.ajustes")}<div class="corpo"><div class="card" style="flex-direction:row;gap:12px;align-items:flex-start">{logo(34)}<div style="display:flex;flex-direction:column;gap:2px"><span class="peq">Limiar · 21:30</span><h2>Você está livre há {{{{ dias }}}} dias. Siga no seu ritmo.</h2></div></div><h2>Quando a vontade costuma vir?</h2>{chips("horarios")}<span class="peq">Avisamos às {{{{ horasAviso }}}}, um pouco antes.</span><div class="lista">{chave("✍️","Marcar bons hábitos","lembrete")}{chave("💬","Frase de incentivo","frase")}{chave("🔒","Texto discreto","discreto")}{linha("🔔","Ver exemplos","›","go.notificacoes")}</div></div>{abas("ajustes")}')
 def aviso(h, t, sub, fn): return f'<button class="card" style="flex-direction:row;gap:12px;align-items:flex-start" onClick="{{{{ {fn} }}}}">{logo(34)}<span style="display:flex;flex-direction:column;gap:2px"><span class="peq">Limiar · {h}</span><h2>{t}</h2><span class="peq">{sub}</span></span></button>'
-tela('notificacoes', f'{titulo("Seu dia","go.lembretes")}<div class="corpo" style="gap:10px"><p>Exemplos de avisos. Toque para responder.</p>{aviso("08:00","Como você acordou hoje?","Um toque e pronto.","go.inicio")}{aviso("15:00","Fez algo bom até agora?","Coisas pequenas contam.","go.boas")}{aviso("{{ horaRisco }}","Você está livre há {{ dias }} dias.","Quer respirar um minuto antes da noite?","comecarSos")}{aviso("22:00","{{ ofensiva }} dias de ofensiva","Passe por aqui quando puder.","go.ofensiva")}</div>')
-tela('meushabitos', f'{titulo("Meus hábitos","go.ajustes")}<div class="corpo">{blocos("habitos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
+tela('notificacoes', f'{titulo("Seu dia","go.lembretes")}<div class="corpo" style="gap:10px"><p>Exemplos de avisos. Toque para responder.</p>{aviso("08:00","Como você acordou hoje?","Um toque e pronto.","go.inicio")}{aviso("15:00","Algum bom hábito até agora?","Os pequenos contam.","go.boas")}{aviso("{{ horaRisco }}","Você está livre há {{ dias }} dias.","Quer respirar um minuto antes da noite?","comecarSos")}{aviso("22:00","{{ ofensiva }} dias de ofensiva","Passe por aqui quando puder.","go.ofensiva")}</div>')
+tela('meushabitos', f'{titulo("O que quero mudar","go.ajustes")}<div class="corpo">{blocos("habitos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
 tela('meusmotivos', f'{titulo("Meus motivos","go.ajustes")}<div class="corpo">{blocos("motivos")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
+def cartao(k, n, d, cores): return f'<button class="{{{{ mc.{k} }}}}" onClick="{{{{ usar.{k} }}}}" style="flex-direction:row;align-items:center;gap:14px;min-height:76px"><span aria-hidden="true" style="display:flex">' + ''.join(f'<i style="width:30px;height:30px;border-radius:15px;background:{c};margin-right:-8px;border:2px solid var(--card)"></i>' for c in cores) + f'</span><span style="display:flex;flex-direction:column;margin-left:8px"><h2>{n}</h2><span class="peq">{d}</span></span></button>'
+tela('aparencia', f'{titulo("Aparência","go.ajustes")}<div class="corpo" style="gap:10px"><h2>Tema</h2>{cartao("mare","Maré","O oficial do Limiar",["#0E6B62","#F2A516","#FF6F4E"])}{cartao("portal","Portal","Anil e âmbar",["#35398F","#FFB547","#FF6B57"])}{cartao("aurora","Aurora","Petróleo e pêssego",["#14506B","#FF9361","#C93A27"])}<h2>Luz</h2><div class="chips"><button class="{{{{ tc.claro }}}}" onClick="{{{{ temaClaro }}}}">Claro</button><button class="{{{{ tc.escuro }}}}" onClick="{{{{ temaEscuro }}}}">Escuro</button><button class="chip" onClick="{{{{ temaAuto }}}}">Automático</button></div></div>')
 tela('meusmomentos', f'{titulo("Momentos difíceis","go.ajustes")}<div class="corpo" style="gap:10px"><h2>Horário</h2>{chips("horarios")}<h2>Lugar</h2>{chips("locais")}<h2>Como você está</h2>{chips("gatilhos")}<h2>O que ajuda</h2>{chips("alivio")}</div><div class="rodape">{pri("Salvar","go.ajustes")}</div>')
 tela('ajuda', f'{titulo("Falar com alguém","voltarAjuda")}<div class="corpo"><p>Uma conversa curta já muda o momento.</p><div class="card"><h2>Alguém de confiança</h2><p>“Pode falar comigo um pouco?”</p>{btn("sec","{{ msgTxt }}","copiar")}</div><div class="card"><h2>CVV · 188</h2><p>Conversa gratuita, 24 horas.</p>{btn("sec","Ligar 188","nada")}</div><div class="card"><h2>Um profissional</h2><p>Psicólogos ajudam a entender o que há por trás do hábito.</p></div></div>')
 tela('apagar', f'<div class="corpo centro"><span class="medalha" aria-hidden="true">@@lixo</span><h1>Apagar tudo?</h1><p>Contadores, diário e planos serão removidos. Não dá para desfazer.</p></div><div class="rodape">{pri("Manter meus dados","go.ajustes")}{txt("Apagar tudo","apagarTudo")}</div>')
-tela('bloqueio', f'<div class="corpo centro">{logo(170)}<h1>Limiar</h1></div>{ondas(56)}<div class="rodape">{pri("Entrar com Face ID","go.inicio")}</div>')
+tela('bloqueio', f'<div class="corpo centro">{logo(150)}<span style="font-family:Sora,Inter,sans-serif;font-weight:700;font-size:40px;color:var(--ac);letter-spacing:-1px">limiar</span></div>{ondas(56)}<div class="rodape mar">{pri("Entrar com Face ID","go.inicio")}</div>')
 
 import re
 S = re.sub(r'@@(\w+)', lambda m: sv(m.group(1), 60, 1.2), S)
 
 JS = r'''
 class Component extends DCLogic {
-  state = { boas: ['Trabalhei ou estudei','Bebi água'], extras: [], nova: '',  sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [], precisa: [], horarios: ['Noite'], locais: ['Cama'], gatilhos: ['Tédio'], alivio: ['Respirar','Mudar de cômodo'] }, nivel: 2, sw: { nome: false, discreto: true, face: true, lembrete: true, frase: true, p1: true, p2: true }, feitas: [] };
+  state = { boas: [], extras: [], nova: '',  sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [], precisa: [], horarios: ['Noite'], locais: ['Cama'], gatilhos: ['Tédio'], alivio: ['Respirar','Mudar de cômodo'] }, nivel: 2, sw: { nome: false, discreto: true, face: true, lembrete: true, frase: true, p1: true, p2: true }, feitas: [] };
   componentDidMount(){ this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now(); this.timer = setInterval(() => this.forceUpdate(), 1000); }
-  componentWillUnmount(){ clearInterval(this.timer); }
+  componentWillUnmount(){ clearInterval(this.timer); this.calar(); }
+  calar(){ if (this.fonte) { try { this.fonte.stop(); } catch (e) {} this.fonte = null; } }
+  soar(t0){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    this.calar();
+    const c = this.ac || (this.ac = new AC()); c.resume();
+    const buf = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = buf.getChannelData(0);
+    let v = 0; for (let i = 0; i < d.length; i++) { v = (v + 0.04 * (Math.random() * 2 - 1)) / 1.02; d[i] = v * 3; }
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; src.loop = true; f.type = 'lowpass'; g.gain.value = 0.0001;
+    src.connect(f); f.connect(g); g.connect(c.destination);
+    const ini = c.currentTime - (((Date.now() - t0) / 1000) % 10);
+    const em = (param, val, t) => { if (t > c.currentTime) param.linearRampToValueAtTime(val, t); };
+    g.gain.setValueAtTime(0.0001, c.currentTime); f.frequency.setValueAtTime(500, c.currentTime);
+    for (let i = 0; i < 12; i++) { const t = ini + i * 10;
+      em(g.gain, 0.0001, t); em(f.frequency, 400, t);
+      em(g.gain, 0.6, t + 3.2); em(f.frequency, 1600, t + 3.6); em(g.gain, 0.0001, t + 4.1);
+      em(g.gain, 0.4, t + 5.4); em(f.frequency, 900, t + 5.4); em(g.gain, 0.0001, t + 9.8); em(f.frequency, 300, t + 9.8); }
+    src.start(); this.fonte = src; return true;
+  }
   renderVals(){
     const st = this.state;
     const ICONES = __ICONES__;
     const tela = st.tela || this.props.inicio || 'bem';
     const tema = st.tema || this.props.tema || 'claro';
-    const ir = (n, mais) => this.setState({ tela: n, t0: Date.now(), salvou: false, comemora: false, ...mais });
+    const marca = st.marca || this.props.marca || 'mare';
+    const ir = (n, mais) => this.calar() || this.setState({ tela: n, t0: Date.now(), salvou: false, comemora: false, ...mais });
     const nomes = __TELAS__;
     const t = {}, go = {};
     nomes.forEach((n) => { t[n] = n === tela; go[n] = () => ir(n); });
@@ -280,7 +307,7 @@ class Component extends DCLogic {
     const sugSe = 'eu estiver ' + LUGAR[primeiro('locais', 'Cama')] + ' com ' + primeiro('gatilhos', 'Tédio').toLowerCase();
     const sugEntao = FAZER[primeiro('alivio', 'Respirar')];
     const horas = opts.horarios.map((x) => x[1]).filter((h) => st.sel.horarios.includes(h)).map((h) => HORA[h]);
-    const doCostume = (mais) => ({ sel: { ...st.sel, emocao: st.sel.gatilhos.slice(0, 1), onde: st.sel.locais.filter((x) => x !== 'Banheiro').slice(0, 1), quem: [], precisa: [] }, ...mais });
+    const doCostume = (mais) => ({ sel: { ...st.sel, emocao: st.sel.gatilhos.slice(0, 1), onde: st.sel.locais.filter((x) => x !== 'Banheiro').slice(0, 1), quem: [], precisa: [] }, mais: false, ...mais });
     const base = st.base || this.base || (Date.now() - 285120000);
     const agora = Date.now();
     const s = Math.max(0, Math.floor((agora - base) / 1000));
@@ -289,8 +316,8 @@ class Component extends DCLogic {
     const m = marcos.find((x) => x[0] > s) || marcos[marcos.length - 1];
     const seg = Math.max(0, Math.floor((agora - (st.t0 || this.t0 || agora)) / 1000));
     const q = st.fim5 ? Math.max(0, Math.ceil((st.fim5 - agora) / 1000)) : 300;
-    const fez1 = st.humor !== undefined, fez2 = st.boas.length >= 2, fez3 = !!st.respirou;
-    const missoes = [['f1','Dizer como você está', fez1, 'inicio'],['estrela','Marcar 2 coisas boas', fez2, 'boas'],['vento','Respirar uma vez', fez3, 'sos1']].map(([ico, l, ok, to]) => ({ d: ICONES[ico], l, cls: ok ? 'marca on' : 'marca', marca: ok ? '✓' : '', tap: () => ir(to, to === 'sos1' ? { respirou: true } : {}) }));
+    const fez1 = st.humor !== undefined, fez2 = st.boas.length >= 1, fez3 = !!st.respirou;
+    const missoes = [['f1','Dizer como você está', fez1, 'inicio'],['estrela','Marcar um bom hábito', fez2, 'boas'],['vento','Respirar uma vez', fez3, 'sos1']].map(([ico, l, ok, to]) => ({ d: ICONES[ico], l, cls: ok ? 'marca on' : 'marca', marca: ok ? '✓' : '', tap: () => ir(to, to === 'sos1' ? { respirou: true } : {}) }));
     return {
       comemora: !!st.comemora && !st.anterior, missoes, feitas3: [fez1, fez2, fez3].filter(Boolean).length, ofensiva: fez1 || fez2 || fez3 ? 9 : 8, hojeMarca: fez1 || fez2 || fez3 ? '✓' : '',
       t, go, g, faces, humor, sw, ideias, acoes,
@@ -299,9 +326,12 @@ class Component extends DCLogic {
         const todas = base.concat(st.extras.map((l) => ['estrela', l]));
         const boasLista = todas.map(([ico, l]) => { const on = st.boas.includes(l); return { d: ICONES[ico], l, sel: on, cls: on ? 'marca on' : 'marca', marca: on ? '✓' : '', tap: () => this.setState({ boas: on ? st.boas.filter((x) => x !== l) : [...st.boas, l] }) }; });
         const n = st.boas.length;
-        return { boasLista, qtBoas: n, fraseBoas: n === 0 ? 'O dia ainda está começando.' : n < 3 ? 'Você já fez coisas boas hoje.' : 'Olha quanta coisa boa hoje!', resumoBoas: n ? st.boas.join(' · ') : 'Voltar aqui já é uma delas.', nova: st.nova, mudaNova: (e) => this.setState({ nova: e.target.value }), addBoa: () => { const v = st.nova.trim(); if (v) this.setState({ extras: [...st.extras, v], boas: [...st.boas, v], nova: '' }); } };
+        return { boasLista, qtBoas: n, fraseBoas: n === 0 ? 'O dia ainda está começando.' : n < 3 ? 'Bom começo hoje.' : 'Um dia cheio de bons hábitos.', resumoBoas: n ? st.boas.join(' · ') : 'Voltar aqui já é uma delas.', nova: st.nova, mudaNova: (e) => this.setState({ nova: e.target.value }), addBoa: () => { const v = st.nova.trim(); if (v) this.setState({ extras: [...st.extras, v], boas: [...st.boas, v], nova: '' }); } };
       })(),
-      classe: 'tela ' + tema + ' sos-' + (this.props.sos || 'coral'),
+      classe: 'tela ' + marca + ' ' + tema,
+      marcaNome: { mare: 'Maré', portal: 'Portal', aurora: 'Aurora' }[marca],
+      mc: Object.fromEntries(['mare','portal','aurora'].map((k) => [k, k === marca ? 'card escolhido' : 'card'])),
+      usar: Object.fromEntries(['mare','portal','aurora'].map((k) => [k, () => this.setState({ marca: k })])),
       tc: { claro: tema === 'claro' ? 'chip on' : 'chip', escuro: tema === 'escuro' ? 'chip on' : 'chip' },
       temaClaro: () => this.setState({ tema: 'claro' }), temaEscuro: () => this.setState({ tema: 'escuro' }), temaAuto: () => this.setState({ tema: null }),
       habito: st.sw.nome ? 'Meu foco' : (st.sel.habitos.includes(st.habito) ? st.habito : st.sel.habitos[0] || 'Meu foco'),
@@ -313,7 +343,9 @@ class Component extends DCLogic {
       recado: recados[st.nivel],
       fase: seg % 10 < 4 ? 'Puxe o ar' : 'Solte', ciclo: Math.min(6, Math.floor(seg / 10) + 1),
       resta: p(Math.floor(q / 60)) + ':' + p(q % 60), anel5: (427.3 * (1 - q / 300)).toFixed(1),
-      comecarSos: () => ir('sos1', { respirou: true, feito: false, feitas: [], nivel: 2 }),
+      comecarSos: () => { ir('sos1', { respirou: true, feito: false, feitas: [], nivel: 2 }); if (!st.mudo && this.soar(Date.now())) this.forceUpdate(); },
+      tocando: !!this.fonte, somTxt: this.fonte ? 'Som ligado' : 'Ligar som',
+      alternarSom: () => { if (this.fonte) { this.calar(); this.setState({ mudo: true }); } else { this.soar(st.t0 || this.t0 || Date.now()); this.setState({ mudo: false }); } },
       maisCinco: () => ir('mais5', { fim5: Date.now() + 300000 }),
       feito: !!st.feito, feitoCls: st.feito ? 'chip on' : 'chip', feitoTxt: st.feito ? '✓ Feito' : 'Marcar como feito', marcarFeito: () => this.setState({ feito: !st.feito }),
       meusMotivos: g.motivos.filter((x) => x.sel).slice(0, 3),
@@ -330,6 +362,7 @@ class Component extends DCLogic {
       fimRegistro: () => ir(st.tipo === 'novo' ? 'diario' : 'inicio'),
       salvarRegistro: () => this.setState({ tela: 'diario', salvou: true }),
       salvou: !!st.salvou,
+      mais: !!st.mais, menos: !st.mais, abrirMais: () => this.setState({ mais: true }),
       desfazivel: !!st.anterior,
       desfazer: () => this.setState({ base: st.anterior, anterior: null }),
       apagarTudo: () => ir('bem', { boas: [], extras: [], anterior: null, base: null, humor: undefined, se: undefined, entao: undefined, sel: { habitos: [], motivos: [], onde: [], quem: [], emocao: [], precisa: [], horarios: [], locais: [], gatilhos: [], alivio: [] } }),
@@ -341,7 +374,7 @@ class Component extends DCLogic {
 def doc(title, body, props, js):
     return f'<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n{body}\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{json.dumps(props, ensure_ascii=False)}\'>\n{js}\n</script>\n</body>\n</html>\n'
 EMPTY = 'class Component extends DCLogic { renderVals() { return {}; } }'
-props = {"inicio": {"editor": "enum", "options": TELAS, "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "sos": {"editor": "enum", "options": ["coral", "ambar", "vermelho"], "default": "coral"}, "$preview": {"width": 390, "height": 844}}
+props = {"inicio": {"editor": "enum", "options": TELAS, "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "marca": {"editor": "enum", "options": ["mare", "portal", "aurora"], "default": "mare"}, "$preview": {"width": 390, "height": 844}}
 open(f'{D}/Main.dc.html', 'w').write(doc('Limiar: protótipo navegável', f'<helmet>{FONT}<style>{CSS}</style></helmet>\n<div class="{{{{ classe }}}}">\n{S}</div>', props, JS))
 
 # ---------- mapa do fluxo ----------
@@ -352,20 +385,20 @@ mapa = ('<helmet>' + FONT + '<style>body{margin:0}</style></helmet><div style="w
     + bloco('3. SOS', 'Respirar → Surfar → Lembrar → Escolher. "Estou melhor" em todos os passos.')
     + bloco('4. Escolher', 'Estou melhor → Vitória<br>Ainda forte → Mais 5 min<br>Recaída → confirmar')
     + bloco('5. Recaída', 'Confirmar → recomeça na hora → Registro (pode pular) → Início com Desfazer')
-    + bloco('Coisas boas', 'Aba própria: marcar o que fez de bom. Aparece no Início e na hora da recaída.')
+    + bloco('Bons hábitos', 'Aba própria. Aparece na ofensiva e na tela de recaída.')
     + bloco('6. Aprender', 'Diário → Padrões → Novo plano → Planos → aparece no SOS')
     + bloco('7. Cuidar', 'Ajustes → tema, hábitos, motivos, lembretes, Face ID, falar com alguém, apagar') + '</div>')
 open(f'{D}/Fluxo.dc.html', 'w').write(doc('Limiar: mapa do fluxo', mapa, {"$preview": {"width": 520, "height": 900}}, EMPTY))
 
 # ---------- galeria ----------
-NOMES = {'bem':'Boas-vindas','habitos':'Hábitos','motivos':'Motivos','plano0':'Primeiro plano','protecao':'Proteção','parado':'Início parado','inicio':'Início','sos1':'SOS 1 Respirar','sos2':'SOS 2 Surfar','sos3':'SOS 3 Lembrar','sos4':'SOS 4 Escolher','mais5':'Mais 5 minutos','vitoria':'Vitória','recai':'Confirmar recaída','registro':'Registro','diario':'Diário','diariovazio':'Diário vazio','padroes':'Padrões','planos':'Planos','novoplano':'Novo plano','editarplano':'Editar plano','progresso':'Progresso','ajustes':'Ajustes','meushabitos':'Meus hábitos','meusmotivos':'Meus motivos','ajuda':'Falar com alguém','apagar':'Apagar dados','bloqueio':'Bloqueio','boas':'Coisas boas','ofensiva':'Ofensiva','notificacoes':'Notificações','momentos':'Momentos difíceis','gatilhos':'Gatilhos','meusmomentos':'Meus momentos','lembretes':'Lembretes'}
-GRUPOS = [('Primeira vez',['bem','habitos','motivos','momentos','gatilhos','plano0','protecao','parado']),('Início e progresso',['inicio','ofensiva','boas','progresso','bloqueio']),('SOS',['sos1','sos2','sos3','sos4','mais5','vitoria']),('Recaída e registro',['recai','registro']),('Diário e planos',['diario','diariovazio','padroes','planos','novoplano','editarplano']),('Ajustes',['ajustes','lembretes','notificacoes','meushabitos','meusmotivos','meusmomentos','ajuda','apagar'])]
+NOMES = {'bem':'Boas-vindas','habitos':'Hábitos','motivos':'Motivos','plano0':'Primeiro plano','protecao':'Proteção','parado':'Início parado','inicio':'Início','sos1':'SOS 1 Respirar','sos2':'SOS 2 Surfar','sos3':'SOS 3 Lembrar','sos4':'SOS 4 Escolher','mais5':'Mais 5 minutos','vitoria':'Vitória','recai':'Confirmar recaída','registro':'Registro','diario':'Diário','diariovazio':'Diário vazio','padroes':'Padrões','planos':'Planos','novoplano':'Novo plano','editarplano':'Editar plano','progresso':'Progresso','ajustes':'Ajustes','meushabitos':'O que quero mudar','meusmotivos':'Meus motivos','ajuda':'Falar com alguém','apagar':'Apagar dados','bloqueio':'Bloqueio','boas':'Bons hábitos','ofensiva':'Ofensiva','notificacoes':'Notificações','momentos':'Momentos difíceis','aparencia':'Aparência','gatilhos':'Gatilhos','meusmomentos':'Meus momentos','lembretes':'Lembretes'}
+GRUPOS = [('Primeira vez',['bem','habitos','motivos','momentos','gatilhos','plano0','protecao','parado']),('Início e progresso',['inicio','ofensiva','boas','progresso','bloqueio']),('SOS',['sos1','sos2','sos3','sos4','mais5','vitoria']),('Recaída e registro',['recai','registro']),('Diário e planos',['diario','diariovazio','padroes','planos','novoplano','editarplano']),('Ajustes',['ajustes','aparencia','lembretes','notificacoes','meushabitos','meusmotivos','meusmomentos','ajuda','apagar'])]
 def quadro(fn, nome, attrs):
     open(f'{D}/{fn}', 'w').write(doc(nome, f'<helmet>{FONT}<style>body{{margin:0}}</style></helmet>\n<dc-import name="Main" {attrs} hint-size="390px,844px"></dc-import>', {"$preview": {"width": 390, "height": 844}}, EMPTY))
 boards = {"Main.dc.html": {"x":0,"y":0,"w":390,"h":844,"title":"Protótipo navegável (toque em Play)","is_interactive":True,"page":"claro"}, "Fluxo.dc.html": {"x":470,"y":0,"w":520,"h":900,"title":"Mapa do fluxo","page":"claro"}}
-for i, (cor, nome) in enumerate([('coral','SOS coral (atual)'),('ambar','SOS âmbar'),('vermelho','SOS vermelho')]):
-    quadro(f'cor-{cor}.dc.html', nome, f'inicio="inicio" tema="claro" sos="{cor}"')
-    boards[f'cor-{cor}.dc.html'] = {"x":1070+i*470,"y":0,"w":390,"h":844,"title":nome,"page":"claro"}
+for i, (m, tm, nome) in enumerate([('portal','claro','Tema Portal'),('portal','escuro','Portal escuro'),('aurora','claro','Tema Aurora'),('aurora','escuro','Aurora escuro')]):
+    quadro(f'tema-{m}-{tm}.dc.html', nome, f'inicio="inicio" tema="{tm}" marca="{m}"')
+    boards[f'tema-{m}-{tm}.dc.html'] = {"x":1070+i*470,"y":0,"w":390,"h":844,"title":nome,"page":"claro"}
 notes = {}
 for tema, pg, y0 in (('claro','claro',1300), ('escuro','escuro',300)):
     y = y0

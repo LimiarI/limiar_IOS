@@ -15,7 +15,10 @@
 | Pouco preenchimento: a pessoa só interage | Regra do produto (ver ecossistema.md) |
 | Widget com "Estou com vontade" (abre o SOS) e "Recaí" pequeno (abre a confirmação); nada zera direto; no widget pequeno, abre o app com as duas opções | Fase do widget |
 | Guia inicial pergunta horários, lugares, gatilhos e o que ajuda; usado nos avisos, SOS, plano e registro | Protótipo v5 |
-| Identidade visual em 4 direções (Maré, Portal, Aurora, Passo) | Para escolher |
+| Identidade oficial: Maré. Portal e Aurora como temas. Slogan a confirmar (provisório: Antes de agir, respire.) | Protótipo v6 |
+| Som de respiração acompanhando o círculo | Protótipo v6 (som sintetizado; no app, avaliar áudio gravado) |
+| Aba "Bons hábitos", penúltima; menos presente nas outras telas | Protótipo v6 |
+| Widget: mostrar dias, horas, minutos e segundos também no tamanho pequeno | Fase do widget |
 
 ## Cuidados
 - Notificação discreta por padrão: a tela bloqueada não pode revelar o hábito.
