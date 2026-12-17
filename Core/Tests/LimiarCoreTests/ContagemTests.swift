@@ -41,7 +41,10 @@ final class ContagemTests: XCTestCase {
     func testMarcosETextos() {
         XCTAssertEqual(Marcos.proximo(depoisDe: 0)?.nome, "1 hora")
         XCTAssertEqual(Marcos.proximo(depoisDe: 86_400)?.nome, "2 dias")
-        XCTAssertNil(Marcos.proximo(depoisDe: 400 * 86_400))
+        XCTAssertEqual(Marcos.proximo(depoisDe: 4 * 3_600)?.nome, "6 horas")
+        XCTAssertEqual(Marcos.proximo(depoisDe: 3 * 86_400)?.nome, "5 dias")
+        XCTAssertEqual(Marcos.proximo(depoisDe: 400 * 86_400)?.nome, "1 ano e meio")
+        XCTAssertNil(Marcos.proximo(depoisDe: 730 * 86_400))
         XCTAssertEqual(Marcos.falta(para: Marcos.todos[0], desde: 3_540), "faltam 1 min para 1 hora")
         XCTAssertEqual(Duracao.curta(86_400), "1 dia")
         XCTAssertEqual(Duracao.relogio(90_061), "01:01:01")

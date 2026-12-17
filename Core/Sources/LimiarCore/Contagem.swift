@@ -52,13 +52,18 @@ public struct Marco: Equatable {
 public enum Marcos {
     private static let dia: TimeInterval = 86_400
 
+    /// Perto no começo, quando é mais difícil; cada vez mais longe depois.
     public static let todos: [Marco] =
         [Marco(segundos: 3_600, nome: "1 hora"),
+         Marco(segundos: 10_800, nome: "3 horas"),
          Marco(segundos: 21_600, nome: "6 horas"),
          Marco(segundos: 43_200, nome: "12 horas")]
-        + [1, 2, 3, 4, 5, 6, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270, 365].map {
+        + [1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270].map {
             Marco(segundos: TimeInterval($0) * dia, nome: $0 == 1 ? "1 dia" : "\($0) dias")
         }
+        + [Marco(segundos: 365 * dia, nome: "1 ano"),
+           Marco(segundos: 548 * dia, nome: "1 ano e meio"),
+           Marco(segundos: 730 * dia, nome: "2 anos")]
 
     /// Próximo marco ainda não alcançado; nil depois do último.
     public static func proximo(depoisDe segundos: TimeInterval) -> Marco? {

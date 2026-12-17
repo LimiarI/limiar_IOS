@@ -76,7 +76,8 @@ Escolhas feitas no código (revisar no teste):
 - 0.8.0: widgets pequeno e médio com as cores do tema (App Group criado em 17/12); falta testar.
 - 0.8.1: som de mar mais suave, aprovado em 17/12 (gerado por `design/som/gerar.py`); falta testar.
 - 0.8.1 enviada ao TestFlight em 17/12 (run 13): widgets e som de mar; falta testar.
-- 0.9.0: Início (Respirar, Motivos, "próxima meta"), tela Respirar, Registro simples, Momentos difíceis em três itens, Calendário, Editar lista de bons hábitos, plano feito e ações do SOS guardados. Mapa em `docs/conexoes.md`. Falta testar.
+- 0.9.0: Início (Respirar, Motivos, "próxima meta"), tela Respirar, Registro simples, Momentos difíceis em três itens, Calendário, Editar lista de bons hábitos, plano feito e ações do SOS guardados. Mapa em `docs/conexoes.md`. Enviada em 17/12 (run 14). Falta testar.
+- 0.9.1: nova escala de metas (1 h, 3 h, 6 h, 12 h, 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias, 1 ano, 1 ano e meio, 2 anos).
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões
