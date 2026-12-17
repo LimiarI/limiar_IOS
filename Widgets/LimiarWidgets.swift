@@ -54,7 +54,7 @@ struct Contador: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text("Livre há")
+            Text(Rotulos.contador)
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(paleta.apagado)
             if let inicio = instante.resumo.inicio {
@@ -100,8 +100,8 @@ struct LimiarWidgetView: View {
                     VStack(spacing: 10) {
                         Link(destination: URL(string: "limiar://sos")!) {
                             VStack(spacing: 2) {
-                                Label("SOS", systemImage: "hand.raised").font(.title3.weight(.heavy))
-                                Text("Enfrentando um Impulso").font(.caption2.weight(.semibold)).minimumScaleFactor(0.7).lineLimit(1)
+                                Label("SOS", systemImage: "lifepreserver").font(.title3.weight(.heavy))
+                                Text("Enfrentando um impulso").font(.caption2.weight(.semibold)).minimumScaleFactor(0.7).lineLimit(1)
                             }
                             .foregroundStyle(paleta.sobreSos)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -136,7 +136,7 @@ struct LimiarWidgets: Widget {
         StaticConfiguration(kind: "contador", provider: Provedor()) { instante in
             LimiarWidgetView(instante: instante)
         }
-        .configurationDisplayName("Livre há")
+        .configurationDisplayName(Rotulos.contador)
         .description("Seu tempo livre, com as cores do tema do app.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

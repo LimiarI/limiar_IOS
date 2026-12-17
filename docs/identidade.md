@@ -1,6 +1,6 @@
 # Identidade
 
-- Nome: **Limiar**. Na loja: "Limiar: Livre há".
+- Nome: **Limiar**. Na loja: "Limiar: Firme há" (provisório; nome e frase serão trocados).
 - Frase: "Sua pausa antes de agir".
 - Identidade oficial: **Maré** (claro por padrão). Portal e Aurora são temas.
 - Fonte: Sora (só no nome "Limiar"); o resto usa a fonte do iPhone.

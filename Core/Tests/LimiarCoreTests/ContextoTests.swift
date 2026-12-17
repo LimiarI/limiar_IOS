@@ -111,3 +111,37 @@ final class ContextoTests: XCTestCase {
         XCTAssertTrue(Revisao.linhas(registros: [], habito: "x", agora: em(0, 12), calendario: utc).isEmpty)
     }
 }
+
+final class HumorEVontadesTests: XCTestCase {
+    private var utc: Calendar {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "UTC")!
+        return c
+    }
+
+    private func dia(_ n: Int) -> Date { Date(timeIntervalSince1970: Double(n) * 86_400 + 12 * 3_600) }
+    private func chave(_ n: Int) -> String { Dia.chave(dia(n), calendario: utc) }
+    private func nota(_ n: Int) -> Registro { Registro(data: dia(n), tipo: .recaida, habito: "x") }
+
+    func testPoucosDiasNaoAfirmaNada() {
+        XCTAssertNil(HumorEVontades.linha(humor: [chave(1): 4, chave(2): 1], registros: [], calendario: utc))
+        let l = HumorEVontades.linha(humor: [chave(1): 4, chave(2): 1, chave(3): 0], registros: [nota(1)], calendario: utc)
+        XCTAssertTrue(l?.hasPrefix("Poucos dias") == true)
+    }
+
+    func testDiasMalComMaisAnotacoes() {
+        var humor: [String: Int] = [:]
+        for n in 1...3 { humor[chave(n)] = 4 }
+        for n in 4...7 { humor[chave(n)] = 1 }
+        let l = HumorEVontades.linha(humor: humor, registros: [nota(1), nota(2), nota(3), nota(4)], calendario: utc)
+        XCTAssertEqual(l, "Nos dias em que você marcou “mal”, anotou vontades em 3 de 3. Nos outros, em 1 de 4.")
+    }
+
+    func testSemPadrao() {
+        var humor: [String: Int] = [:]
+        for n in 1...3 { humor[chave(n)] = 4 }
+        for n in 4...7 { humor[chave(n)] = 1 }
+        let l = HumorEVontades.linha(humor: humor, registros: [nota(1), nota(4)], calendario: utc)
+        XCTAssertTrue(l?.hasPrefix("Por enquanto") == true)
+    }
+}

@@ -78,7 +78,7 @@ struct OfensivaView: View {
                     let ativo = ativos.contains(chave)
                     let descanso = ofensiva.diasDeFolga.contains(chave)
                     VStack(spacing: 6) {
-                        Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption2).foregroundStyle(Color.apagado)
+                        Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
                         ZStack {
                             Circle().fill(ativo ? Color.suave : (descanso ? Color.quente : Color.linha.opacity(0.5)))
                             if ativo || descanso {
@@ -97,7 +97,7 @@ struct OfensivaView: View {
             }
             if let folga {
                 Text("\(artigo(folga)) você usou uma folga. A contagem continuou.")
-                    .font(.caption)
+                    .font(.footnote)
                     .foregroundStyle(Color.apagado)
             }
         }

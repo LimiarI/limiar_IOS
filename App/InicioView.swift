@@ -23,7 +23,7 @@ struct InicioView: View {
 
         return VStack(spacing: 0) {
             HStack {
-                Text("Livre há")
+                Text(Rotulos.contador)
                     .font(.title.bold())
                     .foregroundStyle(Color.texto)
                 Spacer()
@@ -125,18 +125,18 @@ struct InicioView: View {
             }
             .accessibilityHint("Abre o progresso")
 
+            Spacer(minLength: 10)
             Button { nav.fluxo = .progresso } label: {
                 Text(contagem.periodos.isEmpty
                      ? "Ver progresso ›"
                      : "Somado: \(Duracao.curta(contagem.total(em: agora))) · Ver progresso ›")
             }
             .modifier(Link2())
-            .padding(.top, 4)
 
+            Spacer(minLength: 16)
             HumorView()
                 .padding(.horizontal, 18)
-                .padding(.top, 20)
-                .padding(.bottom, 14)
+                .padding(.bottom, 16)
 
             if let convite = loja.dados.convitePlano(em: agora) {
                 VStack(alignment: .leading, spacing: 8) {
@@ -158,7 +158,7 @@ struct InicioView: View {
             }
 
         }
-        .padding(.top, 20)
+        .padding(.top, 16)
     }
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
@@ -184,7 +184,7 @@ struct InicioView: View {
             }
 
             Button { nav.fluxo = .sos } label: {
-                Label("SOS: Enfrentando um Impulso", systemImage: "hand.raised")
+                Label("SOS: Enfrentando um impulso", systemImage: "lifepreserver")
                     .font(.title3.bold())
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)

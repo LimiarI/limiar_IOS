@@ -158,7 +158,7 @@ struct SOSView: View {
             let planos = loja.dados.planosAtivos.prefix(3)
             if !planos.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text(planos.count == 1 ? "Seu plano" : "Seus planos").font(.caption).foregroundStyle(Color.apagado)
+                    Text(planos.count == 1 ? "Seu plano" : "Seus planos").font(.footnote).foregroundStyle(Color.apagado)
                     ForEach(Array(planos)) { plano in
                         Text("Quando \(plano.se), vou \(plano.entao).")
                             .font(.headline)
@@ -184,7 +184,7 @@ struct SOSView: View {
 
     private func destaque(_ titulo: String, _ texto: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(titulo).font(.caption).foregroundStyle(Color.apagado)
+            Text(titulo).font(.footnote).foregroundStyle(Color.apagado)
             Text(texto).font(.headline).foregroundStyle(Color.texto)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,7 +294,7 @@ struct SOSView: View {
                     }
                 }
                 VStack(spacing: 2) {
-                    Text("Vontades vencidas").font(.caption).foregroundStyle(Color.apagado)
+                    Text("Vontades vencidas").font(.footnote).foregroundStyle(Color.apagado)
                     Text("\(loja.dados.ondas?.count ?? 0)")
                         .font(.system(size: 40, weight: .bold))
                         .foregroundStyle(Color.texto)
@@ -383,7 +383,7 @@ struct SOSView: View {
                     .frame(width: 40)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(titulo).font(.headline).foregroundStyle(Color.texto)
-                    Text(texto).font(.caption).foregroundStyle(Color.apagado)
+                    Text(texto).font(.footnote).foregroundStyle(Color.apagado)
                 }
                 Spacer()
             }

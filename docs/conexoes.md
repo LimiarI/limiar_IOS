@@ -53,3 +53,13 @@ flowchart LR
 | Recaída | Início, SOS, widget | Contador (total não diminui), Diário, Padrões | Sem culpa | Volta no dia |
 
 Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`): o que aconteceu e onde volta.
+
+## Atualização 1.1.x (17/12/2026)
+| Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
+|---|---|---|---|---|
+| Humor do dia | nível 0–4, um por dia (o novo substitui o do dia) | calendário; missão do dia; aviso "Falar com alguém" (3 de 5 dias difíceis); cartão "Humor e vontades" em Padrões | automonitoramento | dias com humor marcado; vontades em dias "mal" x outros |
+| Humor e vontades (Core/Humor.swift) | humor + anotações | frase só com 6+ dias marcados; antes, "poucos dias" | automonitoramento, ligar emoção e comportamento | frase exibida por nível de dados |
+| Contexto do momento (Core/Contexto.swift) | anotações e vitórias | SOS (passos 1 e 3), recaída, convite de plano | prevenção de recaída, auto-eficácia | uso do convite; vontades vencidas por faixa |
+| Vontade vencida declarada | confirmação da pessoa | total, diário, calendário | auto-eficácia | vontades vencidas |
+| Avisos nos horários difíceis | horários das anotações | lembrete antes do horário | intenção de implementação | horários com aviso |
+| Exportar meus dados | nenhum | arquivo JSON da pessoa | autonomia | exportações |

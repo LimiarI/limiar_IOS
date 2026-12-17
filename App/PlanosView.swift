@@ -21,10 +21,10 @@ struct PlanosView: View {
                         HStack(spacing: 12) {
                             Button { nav.fluxo = .plano(plano, novo: false) } label: {
                                 VStack(alignment: .leading, spacing: 3) {
-                                    Text("Quando \(plano.se)").font(.caption).foregroundStyle(Color.apagado)
+                                    Text("Quando \(plano.se)").font(.footnote).foregroundStyle(Color.apagado)
                                     Text("vou \(plano.entao)").font(.headline).foregroundStyle(Color.texto)
                                     Text(plano.ativo ? "Aparece no SOS" : "Não aparece no SOS")
-                                        .font(.caption2.weight(.semibold)).foregroundStyle(Color.destaque)
+                                        .font(.caption.weight(.semibold)).foregroundStyle(Color.destaque)
                                 }
                                 .multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
@@ -83,16 +83,16 @@ struct PlanoEdicaoView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("Quando acontecer…").font(.caption).foregroundStyle(Color.apagado)
+                        Text("Quando acontecer…").font(.footnote).foregroundStyle(Color.apagado)
                         TextField("eu deitar com o celular", text: $plano.se, axis: .vertical)
                         Divider().overlay(Color.linha)
-                        Text("eu vou…").font(.caption).foregroundStyle(Color.apagado)
+                        Text("eu vou…").font(.footnote).foregroundStyle(Color.apagado)
                         TextField("deixar o celular na sala", text: $plano.entao, axis: .vertical)
                     }
                     .foregroundStyle(Color.texto)
                     .modifier(Caixa())
                     if novo {
-                        Text("Ideias prontas").font(.caption).foregroundStyle(Color.apagado)
+                        Text("Ideias prontas").font(.footnote).foregroundStyle(Color.apagado)
                         Fichas(opcoes: ideias.map(\.0), marcados: ideias.filter { $0.1 == plano.se }.map(\.0)) { nome in
                             if let ideia = ideias.first(where: { $0.0 == nome }) {
                                 plano.se = ideia.1

@@ -63,7 +63,7 @@ struct AjustesView: View {
                 Text(nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 Spacer()
                 Text(valor).font(.subheadline).foregroundStyle(Color.apagado)
-                Image(systemName: "chevron.right").font(.caption).foregroundStyle(Color.apagado)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
             }
             .frame(minHeight: 50)
         }
@@ -172,14 +172,14 @@ struct MeusMomentosView: View {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 3) {
                         Text(titulo).font(.headline).foregroundStyle(Color.texto)
-                        Text(uso).font(.caption).foregroundStyle(Color.apagado)
+                        Text(uso).font(.footnote).foregroundStyle(Color.apagado)
                         Text(marcados.isEmpty ? "Escolher" : opcoes.filter(marcados.contains).joined(separator: ", "))
                             .font(.subheadline.weight(.bold)).foregroundStyle(Color.destaque)
                     }
                     .multilineTextAlignment(.leading)
                     Spacer()
                     Image(systemName: aberto == item ? "chevron.up" : "chevron.down")
-                        .font(.caption).foregroundStyle(Color.apagado)
+                        .font(.footnote).foregroundStyle(Color.apagado)
                 }
                 .frame(minHeight: 64)
                 .contentShape(Rectangle())
@@ -231,7 +231,7 @@ struct AparenciaView: View {
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(tema.nome).font(.headline).foregroundStyle(Color.texto)
-                Text(tema.descricao).font(.caption).foregroundStyle(Color.apagado)
+                Text(tema.descricao).font(.footnote).foregroundStyle(Color.apagado)
             }
             Spacer()
         }
@@ -313,7 +313,7 @@ struct LembretesView: View {
         HStack(alignment: .top, spacing: 12) {
             Logo(largura: 34)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Limiar").font(.caption).foregroundStyle(Color.apagado)
+                Text("Limiar").font(.footnote).foregroundStyle(Color.apagado)
                 Text(loja.dados.textoDiscreto ?? true ? "Hora de uma pausa." : "Você está livre há \(dias) dias.")
                     .font(.headline)
                     .foregroundStyle(Color.texto)

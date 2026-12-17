@@ -37,7 +37,7 @@ struct DiarioView: View {
                             cartaoPadrao(padroes)
                         }
                         ForEach(dias, id: \.dia) { grupo in
-                            Text(nome(grupo.dia)).font(.caption).foregroundStyle(Color.apagado)
+                            Text(nome(grupo.dia)).font(.footnote).foregroundStyle(Color.apagado)
                             Cartao {
                                 ForEach(grupo.itens) { registro in
                                     Deslizavel(fundo: .cartao, apagar: { paraApagar = registro }) {
@@ -89,7 +89,7 @@ struct DiarioView: View {
             ResumoSemana()
             if !contado.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("No guia, você marcou").font(.caption).foregroundStyle(Color.apagado)
+                    Text("No guia, você marcou").font(.footnote).foregroundStyle(Color.apagado)
                     Text(contado).font(.headline).foregroundStyle(Color.texto)
                 }
                 .modifier(Caixa())
@@ -187,7 +187,7 @@ struct SemanaView: View {
                 let doDia = registros.filter { calendario.isDate($0.data, inSameDayAs: dia) }
                 let recaida = doDia.contains { $0.tipo == .recaida }
                 VStack(spacing: 6) {
-                    Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption2).foregroundStyle(Color.apagado)
+                    Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
                     ZStack {
                         Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.quente : Color.suave))
                         if !doDia.isEmpty {
@@ -241,7 +241,7 @@ struct RegistroView: View {
                         }
                     }
                     Text("Se quiser anotar. O que você costuma sentir vem primeiro.")
-                        .font(.caption).foregroundStyle(Color.apagado)
+                        .font(.footnote).foregroundStyle(Color.apagado)
                     if registro.tipo == .vitoria, let feitas = registro.ajudou, !feitas.isEmpty {
                         Text("O que você fez ajudou?").font(.headline).foregroundStyle(Color.texto)
                         Fichas(opcoes: feitas, marcados: registro.ajudou ?? []) { nome in
@@ -396,14 +396,14 @@ struct PadroesView: View {
                             Text("Hábito: \(loja.dados.nome(de: loja.dados.habitoEmTela))").modifier(Apoio())
                         }
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Horário das anotações").font(.caption).foregroundStyle(Color.apagado)
+                            Text("Horário das anotações").font(.footnote).foregroundStyle(Color.apagado)
                             barras(padroes)
                             Text(padroes.temPico
                                  ? (loja.dados.registrosDoHabito.filter(\.informa).count >= 6
                                     ? "Este horário se repete nas suas anotações."
                                     : "Poucas anotações: isto ainda pode mudar.")
                                  : "Os horários ainda estão espalhados. Com mais anotações, isso fica mais claro.")
-                                .font(.caption).foregroundStyle(Color.apagado)
+                                .font(.footnote).foregroundStyle(Color.apagado)
                         }
                         .modifier(Caixa())
                         Cartao {
@@ -414,10 +414,17 @@ struct PadroesView: View {
                                 Linha(icone: "mappin", nome: item.nome, valor: vezes(item.vezes))
                             }
                         }
+                        if let linha = HumorEVontades.linha(humor: loja.dados.humor ?? [:], registros: loja.dados.registrosDoHabito) {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Humor e vontades").font(.footnote).foregroundStyle(Color.apagado)
+                                Text(linha).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                            }
+                            .modifier(Caixa())
+                        }
                         let ondas = loja.dados.ondas?.count ?? 0
                         if ondas > 0 {
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("Pensou \"eu nunca consigo\"?").font(.caption).foregroundStyle(Color.apagado)
+                                Text("Pensou \"eu nunca consigo\"?").font(.footnote).foregroundStyle(Color.apagado)
                                 Text(ondas == 1 ? "Você já venceu a vontade 1 vez." : "Você já venceu a vontade \(ondas) vezes.")
                                     .font(.headline).foregroundStyle(Color.texto)
                             }
@@ -449,7 +456,7 @@ struct PadroesView: View {
                     Capsule()
                         .fill(i == padroes.pico ? Color.ambar : Color.destaque.opacity(0.35))
                         .frame(width: 22, height: max(6, CGFloat(n) / CGFloat(maior) * 80))
-                    Text(Padroes.faixas[i]).font(.caption2).foregroundStyle(Color.apagado)
+                    Text(Padroes.faixas[i]).font(.caption).foregroundStyle(Color.apagado)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)

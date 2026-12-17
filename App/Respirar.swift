@@ -25,7 +25,7 @@ struct Respiro: View {
                     }
                     .frame(height: 250)
                     Text("respiração \(Respiracao.numero(em: t)) de \(Respiracao.ciclos)")
-                        .font(.caption)
+                        .font(.footnote)
                         .monospacedDigit()
                         .foregroundStyle(Color.apagado)
                 }

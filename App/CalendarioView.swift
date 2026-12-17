@@ -55,7 +55,7 @@ struct CalendarioView: View {
             }
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 7), spacing: 2) {
                 ForEach(0..<7, id: \.self) { i in
-                    Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption2).foregroundStyle(Color.apagado)
+                    Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
                 }
                 ForEach(0..<vazias, id: \.self) { _ in Color.clear.frame(height: 44) }
                 ForEach(dias, id: \.self) { d in casa(d) }
@@ -145,7 +145,7 @@ struct CalendarioView: View {
 
     private func item(_ rotulo: String, _ valor: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(rotulo).font(.caption).foregroundStyle(Color.apagado)
+            Text(rotulo).font(.footnote).foregroundStyle(Color.apagado)
             Text(valor).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 .multilineTextAlignment(.leading)
         }

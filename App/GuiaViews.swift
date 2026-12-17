@@ -54,7 +54,7 @@ struct TudoProntoView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Livre há")
+            Text(Rotulos.contador)
                 .font(.title.bold())
                 .foregroundStyle(Color.texto)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -73,7 +73,7 @@ struct TudoProntoView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Seu primeiro plano")
-                            .font(.caption)
+                            .font(.footnote)
                             .foregroundStyle(Color.apagado)
                         Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
                             .font(.headline)
@@ -122,7 +122,7 @@ struct TudoProntoView: View {
                     .disabled(avisando)
 
                     Text("Tudo fica só neste iPhone.")
-                        .font(.caption)
+                        .font(.footnote)
                         .foregroundStyle(Color.apagado)
                 }
                 .padding(18)

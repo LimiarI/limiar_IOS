@@ -56,7 +56,7 @@ struct Intensidade: View {
                         Rosto(nivel: i)
                             .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
                             .frame(width: 30, height: 30)
-                        Text(Intensidade.nomes[i]).font(.caption2).foregroundStyle(Color.texto)
+                        Text(Intensidade.nomes[i]).font(.caption).foregroundStyle(Color.texto)
                     }
                     .frame(maxWidth: .infinity, minHeight: 58)
                     .background(marcado == i ? Color.suave : .clear, in: RoundedRectangle(cornerRadius: 14))

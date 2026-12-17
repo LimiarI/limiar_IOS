@@ -41,7 +41,7 @@ struct ProgressoView: View {
                                 Text(Duracao.curta(periodo.duracao)).font(.headline)
                                 Spacer()
                                 Text(periodo.inicio.formatted(.dateTime.month(.wide).locale(Locale(identifier: "pt_BR"))))
-                                    .font(.caption)
+                                    .font(.footnote)
                                     .foregroundStyle(Color.apagado)
                             }
                             .foregroundStyle(Color.texto)
@@ -72,14 +72,14 @@ struct ProgressoView: View {
             .map { Int($0 / 86_400) }
         let maior = max(1, ultimos.max() ?? 1)
         return VStack(alignment: .leading, spacing: 10) {
-            Text("Seus últimos períodos (dias)").font(.caption).foregroundStyle(Color.apagado)
+            Text("Seus últimos períodos (dias)").font(.footnote).foregroundStyle(Color.apagado)
             HStack(alignment: .bottom) {
                 ForEach(Array(ultimos.enumerated()), id: \.offset) { _, dias in
                     VStack(spacing: 6) {
                         Capsule()
                             .fill(dias == maior ? Color.ambar : Color.destaque.opacity(0.35))
                             .frame(width: 22, height: max(6, CGFloat(dias) / CGFloat(maior) * 64))
-                        Text("\(dias)").font(.caption2).foregroundStyle(Color.apagado)
+                        Text("\(dias)").font(.caption).foregroundStyle(Color.apagado)
                     }
                     .frame(maxWidth: .infinity)
                 }
@@ -101,7 +101,7 @@ struct ProgressoView: View {
                 .font(.system(size: 22, weight: .light))
                 .foregroundStyle(Color.destaque)
             Text(valor).font(.title3.bold()).foregroundStyle(Color.texto)
-            Text(nome).font(.caption).foregroundStyle(Color.apagado)
+            Text(nome).font(.footnote).foregroundStyle(Color.apagado)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
