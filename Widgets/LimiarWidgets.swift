@@ -53,28 +53,34 @@ struct Contador: View {
     let paleta: Paleta
 
     var body: some View {
-        VStack(spacing: 2) {
-            Text("Livre há").font(.caption.weight(.semibold)).foregroundStyle(paleta.apagado)
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Livre há")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(paleta.apagado)
             if let inicio = instante.resumo.inicio {
                 let dias = max(0, Int(instante.date.timeIntervalSince(inicio) / 86_400))
-                Text("\(dias)")
-                    .font(.system(size: 44, weight: .heavy))
-                    .foregroundStyle(paleta.destaque)
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                Text(dias == 1 ? "dia" : "dias").font(.caption).foregroundStyle(paleta.apagado)
+                HStack(alignment: .firstTextBaseline, spacing: 5) {
+                    Text("\(dias)")
+                        .font(.system(size: 46, weight: .heavy, design: .rounded))
+                        .foregroundStyle(paleta.texto)
+                    Text(dias == 1 ? "dia" : "dias")
+                        .font(.title3.weight(.bold))
+                        .foregroundStyle(paleta.texto)
+                }
+                .minimumScaleFactor(0.6)
+                .lineLimit(1)
                 Text(inicio.addingTimeInterval(Double(dias) * 86_400), style: .timer)
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(paleta.texto)
-                    .multilineTextAlignment(.center)
+                    .font(.system(size: 24, weight: .semibold, design: .rounded).monospacedDigit())
+                    .foregroundStyle(paleta.destaque)
+                    .minimumScaleFactor(0.7)
+                    .lineLimit(1)
             } else {
                 Text("Toque para começar")
                     .font(.headline)
                     .foregroundStyle(paleta.texto)
-                    .multilineTextAlignment(.center)
             }
         }
-        .frame(maxWidth: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 }
@@ -90,11 +96,12 @@ struct LimiarWidgetView: View {
             if tamanho == .systemMedium && instante.resumo.inicio != nil {
                 HStack(spacing: 14) {
                     Contador(instante: instante, paleta: paleta)
+                        .frame(maxHeight: .infinity, alignment: .center)
                     VStack(spacing: 10) {
                         Link(destination: URL(string: "limiar://sos")!) {
                             VStack(spacing: 2) {
-                                Text("SOS").font(.title3.weight(.heavy))
-                                Text("estou com vontade").font(.caption2.weight(.semibold))
+                                Label("SOS", systemImage: "hand.raised").font(.title3.weight(.heavy))
+                                Text("Enfrentando um Impulso").font(.caption2.weight(.semibold)).minimumScaleFactor(0.7).lineLimit(1)
                             }
                             .foregroundStyle(paleta.sobreSos)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -115,7 +122,11 @@ struct LimiarWidgetView: View {
                     .widgetURL(URL(string: "limiar://inicio"))
             }
         }
-        .containerBackground(paleta.fundo, for: .widget)
+        .containerBackground(for: .widget) {
+            LinearGradient(colors: [paleta.destaque.opacity(0.22), paleta.fundo],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+                .background(paleta.fundo)
+        }
     }
 }
 
