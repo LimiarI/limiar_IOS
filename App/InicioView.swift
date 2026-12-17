@@ -75,14 +75,14 @@ struct InicioView: View {
         return VStack(spacing: 0) {
             Button { nav.fluxo = .progresso } label: {
                 ZStack {
-                    Circle().stroke(Color.linha, lineWidth: 14)
+                    Circle().stroke(Color.linha, lineWidth: 12)
                     Circle()
                         .trim(from: 0, to: marco.map { atual / $0.segundos } ?? 1)
-                        .stroke(Color.destaque, style: StrokeStyle(lineWidth: 14, lineCap: .round))
+                        .stroke(Color.destaque, style: StrokeStyle(lineWidth: 12, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     VStack(spacing: 2) {
                         Text("\(dias)")
-                            .font(.system(size: 72, weight: .heavy))
+                            .font(.system(size: 56, weight: .heavy))
                         Text(dias == 1 ? "dia" : "dias")
                             .font(.subheadline)
                             .foregroundStyle(Color.apagado)
@@ -97,18 +97,19 @@ struct InicioView: View {
                     }
                     .foregroundStyle(Color.texto)
                 }
-                .frame(width: 236, height: 236)
+                .frame(width: 200, height: 200)
             }
             .accessibilityHint("Abre o progresso")
 
             Button { nav.fluxo = .progresso } label: {
                 Ficha(texto: "🏆 recorde \(Duracao.curta(contagem.recorde(em: agora)))")
             }
-            .padding(.top, 10)
+            .padding(.top, 16)
 
             HumorView { comemora = true }
                 .padding(.horizontal, 18)
-                .padding(.vertical, 10)
+                .padding(.top, 20)
+                .padding(.bottom, 14)
 
             HStack(spacing: 10) {
                 atalho("wind", "Respirar") { nav.fluxo = .sos }
@@ -121,7 +122,7 @@ struct InicioView: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 8)
         }
-        .padding(.top, 16)
+        .padding(.top, 20)
     }
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval) -> some View {

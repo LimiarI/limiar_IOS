@@ -71,6 +71,7 @@ Escolhas feitas no código (revisar no teste):
 - 0.7.2: botão volta a "SOS · estou com vontade"; progresso do guia centralizado.
 - 0.7.3: gestos (borda para voltar, puxar o topo para fechar, deslizar para apagar no Diário e nos Planos).
 - 0.7.4: bloco do SOS centralizado, recaída com contorno discreto, confete e pulsar (o artefato do protótipo ainda mostra o rodapé antigo).
+- 0.7.5: contador menor, mais espaço no Início e Maré claro como padrão.
 - Aguardando teste: contador já iniciado na primeira abertura (não reproduzido no código).
 
 ## Decisões

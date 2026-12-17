@@ -169,7 +169,7 @@ struct AparenciaView: View {
                     }
                     Text("Luz").font(.headline).foregroundStyle(Color.texto).padding(.top, 8)
                     Fichas(opcoes: ["Claro", "Escuro", "Automático"], marcados: [luz]) { nome in
-                        loja.dados.luz = nome == "Claro" ? "claro" : nome == "Escuro" ? "escuro" : nil
+                        loja.dados.luz = nome == "Claro" ? "claro" : nome == "Escuro" ? "escuro" : "auto"
                     }
                 }
                 .padding(18)
@@ -178,7 +178,7 @@ struct AparenciaView: View {
     }
 
     private var luz: String {
-        loja.dados.luz == "claro" ? "Claro" : loja.dados.luz == "escuro" ? "Escuro" : "Automático"
+        loja.dados.luz == "auto" ? "Automático" : loja.dados.luz == "escuro" ? "Escuro" : "Claro"
     }
 
     private func cartao(_ tema: Tema) -> some View {
