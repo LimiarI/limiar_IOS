@@ -6,7 +6,7 @@
 ```mermaid
 flowchart TD
   L[Bloqueio Face ID, se ligado] --> I
-  A[Boas-vindas] --> B[Hábitos] --> C[Motivos] --> D[Primeiro plano] --> E[Proteção] --> P[Início parado]
+  A[Boas-vindas] --> B[Hábitos] --> C[Motivos] --> D[Momentos] --> P[Início parado]
   P -->|Começar| I[Início]
   I -->|SOS| S1[1 Respirar] --> S2[2 Surfar] --> S3[3 Lembrar] --> S4[4 Escolher]
   S1 & S2 & S3 -->|Estou melhor| V[Vitória]
@@ -59,7 +59,7 @@ Automático, claro e escuro (grafite).
 
 ## Momentos difíceis (v5)
 
-Guia inicial: Hábitos → Motivos → Momentos (horário, lugar) → Gatilhos (como está, o que ajuda) → Primeiro plano (já sugerido) → Proteção. Editável em Ajustes → Meus momentos difíceis.
+Guia inicial em 3 passos: Hábitos → Motivos → Momentos (horário, como está). O primeiro plano já vem montado em Início parado, com a opção de Face ID. Lugar e o que ajuda ficam em Ajustes → Meus momentos difíceis.
 As respostas alimentam o horário dos avisos, o plano do SOS, as ações de "Mais 5 minutos" e a pré-seleção do registro.
 
 Notificações (exemplos): Ajustes → Lembretes → Ver exemplos → Início, Coisas boas, SOS ou Ofensiva.
