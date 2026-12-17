@@ -23,6 +23,7 @@ Atualizado em 17/12/2026.
    - som de mar e widgets; gestos.
 2. **Revisar frases vagas** no app: listar todas de uma vez para aprovação (prometido, ainda não feito).
 3. Ajustes que saírem do teste.
+4. Aprovar as ondas da revisão (`docs/revisao-0.9.1.md`).
 
 ## Pendências e pontos em aberto
 - Contador já iniciado na primeira abertura: relatado, não reproduzido no código. Testar com "Apagar meus dados".
