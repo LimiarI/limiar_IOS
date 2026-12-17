@@ -3,7 +3,7 @@
 Atualizado em 17/12/2026.
 
 ## Situação
-- **Versão atual:** 1.0.0, com as quatro ondas da revisão (`docs/revisao-0.9.1.md`).
+- **Versão atual:** 1.0.0, no TestFlight (run 16), com as quatro ondas da revisão (`docs/revisao-0.9.1.md`).
 - **Ainda não testada no iPhone.** Último teste confirmado: 0.2.
 - **Onda 6 (testes):** atual.
 
