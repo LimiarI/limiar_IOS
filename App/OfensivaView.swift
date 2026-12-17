@@ -7,7 +7,7 @@ struct OfensivaView: View {
     var body: some View {
         let ofensiva = loja.dados.ofensiva()
         return VStack(spacing: 0) {
-            Cabecalho(titulo: "Sua ofensiva") { nav.fluxo = nil }
+            Cabecalho(titulo: "Dias seguidos") { nav.fluxo = nil }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 16) {
@@ -27,7 +27,7 @@ struct OfensivaView: View {
                     semana(ofensiva)
 
                     let missoes = loja.dados.missoes()
-                    Text("Missões de hoje · \(missoes.filter { $0 }.count) de 3")
+                    Text("Atividades de hoje · \(missoes.filter { $0 }.count) de 3")
                         .font(.headline)
                         .foregroundStyle(Color.texto)
                     Cartao {
@@ -43,15 +43,15 @@ struct OfensivaView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Dias de folga guardados: \(ofensiva.folgas)").font(.headline).foregroundStyle(Color.texto)
-                        Text("Usados sozinhos quando você não entra.").modifier(Apoio())
+                        Text("Folgas disponíveis: \(ofensiva.folgas)").font(.headline).foregroundStyle(Color.texto)
+                        Text("Se você faltar um dia, uma folga cobre e a contagem continua.").modifier(Apoio())
                     }
                     .modifier(Caixa())
 
                     if let premio = ofensiva.proximoPremio {
                         VStack(alignment: .leading, spacing: 4) {
                             Text("Próximo prêmio: \(premio) dias 🏆").font(.headline).foregroundStyle(Color.texto)
-                            Text("Entrar e ser sincero conta, mesmo num dia de recaída.").modifier(Apoio())
+                            Text("Qualquer registro no dia conta, inclusive o de recaída.").modifier(Apoio())
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(14)
@@ -96,7 +96,7 @@ struct OfensivaView: View {
                 }
             }
             if let folga {
-                Text("\(artigo(folga)) você usou um dia de folga. A ofensiva continuou.")
+                Text("\(artigo(folga)) você usou uma folga. A contagem continuou.")
                     .font(.caption)
                     .foregroundStyle(Color.apagado)
             }
@@ -131,8 +131,8 @@ struct HumorView: View {
     @EnvironmentObject private var nav: Navegador
 
     private let nomes = ["Ótimo", "Bem", "Mais ou menos", "Mal", "Muito mal"]
-    private let respostas = ["Que bom. Aproveite esse momento.", "Boa. Um passo de cada vez.",
-                             "Tudo bem estar assim.", "Tudo bem. Tenha seu plano por perto.",
+    private let respostas = ["Ótimo.", "Que bom.",
+                             "Tudo bem estar assim.", "Tenha seu plano por perto.",
                              "Dia pesado. Você não precisa passar por ele só."]
 
     var body: some View {

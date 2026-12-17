@@ -28,7 +28,7 @@ struct BonsHabitosView: View {
                     .padding(14)
                     .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
 
-                    Text("Os simples também contam. Marque o que você fez hoje.").modifier(Apoio())
+                    Text("Marque o que você fez hoje.").modifier(Apoio())
 
                     Cartao {
                         ForEach(loja.dados.boasVisiveis) { item in
@@ -59,9 +59,9 @@ struct BonsHabitosView: View {
 
     private var frase: String {
         switch feitos.count {
-        case 0: "O dia ainda está começando."
-        case 1, 2: "Bom começo hoje."
-        default: "Um dia cheio de bons hábitos."
+        case 0: "Nenhum marcado hoje"
+        case 1: "marcado hoje"
+        default: "marcados hoje"
         }
     }
 

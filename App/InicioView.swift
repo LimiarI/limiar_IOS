@@ -28,14 +28,14 @@ struct InicioView: View {
                     .foregroundStyle(Color.texto)
                 Spacer()
                 Button { nav.fluxo = .ofensiva } label: {
-                    Label("\(loja.dados.ofensiva().dias)", systemImage: "flame")
+                    Label("\(loja.dados.ofensiva().dias) \(loja.dados.ofensiva().dias == 1 ? "dia" : "dias")", systemImage: "flame")
                         .font(.subheadline.weight(.heavy))
                         .foregroundStyle(Color.texto)
                         .padding(.horizontal, 13)
                         .frame(minHeight: 36)
                         .background(Color.quente, in: Capsule())
                 }
-                .accessibilityLabel("Sua ofensiva: \(loja.dados.ofensiva().dias) dias")
+                .accessibilityLabel("Dias seguidos: \(loja.dados.ofensiva().dias)")
                 if loja.dados.habitosAtivos.count > 1 {
                     Menu {
                         ForEach(loja.dados.habitosAtivos, id: \.self) { nome in
@@ -104,6 +104,10 @@ struct InicioView: View {
                 .frame(width: 200, height: 200)
             }
             .accessibilityHint("Abre o progresso")
+
+            Button("Ver progresso ›") { nav.fluxo = .progresso }
+                .modifier(Link2())
+                .padding(.top, 4)
 
             HumorView()
                 .padding(.horizontal, 18)
@@ -247,7 +251,7 @@ struct RecaidaView: View {
             Text("Recomeçar faz parte")
                 .font(.title2.bold())
                 .foregroundStyle(Color.texto)
-            Text("Que bom que você veio contar. Tudo o que você conquistou continua aqui.")
+            Text("Registrar é importante. O que você já conquistou continua contando.")
                 .font(.subheadline)
                 .foregroundStyle(Color.apagado)
                 .multilineTextAlignment(.center)
@@ -265,11 +269,11 @@ struct RecaidaView: View {
                 Divider().overlay(Color.linha)
                 Linha(icone: "trophy", nome: "Recorde", valor: Duracao.curta(contagem.recorde(em: agora)))
                 Divider().overlay(Color.linha)
-                Linha(icone: "water.waves", nome: "Ondas atravessadas", valor: "\(ondas)")
+                Linha(icone: "water.waves", nome: "Vontades vencidas", valor: "\(ondas)")
             }
             VStack(alignment: .leading, spacing: 4) {
                 Text("Seus bons hábitos de hoje").font(.headline).foregroundStyle(Color.texto)
-                Text(boasDeHoje.isEmpty ? "Voltar aqui já é uma delas." : boasDeHoje.joined(separator: " · "))
+                Text(boasDeHoje.isEmpty ? "Nenhum marcado hoje." : boasDeHoje.joined(separator: " · "))
                     .modifier(Apoio())
             }
             .frame(maxWidth: .infinity, alignment: .leading)

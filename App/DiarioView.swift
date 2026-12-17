@@ -20,7 +20,7 @@ struct DiarioView: View {
             HStack {
                 Text("Diário").font(.title.bold()).foregroundStyle(Color.texto)
                 Spacer()
-                BotaoIcone(icone: "plus", nome: "Novo registro", acao: novo)
+                BotaoIcone(icone: "plus", nome: "Nova anotação", acao: novo)
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -53,13 +53,13 @@ struct DiarioView: View {
                 }
             }
         }
-        .alert("Apagar este registro?", isPresented: Binding(
+        .alert("Apagar esta anotação?", isPresented: Binding(
             get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {
             Button("Manter", role: .cancel) {}
             Button("Apagar", role: .destructive) {
                 if let registro = paraApagar {
                     loja.dados.apagar(registro)
-                    loja.avisar("Registro apagado.")
+                    loja.avisar("Anotação apagada.")
                 }
             }
         }
@@ -85,18 +85,18 @@ struct DiarioView: View {
                 .background(Color.suave, in: Circle())
                 .accessibilityHidden(true)
             Text("Seu diário começa aqui").font(.headline).foregroundStyle(Color.texto)
-            Text("Com 3 registros, seus padrões aparecem.").modifier(Apoio())
+            Text("Com 3 anotações, o app mostra seus padrões.").modifier(Apoio())
             ResumoSemana()
             if !contado.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Pelo que você contou").font(.caption).foregroundStyle(Color.apagado)
+                    Text("No guia, você marcou").font(.caption).foregroundStyle(Color.apagado)
                     Text(contado).font(.headline).foregroundStyle(Color.texto)
                 }
                 .modifier(Caixa())
             }
             Spacer()
             botaoCalendario
-            BotaoPrincipal(titulo: "Fazer um registro", acao: novo)
+            BotaoPrincipal(titulo: "Fazer uma anotação", acao: novo)
         }
         .padding(18)
     }
@@ -115,7 +115,7 @@ struct DiarioView: View {
         Button { nav.fluxo = .padroes } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text("Um padrão apareceu").font(.headline).foregroundStyle(Color.texto)
-                Text("Mais registros por volta das \(Padroes.faixas[padroes.pico])\(padroes.emocoes.first.map { ", com \($0.nome.lowercased())" } ?? ""). Ver →")
+                Text("Mais anotações por volta das \(Padroes.faixas[padroes.pico])\(padroes.emocoes.first.map { ", com \($0.nome.lowercased())" } ?? ""). Ver →")
                     .modifier(Apoio())
                     .multilineTextAlignment(.leading)
             }
@@ -127,9 +127,9 @@ struct DiarioView: View {
 
     private func linha(_ registro: Registro) -> some View {
         let (icone, nome): (String, String) = switch registro.tipo {
-        case .vitoria: ("water.waves", "Atravessou")
-        case .recaida: ("arrow.counterclockwise", "Recomeçou")
-        case .novo: ("pencil", "Anotou")
+        case .vitoria: ("water.waves", "Venceu a vontade")
+        case .recaida: ("arrow.counterclockwise", "Recaída")
+        case .novo: ("pencil", "Anotação")
         }
         let hora = registro.data.formatted(.dateTime.hour().minute().locale(Locale(identifier: "pt_BR")))
         let valor = [hora, registro.emocao.first?.lowercased()].compactMap { $0 }.joined(separator: " · ")
@@ -162,7 +162,7 @@ struct ResumoSemana: View {
     private func linhas(_ s: Semana) -> [String] {
         var saida: [String] = []
         if s.sos > 0 { saida.append("SOS usado: \(s.sos) \(s.sos == 1 ? "vez" : "vezes")") }
-        if s.ondas > 0 { saida.append("Ondas atravessadas: \(s.ondas)") }
+        if s.ondas > 0 { saida.append("Vontades vencidas: \(s.ondas)") }
         if s.baixou > 0 { saida.append("A vontade baixou em \(s.baixou) de \(s.medidas)") }
         if s.diasBons > 0 { saida.append("Dias com bons hábitos: \(s.diasBons)") }
         if s.anotacoes > 0 { saida.append("Anotações: \(s.anotacoes)") }
@@ -207,6 +207,10 @@ struct RegistroView: View {
     @EnvironmentObject private var nav: Navegador
     @State var registro: Registro
     let novo: Bool
+    @State private var confirmar = false
+
+    /// Já está salva: pode ser apagada.
+    private var salva: Bool { loja.dados.registros?.contains { $0.id == registro.id } == true }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -239,6 +243,11 @@ struct RegistroView: View {
                             .modifier(Caixa())
                         Text("Sua resposta aparece no próximo SOS.").modifier(Apoio())
                     }
+                    if salva {
+                        Button("Apagar anotação") { confirmar = true }
+                            .modifier(Link2())
+                            .frame(maxWidth: .infinity)
+                    }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(18)
@@ -263,6 +272,14 @@ struct RegistroView: View {
             .padding(.bottom, 8)
         }
         .puxarParaFechar(sair)
+        .alert("Apagar esta anotação?", isPresented: $confirmar) {
+            Button("Manter", role: .cancel) {}
+            Button("Apagar", role: .destructive) {
+                loja.dados.apagar(registro)
+                loja.avisar("Anotação apagada.")
+                sair()
+            }
+        }
     }
 
     /// Diz onde o que foi salvo vai voltar.
@@ -275,16 +292,16 @@ struct RegistroView: View {
         }
         let faltam = Padroes.minimo - loja.dados.registrosDoHabito.filter(\.informa).count
         if faltam > 0 {
-            return "Salvo. \(faltam == 1 ? "Falta 1 registro" : "Faltam \(faltam) registros") para ver padrões."
+            return "Salvo. \(faltam == 1 ? "Falta 1 anotação" : "Faltam \(faltam) anotações") para ver padrões."
         }
         return "Salvo. Entra no calendário e nos padrões."
     }
 
     private var titulo: String {
         switch registro.tipo {
-        case .vitoria: "Anotar este momento"
+        case .vitoria: "O que funcionou"
         case .recaida: "O que aconteceu?"
-        case .novo: novo ? "Novo registro" : "Registro"
+        case .novo: novo ? "Nova anotação" : "Anotação"
         }
     }
 
@@ -339,7 +356,7 @@ struct PadroesView: View {
                             Text("Hábito: \(loja.dados.nome(de: loja.dados.habitoEmTela))").modifier(Apoio())
                         }
                         VStack(alignment: .leading, spacing: 10) {
-                            Text("Horário dos registros").font(.caption).foregroundStyle(Color.apagado)
+                            Text("Horário das anotações").font(.caption).foregroundStyle(Color.apagado)
                             barras(padroes)
                         }
                         .modifier(Caixa())
@@ -355,7 +372,7 @@ struct PadroesView: View {
                         if ondas > 0 {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Pensou \"eu nunca consigo\"?").font(.caption).foregroundStyle(Color.apagado)
-                                Text(ondas == 1 ? "Os fatos: 1 onda atravessada." : "Os fatos: \(ondas) ondas atravessadas.")
+                                Text(ondas == 1 ? "Você já venceu a vontade 1 vez." : "Você já venceu a vontade \(ondas) vezes.")
                                     .font(.headline).foregroundStyle(Color.texto)
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)

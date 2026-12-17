@@ -66,7 +66,7 @@ struct TudoProntoView: View {
                     Text("Tudo pronto")
                         .font(.title2.bold())
                         .foregroundStyle(Color.texto)
-                    Text("Quando você quiser, a gente começa a contar.")
+                    Text("A contagem começa quando você tocar no botão.")
                         .font(.subheadline)
                         .foregroundStyle(Color.apagado)
                         .multilineTextAlignment(.center)

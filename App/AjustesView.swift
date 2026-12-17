@@ -26,7 +26,7 @@ struct AjustesView: View {
                     }
                     grupo("Privacidade e dados") {
                         chave("faceid", "Face ID", faceID)
-                        chave("eye.slash", "Nome discreto no Início", Binding(
+                        chave("eye.slash", "Esconder o nome do hábito", Binding(
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
                         item("trash", "Apagar meus dados") { nav.fluxo = .apagar }
@@ -157,7 +157,7 @@ struct MeusMomentosView: View {
             Text("Três respostas que o app usa para ajudar na hora certa. Toque para mudar.").modifier(Apoio())
             dobra(.horarios, "Quando costuma vir", "Para avisar um pouco antes.",
                   Opcoes.horarios, loja.dados.horarios) { loja.dados.alternar($0, em: \.horarios) }
-            dobra(.sentimentos, "O que você costuma sentir", "Para montar seu plano e adiantar o registro.",
+            dobra(.sentimentos, "O que você costuma sentir", "Para sugerir o seu plano.",
                   Opcoes.gatilhos, loja.dados.gatilhos) { loja.dados.alternar($0, em: \.gatilhos) }
             dobra(.ajuda, "O que ajuda você", "Aparece primeiro no SOS.",
                   Opcoes.alivio.map(\.nome), loja.dados.alivio ?? []) { loja.dados.alternarAlivio($0) }
@@ -205,7 +205,7 @@ struct AparenciaView: View {
                         Button { loja.dados.tema = tema.rawValue } label: { cartao(tema) }
                             .accessibilityAddTraits(tema == Tema.atual ? .isSelected : [])
                     }
-                    Text("Luz").font(.headline).foregroundStyle(Color.texto).padding(.top, 8)
+                    Text("Claro ou escuro").font(.headline).foregroundStyle(Color.texto).padding(.top, 8)
                     Fichas(opcoes: ["Claro", "Escuro", "Automático"], marcados: [luz]) { nome in
                         loja.dados.luz = nome == "Claro" ? "claro" : nome == "Escuro" ? "escuro" : "auto"
                     }
@@ -260,9 +260,9 @@ struct LembretesView: View {
                         Text("Avisamos às \(horas), um pouco antes.").modifier(Apoio())
                     }
                     Cartao {
-                        chave("Marcar bons hábitos", \.avisoBoas)
-                        chave("Como você está e ofensiva", \.avisoFrase)
-                        chave("Texto discreto", \.textoDiscreto)
+                        chave("Lembrar dos bons hábitos (15 h)", \.avisoBoas)
+                        chave("Lembrar de manhã e à noite", \.avisoFrase)
+                        chave("Ocultar os dias nos avisos", \.textoDiscreto)
                     }
                 }
                 .padding(18)
@@ -312,10 +312,10 @@ struct LembretesView: View {
             Logo(largura: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Limiar").font(.caption).foregroundStyle(Color.apagado)
-                Text(loja.dados.textoDiscreto ?? true ? "Cheguei um pouco antes." : "Você está livre há \(dias) dias.")
+                Text(loja.dados.textoDiscreto ?? true ? "Hora de uma pausa." : "Você está livre há \(dias) dias.")
                     .font(.headline)
                     .foregroundStyle(Color.texto)
-                Text("Respiramos um minuto?").modifier(Apoio())
+                Text("Respire por um minuto.").modifier(Apoio())
             }
         }
         .modifier(Caixa())

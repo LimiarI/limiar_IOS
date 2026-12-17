@@ -3,13 +3,13 @@
 Atualizado em 17/12/2026.
 
 ## Situação
-- **Versão atual:** 1.0.0, no TestFlight (run 16), com as quatro ondas da revisão (`docs/revisao-0.9.1.md`).
+- **Versão atual:** 1.0.1, com textos revistos, sobre a 1.0.0 das quatro ondas da revisão (`docs/revisao-0.9.1.md`).
 - **Ainda não testada no iPhone.** Último teste confirmado: 0.2.
 - **Onda 6 (testes):** atual.
 
 ## Próximos passos
-1. **Testar a 1.0.0 no iPhone** (roteiro passado no chat: retorno, SOS, registro, avisos, widgets).
-2. **Aprovar os textos** de `docs/compreensao.md` (termos, frases vagas e uso escondido).
+1. **Testar a 1.0.1 no iPhone** (roteiro passado no chat: retorno, SOS, registro, avisos, widgets).
+2. **Ver se os textos novos estão claros** (`docs/compreensao.md`).
 3. Ajustes que saírem do teste.
 
 ## Pendências e pontos em aberto

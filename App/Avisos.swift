@@ -64,22 +64,22 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
                     let livres = Int(contagem.atual(em: momento) / 86_400)
                     let generico = discreto || livres < 1
                     agendar(adiante, item.hora, item.minuto,
-                            generico ? "Cheguei um pouco antes." : "Você está livre há \(livres) \(livres == 1 ? "dia" : "dias").",
-                            generico ? "Respiramos um minuto?" : "Cheguei um pouco antes. Respiramos um minuto?", "sos")
+                            generico ? "Hora de uma pausa." : "Você está livre há \(livres) \(livres == 1 ? "dia" : "dias").",
+                            generico ? "Respire por um minuto." : "Este costuma ser um horário difícil. Respire por um minuto.", "sos")
                 case .humor:
-                    agendar(adiante, item.hora, item.minuto, "Como você acordou hoje?", "Um toque e pronto.", "inicio")
+                    agendar(adiante, item.hora, item.minuto, "Como você acordou hoje?", "Responda com um toque.", "inicio")
                 case .boas:
-                    agendar(adiante, item.hora, item.minuto, "Algum bom hábito até agora?", "Os pequenos contam.", "boas")
+                    agendar(adiante, item.hora, item.minuto, "Algum bom hábito até agora?", "Marque o que já fez hoje.", "boas")
                 case .ofensiva:
-                    agendar(adiante, item.hora, item.minuto, "\(ofensiva) \(ofensiva == 1 ? "dia" : "dias") de ofensiva",
-                            "Passe por aqui quando puder.", "ofensiva")
+                    agendar(adiante, item.hora, item.minuto, "\(ofensiva) \(ofensiva == 1 ? "dia seguido" : "dias seguidos")",
+                            "Registre como foi o seu dia.", "ofensiva")
                 }
             }
         }
         // Quem escolheu receber algum aviso não fica sem notícia depois de 14 dias.
         if !dificeis.isEmpty || (dados.avisoFrase ?? true) || (dados.avisoBoas ?? true) {
             for adiante in Agenda.reforcos {
-                agendar(adiante, 19, 0, "Seu plano continua aqui.", "Passe quando quiser.", "inicio")
+                agendar(adiante, 19, 0, "Seu plano continua aqui.", "Abra quando precisar.", "inicio")
             }
         }
     }

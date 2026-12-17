@@ -64,7 +64,7 @@ struct RaizView: View {
                     }
                 }
             case .motivos:
-                PassoGuia(passo: 2, titulo: "O que você quer ganhar?", texto: "Vamos lembrar você disso na hora certa.",
+                PassoGuia(passo: 2, titulo: "O que você quer ganhar?", texto: "Seus motivos aparecem quando você usar o SOS.",
                           voltar: { passo = .habitos }, seguir: { passo = .momentos }) {
                     Blocos(opcoes: Opcoes.motivos, marcados: loja.dados.motivos) {
                         loja.dados.alternar($0, em: \.motivos)
@@ -72,7 +72,7 @@ struct RaizView: View {
                     CampoProprio(exemplo: "Com suas palavras (opcional)", campo: \.motivoProprio)
                 }
             case .momentos:
-                PassoGuia(passo: 3, titulo: "Quando é mais difícil?", texto: "Vamos agir antes.",
+                PassoGuia(passo: 3, titulo: "Quando é mais difícil?", texto: "Para avisar você antes desses horários.",
                           voltar: { passo = .motivos }, seguir: concluir, pular: concluir) {
                     Text("Em que horário?").font(.headline).foregroundStyle(Color.texto)
                     Fichas(opcoes: Opcoes.horarios, marcados: loja.dados.horarios) {

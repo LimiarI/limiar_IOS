@@ -37,6 +37,11 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - Todo dado informado responde na hora com `loja.avisar(...)`.
 - Função nova declara a técnica e o que medir na tabela de `docs/conexoes.md`.
 
+## Textos
+- Palavras que a pessoa já usa; não criar nomes próprios (nada de "onda" ou "ofensiva" na tela).
+- Claro e profissional: curto, sem explicar demais, sem tom infantil.
+- Uma coisa, um nome: "anotação", "vontade vencida", "dias seguidos".
+
 ## Design
 - Prototipar e aprovar cada tela num artefato (Design) antes de codar. Fonte: `design/gerar.py` (editar o gerador, nunca os arquivos em `design/project/`).
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.

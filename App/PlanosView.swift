@@ -15,7 +15,7 @@ struct PlanosView: View {
                 .padding(.top, 12)
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Suas respostas prontas para a hora difícil.").modifier(Apoio())
+                    Text("O que fazer quando a vontade vier.").modifier(Apoio())
                     ForEach(loja.dados.listaPlanos) { plano in
                         Deslizavel(fundo: .fundo, apagar: { paraApagar = plano }) {
                         HStack(spacing: 12) {
@@ -23,6 +23,8 @@ struct PlanosView: View {
                                 VStack(alignment: .leading, spacing: 3) {
                                     Text("Quando \(plano.se)").font(.caption).foregroundStyle(Color.apagado)
                                     Text("vou \(plano.entao)").font(.headline).foregroundStyle(Color.texto)
+                                    Text(plano.ativo ? "Aparece no SOS" : "Não aparece no SOS")
+                                        .font(.caption2.weight(.semibold)).foregroundStyle(Color.destaque)
                                 }
                                 .multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)

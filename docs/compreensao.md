@@ -1,6 +1,7 @@
 # Análise de compreensão (1.0.0, 17/12/2026)
 
 Leitura dos textos no código; não é teste com usuários.
+Trocas aprovadas e aplicadas na 1.0.1. Ajuste: "Texto discreto" virou "Ocultar os dias nos avisos", que é o que a chave faz.
 
 ## Veredito
 Caminhos principais (SOS, recaída, bons hábitos, humor) se explicam. Conceitos próprios (onda, ofensiva) e alguns ajustes não.

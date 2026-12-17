@@ -41,9 +41,9 @@ flowchart TD
 Um só formato no alto da tela, por 3,5 s. Meta alcançada aparece no Início com confete até tocar em Ok.
 No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Demais.
 
-## Metas e ofensiva
+## Metas e dias seguidos
 - Metas: 1 h, 3 h, 6 h, 12 h; 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias; 1 ano, 1 ano e meio, 2 anos.
-- Ofensiva: dias de participação, separada do contador. Recaída não zera. Folgas: começa com 2, ganha 1 a cada 7 dias (máximo 2). Prêmios em 3, 7, 14, 30, 60, 90, 180 e 365 dias.
+- Dias seguidos: dias de participação, separada do contador. Recaída não zera. Folgas: começa com 2, ganha 1 a cada 7 dias (máximo 2). Prêmios em 3, 7, 14, 30, 60, 90, 180 e 365 dias.
 - Nunca avisar "você perdeu".
 
 ## Lembretes

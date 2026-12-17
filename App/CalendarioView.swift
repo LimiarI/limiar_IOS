@@ -81,7 +81,7 @@ struct CalendarioView: View {
         .disabled(futuro)
         .opacity(futuro ? 0.35 : 1)
         .accessibilityLabel(d.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "pt_BR"))))
-        .accessibilityValue(marcado ? "com anotações" : "")
+        .accessibilityValue(marcado ? "com atividade" : "")
         .accessibilityAddTraits(escolhido ? .isSelected : [])
     }
 
@@ -115,11 +115,11 @@ struct CalendarioView: View {
     private var resumoDoMes: String {
         let comAlgo = dias.filter(temAlgo).count
         let ondas = (loja.dados.ondas ?? []).filter { calendario.isDate($0, equalTo: mes, toGranularity: .month) }.count
-        var texto = "No mês: \(comAlgo) \(comAlgo == 1 ? "dia" : "dias") com anotações · \(ondas) \(ondas == 1 ? "onda atravessada" : "ondas atravessadas")"
+        var texto = "No mês: \(comAlgo) \(comAlgo == 1 ? "dia" : "dias") com atividade · \(ondas) \(ondas == 1 ? "vontade vencida" : "vontades vencidas")"
         let boas = dias.flatMap { loja.dados.boas?[Dia.chave($0)] ?? [] }
         let contagem = Dictionary(grouping: boas, by: { $0 }).mapValues(\.count)
         if let maior = contagem.max(by: { ($0.value, $1.key) < ($1.value, $0.key) }) {
-            texto += " · mais marcado: \(maior.key)"
+            texto += " · bom hábito mais marcado: \(maior.key)"
         }
         return texto
     }
@@ -154,9 +154,9 @@ struct CalendarioView: View {
 
     private func cabecalho(_ r: Registro) -> String {
         let nome = switch r.tipo {
-        case .vitoria: "Atravessou"
-        case .recaida: "Recomeçou"
-        case .novo: "Anotou"
+        case .vitoria: "Venceu a vontade"
+        case .recaida: "Recaída"
+        case .novo: "Anotação"
         }
         return "\(r.data.formatted(.dateTime.hour().minute().locale(Locale(identifier: "pt_BR")))) · \(nome)"
     }

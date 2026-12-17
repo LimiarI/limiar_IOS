@@ -54,7 +54,7 @@ struct SOSView: View {
         .onChange(of: passo) { _, novo in
             guard novo == .vitoria, onda == nil, Date().timeIntervalSince(comeco) >= RegraDaOnda.tempoMinimo else { return }
             onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
-            loja.avisar("Onda anotada no seu diário e calendário.")
+            loja.avisar("Vitória registrada no diário e no calendário.")
         }
     }
 
@@ -82,8 +82,8 @@ struct SOSView: View {
     }
 
     private var surfar: some View {
-        moldura(2, "Surfe a onda", proximo: ("Próximo", .lembrar)) {
-            Text("A vontade sobe, chega ao pico e tende a baixar. Só acompanhe.").modifier(Apoio())
+        moldura(2, "Observe a vontade", proximo: ("Próximo", .lembrar)) {
+            Text("A vontade sobe, atinge um pico e tende a baixar. Observe, sem agir.").modifier(Apoio())
             TimelineView(.animation) { linha in
                 let t = linha.date.timeIntervalSinceReferenceDate
                 ZStack(alignment: .top) {
@@ -188,7 +188,6 @@ struct SOSView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Como você está agora?").modifier(Titulo())
-                    Text("Qualquer resposta vale.").modifier(Apoio())
                     escolha("leaf", "Estou melhor", "A vontade baixou", fundo: .suave) { passo = .vitoria }
                     escolha("water.waves", "Ainda está forte", "Quero mais 5 minutos", fundo: .cartao) {
                         fim5 = Date().addingTimeInterval(300)
@@ -239,7 +238,7 @@ struct SOSView: View {
             }
             VStack(spacing: 4) {
                 HStack(spacing: 10) {
-                    secundario("Voltar à onda") { passo = .surfar }
+                    secundario("Observar de novo") { passo = .surfar }
                     BotaoPrincipal(titulo: "Estou melhor") { passo = .vitoria }
                 }
                 Button("Falar com alguém") {
@@ -258,11 +257,11 @@ struct SOSView: View {
             Spacer()
             if onda != nil {
                 Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
-                Text("Você atravessou!").modifier(Titulo())
-                Text("A vontade veio, e quem escolheu foi você.").modifier(Apoio())
+                Text("Você venceu a vontade").modifier(Titulo())
+                Text("Você sentiu a vontade e não agiu por ela.").modifier(Apoio())
             } else {
                 Text("Que bom que passou").modifier(Titulo())
-                Text("Na próxima, fique ao menos 1 minuto: aí ela conta como onda atravessada.")
+                Text("Com 1 minuto ou mais no SOS, ela conta como vontade vencida.")
                     .modifier(Apoio())
                     .multilineTextAlignment(.center)
             }
@@ -278,7 +277,7 @@ struct SOSView: View {
                 }
             }
             VStack(spacing: 2) {
-                Text("Ondas atravessadas").font(.caption).foregroundStyle(Color.apagado)
+                Text("Vontades vencidas").font(.caption).foregroundStyle(Color.apagado)
                 Text("\(loja.dados.ondas?.count ?? 0)")
                     .font(.system(size: 40, weight: .bold))
                     .foregroundStyle(Color.texto)
@@ -386,7 +385,7 @@ struct AjudaView: View {
             Cabecalho(titulo: "Falar com alguém", voltar: voltar)
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Text("Uma conversa curta já muda o momento.").modifier(Apoio())
+                    Text("Conversar com alguém pode ajudar.").modifier(Apoio())
                     VStack(alignment: .leading, spacing: 8) {
                         Text("CVV · 188").font(.headline).foregroundStyle(Color.texto)
                         Text("Conversa gratuita, 24 horas.").modifier(Apoio())

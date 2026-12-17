@@ -28,9 +28,9 @@ struct ProgressoView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 10) {
-                        numero("clock", Duracao.curta(contagem.total(em: agora)), "total")
+                        numero("clock", Duracao.curta(contagem.total(em: agora)), "somado")
                         numero("trophy", Duracao.curta(contagem.recorde(em: agora)), "recorde")
-                        numero("water.waves", "\(loja.dados.ondas?.count ?? 0)", "ondas")
+                        numero("water.waves", "\(loja.dados.ondas?.count ?? 0)", "vencidas")
                     }
 
                     titulo("Seus melhores tempos")

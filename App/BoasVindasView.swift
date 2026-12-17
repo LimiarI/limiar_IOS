@@ -6,7 +6,7 @@ struct BoasVindasView: View {
     private let itens = [
         ("clock", "Veja seu tempo livre crescer"),
         ("water.waves", "Ajuda na hora da vontade"),
-        ("safari", "Descubra seus gatilhos"),
+        ("safari", "Veja quando a vontade mais aparece"),
     ]
 
     var body: some View {

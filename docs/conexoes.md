@@ -43,7 +43,7 @@ flowchart LR
 | Respiração (3 ciclos) | SOS, Respirar | Calendário, ofensiva | Regulação | — |
 | Abertura do SOS | automático | Resumo de 7 dias | Automonitoramento | Uso do SOS |
 | Intensidade antes e depois | SOS | Vitória, calendário, resumo de 7 dias | Surfar a onda | A vontade baixou? |
-| Onda (1 min ou mais no SOS) | SOS | Vitória, Diário, calendário | Prevenção de recaída | Ondas |
+| Vontade vencida (1 min ou mais no SOS) | SOS | Vitória, Diário, calendário | Prevenção de recaída | Vontades vencidas |
 | O que ajudou | Registro da onda | Próximo SOS ("Já funcionou com você") | Reforço de estratégia | — |
 | Pensamento e resposta | Registro | Próximo SOS, calendário | Reestruturação cognitiva | — |
 | Registro (sentimento, lugar) | Diário, SOS, recaída | Diário, calendário, Padrões do hábito | Análise funcional | Registros |

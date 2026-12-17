@@ -189,7 +189,7 @@ struct Dados: Codable, Equatable {
 
     var planoDoPadrao: Plano {
         guard let padroes = Padroes(registros: registrosDoHabito) else { return Plano(se: "", entao: "") }
-        let sentimento = padroes.emocoes.first.map { " e bater \($0.nome.lowercased())" } ?? ""
+        let sentimento = padroes.emocoes.first.map { " e eu sentir \($0.nome.lowercased())" } ?? ""
         return Plano(se: "for por volta das \(Padroes.faixas[padroes.pico])\(sentimento)", entao: entaoSugerido)
     }
 
@@ -310,7 +310,7 @@ struct Dados: Codable, Equatable {
         if let texto = seProprio, !texto.isEmpty { return texto }
         let horario = Opcoes.horarios.first(where: horarios.contains) ?? "Noite"
         let gatilho = Opcoes.gatilhos.first(where: gatilhos.contains) ?? "Tédio"
-        return "for de \(horario.lowercased()) e bater \(gatilho.lowercased())"
+        return "for de \(horario.lowercased()) e eu sentir \(gatilho.lowercased())"
     }
 
     var entaoSugerido: String {
@@ -362,8 +362,8 @@ final class Loja: ObservableObject {
             if oldValue.diasAtivos?.contains(hoje) != true && dados.diasAtivos?.contains(hoje) == true {
                 let dias = dados.ofensiva().dias
                 ofensivaDoDia = Ofensiva.premios.contains(dias)
-                    ? "Prêmio: \(dias) dias de ofensiva 🏆"
-                    : "Ofensiva: \(dias) \(dias == 1 ? "dia" : "dias")"
+                    ? "\(dias) dias seguidos 🏆"
+                    : "Dias seguidos: \(dias)"
             }
             if let bytes = try? JSONEncoder().encode(dados) {
                 UserDefaults.standard.set(bytes, forKey: chave)
