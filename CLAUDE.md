@@ -23,3 +23,4 @@
 - Sem estética genérica de IA: nada de excesso de gradiente, brilho ou enfeite.
 - Ícones de traço fino; emoji só em troféu e pódio.
 - Textos neutros: não repetir avisos como "não é tratamento".
+- Voz de conversa só nos momentos sensíveis (SOS, recaída, registro, avisos): acolher, devolver a escolha à pessoa, sem cobrar, sem prometer e sem se passar por uma pessoa. No resto, texto direto.
