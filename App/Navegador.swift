@@ -75,6 +75,7 @@ struct PrincipalView: View {
             guard let destino else { return }
             switch destino {
             case "sos": nav.fluxo = .sos
+            case "recaida": nav.fluxo = .recaida
             case "ofensiva": nav.fluxo = .ofensiva
             case "boas": nav.aba = .boas; nav.fluxo = nil
             default: nav.aba = .inicio; nav.fluxo = nil
