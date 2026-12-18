@@ -53,14 +53,14 @@ def pad_note(m, dur, a=3.5, r=4.0, brilho=0.35):
     lfo = 0.85 + 0.15 * np.sin(2 * np.pi * rng.uniform(0.06, 0.14) * t + rng.uniform(0, 6))
     return s * lfo * ramp_env(n, a, r) / 3.0
 
-def piano_note(m, dur=4.0, vel=1.0):
+def piano_note(m, dur=4.0, vel=1.0, brilho=0.25):
     n = int(dur * SR)
     t = np.arange(n) / SR
     f = hz(m)
     wob = 1 + 0.0016 * np.sin(2 * np.pi * 0.45 * t)            # leve oscilação de fita
     ph = 2 * np.pi * np.cumsum(f * wob) / SR
     corpo = np.sin(ph) * np.exp(-t / 1.6)
-    harm = 0.25 * np.sin(2 * ph) * np.exp(-t / 0.7) + 0.06 * np.sin(4 * ph) * np.exp(-t / 0.25)
+    harm = brilho * np.sin(2 * ph) * np.exp(-t / 0.7) + 0.5 * brilho * np.sin(3 * ph) * np.exp(-t / 0.35) + 0.06 * np.sin(4 * ph) * np.exp(-t / 0.25)
     ataque = np.minimum(1, t / 0.02)
     return (corpo + harm) * ataque * 0.5 * vel
 
@@ -119,58 +119,61 @@ def respira(x, prof=0.28):
     t = np.arange(N) / SR
     return x * (1 - prof + prof * (0.5 - 0.5 * np.cos(2 * np.pi * t / 10)))
 
+def respira(x, prof=0.28):
+    """Sobe e desce devagar a cada 10 s, no mesmo ritmo do círculo (6 ciclos em 60 s)."""
+    t = np.arange(N) / SR
+    return x * (1 - prof + prof * (0.5 - 0.5 * np.cos(2 * np.pi * t / 10)))
+
+# Tom maior, claro e leve: C - F - C - G (cada acorde dura 15 s)
+PROG = [[48, 52, 55, 62], [41, 48, 52, 57, 60], [48, 52, 55, 59, 64], [43, 50, 55, 59, 62]]
+# Melodias em pentatônica, 10 notas por acorde (uma a cada 1,5 s)
+MOT = [[76, 79, 81, 79, 76, 74, 72, 74, 76, 79],
+       [77, 81, 84, 81, 77, 76, 72, 76, 77, 81],
+       [79, 76, 79, 81, 84, 81, 79, 76, 74, 72],
+       [79, 83, 86, 83, 81, 79, 74, 76, 79, 83]]
+
+def melodia(buf, vel=1.0, omitir=0.12, brilho=0.3, passo=1.5, grave=True):
+    for k, mot in enumerate(MOT):
+        for j, m in enumerate(mot):
+            if rng.random() < omitir:
+                continue
+            circ_add(buf, piano_note(m, 4.5, vel=vel * rng.uniform(0.7, 1.0), brilho=brilho), k * 15 + j * passo + rng.uniform(-0.03, 0.05))
+        if grave:
+            circ_add(buf, piano_note(PROG[k][0], 7.0, vel * 0.8), k * 15)
+            circ_add(buf, piano_note(PROG[k][2] , 6.0, vel * 0.4), k * 15 + 0.75)
+
 def nevoa():
-    # Só colchão de acordes, amplo e etéreo, que "respira" junto com o círculo. Sem notas soltas.
+    # Só colchão de acordes em tom maior, que "respira" no ritmo do círculo, com brilho alto e lento.
     b = np.zeros(N)
-    prog = [[48, 52, 55, 59, 62], [45, 52, 55, 59, 60], [41, 48, 52, 57, 60], [43, 50, 52, 57, 59]]
-    acordes(b, prog, 15, None)
+    acordes(b, PROG, 15, None)
     brilho = np.zeros(N)
-    for k, notas in enumerate(prog):
+    for k, notas in enumerate(PROG):
         for m in notas[1:4]:
             circ_add(brilho, pad_note(m + 24, 18, a=5, r=5, brilho=0.1), k * 15 - 2.5)
-    mix = respira(b + 0.35 * brilho)
-    return final(reverb(mix, 4.5, 0.6), corte=3800)
+    mix = respira(b + 0.45 * brilho)
+    return final(reverb(mix, 4.5, 0.6), corte=4000)
 
 def piano():
-    # Piano em primeiro plano, com pulso leve de coração (60 por minuto), escova suave e vinil. Tom de F.
+    # Piano alegre em primeiro plano, tom maior, com pulso leve de coração e vinil.
     b = np.zeros(N)
-    prog = [[53, 57, 60, 64], [50, 57, 60, 62], [46, 53, 57, 62], [48, 55, 60, 64]]
+    melodia(b, vel=1.0, omitir=0.1, brilho=0.35)
     pad = np.zeros(N)
-    acordes(pad, prog, 15, None)
-    pad *= 0.18
-    motivos = [[72, 69, 67, 69, 64, 67, 65, 62], [74, 72, 69, 72, 62, 65, 69, 65], [70, 69, 65, 69, 62, 65, 67, 65], [72, 71, 67, 64, 67, 72, 69, 67]]
-    for k, mot in enumerate(motivos):
-        for j, m in enumerate(mot):
-            circ_add(b, piano_note(m, 4.5, vel=rng.uniform(0.75, 1.05)), k * 15 + j * 1.875 + rng.uniform(-0.03, 0.05))
-            if j % 2 == 0:
-                circ_add(b, piano_note(m - 12, 4.5, vel=0.45), k * 15 + j * 1.875 + 0.02)
-        circ_add(b, piano_note(prog[k][0], 7.0, 0.9), k * 15)
-    # pulso de coração: batida grave curta a cada 1 s, mais fraca na segunda
+    acordes(pad, PROG, 15, None)
+    pad *= 0.12
     pulso = np.zeros(N)
     for seg in range(DUR):
         n = int(0.22 * SR); t = np.arange(n) / SR
         thump = np.sin(2 * np.pi * (95 - 40 * t) * t) * np.exp(-t / 0.07)
         circ_add(pulso, thump * (0.9 if seg % 2 == 0 else 0.5), seg)
-    escova = np.zeros(N)
-    for seg in range(DUR * 2):
-        n = int(0.12 * SR)
-        ruido = hp(lp(rng.standard_normal(n), 5000), 1800) * np.hanning(n) * (0.5 if seg % 2 == 0 else 0.3)
-        circ_add(escova, ruido, seg * 0.5 + 0.25)
-    mix = reverb(b, 2.0, 0.3) + pad + 0.25 * pulso + 0.07 * escova + vinil(0.006, 1.4)
-    return final(mix, corte=4800)
+    mix = reverb(b, 2.0, 0.3) + pad + 0.2 * pulso + vinil(0.005, 1.2)
+    return final(mix, corte=5000)
 
 def chuvinha():
-    # Chuva no centro: tempestade fina contínua, rajadas lentas, pingos em folhas e trovão distante. Acordes quase sumidos.
-    b = np.zeros(N)
-    prog = [[45, 52, 57], [45, 52, 57, 60], [41, 48, 53, 57], [43, 50, 55, 59]]
-    acordes(b, prog, 15, None, extra_grave=True)
-    b *= 0.12
-    for k in range(4):
-        circ_add(b, sino([81, 76, 79, 84][k] - 12, 6.0) * 0.5, 9 + k * 15.2)
+    # Chuva sozinha no centro, com um piano baixinho e espaçado por cima.
     t = np.arange(N) / SR
     rajada = 0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t) + 0.12 * np.sin(2 * np.pi * 0.19 * t + 1.3)
-    fina = hp(lp(rng.standard_normal(N), 6000), 1500) * 0.026
-    grossa = hp(lp(rng.standard_normal(N), 2400), 300) * 0.075
+    fina = hp(lp(rng.standard_normal(N), 5000), 1500) * 0.016
+    grossa = hp(lp(rng.standard_normal(N), 2200), 250) * 0.085
     chuva_ = (fina + grossa) * rajada
     pingos = np.zeros(N)
     for _ in range(DUR * 9):
@@ -183,8 +186,10 @@ def chuvinha():
         n = int(7 * SR); tt = np.arange(n) / SR
         r = lp(rng.standard_normal(n), 140) * np.sin(np.pi * np.minimum(1, tt / 7)) ** 2 * np.exp(-tt / 2.6)
         circ_add(trovao, r * 1.4, ini)
-    mix = reverb(b, 3.0, 0.4) * 0.5 + chuva_ + 0.05 * pingos + trovao * 0.5
-    return final(mix, alvo_db=-30, corte=5500)
+    pia = np.zeros(N)
+    melodia(pia, vel=1.0, omitir=0.45, brilho=0.3, passo=3.0, grave=False)
+    mix = chuva_ + 0.03 * pingos + trovao * 0.7 + 0.16 * reverb(pia, 2.4, 0.4)
+    return final(mix, alvo_db=-30, corte=4600)
 
 if __name__ == '__main__':
     saida = sys.argv[1] if len(sys.argv) > 1 else '.'
