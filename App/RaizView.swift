@@ -23,6 +23,7 @@ struct RaizView: View {
                 BloqueioView(entrar: destrancar)
             }
         }
+        .onChange(of: conta.sessao?.usuarioId) { _, _ in sincronizarAgora() }
         .onChange(of: loja.dados) { _, _ in
             // Depois de mexer nos dados, espera um pouco e manda para a conta.
             agendada?.cancel()

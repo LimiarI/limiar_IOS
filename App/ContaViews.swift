@@ -135,6 +135,8 @@ struct ContaFlow: View {
     @State private var codigo = ""
     @State private var erro: String?
     @State private var ocupado = false
+    @State private var falhaSync: String?
+    @State private var tentativa = 0
 
     var body: some View {
         Group {
@@ -503,14 +505,31 @@ struct ContaFlow: View {
             Spacer()
             Logo(largura: 110)
             Text("Guardando seus dados").modifier(Titulo()).font(.title.bold())
-            Text("Isso leva alguns segundos.").modifier(Apoio())
-            ProgressView().tint(Color.destaque)
+            if let falhaSync {
+                VStack(spacing: 12) {
+                    AvisoAmbar(texto: "Não deu para guardar e carregar seus dados. \(falhaSync)")
+                    BotaoPrincipal(titulo: "Tentar de novo") { falhaSync = nil; tentativa += 1 }
+                }
+                .padding(.horizontal, 24)
+            } else {
+                Text("Isso leva alguns segundos.").modifier(Apoio())
+                ProgressView().tint(Color.destaque)
+            }
             Spacer()
         }
         .frame(maxWidth: .infinity)
-        .task {
+        .task(id: tentativa) {
             await conta.registrarAceites()
-            _ = await loja.sincronizar(conta: conta)
+            var ok = false
+            for _ in 0..<6 {
+                ok = await loja.sincronizar(conta: conta)
+                if ok || !loja.sincronizando && loja.erroSync != nil { break }
+                try? await Task.sleep(for: .seconds(1))
+            }
+            guard ok else {
+                falhaSync = loja.erroSync ?? "Tente de novo."
+                return
+            }
             try? await Task.sleep(for: .milliseconds(600))
             concluir()
         }
@@ -658,6 +677,9 @@ struct MinhaContaView: View {
                         Linha(icone: "icloud", nome: "Última sincronização", valor: ultimaSync)
                         Divider().overlay(Color.linha)
                         Linha(icone: "checkmark", nome: "Termos aceitos", valor: aceite)
+                    }
+                    if let erro = loja.erroSync {
+                        AvisoAmbar(texto: "Última tentativa não terminou. \(erro)")
                     }
                     Text("Seus dados ficam neste iPhone e na sua conta. Sem internet, o app continua funcionando e sincroniza quando a conexão voltar.")
                         .modifier(Apoio())

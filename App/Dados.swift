@@ -416,6 +416,9 @@ final class Loja: ObservableObject {
     /// Anota o que mudou para a conta (fila local, funciona sem internet).
     private let sincronizador = Sincronizador()
     private var emSincronia = false
+    /// Por que a última sincronização não terminou (nil se deu certo). Aparece na tela, para sabermos o motivo.
+    @Published var erroSync: String?
+    var sincronizando: Bool { emSincronia }
     /// Preenchido quando a ação da vez foi a primeira participação do dia.
     private var ofensivaDoDia: String?
 
@@ -485,10 +488,11 @@ final class Loja: ObservableObject {
     /// Contra o servidor: baixa o que veio de outros aparelhos e envia a fila. Verdadeiro se nada ficou pendente.
     @MainActor
     func sincronizar(conta: Conta) async -> Bool {
-        guard !emSincronia, let usuario = conta.sessao?.usuarioId else { return false }
+        guard !emSincronia else { return false }
+        guard let usuario = conta.sessao?.usuarioId else { erroSync = "Sem login."; return false }
         emSincronia = true
         defer { emSincronia = false }
-        guard let token = await conta.token() else { return false }
+        guard let token = await conta.token() else { erroSync = "Sessão sem token."; return false }
         if conta.aceitoEm == nil { await conta.registrarAceites() }
         sincronizador.entrarNaConta(usuario)
         let servidor = ClienteItens(transporte: TransporteSupabase())
@@ -506,12 +510,20 @@ final class Loja: ObservableObject {
                 sincronizador.confirmar(lote)
             }
             sincronizador.concluiu()
-            objectWillChange.send()
+            erroSync = nil
             return true
         } catch ErroSync.aceitePendente {
+            erroSync = "Aceite dos termos pendente."
             await conta.registrarAceites()
             return false
+        } catch ErroSync.semConexao {
+            erroSync = "Sem conexão."
+            return false
+        } catch ErroSync.servidor(let msg) {
+            erroSync = "Servidor: \(msg)"
+            return false
         } catch {
+            erroSync = "Erro: \(error)"
             return false
         }
     }
