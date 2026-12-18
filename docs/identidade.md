@@ -1,6 +1,6 @@
 # Identidade
 
-- Nome: **Limiar**. Nome e frase da loja ainda serão trocados (o rótulo "Livre há" saiu do app).
+- Nome: **Limiar**. Na loja: **Limiar: Mudança de Hábitos**, subtítulo **Sua pausa antes de agir** (decidido em 18/12; ver `docs/loja.md`). O rótulo "Livre há" saiu do app.
 - Frase: "Sua pausa antes de agir".
 - Identidade oficial: **Maré** (claro por padrão). Portal e Aurora são temas.
 - Fonte: Sora só no nome "Limiar"; o resto usa a fonte do iPhone. Contadores do app (anel do Início, Dias seguidos, Bons hábitos): fonte do sistema heavy/bold, como eram. Widget: fonte do sistema mais leve (título 13 medium, "N dias" 30 bold numa linha só, relógio 21 semibold), pedido dele por ser pequeno.

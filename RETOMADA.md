@@ -17,7 +17,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 2. **Licenças:** colocar em Ajustes uma linha "Licenças" com o aviso MIT do Tabler (texto pronto em `docs/licencas.md`). Antes, atualizar `docs/fluxo.md`, `docs/conexoes.md` e a tela "Mapa do fluxo" do protótipo, porque nasce uma tela.
 3. **Decisões de produto em aberto** (da auditoria de 18/12; nada quebrado, só dúvidas): Planos ocupa uma aba e só serve ao SOS; Dias seguidos só abre pela chama; Progresso tem duas entradas (anel e "Ver progresso"); Padrões só abre pelo Diário. Sugestão: não mexer em fluxo junto com visual.
 4. **Padronizar ícones das outras telas** (missões, Calendário, selos ainda em símbolos do sistema); só depois de ele validar o menu no aparelho.
-5. Itens das pendências abaixo (nome da loja, trilha do som, servidor, SDK do iOS 27, ondas 6 e 7).
+5. Itens das pendências abaixo (loja, trilha do som, servidor, SDK do iOS 27, ondas 6 e 7).
 
 ### Roteiro de teste (1.1.17 em diante)
 - **Menu:** forma e peso dos 5 ícones no claro e no escuro; ativo com miolo suave.
@@ -32,7 +32,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 
 ## Pendências e pontos em aberto
 - **Ícone (18/12):** aprovado por ele no chat de design e marca (A4 refinada), já na 1.2.5. Falta ele ver no iPhone (claro e escuro) e, se o nome do app mudar, revisar o ícone e o texto da loja juntos.
-- **Nome e frase da loja:** trocar (não gostou de "Livre há" nem do slogan). Nome de exibição no `project.yml`; na loja, em App Store Connect > Informações do app (bundle `app.limiar` e SKU não mudam). Atualizar também boas-vindas, ícone, subtítulo e palavras-chave.
+- **Loja (decidido em 18/12):** nome "Limiar: Mudança de Hábitos" e subtítulo "Sua pausa antes de agir"; textos e checklist em `docs/loja.md`. Falta ele editar nome e subtítulo no App Store Connect (Informações do app) e o app aceitar o nome. Nome na tela do iPhone continua "Limiar". Ainda pendente: palavras-chave e descrição (rascunhos prontos), INPI, política de privacidade, capturas de tela.
 - **Trilha do som:** hoje só a chuva (fade-in 4 s, em laço). Escolha de trilha em Ajustes fica para depois (`design/som/trilhas.py` tem as outras).
 - **Servidor/banco de dados:** provável em breve. Quando vier: refazer exportar/importar/backup; tela de abertura com a cor do fundo e fade de 0,25 s; só então um carregamento tipo "esqueleto" faz sentido (dados locais abrem na hora).
 - Contador: guarda só a data de início; relógio mexido à mão altera o tempo (aviso de "relógio voltou" foi recusado por ora). Troca de fuso não altera.
