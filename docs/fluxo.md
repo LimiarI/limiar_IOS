@@ -71,6 +71,7 @@ Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias;
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
 
 ## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo em "Conta (planejado)")
+- **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: depois de Apagar tudo): "Vamos começar" vai direto ao guia; acima do botão, "Conectado como (e-mail)" e o link "Usar outra conta", que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
 - Novo usuário: Boas-vindas > "Vamos começar" > **Entrar ou criar conta** (caixa de aceite, Apple, e-mail) > **Guardando seus dados** > guia. Quem já tem dados na conta cai direto no Início (aparelho novo adota a conta inteira). Só aparece com o servidor configurado.
 - Quem já usava o app: **Ajustes > Conta > Minha conta** (Entrar, ou dados da conta). Login obrigatório para todos: onda 4.3.
 - **E-mail:** abas Entrar | Criar conta; criar pede e-mail, senha e repetir senha (mín. 8); confirmação por código de 6 números (hoje o Supabase manda link; código depende de SMTP próprio); "Esqueci a senha" leva a Recuperar senha > Código > Nova senha.
