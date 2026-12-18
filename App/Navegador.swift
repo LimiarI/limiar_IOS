@@ -167,10 +167,10 @@ struct BarraAbas: View {
             ForEach(Aba.allCases, id: \.self) { aba in
                 let ativa = nav.aba == aba
                 Button { nav.aba = aba } label: {
-                    VStack(spacing: 3) {
+                    VStack(spacing: 2) {
                         Image(systemName: aba.icone)
-                            .font(.system(size: 21, weight: .regular))
-                            .frame(width: 60, height: 32)
+                            .font(.system(size: 20, weight: .regular))
+                            .frame(width: 54, height: 30)
                             .background(ativa ? Color.destaque.opacity(0.17) : .clear, in: Capsule())
                         Text(aba.nome)
                             .font(.caption.weight(ativa ? .heavy : .semibold))
@@ -178,12 +178,14 @@ struct BarraAbas: View {
                             .minimumScaleFactor(0.8)
                     }
                     .foregroundStyle(ativa ? Color.destaque : Color.texto.opacity(0.74))
-                    .frame(maxWidth: .infinity, minHeight: 58)
+                    .frame(maxWidth: .infinity, minHeight: 54)
                 }
                 .accessibilityAddTraits(ativa ? .isSelected : [])
             }
         }
-        .padding(.top, 4)
+        // Folga em cima e embaixo parecida, para o conjunto não ficar colado no alto da barra.
+        .padding(.top, 8)
+        .padding(.bottom, 2)
         .background(Color.cartao.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Color.linha).frame(height: 1) }
     }

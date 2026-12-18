@@ -55,9 +55,9 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .pontos{display:flex;gap:6px;flex:1}
 .pontos span{height:6px;border-radius:3px;flex:1;background:var(--lin)}
 .pontos span.on{background:var(--ac)}
-.abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);padding:6px 6px 18px;border-top:1px solid var(--lin)}
+.abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);padding:8px 6px 16px;border-top:1px solid var(--lin)}
 .aba{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--tx) 74%,var(--bg))}
-.aba i{display:flex;padding:4px 0;width:60px;justify-content:center;border-radius:16px}
+.aba i{display:flex;padding:4px 0;width:54px;justify-content:center;border-radius:16px}
 .aba.on{color:var(--ac);font-weight:800}.aba.on i{background:color-mix(in srgb,var(--ac) 17%,var(--card))}
 .centro{align-items:center;text-align:center;justify-content:center}
 .field{font:inherit;font-size:15.5px;color:var(--tx);background:var(--card);border:1.5px solid var(--lin);border-radius:16px;padding:13px 14px;width:100%;box-sizing:border-box}
@@ -143,7 +143,7 @@ def blocos(g): return f'<div class="blocos"><sc-for list="{{{{ g.{g} }}}}" as="c
 FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
 def abas5(a): return abas(a)
 def abas(a):
-    def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d, 23, 1.8)}</i>{l}</button>'
+    def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d, 21, 1.8)}</i>{l}</button>'
     return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('boas', 'Bons hábitos', IC['estrela']) + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
 def linha(e, l, r, fn): return f'<button class="item" onClick="{{{{ {fn} }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></button>'
 def item(e, l, r): return f'<div class="item"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></div>'
