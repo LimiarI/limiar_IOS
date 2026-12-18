@@ -56,6 +56,9 @@ No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Dema
 ## Transições
 Abas: fade de 0,2 s e a cápsula do menu desliza. Telas de detalhe entram da direita e voltam pela direita (0,3 s). SOS e Respirar entram com fade e zoom leve; os passos do SOS e do guia deslizam. Vitória aparece em sequência. Trocas no lugar (meta, Desfazer) em fade de 0,2 s. Botões encolhem 3% ao toque. "Reduzir movimento" troca tudo por fade e deixa a onda do SOS parada.
 
+## Ajustes
+3 grupos: **Meu caminho** (Seu nome, O que quero mudar, Meus motivos, Meus momentos difíceis, Falar com alguém), **Preferências** (Lembretes e horários, Aparência, Face ID, Modo discreto) e **Conta e dados** (Minha conta, Meus dados). Ícones de traço fino, todos diferentes. Rodapé com a versão.
+
 ## Metas e dias seguidos
 - Metas: 1 h, 3 h, 6 h, 12 h; 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias; 1 ano, 1 ano e meio, 2 anos.
 - Dias seguidos: dias de participação, separada do contador. Recaída não zera. Folgas: começa com 2, ganha 1 a cada 7 dias (máximo 2). Prêmios em 3, 7, 14, 30, 60, 90, 180 e 365 dias.
@@ -74,7 +77,7 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - **Guardando seus dados:** baixa e envia; se falhar, mostra o motivo em âmbar e "Tentar de novo" (não abre o guia).
 - **Ajustes > Conta:** e-mail, entrou com, última sincronização, termos aceitos (data); Termos de Uso, Política de Privacidade (resumos provisórios), **Sair da conta**.
 - **Sair da conta:** guarda tudo antes; sem internet, avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
-- **Excluir conta** (Ajustes > Conta, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Não dá para desfazer." e, menor, "Quer uma cópia? Exporte em Meus dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
+- **Excluir conta** (Ajustes > Conta, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente." e, menor, "Quer uma cópia? Exporte em Meus dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
 - **Apagar tudo** (Meus dados) com conta apaga também da conta; o texto avisa.
 - **Sincronização:** ao voltar ao primeiro plano, 3 s depois de cada mudança e ao entrar. Sem internet nada se perde; tenta no próximo gatilho.
 - **Aceite:** caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (desmarcada) acima dos botões; sem marcar, "Aceite os termos para continuar." em âmbar. Termos reais: onda de documentação; "Termos atualizados" e "Ler texto completo" ainda não existem no app.
