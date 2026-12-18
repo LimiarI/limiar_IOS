@@ -67,7 +67,7 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
                     let livres = Int(contagem.atual(em: momento) / 86_400)
                     let generico = discreto || livres < 1
                     agendar(adiante, item.hora, item.minuto,
-                            generico ? "Hora de uma pausa." : "Você está livre há \(livres) \(livres == 1 ? "dia" : "dias").",
+                            generico ? "Hora de uma pausa." : "\(livres) \(livres == 1 ? "dia" : "dias") sem recaída.",
                             generico ? "Respire por um minuto." : "Este costuma ser um horário difícil. Respire por um minuto.", "sos")
                 case .humor:
                     agendar(adiante, item.hora, item.minuto, "Como você acordou hoje?", "Responda com um toque.", "inicio")

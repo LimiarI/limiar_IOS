@@ -2,7 +2,9 @@ import Foundation
 
 /// Textos que o app e o widget dividem. Trocar aqui troca nos dois.
 enum Rotulos {
-    static let contador = "Firme há"
+    static let contador = "Seu progresso"
+    static let semRecaida = "sem recaída"
+    static let semRecaidaTitulo = "Sem recaída"
 }
 
 /// O mínimo que o widget precisa saber. Nada de hábitos, diário ou planos.

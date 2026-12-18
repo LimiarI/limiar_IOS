@@ -23,9 +23,18 @@ struct InicioView: View {
 
         return VStack(spacing: 0) {
             HStack {
-                Text(Rotulos.contador)
-                    .font(.title.bold())
-                    .foregroundStyle(Color.texto)
+                if loja.dados.habitosAtivos.count > 1 {
+                    Menu {
+                        ForEach(loja.dados.habitosAtivos, id: \.self) { nome in
+                            Button(loja.dados.nome(de: nome)) { loja.dados.habitoAtual = nome }
+                        }
+                    } label: {
+                        Ficha(texto: "\(nomeNaTela(habito)) ▾")
+                    }
+                    .accessibilityLabel("Trocar hábito: \(nomeNaTela(habito))")
+                } else {
+                    Ficha(texto: nomeNaTela(habito))
+                }
                 Spacer()
                 Button { nav.fluxo = .ofensiva } label: {
                     HStack(spacing: 5) {
@@ -40,18 +49,6 @@ struct InicioView: View {
                     .overlay(Capsule().stroke(Color.chama.opacity(0.35), lineWidth: 1))
                 }
                 .accessibilityLabel("Dias seguidos: \(loja.dados.ofensiva().dias)")
-                if loja.dados.habitosAtivos.count > 1 {
-                    Menu {
-                        ForEach(loja.dados.habitosAtivos, id: \.self) { nome in
-                            Button(loja.dados.nome(de: nome)) { loja.dados.habitoAtual = nome }
-                        }
-                    } label: {
-                        Ficha(texto: "\(nomeNaTela(habito)) ▾")
-                    }
-                    .accessibilityLabel("Trocar hábito: \(nomeNaTela(habito))")
-                } else {
-                    Ficha(texto: nomeNaTela(habito))
-                }
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -99,39 +96,50 @@ struct InicioView: View {
             }
             Button { nav.fluxo = .progresso } label: {
                 ZStack {
-                    Circle().stroke(Color.linha, lineWidth: 12)
+                    Circle().stroke(Color.linha, lineWidth: 14)
                     Circle()
                         .trim(from: 0, to: marco.map { atual / $0.segundos } ?? 1)
-                        .stroke(Color.destaque, style: StrokeStyle(lineWidth: 12, lineCap: .round))
+                        .stroke(Color.destaque, style: StrokeStyle(lineWidth: 14, lineCap: .round))
                         .rotationEffect(.degrees(-90))
                     VStack(spacing: 2) {
-                        Text("\(dias)")
-                            .font(.system(size: 56, weight: .heavy))
-                        Text(dias == 1 ? "dia" : "dias")
-                            .font(.subheadline)
+                        Text(Rotulos.contador)
+                            .font(.footnote.weight(.bold))
                             .foregroundStyle(Color.apagado)
+                        HStack(alignment: .firstTextBaseline, spacing: 6) {
+                            Text("\(dias)")
+                                .font(.system(size: 60, weight: .heavy))
+                            Text(dias == 1 ? "dia" : "dias")
+                                .font(.title3.weight(.bold))
+                        }
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
                         Text(Duracao.relogio(atual))
                             .font(.title2.weight(.bold))
                             .monospacedDigit()
-                        if let marco {
-                            Text("próxima meta: \(marco.nome)")
-                                .font(.caption)
-                                .foregroundStyle(Color.apagado)
-                        }
+                        Text(Rotulos.semRecaida)
+                            .font(.footnote)
+                            .foregroundStyle(Color.apagado)
                     }
                     .foregroundStyle(Color.texto)
                 }
-                .frame(width: 200, height: 200)
+                .frame(width: 236, height: 236)
             }
             .accessibilityHint("Abre o progresso")
 
             Spacer(minLength: 10)
-            Button { nav.fluxo = .progresso } label: {
-                Text(contagem.periodos.isEmpty
-                     ? "Ver progresso ›"
-                     : "Somado: \(Duracao.curta(contagem.total(em: agora))) · Ver progresso ›")
+            VStack(spacing: 6) {
+                if let marco {
+                    Text("próxima meta: \(marco.nome)")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.destaque)
+                }
+                Button { nav.fluxo = .progresso } label: {
+                    Text(contagem.periodos.isEmpty
+                         ? "Ver progresso ›"
+                         : "Somado: \(Duracao.curta(contagem.total(em: agora))) · Ver progresso ›")
+                }
+                .modifier(Link2())
             }
-            .modifier(Link2())
 
             Spacer(minLength: 16)
             HumorView()

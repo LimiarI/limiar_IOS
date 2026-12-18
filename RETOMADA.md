@@ -83,3 +83,11 @@ Pronto quando: disponível na App Store.
 - 17/12 20:46: menu inferior no protótipo: ícones 26 (era 22), traço 1.8, rótulo 12 semibold em tom escuro (não "apagado"), aba ativa com pílula 60pt mais marcada + rótulo 800, linha fina no topo. Meta junto do "Somado". Real hoje: ícone 19 light, caption2, cor apagado → aplicar em BarraAbas (Navegador.swift) após aprovação.
 - 17/12 20:50: humor no Início, só no protótipo por ora (aprovação pendente): cartão de altura fixa (título de 1 linha); ao tocar, o título vira "✓ Anotado. Fica no seu calendário." por ~3,5 s (sem faixa no topo); frase de apoio e texto do plano saem do cartão; em "Muito mal" o título vira "Dia pesado? Falar com alguém ›". No app (HumorView): remover `respostas`, plano e botão extra; trocar loja.avisar do humor por confirmação no cartão (exceção à regra do avisar, só aqui); "dias seguidos" já aparece na pílula da chama. Também: faixa de retorno (RetornoView) cobre a barra do topo; reavaliar posição nas outras telas.
 - 17/12 20:50: tirar "livre há" de vez. Protótipo já atualizado (Lembretes e Notificações: "Você está há X dias sem recaída." / "X dias sem recaída."). No app: Avisos.swift:70 e AjustesView.swift:317 (usar dia/dias), Rotulos.contador → "Seu progresso", widget com rótulo "Sem recaída" no alto (ou "Seu progresso" + "sem recaída" abaixo se couber), fundo do widget Maré claro (opções A–D, aguardando escolha; recomendado C #BFE0D9). Testar widget com texto grande e iPhone menor.
+
+## 1.1.8 (17/12/2026) — Seu progresso, widget C, menu, avisos
+- Início: sem título no topo (hábito à esquerda, chama à direita); círculo 236 com "Seu progresso", "3 dias", cronômetro e "sem recaída"; "próxima meta" + "Somado" agrupados abaixo. Rotulos.contador = "Seu progresso".
+- Widget: rótulo "Sem recaída" no alto, fundo liso destaque 20% sobre o fundo do tema (opção C), número 48.
+- Menu inferior: ícone 24, rótulo caption semibold, aba ativa com pílula 60pt, linha fina no topo.
+- Avisos: "X dia(s) sem recaída." (aviso do horário difícil e exemplo em Lembretes). Sumiu o "livre há".
+- FICA PARA 1.1.9: cartão de humor de altura fixa (aguardando aprovação do Kenidy).
+- Para testar: Início (espaços, círculo com 3 dígitos), widget pequeno e médio no Maré claro/escuro e com texto grande, menu inferior, aviso de teste em Ajustes › Lembretes.

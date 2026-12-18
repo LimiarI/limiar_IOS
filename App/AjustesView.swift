@@ -314,7 +314,7 @@ struct LembretesView: View {
             Logo(largura: 34)
             VStack(alignment: .leading, spacing: 2) {
                 Text("Limiar").font(.footnote).foregroundStyle(Color.apagado)
-                Text(loja.dados.textoDiscreto ?? true ? "Hora de uma pausa." : "Você está livre há \(dias) dias.")
+                Text(loja.dados.textoDiscreto ?? true ? "Hora de uma pausa." : "\(dias) \(dias == 1 ? "dia" : "dias") sem recaída.")
                     .font(.headline)
                     .foregroundStyle(Color.texto)
                 Text("Respire por um minuto.").modifier(Apoio())

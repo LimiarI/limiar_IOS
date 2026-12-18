@@ -54,14 +54,14 @@ struct Contador: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(Rotulos.contador)
+            Text(Rotulos.semRecaidaTitulo)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(paleta.apagado)
+                .foregroundStyle(paleta.texto.opacity(0.85))
             if let inicio = instante.resumo.inicio {
                 let dias = max(0, Int(instante.date.timeIntervalSince(inicio) / 86_400))
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text("\(dias)")
-                        .font(.system(size: 46, weight: .heavy, design: .rounded))
+                        .font(.system(size: 48, weight: .heavy, design: .rounded))
                         .foregroundStyle(paleta.texto)
                     Text(dias == 1 ? "dia" : "dias")
                         .font(.title3.weight(.bold))
@@ -123,9 +123,10 @@ struct LimiarWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            LinearGradient(colors: [paleta.destaque.opacity(0.22), paleta.fundo],
-                           startPoint: .topLeading, endPoint: .bottomTrailing)
-                .background(paleta.fundo)
+            ZStack {
+                paleta.fundo
+                paleta.destaque.opacity(0.2)
+            }
         }
     }
 }
@@ -137,7 +138,7 @@ struct LimiarWidgets: Widget {
             LimiarWidgetView(instante: instante)
         }
         .configurationDisplayName(Rotulos.contador)
-        .description("Seu tempo livre, com as cores do tema do app.")
+        .description("Seu tempo sem recaída, com as cores do tema do app.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

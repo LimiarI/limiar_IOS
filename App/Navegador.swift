@@ -169,21 +169,22 @@ struct BarraAbas: View {
                 Button { nav.aba = aba } label: {
                     VStack(spacing: 3) {
                         Image(systemName: aba.icone)
-                            .font(.system(size: 19, weight: .light))
-                            .frame(width: 48, height: 28)
-                            .background(ativa ? Color.suave : .clear, in: Capsule())
+                            .font(.system(size: 24, weight: .regular))
+                            .frame(width: 60, height: 32)
+                            .background(ativa ? Color.destaque.opacity(0.17) : .clear, in: Capsule())
                         Text(aba.nome)
-                            .font(.caption2.weight(ativa ? .bold : .regular))
+                            .font(.caption.weight(ativa ? .heavy : .semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                     }
-                    .foregroundStyle(ativa ? Color.destaque : Color.apagado)
-                    .frame(maxWidth: .infinity, minHeight: 52)
+                    .foregroundStyle(ativa ? Color.destaque : Color.texto.opacity(0.74))
+                    .frame(maxWidth: .infinity, minHeight: 58)
                 }
                 .accessibilityAddTraits(ativa ? .isSelected : [])
             }
         }
         .padding(.top, 4)
         .background(Color.cartao.ignoresSafeArea(edges: .bottom))
+        .overlay(alignment: .top) { Rectangle().fill(Color.linha).frame(height: 1) }
     }
 }
