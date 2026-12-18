@@ -132,3 +132,11 @@ Pronto quando: disponível na App Store.
 
 ## 1.1.16 (18/12/2026)
 - Planos: lista nativa com deslize para apagar (swipeActions), sem engasgos e sem acionar o interruptor por engano. Diário: gesto de deslizar sem reconstruir a linha durante o arrasto.
+
+## Para a 1.1.17 (protótipo atualizado em 18/12, aguardando teste e aprovação)
+- Transições (protótipo em CSS; no app, SwiftUI): abas = fade 0,2 s + cápsula do menu desliza; telas de detalhe = entram da direita 0,3 s; SOS passo 1 e Respirar = fade + zoom leve 0,35 s; passos do SOS/guia = deslizam 0,3 s; Vitória = título e depois o resto em sequência 0,4 s; listas = linha entra/sai 0,25 s; trocas no lugar (meta, Desfazer, humor) = fade 0,2 s; botões encolhem 3% ao toque; "Reduzir movimento" vira só fade.
+- Botão flutuante único (56, direita 20, bottom 40): lápis no Diário, "+" em Bons hábitos (abre tela "Novo bom hábito"); listas ganham espaço no fim para o botão não cobrir.
+- Diário: faixa da semana com ícone por tipo (onda = vontade vencida, lápis = anotação, seta = recaída) + legenda; "Seus últimos 7 dias" em linhas com ícone e número.
+- Progresso: cartões e títulos tocáveis abrem uma explicação curta (somado, recorde, vencidas com atalho ao Diário, melhores tempos, marcos).
+- Diário: trocar o gesto de deslizar por lista nativa com swipeActions (mesmo padrão dos Planos); hoje o deslize abre a anotação por engano.
+- FUTURO (quando houver servidor): tela de abertura com a cor do fundo e fade de 0,25 s ao entrar; só aí um carregamento tipo "esqueleto" faz sentido (dados locais carregam na hora).
