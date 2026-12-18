@@ -24,7 +24,8 @@ struct RetornoView: View {
                 .background(Color.cartao, in: RoundedRectangle(cornerRadius: 18))
                 .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.destaque.opacity(0.5), lineWidth: 1))
                 .padding(.horizontal, 14)
-                .padding(.top, 4)
+                .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
+                .padding(.top, 8)
                 .onTapGesture { loja.retorno = nil }
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .accessibilityElement(children: .combine)

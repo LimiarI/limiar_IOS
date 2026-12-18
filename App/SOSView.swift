@@ -397,6 +397,8 @@ struct SOSView: View {
 struct AjudaView: View {
     @EnvironmentObject private var loja: Loja
     let voltar: () -> Void
+    /// Só quando a tela abre pelo Início: primeiro um minuto para respirar.
+    var respirar: (() -> Void)? = nil
 
     var body: some View {
         VStack(spacing: 0) {
@@ -404,6 +406,15 @@ struct AjudaView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Conversar com alguém pode ajudar.").modifier(Apoio())
+                    if let respirar {
+                        Button(action: respirar) {
+                            Label("Respirar 1 minuto antes", systemImage: "wind")
+                                .font(.headline)
+                                .foregroundStyle(Color.texto)
+                                .frame(maxWidth: .infinity, minHeight: 50)
+                                .background(Color.suave, in: Capsule())
+                        }
+                    }
                     VStack(alignment: .leading, spacing: 8) {
                         Text("CVV · 188").font(.headline).foregroundStyle(Color.texto)
                         Text("Conversa gratuita, 24 horas.").modifier(Apoio())

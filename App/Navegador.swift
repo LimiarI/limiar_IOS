@@ -152,7 +152,7 @@ struct PrincipalView: View {
         case .exportar:
             ExportarView()
         case .ajuda:
-            AjudaView { nav.fluxo = nil }
+            AjudaView(voltar: { nav.fluxo = nil }, respirar: { nav.fluxo = .respirar })
         case let .plano(plano, novo):
             PlanoEdicaoView(plano: plano, novo: novo)
         }
