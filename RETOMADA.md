@@ -154,3 +154,6 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 1. Servidor: migração 0003 (receber itens desde um cursor, `excluir_minha_conta`) + testes.
 2. App: enviar e receber (fila já existe), migrar dados locais no primeiro login, "Guardando seus dados" real.
 3. Excluir conta e Sair removendo dados do aparelho, no protótipo e no app; login obrigatório.
+
+- Onda 4.1 pronta: `supabase/migrations/0003_excluir_conta.sql` + `testes/exclusao.sql` passaram no Postgres local. Receber itens usa a leitura da tabela `itens` (cursor `recebido_em`, com folga de 2 min e mesclagem idempotente). **Falta ele rodar no Supabase** (0003, depois `exclusao.sql`, esperado `exclusao ok`).
+- Risco registrado: revogar o token da Apple na exclusão exige função de servidor com chave da Apple; decidir na onda de exclusão (antes da loja).

@@ -14,3 +14,8 @@ Regras: RLS em toda tabela; escrita só pela função (o dono vem do login); a c
 Os dois testes terminam em ROLLBACK e não deixam nada no banco.
 - Sem aceite da versão vigente, `enviar_itens` recusa o envio (erro `42501`).
 - `termos_vigentes` guarda a versão e o hash do texto de cada documento (hoje: rascunho `0`; trocar na onda de documentação).
+
+## Migração 0003 (exclusão de conta)
+No SQL Editor, nesta ordem: `migrations/0003_excluir_conta.sql`, depois `testes/exclusao.sql` (esperado: `exclusao ok`).
+Receber itens não precisa de função: o app lê a tabela `itens` com a chave pública e o login da pessoa.
+Pendente para a exclusão completa: revogar o token da Apple (exige função do servidor com chave da Apple; ver RETOMADA).
