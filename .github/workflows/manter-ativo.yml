@@ -1,0 +1,29 @@
+name: Manter banco ativo
+
+# O plano grátis do Supabase pausa o projeto após 1 semana sem uso.
+# A cada 3 dias chamamos a função ping() (só grava a hora numa tabela de controle).
+# Usa apenas a chave pública (publishable). Nunca colocar service_role nem senha do banco aqui.
+on:
+  schedule:
+    - cron: "17 11 */3 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar ping()
+        env:
+          ENDERECO: ${{ secrets.SUPABASE_URL }}
+          CHAVE: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$ENDERECO" ] || [ -z "$CHAVE" ]; then
+            echo "::notice::Segredos SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY ainda não configurados; nada a fazer."
+            exit 0
+          fi
+          resposta=$(curl -sS --fail-with-body -m 30 -X POST "$ENDERECO/rest/v1/rpc/ping" \
+            -H "apikey: $CHAVE" -H "Content-Type: application/json" -d '{}')
+          echo "ping ok: $resposta"
