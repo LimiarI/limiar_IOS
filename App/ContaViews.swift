@@ -630,7 +630,7 @@ struct ContaRaiz: View {
 }
 
 struct MinhaContaView: View {
-    private enum Sub { case nenhum, termos, privacidade, sair }
+    private enum Sub { case nenhum, termos, privacidade, sair, excluir }
 
     @EnvironmentObject private var conta: Conta
     @EnvironmentObject private var loja: Loja
@@ -638,6 +638,8 @@ struct MinhaContaView: View {
     @State private var sub = Sub.nenhum
     @State private var saindo = false
     @State private var avisoSair: String?
+    @State private var excluindo = false
+    @State private var avisoExcluir: String?
 
     var body: some View {
         switch sub {
@@ -645,6 +647,7 @@ struct MinhaContaView: View {
         case .termos: DocumentoView(tipo: .termos) { sub = .nenhum }
         case .privacidade: DocumentoView(tipo: .privacidade) { sub = .nenhum }
         case .sair: sair
+        case .excluir: excluir
         }
     }
 
@@ -701,6 +704,8 @@ struct MinhaContaView: View {
                         toque("lock", "Política de Privacidade") { sub = .privacidade }
                         Divider().overlay(Color.linha)
                         toque("rectangle.portrait.and.arrow.right", "Sair da conta") { sub = .sair }
+                        Divider().overlay(Color.linha)
+                        toque("trash", "Excluir conta") { sub = .excluir }
                     }
                 }
                 .padding(18)
@@ -725,6 +730,23 @@ struct MinhaContaView: View {
             loja.limparAparelho()
             nav.fluxo = nil
             nav.aba = .inicio
+        }
+    }
+
+    /// Só limpa o aparelho e volta às Boas-vindas depois que o servidor confirma. Se falhar, nada é apagado.
+    private func excluirConta() {
+        excluindo = true
+        avisoExcluir = nil
+        Task {
+            if await conta.excluirConta() != nil {
+                excluindo = false
+                avisoExcluir = "Não deu para excluir agora. Confira a conexão. Nada foi apagado."
+                return
+            }
+            loja.limparAparelho()
+            nav.fluxo = nil
+            nav.aba = .inicio
+            loja.avisar("Conta excluída.", ofensiva: false)
         }
     }
 
@@ -763,5 +785,32 @@ struct MinhaContaView: View {
         }
         .background(Color.fundo.ignoresSafeArea())
         .voltarComGesto { sub = .nenhum }
+    }
+
+    private var excluir: some View {
+        VStack(spacing: 0) {
+            Spacer()
+            VStack(spacing: 14) {
+                Medalha(icone: "trash")
+                Text("Excluir conta?").modifier(Titulo()).font(.title.bold())
+                Text("Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente.")
+                    .modifier(Apoio()).multilineTextAlignment(.center)
+                Text("Quer uma cópia? Exporte em Meus dados.")
+                    .font(.footnote).foregroundStyle(Color.apagado).multilineTextAlignment(.center)
+                if let avisoExcluir { AvisoAmbar(texto: avisoExcluir) }
+            }
+            .padding(.horizontal, 24)
+            Spacer()
+            VStack(spacing: 4) {
+                BotaoPrincipal(titulo: "Manter minha conta") { sub = .nenhum }
+                Button(excluindo ? "Excluindo conta…" : "Excluir minha conta") { excluirConta() }
+                    .modifier(Link2())
+                    .disabled(excluindo)
+            }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 12)
+        }
+        .background(Color.fundo.ignoresSafeArea())
+        .voltarComGesto { if !excluindo { sub = .nenhum } }
     }
 }

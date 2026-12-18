@@ -59,6 +59,11 @@ final class AutenticacaoTests: XCTestCase {
         let o = PedidosAuth.sair(token: "T")
         XCTAssertEqual(o.caminho, "/auth/v1/logout?scope=local")
         XCTAssertNil(o.corpo)
+        let x = PedidosAuth.excluirConta(token: "T")
+        XCTAssertEqual(x.metodo, "POST")
+        XCTAssertEqual(x.caminho, "/rest/v1/rpc/excluir_minha_conta")
+        XCTAssertEqual(x.token, "T")
+        XCTAssertEqual(x.corpo, Data("{}".utf8))
         XCTAssertEqual(try corpo(PedidosAuth.renovar(renovacao: "R")), ["refresh_token": "R"])
         XCTAssertEqual(try corpo(PedidosAuth.recuperar(email: "a@b.com")), ["email": "a@b.com"])
         XCTAssertEqual(try corpo(PedidosAuth.reenviar(email: "a@b.com")), ["type": "signup", "email": "a@b.com"])
@@ -226,6 +231,45 @@ final class AutenticacaoTests: XCTestCase {
         await c.sair()
         XCTAssertNil(c.sessao)
         XCTAssertEqual(t.pedidos.first?.token, "A")
+    }
+
+    func testExcluirContaTiraASessaoSoDepoisDoServidor() async throws {
+        let t = FakeTransporte()
+        t.respostas = [.success(resp(204, ""))]
+        let s = Sessao(acesso: "A", renovacao: "R", expiraEm: agora.addingTimeInterval(3000), usuarioId: "u", email: nil)
+        let c = cliente(t, sessao: s)
+        try await c.excluirConta()
+        XCTAssertNil(c.sessao)
+        XCTAssertEqual(t.pedidos.first?.caminho, "/rest/v1/rpc/excluir_minha_conta")
+        XCTAssertEqual(t.pedidos.first?.token, "A")
+    }
+
+    func testExcluirContaSemInternetMantemASessao() async {
+        let t = FakeTransporte()
+        t.respostas = [.failure(URLError(.notConnectedToInternet))]
+        let s = Sessao(acesso: "A", renovacao: "R", expiraEm: agora.addingTimeInterval(3000), usuarioId: "u", email: nil)
+        let c = cliente(t, sessao: s)
+        do {
+            try await c.excluirConta()
+            XCTFail("devia falhar")
+        } catch {
+            XCTAssertEqual(error as? ErroAuth, .semConexao)
+        }
+        XCTAssertNotNil(c.sessao)
+    }
+
+    func testExcluirContaRecusadaMantemASessao() async {
+        let t = FakeTransporte()
+        t.respostas = [.success(resp(500, "{\"message\":\"falhou\"}"))]
+        let s = Sessao(acesso: "A", renovacao: "R", expiraEm: agora.addingTimeInterval(3000), usuarioId: "u", email: nil)
+        let c = cliente(t, sessao: s)
+        do {
+            try await c.excluirConta()
+            XCTFail("devia falhar")
+        } catch {
+            XCTAssertEqual(error as? ErroAuth, .servidor("falhou"))
+        }
+        XCTAssertNotNil(c.sessao)
     }
 
     func testSessaoVencidaComMargem() {

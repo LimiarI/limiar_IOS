@@ -181,6 +181,18 @@ final class Conta: ObservableObject {
         await cliente.sair()
     }
 
+    /// Apaga a conta no servidor. Só limpa o que é local se o servidor confirmar; devolve o erro se falhar.
+    func excluirConta() async -> ErroAuth? {
+        let erro = await executar { try await cliente.excluirConta() }
+        if erro == nil {
+            padrao.removeObject(forKey: "limiar.aceitoEm")
+            padrao.removeObject(forKey: "limiar.provedor")
+            aceitoEm = nil
+            aceiteMarcado = false
+        }
+        return erro
+    }
+
     /// Registra no servidor o aceite dos documentos vigentes. Se falhar, tenta de novo na próxima abertura.
     func registrarAceites() async {
         guard sessao != nil, let token = try? await cliente.tokenValido() else { return }

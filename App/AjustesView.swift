@@ -21,24 +21,20 @@ struct AjustesView: View {
                         item("target", "O que quero mudar", "\(loja.dados.habitos.count)") { nav.fluxo = .meusHabitos }
                         item("heart", "Meus motivos", "\(loja.dados.motivos.count)") { nav.fluxo = .meusMotivos }
                         item("water.waves", "Meus momentos difíceis") { nav.fluxo = .meusMomentos }
-                    }
-                    if Configuracao.contaDisponivel {
-                        grupo("Conta") {
-                            item("person", "Minha conta", conta.sessao == nil ? "Entrar" : "Conectado") { nav.fluxo = .conta }
-                        }
-                    }
-                    grupo("Apoio") {
                         item("bubble.left", "Falar com alguém") { nav.fluxo = .ajuda }
                     }
                     grupo("Preferências") {
                         item("bell", "Lembretes e horários") { nav.fluxo = .lembretes }
                         item("paintpalette", "Aparência", Tema.atual.nome) { nav.fluxo = .aparencia }
-                    }
-                    grupo("Privacidade") {
                         chave("faceid", "Face ID", faceID)
                         chave("eye.slash", "Modo discreto", Binding(
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
+                    }
+                    grupo("Conta e dados") {
+                        if Configuracao.contaDisponivel {
+                            item("person", "Minha conta", conta.sessao == nil ? "Entrar" : "Conectado") { nav.fluxo = .conta }
+                        }
                         item("externaldrive", "Meus dados") { nav.fluxo = .meusDados }
                     }
                     Text("Limiar · versão \(versao)")
@@ -375,8 +371,8 @@ struct ApagarView: View {
                 .accessibilityHidden(true)
             Text("Apagar tudo?").modifier(Titulo())
             Text(conta.sessao == nil
-                 ? "Contadores, diário e planos serão removidos. Não dá para desfazer."
-                 : "Contadores, diário e planos serão removidos deste iPhone e da sua conta. Não dá para desfazer.")
+                 ? "Contadores, diário e planos serão removidos. Esta ação é permanente."
+                 : "Contadores, diário e planos serão removidos deste iPhone e da sua conta. Esta ação é permanente.")
                 .modifier(Apoio())
                 .multilineTextAlignment(.center)
             Spacer()

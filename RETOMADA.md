@@ -1,6 +1,6 @@
 # Retomada
 
-Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight; conta e sincronização funcionando no iPhone dele.
+Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.0 em compilação: excluir conta); conta e sincronização funcionando no iPhone dele.
 
 ## Situação
 - **Pronto e testado por ele no iPhone:** login com Apple, login com e-mail (pelo link de confirmação), aceite dos termos com prova no servidor, sincronização (enviar, baixar, sair e entrar de novo devolve os dados).
@@ -9,7 +9,7 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight; conta e s
 - **Há mais de um chat mexendo no repositório** (este, de produto, e um de design e marca). Sempre `git pull` antes de começar e antes de subir versão.
 
 ## Próximos passos (ordem)
-1. **Onda 4.3: excluir conta** (em andamento). 4.3a: protótipo (`excluirconta`, `excluirerro`), fluxo e conexões atualizados em 18/12; falta a aprovação dele e o código.
+1. **Onda 4.3: excluir conta** (em andamento). 4.3a: protótipo aprovado e código feito (1.5.0: Ajustes em 3 grupos, tela Excluir conta, `rpc/excluir_minha_conta`, texto "Esta ação é permanente."); falta ele testar no iPhone (pedir backup antes). Para testar a exclusão com Apple, esperar a 4.3b.
    - a) App: linha "Excluir conta" em Ajustes > Conta, tela de confirmação do protótipo (`excluirconta`), chamar `rpc/excluir_minha_conta` (já existe e passou nos testes), sair, limpar o aparelho (`Loja.limparAparelho()`), voltar às boas-vindas. Texto: "Sua conta e tudo o que está guardado nela serão apagados, também deste iPhone. Não dá para desfazer." Atualizar protótipo, `docs/fluxo.md`, `docs/conexoes.md`, Mapa do fluxo antes de codar.
    - b) Revogar o token da Apple (exigência da Apple para quem entra com Apple). Precisa de função de servidor (Supabase Edge Function) com chave `.p8` de "Sign in with Apple" criada por ele no portal da Apple; segredos só no Supabase. O app mandaria o `authorizationCode` na exclusão. Antes do envio à loja; guiar passo a passo e nunca receber a chave no chat.
    - c) Login obrigatório para todos (hoje é opcional para quem já usava o app; Ajustes > Conta > Entrar).
@@ -60,6 +60,7 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight; conta e s
 | 1.2.6 | Fila de sincronização local (sem mudança visível) |
 | 1.3.0 | Conta: Apple e e-mail, aceite dos termos, logo novo, Sign in with Apple |
 | 1.4.0 a 1.4.2 | Sincronização com a conta, Sair com guarda e limpeza do aparelho, motivo visível de falha, fundo da área segura, e-mail longo em Conta |
+| 1.5.0 | Excluir conta (4.3a), Ajustes em 3 grupos, texto "Esta ação é permanente." |
 
 ## Detalhes técnicos que ajudam
 - Dados em UserDefaults (`Dados` Codable); campos novos são opcionais. `Loja.avisar(...)` mostra a pílula e vibra.

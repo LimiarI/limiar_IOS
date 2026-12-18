@@ -117,6 +117,11 @@ public enum PedidosAuth {
         PedidoHTTP(metodo: "POST", caminho: "/auth/v1/logout?scope=local", corpo: nil, token: token)
     }
 
+    /// Apaga a própria conta no servidor (função `excluir_minha_conta`, migração 0003). Os itens somem junto.
+    public static func excluirConta(token: String) -> PedidoHTTP {
+        PedidoHTTP(metodo: "POST", caminho: "/rest/v1/rpc/excluir_minha_conta", corpo: Data("{}".utf8), token: token)
+    }
+
     private struct Corpo: Decodable {
         struct Usuario: Decodable {
             var id: String
@@ -265,6 +270,14 @@ public final class ClienteAuth {
             definir(nil)
             throw ErroAuth.sessaoExpirada
         }
+    }
+
+    /// Apaga a conta no servidor. Só tira a sessão daqui se o servidor confirmar; se falhar, nada muda.
+    public func excluirConta() async throws {
+        let token = try await tokenValido()
+        let r = try await enviar(PedidosAuth.excluirConta(token: token))
+        try exigirSucesso(r)
+        definir(nil)
     }
 
     /// Sai da conta neste aparelho. Mesmo sem internet a sessão local é apagada.
