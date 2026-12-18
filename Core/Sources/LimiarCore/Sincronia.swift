@@ -31,6 +31,12 @@ public struct EstadoSync: Codable, Equatable {
     public var itens: [String: ItemSync] = [:]
     /// Chave → `atualizado` da versão que o servidor já tem.
     public var enviados: [String: Date] = [:]
+    /// Até onde já baixamos do servidor (`recebido_em` do último item lido).
+    public var cursor: Date?
+    /// A conta a que este estado pertence. Se mudar, o que foi "enviado" não vale mais.
+    public var usuario: String?
+    /// Última sincronização completa.
+    public var ultima: Date?
 
     public init() {}
 }
@@ -44,7 +50,7 @@ public enum Sincronia {
     public static func registrar(_ retrato: [String: Data], em estado: inout EstadoSync,
                                  agora: Date, dispositivo: String) {
         for (chave, valor) in retrato {
-            if let atual = estado.itens[chave], atual.valor == valor { continue }
+            if let atual = estado.itens[chave], iguais(atual.valor, valor) { continue }
             estado.itens[chave] = ItemSync(chave: chave, valor: valor, atualizado: agora, dispositivo: dispositivo)
         }
         for (chave, item) in estado.itens where retrato[chave] == nil && !item.apagado {
@@ -57,12 +63,29 @@ public enum Sincronia {
     public static func mesclar(_ recebidos: [ItemSync], em estado: inout EstadoSync) -> Set<String> {
         var mudou = Set<String>()
         for item in recebidos {
-            if let atual = estado.itens[item.chave], !item.vence(atual) { continue }
+            if let atual = estado.itens[item.chave] {
+                // A mesma versão voltando do servidor (ida e volta pelo JSON) não é novidade.
+                if atual.atualizado == item.atualizado, atual.dispositivo == item.dispositivo,
+                   iguais(atual.valor, item.valor) {
+                    estado.enviados[item.chave] = item.atualizado
+                    continue
+                }
+                if !item.vence(atual) { continue }
+            }
             estado.itens[item.chave] = item
             estado.enviados[item.chave] = item.atualizado
             mudou.insert(item.chave)
         }
         return mudou
+    }
+
+    /// Mesmo conteúdo, mesmo que o servidor tenha reescrito o JSON (ordem das chaves, 1 e 1.0).
+    public static func iguais(_ a: Data?, _ b: Data?) -> Bool {
+        if a == b { return true }
+        guard let a, let b,
+              let x = try? JSONSerialization.jsonObject(with: a, options: .fragmentsAllowed),
+              let y = try? JSONSerialization.jsonObject(with: b, options: .fragmentsAllowed) else { return false }
+        return (x as AnyObject).isEqual(y)
     }
 
     /// A fila de envio: o que o servidor ainda não confirmou.

@@ -157,3 +157,9 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 
 - Onda 4.1 pronta: `supabase/migrations/0003_excluir_conta.sql` + `testes/exclusao.sql` passaram no Postgres local. Receber itens usa a leitura da tabela `itens` (cursor `recebido_em`, com folga de 2 min e mesclagem idempotente). **Falta ele rodar no Supabase** (0003, depois `exclusao.sql`, esperado `exclusao ok`).
 - Risco registrado: revogar o token da Apple na exclusão exige função de servidor com chave da Apple; decidir na onda de exclusão (antes da loja).
+
+## Onda 4.2 (18/12): sincronização no app, versão 1.4.0
+- Feito: `ServidorItens.swift` (+ testes) no Core; `Sincronizador`/`Loja.sincronizar` no app; gatilhos em `RaizView` (abrir, 3 s após mudança, login); "Guardando seus dados" real; Sair guarda antes e depois remove os dados do iPhone; Conta mostra última sincronização.
+- Cuidados de projeto: comparação semântica do JSON (o servidor reescreve ordem/números) para não ficar recarimbando; aparelho novo adota a conta; troca de conta zera `enviados` e cursor.
+- Testar (dele): 1) abrir Conta e ver "Última sincronização"; 2) conferir `itens` no Supabase; 3) Sair e entrar de novo: dados voltam; 4) Apagar tudo com conta apaga na conta também (cuidado).
+- Falta (4.3): excluir conta (função `excluir_minha_conta` já no servidor; revogar token da Apple) e login obrigatório.

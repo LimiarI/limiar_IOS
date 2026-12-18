@@ -362,6 +362,7 @@ struct LembretesView: View {
 struct ApagarView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    @EnvironmentObject private var conta: Conta
 
     var body: some View {
         VStack(spacing: 14) {
@@ -373,7 +374,9 @@ struct ApagarView: View {
                 .background(Color.suave, in: Circle())
                 .accessibilityHidden(true)
             Text("Apagar tudo?").modifier(Titulo())
-            Text("Contadores, diário e planos serão removidos. Não dá para desfazer.")
+            Text(conta.sessao == nil
+                 ? "Contadores, diário e planos serão removidos. Não dá para desfazer."
+                 : "Contadores, diário e planos serão removidos deste iPhone e da sua conta. Não dá para desfazer.")
                 .modifier(Apoio())
                 .multilineTextAlignment(.center)
             Spacer()

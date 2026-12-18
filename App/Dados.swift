@@ -415,6 +415,7 @@ final class Loja: ObservableObject {
     private let chave = "limiar.dados"
     /// Anota o que mudou para a conta (fila local, funciona sem internet).
     private let sincronizador = Sincronizador()
+    private var emSincronia = false
     /// Preenchido quando a ação da vez foi a primeira participação do dia.
     private var ofensivaDoDia: String?
 
@@ -479,6 +480,54 @@ final class Loja: ObservableObject {
         retorno = nil
         Avisos.reagendar(dados)
         avisar("Backup importado.", ofensiva: false)
+    }
+
+    /// Contra o servidor: baixa o que veio de outros aparelhos e envia a fila. Verdadeiro se nada ficou pendente.
+    @MainActor
+    func sincronizar(conta: Conta) async -> Bool {
+        guard !emSincronia, let usuario = conta.sessao?.usuarioId else { return false }
+        emSincronia = true
+        defer { emSincronia = false }
+        guard let token = await conta.token() else { return false }
+        if conta.aceitoEm == nil { await conta.registrarAceites() }
+        sincronizador.entrarNaConta(usuario)
+        let servidor = ClienteItens(transporte: TransporteSupabase())
+        do {
+            let busca = try await servidor.buscar(desde: sincronizador.cursorComFolga, token: token)
+            let novo = dados.contagens == nil && !dados.guiaConcluido
+            if sincronizador.receber(busca.itens, ultimo: busca.ultimo, aparelhoNovo: novo) {
+                dados.aplicar(sincronizador.dadosDoEstado)
+                Avisos.reagendar(dados)
+            }
+            while true {
+                let lote = sincronizador.proximoLote()
+                if lote.isEmpty { break }
+                try await servidor.enviar(lote, token: token)
+                sincronizador.confirmar(lote)
+            }
+            sincronizador.concluiu()
+            objectWillChange.send()
+            return true
+        } catch ErroSync.aceitePendente {
+            await conta.registrarAceites()
+            return false
+        } catch {
+            return false
+        }
+    }
+
+    var pendentesNaConta: Int { sincronizador.pendentes }
+    var ultimaSincronizacao: Date? { sincronizador.ultima }
+
+    /// Tira os dados deste iPhone sem avisar a conta (ao sair). Eles continuam lá e voltam no próximo login.
+    func limparAparelho() {
+        dados = Dados()
+        retorno = nil
+        ofensivaDoDia = nil
+        UserDefaults.standard.removeObject(forKey: chave)
+        UserDefaults.standard.removeObject(forKey: chave + ".copia")
+        sincronizador.zerar()
+        Avisos.reagendar(dados)
     }
 
     func apagarTudo() {

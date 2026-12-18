@@ -119,6 +119,53 @@ final class Sincronizador {
     }
 
     var pendentes: Int { Sincronia.pendentes(estado).count }
+    var ultima: Date? { estado.ultima }
+
+    /// Primeira vez com esta conta neste aparelho: o que foi "enviado" para outra conta não vale.
+    func entrarNaConta(_ usuario: String) {
+        guard estado.usuario != usuario else { return }
+        estado.usuario = usuario
+        estado.enviados = [:]
+        estado.cursor = nil
+        estado.ultima = nil
+        gravar()
+    }
+
+    /// De onde baixar. Volta 2 minutos para não perder o que chegou ao servidor fora de ordem.
+    var cursorComFolga: Date? { estado.cursor.map { $0.addingTimeInterval(-120) } }
+
+    /// Junta o que veio da conta. Aparelho recém-instalado (só valores de fábrica) adota a conta inteira,
+    /// para o vazio deste aparelho não sobrescrever o que já existe lá.
+    /// Devolve verdadeiro se os dados do app precisam ser refeitos.
+    func receber(_ itens: [ItemSync], ultimo: Date?, aparelhoNovo: Bool) -> Bool {
+        if aparelhoNovo, !itens.isEmpty, estado.enviados.isEmpty { estado.itens = [:] }
+        let mudou = Sincronia.mesclar(itens, em: &estado)
+        if let ultimo { estado.cursor = max(estado.cursor ?? ultimo, ultimo) }
+        gravar()
+        return !mudou.isEmpty
+    }
+
+    var dadosDoEstado: DadosSync { DadosSync(itens: Sincronia.retrato(estado)) }
+
+    func proximoLote() -> [ItemSync] {
+        Array(Sincronia.pendentes(estado).prefix(ServidorItens.tamanhoLote))
+    }
+
+    func confirmar(_ lote: [ItemSync]) {
+        Sincronia.confirmar(lote, em: &estado)
+        gravar()
+    }
+
+    func concluiu() {
+        estado.ultima = Date()
+        gravar()
+    }
+
+    /// Esquece tudo o que era desta conta neste aparelho (ao sair). Não gera "apagado" para a conta.
+    func zerar() {
+        estado = EstadoSync()
+        gravar()
+    }
 
     private func gravar() {
         guard let bytes = try? JSONEncoder().encode(estado) else { return }

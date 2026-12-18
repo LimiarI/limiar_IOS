@@ -100,3 +100,4 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 |---|---|---|
 | Aceite dos termos | Conta > "Termos aceitos" (data devolvida pelo servidor) | Registro de prova no servidor; medir aceites sem falha de rede |
 | E-mail / Apple | Conta > "E-mail" e "Entrou com" | — |
+| Dados do app (todos) | Voltam ao entrar em outro aparelho e em Conta > "Última sincronização" | Fila local + envio em lotes; medir itens pendentes e falhas de envio |

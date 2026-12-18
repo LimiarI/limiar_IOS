@@ -89,3 +89,10 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - Quem já usa o app: Ajustes > Conta > Minha conta (Entrar / dados da conta). O login obrigatório para todos entra junto com a sincronização (onda 4).
 - Diferenças provisórias em relação ao protótipo (voltam a ficar iguais na onda 4): sem "Última sincronização", sem "Excluir conta", "Sair da conta" mantém os dados no iPhone, "Preparando sua conta" no lugar de "Guardando seus dados", resumos de Termos/Política marcados como provisórios, sem "Ler texto completo", sem "Termos atualizados".
 - Botão do Google só aparece com `Configuracao.googleAtivo`.
+
+## Sincronização (1.4.0)
+- Ao abrir o app, 3 s depois de cada mudança e ao entrar: baixa o que veio da conta e envia a fila. Sem internet nada se perde; tenta de novo no próximo gatilho.
+- Primeiro login: dados deste iPhone sobem; aparelho novo (só valores de fábrica) adota a conta inteira.
+- Sair da conta: guarda tudo antes; se não der (sem internet), avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
+- Apagar tudo (Meus dados) com conta: apaga também da conta (o texto avisa).
+- Conta mostra "Última sincronização". Continua provisório: sem "Excluir conta", resumos de Termos/Política provisórios.

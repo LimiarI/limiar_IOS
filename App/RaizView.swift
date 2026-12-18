@@ -13,6 +13,7 @@ struct RaizView: View {
     @State private var iniciado = false
     /// Uma chamada automática ao Face ID por abertura; se a pessoa cancelar, fica o botão.
     @State private var pedir = false
+    @State private var agendada: Task<Void, Never>?
 
     var body: some View {
         ZStack {
@@ -20,6 +21,15 @@ struct RaizView: View {
             RetornoView()
             if trancado {
                 BloqueioView(entrar: destrancar)
+            }
+        }
+        .onChange(of: loja.dados) { _, _ in
+            // Depois de mexer nos dados, espera um pouco e manda para a conta.
+            agendada?.cancel()
+            agendada = Task {
+                try? await Task.sleep(for: .seconds(3))
+                guard !Task.isCancelled else { return }
+                sincronizarAgora()
             }
         }
         .onChange(of: loja.dados.guiaConcluido) { _, concluido in
@@ -43,7 +53,7 @@ struct RaizView: View {
                 trancado = true
                 pedir = true
             }
-            if nova == .active { pedirSeAtivo(); lerDestinoPendente() }
+            if nova == .active { pedirSeAtivo(); lerDestinoPendente(); sincronizarAgora() }
             if nova != .inactive { Avisos.reagendar(loja.dados) }
         }
     }
@@ -111,6 +121,11 @@ struct RaizView: View {
             .animation(.easeInOut(duration: 0.3), value: passo)
             .clipped()
         }
+    }
+
+    private func sincronizarAgora() {
+        guard conta.sessao != nil else { return }
+        Task { _ = await loja.sincronizar(conta: conta) }
     }
 
     /// O widget deixa o destino aqui quando o toque abre o app (ex.: pílula SOS).

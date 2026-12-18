@@ -171,6 +171,11 @@ final class Conta: ObservableObject {
     /// Verdadeiro logo depois de entrar, sem esperar a atualização da tela.
     var entrouAgora: Bool { cliente.sessao != nil }
 
+    /// Token pronto para falar com o servidor (renova se precisar).
+    func token() async -> String? {
+        try? await cliente.tokenValido()
+    }
+
     /// Sai da conta neste iPhone. Os dados daqui ficam: a cópia na conta só começa na próxima versão.
     func sair() async {
         await cliente.sair()

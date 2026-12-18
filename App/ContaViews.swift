@@ -120,6 +120,7 @@ struct ContaFlow: View {
     private enum Etapa { case entrar, email, codigo, recuperar, novaSenha, preparando, semConexao, termos, privacidade }
 
     @EnvironmentObject private var conta: Conta
+    @EnvironmentObject private var loja: Loja
     @Environment(\.accessibilityReduceMotion) private var reduzir
     let voltar: () -> Void
     let concluir: () -> Void
@@ -501,7 +502,7 @@ struct ContaFlow: View {
         VStack(spacing: 22) {
             Spacer()
             Logo(largura: 110)
-            Text("Preparando sua conta").modifier(Titulo()).font(.title.bold())
+            Text("Guardando seus dados").modifier(Titulo()).font(.title.bold())
             Text("Isso leva alguns segundos.").modifier(Apoio())
             ProgressView().tint(Color.destaque)
             Spacer()
@@ -509,7 +510,8 @@ struct ContaFlow: View {
         .frame(maxWidth: .infinity)
         .task {
             await conta.registrarAceites()
-            try? await Task.sleep(for: .milliseconds(900))
+            _ = await loja.sincronizar(conta: conta)
+            try? await Task.sleep(for: .milliseconds(600))
             concluir()
         }
     }
@@ -612,8 +614,11 @@ struct MinhaContaView: View {
     private enum Sub { case nenhum, termos, privacidade, sair }
 
     @EnvironmentObject private var conta: Conta
+    @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
     @State private var sub = Sub.nenhum
+    @State private var saindo = false
+    @State private var avisoSair: String?
 
     var body: some View {
         switch sub {
@@ -632,6 +637,14 @@ struct MinhaContaView: View {
         return f.string(from: d)
     }
 
+    private var ultimaSync: String {
+        guard let d = loja.ultimaSincronizacao else { return "Ainda não" }
+        let f = RelativeDateTimeFormatter()
+        f.locale = Locale(identifier: "pt_BR")
+        f.unitsStyle = .full
+        return Date().timeIntervalSince(d) < 60 ? "Agora" : f.localizedString(for: d, relativeTo: Date())
+    }
+
     private var principal: some View {
         VStack(spacing: 0) {
             Cabecalho(titulo: "Conta") { nav.fluxo = nil }
@@ -642,9 +655,11 @@ struct MinhaContaView: View {
                         Divider().overlay(Color.linha)
                         Linha(icone: "person", nome: "Entrou com", valor: conta.provedor)
                         Divider().overlay(Color.linha)
+                        Linha(icone: "icloud", nome: "Última sincronização", valor: ultimaSync)
+                        Divider().overlay(Color.linha)
                         Linha(icone: "checkmark", nome: "Termos aceitos", valor: aceite)
                     }
-                    Text("Seus dados ficam neste iPhone. A cópia na conta chega na próxima versão.")
+                    Text("Seus dados ficam neste iPhone e na sua conta. Sem internet, o app continua funcionando e sincroniza quando a conexão voltar.")
                         .modifier(Apoio())
                         .padding(.horizontal, 4)
                     Cartao {
@@ -660,6 +675,24 @@ struct MinhaContaView: View {
         }
         .background(Color.fundo.ignoresSafeArea())
         .voltarComGesto { nav.fluxo = nil }
+    }
+
+    /// Só sai depois de guardar tudo na conta; sem internet, não tira nada do aparelho.
+    private func sairDaConta() {
+        saindo = true
+        avisoSair = nil
+        Task {
+            let ok = await loja.sincronizar(conta: conta)
+            guard ok, loja.pendentesNaConta == 0 else {
+                saindo = false
+                avisoSair = "Não deu para guardar seus dados agora. Conecte-se e tente de novo."
+                return
+            }
+            await conta.sair()
+            loja.limparAparelho()
+            nav.fluxo = nil
+            nav.aba = .inicio
+        }
     }
 
     private func toque(_ icone: String, _ nome: String, _ acao: @escaping () -> Void) -> some View {
@@ -680,20 +713,17 @@ struct MinhaContaView: View {
             VStack(spacing: 14) {
                 Medalha(icone: "rectangle.portrait.and.arrow.right")
                 Text("Sair da conta?").modifier(Titulo()).font(.title.bold())
-                Text("Você sai da conta neste iPhone. Os dados daqui continuam no aparelho.")
+                Text("Os dados deste iPhone serão removidos. Eles continuam na sua conta e voltam quando você entrar de novo.")
                     .modifier(Apoio()).multilineTextAlignment(.center)
+                if let avisoSair { AvisoAmbar(texto: avisoSair) }
             }
             .padding(.horizontal, 24)
             Spacer()
             VStack(spacing: 4) {
                 BotaoPrincipal(titulo: "Continuar logado") { sub = .nenhum }
-                Button("Sair") {
-                    Task {
-                        await conta.sair()
-                        nav.fluxo = nil
-                    }
-                }
-                .modifier(Link2())
+                Button(saindo ? "Guardando seus dados…" : "Sair") { sairDaConta() }
+                    .modifier(Link2())
+                    .disabled(saindo)
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 12)
