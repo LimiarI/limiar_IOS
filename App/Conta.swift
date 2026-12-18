@@ -50,7 +50,7 @@ enum Chaveiro {
 /// Entrar com a Apple: pede a autorização do sistema e devolve o token e o nonce.
 @MainActor
 final class LoginApple: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
-    private var continuacao: CheckedContinuation<(String, String), Error>?
+    private var continuacao: CheckedContinuation<(token: String, nonce: String), Error>?
     private var nonce = ""
 
     func pedir() async throws -> (token: String, nonce: String) {
