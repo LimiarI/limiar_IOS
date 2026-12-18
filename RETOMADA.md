@@ -77,3 +77,4 @@ Pronto quando: disponível na App Store.
 - Como: rodar `python3 design/gerar.py`, conferir a prancha (`design/prancha.py`) e publicar de design/project/ no artefato (publish_files, mode patch, Main, Fluxo, canvas.json e quadros novos/alterados). Ler o canvas.json do artefato antes, para não desfazer posições mexidas por ele.
 - Atualizado em 17/12 para a 1.1.7 (versão 1797553481-1e52 do artefato).
 - Pranchas (PNG) só quando o Kenidy pedir (17/12). O artefato segue atualizado a cada versão.
+- 17/12 20:35: Início redesenhado SÓ NO PROTÓTIPO (artefato atualizado, app ainda não): "Seu progresso" dentro do círculo, acima do número; "dias sem recaída" abaixo; "próxima meta" fora do círculo; topo só com hábito e chama; chip de recorde removido do Início; "Somado: X · Ver progresso ›" mantido. Falta o Kenidy aprovar; depois aplicar no app (InicioView, Rotulos.contador) e no widget, na próxima remessa do TestFlight.
