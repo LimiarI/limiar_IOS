@@ -21,6 +21,8 @@ flowchart TD
   I -->|Anotar| Rg
   I -->|Círculo| Pr[Progresso]
   I -->|Ofensiva| O[Ofensiva]
+  I -->|Humor difícil| Re
+  I -->|Humor pesado| H
   I --> Di[Diário] --> Cal[Calendário]
   Di --> Pa[Padrões] --> N[Plano]
   I --> Pl[Planos] --> N
