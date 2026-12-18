@@ -67,7 +67,7 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:left .2s}
 .sw.on{background:var(--ac)}.sw.on::after{left:23px}
 .pill,.toast{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:var(--tx);font-size:15px;font-weight:600;padding:0 8px 0 16px;text-align:center;animation:sobe .3s ease both}
-.fab{position:absolute;right:20px;bottom:100px;width:56px;height:56px;border-radius:28px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:4}
+.fab{position:absolute;right:20px;bottom:132px;width:56px;height:56px;border-radius:28px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.22);z-index:4}
 .pill{align-self:center}.pill button,.toast button{color:var(--ac);font-weight:700;padding:0 10px;min-height:44px}
 .toast{position:absolute;left:0;right:0;bottom:104px;margin:0 auto;width:max-content;max-width:calc(100% - 128px);z-index:5;padding:0 18px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
 .respira{width:262px;height:262px;position:relative;display:flex;align-items:center;justify-content:center;align-self:center;flex:none}
@@ -221,7 +221,7 @@ tela('vitoria', f'{conf}<div class="corpo centro" style="gap:16px"><span class="
 
 # ---------- recaída e registro ----------
 tela('recai', f'<div class="topo" style="justify-content:flex-end">{fechar()}</div><div class="corpo centro"><span class="medalha" aria-hidden="true">@@refazer</span><h1>Recomeçar faz parte</h1><p>Que bom que você veio contar. Tudo o que você conquistou continua aqui.</p><div class="lista" style="align-self:stretch;text-align:left">{item("✨","Total livre","41 dias")}{item("🏆","Recorde","12 dias")}{item("🌟","Vontades vencidas","18")}</div><div class="card" style="align-self:stretch;background:var(--soft);text-align:left"><span class="peq">Antes de anotar</span><h2>Nas últimas vezes, o que ajudou foi sair do quarto e beber água.</h2></div><div class="card" style="align-self:stretch;background:var(--quente)"><h2>Seus bons hábitos de hoje</h2><span class="peq">{{{{ resumoBoas }}}}</span></div></div><div class="rodape">{pri("Recomeçar agora","recair")}{txt("Cancelar","go.inicio")}</div>')
-tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Se quiser anotar. Já marquei o que você costuma sentir; mude se precisar.</span><h2>Como você estava?</h2>{chips("emocao")}<h2>Onde?</h2>{chips("onde")}<label for="nota" style="font-weight:700;font-size:17px">{{{{ notaTitulo }}}}</label><textarea id="nota" class="field" rows="3" style="resize:none" placeholder="{{{{ notaEx }}}}"></textarea><div class="card" style="flex-direction:row;align-items:center;gap:12px"><h2 style="flex:1;font-size:15px">Conta como vontade vencida</h2><button role="switch" aria-checked="{{{{ sw.venci.on }}}}" aria-label="Conta como vontade vencida" class="{{{{ sw.venci.cls }}}}" onClick="{{{{ sw.venci.tap }}}}"></button></div><span class="peq">Se for uma vitória do SOS: “O que você fez ajudou?” — toque para tirar o que não ajudou.</span></div><div class="rodape"><div class="lado">{sec("Pular","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
+tela('registro', f'<div class="topo"><h2 style="flex:1;font-size:20px">{{{{ regTitulo }}}}</h2>{fechar("fimRegistro")}</div><div class="corpo" style="gap:10px"><span class="peq">Opcional. O que você costuma sentir já vem marcado.</span><h2>Como você se sentia?</h2>{chips("emocao")}<h2>Onde você estava?</h2>{chips("onde")}<label for="nota" style="font-weight:700;font-size:17px">{{{{ notaTitulo }}}}</label><textarea id="nota" class="field" rows="3" style="resize:none" placeholder="{{{{ notaEx }}}}"></textarea><sc-if value="{{{{ ehNovo }}}}" hint-placeholder-val="{{{{ false }}}}"><button class="{{{{ vencidaCls }}}}" aria-pressed="{{{{ sw.venci.on }}}}" onClick="{{{{ sw.venci.tap }}}}" style="align-self:flex-start;display:flex;align-items:center;gap:8px">'+sv("onda",18,1.8)+f'Venci uma vontade</button></sc-if></div><div class="rodape"><div class="lado">{sec("{{ pularTxt }}","fimRegistro")}{pri("Salvar","salvarRegistro")}</div></div>')
 
 # ---------- diário ----------
 def semana():
@@ -413,9 +413,9 @@ class Component extends DCLogic {
       recair: () => ir('registro', doCostume({ anterior: base, base: Date.now(), recaiEm: Date.now(), tipo: 'recaida' })),
       anotarVitoria: () => ir('registro', doCostume({ tipo: 'vitoria' })),
       novoRegistro: () => ir('registro', doCostume({ tipo: 'novo' })),
-      regTitulo: st.tipo === 'vitoria' ? 'Anotar este momento' : st.tipo === 'novo' ? 'Nova anotação' : 'O que aconteceu?',
-      notaTitulo: st.tipo === 'vitoria' ? 'O que ajudou?' : st.tipo === 'novo' ? 'Quer escrever algo?' : 'O que passou pela cabeça?',
-      notaEx: st.tipo === 'vitoria' ? 'Ex.: saí para caminhar' : 'Ex.: só hoje não tem problema',
+      ehNovo: st.tipo === 'novo', vencidaCls: st.sw.venci ? 'chip on' : 'chip', pularTxt: st.tipo === 'novo' ? 'Cancelar' : 'Pular', regTitulo: st.tipo === 'vitoria' ? 'Anotar a vontade vencida' : st.tipo === 'novo' ? 'Nova anotação' : 'O que aconteceu?',
+      notaTitulo: st.tipo === 'vitoria' ? 'O que ajudou?' : st.tipo === 'novo' ? 'Observações (opcional)' : 'O que passou pela cabeça?',
+      notaEx: st.tipo === 'vitoria' ? 'Ex.: saí para caminhar' : st.tipo === 'novo' ? 'Ex.: dia puxado, mas segui firme' : 'Ex.: só hoje não tem problema',
       fimRegistro: () => ir(st.tipo === 'novo' ? 'diario' : 'inicio'),
       salvarRegistro: () => this.setState({ tela: 'diario', salvou: true }),
       salvou: !!st.salvou,
