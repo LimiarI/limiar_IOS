@@ -67,3 +67,12 @@ Antes do guia: **Entrar** (Apple, Google, e-mail) e **Criar conta**; em Ajustes,
 
 ## Base de UX
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
+
+## Telas de conta (protótipo de 18/12/2026, aguardando aprovação)
+- Boas-vindas > **Criar conta** (Apple, Google, e-mail) > Seu nome > guia. Quem já tem conta entra por aqui também.
+- **Entrar com e-mail**: e-mail e senha > Guardando seus dados > Início. Links: Esqueci a senha, Criar conta com e-mail.
+- **Criar conta com e-mail**: e-mail e senha (mín. 8) > **Código de confirmação** (6 números) > Seu nome.
+- **Recuperar senha**: e-mail > Código > **Nova senha** > Guardando seus dados.
+- **Guardando seus dados**: aparece na entrada; sobe o que já está no aparelho. **Sem internet**: só na primeira entrada.
+- **Ajustes > Conta**: e-mail, entrou com, última sincronização; Sair da conta (remove dados do aparelho, ficam na conta); Excluir conta (apaga servidor e aparelho).
+- Erros em âmbar, sem vermelho: "Confira o e-mail e a senha.", "A senha precisa ter pelo menos 8 caracteres.", "O código tem 6 números.".

@@ -109,3 +109,8 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Segue sem o Google: telas de conta (com o botão do Google previsto), login Apple e e-mail, sincronização, exclusão de conta.
 - Quando voltar: seguir as 3 partes (projeto e consentimento; credenciais Web e iOS; IDs no Supabase). Trocar a conta muda os Client IDs, então exige nova versão do app.
 - Domínio ainda não existe: e-mail de envio (SMTP) e política de privacidade ficam para a onda 5.
+
+## Onda 2 (18/12/2026): protótipo das telas de conta
+- Artefato atualizado com 11 telas: Criar conta, Entrar com e-mail, Criar conta com e-mail, Código, Recuperar senha, Nova senha, Guardando dados, Sem internet, Conta (Ajustes), Sair, Excluir conta. Ajustes ganhou o grupo "Conta"; Boas-vindas agora leva a "Criar conta". `docs/fluxo.md` e "Mapa do fluxo" atualizados.
+- Decisões de desenho a confirmar com ele: código de 6 números por e-mail (sem link, sem domínio de deep link); Sair remove os dados do aparelho (ficam na conta) para uma conta não misturar com outra; botão do Google presente, ligado só quando a configuração do Google existir.
+- Falta: aprovação dele; depois onda 3 (login Apple e e-mail no código).

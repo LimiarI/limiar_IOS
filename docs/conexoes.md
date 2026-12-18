@@ -86,3 +86,9 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Face ID | liga ou desliga | tranca ao abrir o app | privacidade | — |
 | Contato (Falar com alguém) | nome e telefone | botão "Ligar para …" na hora, na mesma tela | apoio social | — |
 
+## Telas de conta no protótipo (18/12/2026)
+| O que a pessoa informa | Volta para ela em |
+|---|---|
+| E-mail e senha | Entrar, Ajustes > Conta (e-mail) |
+| Código de 6 números | Confirma a conta |
+| Sair / Excluir conta | Tela inicial de entrada; dados removidos do aparelho |
