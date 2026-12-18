@@ -36,7 +36,6 @@ flowchart TD
   Aj --> Mo[Meus motivos]
   Aj --> Md[Meus dados] --> Ex[Exportar]
   Md --> Im[Importar backup]
-  Md --> Del[Apagar dados] --> A
   Bv[Boas-vindas] -.->|Já tenho um backup| Im
 ```
 
@@ -71,15 +70,15 @@ Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias;
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
 
 ## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo em "Conta (planejado)")
-- **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: depois de Apagar tudo): "Vamos começar" vai direto ao guia; acima do botão, "Conectado como (e-mail)" e o link "Usar outra conta", que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
+- **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: guia fechado no meio, ou conta nova sem dados): "Vamos começar" vai direto ao guia; acima do botão, "Conectado como (e-mail)" e o link "Usar outra conta", que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
 - Novo usuário: Boas-vindas > "Vamos começar" > **Entrar ou criar conta** (caixa de aceite, Apple, e-mail) > **Guardando seus dados** > guia. Quem já tem dados na conta cai direto no Início (aparelho novo adota a conta inteira). Só aparece com o servidor configurado.
 - Quem já usava o app: **Ajustes > Conta > Minha conta** (Entrar, ou dados da conta). Login obrigatório para todos: onda 4.3.
 - **E-mail:** abas Entrar | Criar conta; criar pede e-mail, senha e repetir senha (mín. 8); confirmação por código de 6 números (hoje o Supabase manda link; código depende de SMTP próprio); "Esqueci a senha" leva a Recuperar senha > Código > Nova senha.
 - **Guardando seus dados:** baixa e envia; se falhar, mostra o motivo em âmbar e "Tentar de novo" (não abre o guia).
 - **Ajustes > Conta:** e-mail, entrou com, última sincronização, termos aceitos (data); Termos de Uso, Política de Privacidade (resumos provisórios), **Sair da conta**.
 - **Sair da conta:** guarda tudo antes; sem internet, avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
-- **Excluir conta** (Ajustes > Conta, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente." e, menor, "Quer uma cópia? Exporte em Meus dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
-- **Apagar tudo** (Meus dados) com conta apaga também da conta; o texto avisa.
+- **Excluir conta e dados** (Ajustes > Conta, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente." e, menor, "Quer uma cópia? Exporte em Meus dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
+- **Um botão só para apagar:** "Excluir conta e dados" (Ajustes > Conta). Meus dados fica só com Exportar e Importar. O antigo "Apagar tudo" saiu (nasceu quando o app era só local).
 - **Sincronização:** ao voltar ao primeiro plano, 3 s depois de cada mudança e ao entrar. Sem internet nada se perde; tenta no próximo gatilho.
 - **Aceite:** caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (desmarcada) acima dos botões; sem marcar, "Aceite os termos para continuar." em âmbar. Termos reais: onda de documentação; "Termos atualizados" e "Ler texto completo" ainda não existem no app.
 - Botão do Google só aparece com `Configuracao.googleAtivo`.
