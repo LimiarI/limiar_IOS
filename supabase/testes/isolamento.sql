@@ -1,11 +1,17 @@
 -- Limiar, teste de isolamento: uma conta não vê nem altera o que é de outra.
--- Rodar no SQL Editor depois da migração 0001. Tudo acontece numa transação que termina em ROLLBACK:
+-- Rodar no SQL Editor depois das migrações 0001 e 0002. Tudo acontece numa transação que termina em ROLLBACK:
 -- não deixa nada no banco. Se algo falhar, aparece o erro dizendo o que quebrou.
 begin;
 
 insert into auth.users (id, instance_id, aud, role, email) values
   ('00000000-0000-0000-0000-00000000aaa1', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'a@teste.invalid'),
   ('00000000-0000-0000-0000-00000000bbb1', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'b@teste.invalid');
+
+-- Migração 0002: o envio exige aceite. Aqui os dois já aceitaram (o teste de aceite está em aceites.sql).
+insert into public.aceites (user_id, usuario_ref, documento, versao, texto_hash)
+select u.id, 'teste', t.documento, t.versao, t.texto_hash
+from auth.users u cross join public.termos_vigentes t
+where u.email like '%@teste.invalid';
 
 do $$
 declare

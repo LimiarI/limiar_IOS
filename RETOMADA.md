@@ -133,3 +133,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 ## Decisões sobre o aceite (18/12/2026)
 - Aprovou a posição: caixa de aceite acima dos botões de conta. Texto da caixa continua "Li e concordo com os Termos de Uso e a Política de Privacidade"; "Aceite os termos para continuar." é só o aviso em âmbar que aparece abaixo da caixa ao tentar avançar sem marcar
 - Textos reais dos Termos e da Política: **onda própria de documentação** (rascunho meu, revisão com advogado, publicação por GitHub Pages), antes do envio à loja. Os resumos do protótipo são provisórios.
+
+## Onda 3, passo 1 (18/12/2026): servidor com aceite
+- Escrita a migração `0002_aceites.sql` e o teste `aceites.sql`; `isolamento.sql` atualizado. Passaram em Postgres 16 local. **Falta ele rodar no Supabase** (SQL Editor: 0002, depois isolamento, depois aceites; esperado `isolamento ok` e `aceites ok`).
+- Próximo: passo 2 (cliente de autenticação no Core, com testes) e passo 3 (telas e Sign in with Apple no app, versão 1.3.0).

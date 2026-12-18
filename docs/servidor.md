@@ -72,3 +72,8 @@ Pode começar já, em paralelo às ondas 1 e 2. Nada de senha, `service_role` ou
 - Fechar não apaga cópias: o histórico, clones e forks que já existirem continuam com o conteúdo. Por isso nada de segredo, chave privada, dado pessoal ou backup no repositório, desde já.
 - **Compilação:** em repositório público o GitHub Actions é grátis. Em privado, o plano grátis dá 2.000 minutos por mês e o macOS gasta 10x. Uma compilação (~2 min) gasta uns 30 minutos da cota, então dá para umas 60 por mês (um TestFlight gasta o mesmo). Saídas: plano Pro (3.000 minutos), rodar os testes do `Core` em Linux (custa 1x) e compilar no macOS só quando o app muda, ou pagar o excedente.
 - **Páginas públicas** (política de privacidade, suporte): em repositório privado o GitHub Pages exige plano pago. Alternativa: um repositório público pequeno só para as páginas, sem código do app.
+
+## Aceite dos termos no servidor (18/12/2026)
+- `termos_vigentes` (público): versão e hash de cada documento. `aceites`: só cresce (sem update nem delete pelo app), com data do servidor, versão, hash, versão do app, plataforma, aparelho, IP e navegador. `registrar_aceite` só aceita a versão e o hash vigentes. `enviar_itens` exige o aceite vigente.
+- Conta excluída: `user_id` fica nulo e `usuario_ref` (hash do id) permite provar o aceite depois sem identificar a pessoa. Prazo de guarda e uso do IP: decidir com o advogado.
+- Migração `supabase/migrations/0002_aceites.sql`; testes `supabase/testes/isolamento.sql` e `aceites.sql` (passaram em Postgres 16 local).
