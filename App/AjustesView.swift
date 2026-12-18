@@ -354,35 +354,3 @@ struct LembretesView: View {
             .frame(minHeight: 50)
     }
 }
-
-struct ApagarView: View {
-    @EnvironmentObject private var loja: Loja
-    @EnvironmentObject private var nav: Navegador
-    @EnvironmentObject private var conta: Conta
-
-    var body: some View {
-        VStack(spacing: 14) {
-            Spacer()
-            Image(systemName: "trash")
-                .font(.system(size: 40, weight: .light))
-                .foregroundStyle(Color.destaque)
-                .frame(width: 96, height: 96)
-                .background(Color.suave, in: Circle())
-                .accessibilityHidden(true)
-            Text("Apagar tudo?").modifier(Titulo())
-            Text(conta.sessao == nil
-                 ? "Contadores, diário e planos serão removidos. Esta ação é permanente."
-                 : "Contadores, diário e planos serão removidos deste iPhone e da sua conta. Esta ação é permanente.")
-                .modifier(Apoio())
-                .multilineTextAlignment(.center)
-            Spacer()
-            BotaoPrincipal(titulo: "Manter meus dados") { nav.fluxo = .meusDados }
-            Button("Apagar tudo") {
-                UserDefaults.standard.removeObject(forKey: "limiar.somDesligado")
-                loja.apagarTudo()
-            }
-            .modifier(Link2())
-        }
-        .padding(18)
-    }
-}

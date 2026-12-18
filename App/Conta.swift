@@ -176,20 +176,23 @@ final class Conta: ObservableObject {
         try? await cliente.tokenValido()
     }
 
-    /// Sai da conta neste iPhone. Os dados daqui ficam: a cópia na conta só começa na próxima versão.
+    /// Sai da conta neste iPhone. Quem chama guarda e limpa os dados antes. O aceite e o provedor eram desta conta.
     func sair() async {
         await cliente.sair()
+        esquecerDaConta()
+    }
+
+    private func esquecerDaConta() {
+        padrao.removeObject(forKey: "limiar.aceitoEm")
+        padrao.removeObject(forKey: "limiar.provedor")
+        aceitoEm = nil
+        aceiteMarcado = false
     }
 
     /// Apaga a conta no servidor. Só limpa o que é local se o servidor confirmar; devolve o erro se falhar.
     func excluirConta() async -> ErroAuth? {
         let erro = await executar { try await cliente.excluirConta() }
-        if erro == nil {
-            padrao.removeObject(forKey: "limiar.aceitoEm")
-            padrao.removeObject(forKey: "limiar.provedor")
-            aceitoEm = nil
-            aceiteMarcado = false
-        }
+        if erro == nil { esquecerDaConta() }
         return erro
     }
 

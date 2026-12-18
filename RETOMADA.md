@@ -1,6 +1,6 @@
 # Retomada
 
-Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.0 em compilação: excluir conta); conta e sincronização funcionando no iPhone dele.
+Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.2 em compilação: excluir conta e dados, um botão só); conta e sincronização funcionando no iPhone dele.
 
 ## Situação
 - **Pronto e testado por ele no iPhone:** login com Apple, login com e-mail (pelo link de confirmação), aceite dos termos com prova no servidor, sincronização (enviar, baixar, sair e entrar de novo devolve os dados).
@@ -19,6 +19,14 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.0 em 
 5. **Backup diário** criptografado (age) para repositório privado (ainda não existe); testes de isolamento no projeto real via GitHub Actions.
 6. **Loja e envio:** `docs/loja.md` (texto sem "dados só no aparelho", política, capturas, INPI, conta de demonstração para a revisão da Apple); beta externo; envio à revisão só com aprovação dele.
 7. **Depois:** assinatura (StoreKit 2), Android, avisos de avanço (`docs/ideias.md`), SDK do iOS 27 antes de abril/2027 (ITMS-90725).
+
+## Revisão do fluxo de conta (18/12/2026, após 1.5.1)
+Corrigido na 1.5.2: "Apagar tudo" removido (um botão só: **Excluir conta e dados**, Ajustes > Conta); Boas-vindas já logado com "Usar outra conta" (antes a pessoa ficava presa: os Ajustes só existem depois do guia); Sair e Excluir agora esquecem o aceite e o "Entrou com" da conta anterior e o som desligado; protótipo de Boas-vindas igualado ao app.
+Em aberto (ordem de importância):
+1. **Login obrigatório (4.3c):** quem tem dados e nenhuma conta ainda entra no app sem login, inclusive por "Já tenho um backup". Sem conta, também não há como apagar os dados (o "Apagar tudo" saiu). Resolver juntos: tela de entrada obrigatória ao abrir sem sessão, com os dados do aparelho subindo para a conta.
+2. **Revogar token da Apple (4.3b):** a exclusão apaga a conta, mas a Apple ainda lista o app em "Entrar com Apple". Obrigatório antes da loja.
+3. Conta apagada em outro aparelho: a sessão daqui expira e os dados ficam no aparelho; com 4.3c, o app pede login de novo.
+4. Textos de Termos e Política ainda provisórios e a Política precisa dizer que o registro do aceite fica sem dono após excluir.
 
 ## Pendências e pontos em aberto
 - **Falha da 1.4.0 sem causa confirmada:** ao entrar pela Apple depois de Sair, o app abriu o guia sem baixar os dados. A 1.4.1 mostra o motivo e só segue se a sincronização terminar; funcionou na 1.4.1. Se voltar a falhar, a tela mostra o texto do erro.
@@ -61,6 +69,7 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.0 em 
 | 1.3.0 | Conta: Apple e e-mail, aceite dos termos, logo novo, Sign in with Apple |
 | 1.4.0 a 1.4.2 | Sincronização com a conta, Sair com guarda e limpeza do aparelho, motivo visível de falha, fundo da área segura, e-mail longo em Conta |
 | 1.5.0 | Excluir conta (4.3a), Ajustes em 3 grupos, texto "Esta ação é permanente." |
+| 1.5.2 | Um botão só para apagar (Excluir conta e dados), Boas-vindas já logado com Usar outra conta, Sair/Excluir esquecem aceite e provedor |
 | 1.5.1 | Faixa branca no rodapé das telas com o mar (corte não cobria a área segura de baixo); Voltar do guia, já logado, volta às Boas-vindas (não à tela de conta) |
 
 ## Detalhes técnicos que ajudam

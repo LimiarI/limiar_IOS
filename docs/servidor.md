@@ -42,7 +42,7 @@ Detalhes de projeto da sincronização:
 - Enviar: `rpc/enviar_itens`, em lotes de 200; o servidor só grava versões mais novas.
 - O servidor reescreve o JSON (ordem das chaves, `1.0` vira `1`): a comparação é semântica (`Sincronia.iguais`), senão cada volta viraria "mudança" e dois aparelhos ficariam se recarimbando.
 - Aparelho recém-instalado (só valores de fábrica) adota a conta inteira; quem já tem dados mescla pelo carimbo. Por isso nunca se envia antes de uma primeira baixada bem-sucedida na mesma rodada, e a tela "Guardando seus dados" só segue se a sincronização terminar (lição da 1.4.0: o guia concluído sobrescreveu guia e contador na conta).
-- Sair: guarda tudo, remove os dados do aparelho sem gerar "apagado" para a conta e zera o estado local. Apagar tudo com conta gera "apagado" de propósito.
+- Sair: guarda tudo, remove os dados do aparelho sem gerar "apagado" para a conta e zera o estado local. Não existe mais "Apagar tudo": o único jeito de apagar é "Excluir conta e dados", que remove a conta e, por cascata, os itens.
 - Exclusão da conta: função `excluir_minha_conta` (0003) apaga `auth.users`; itens somem em cascata; aceites ficam sem dono (`user_id` nulo, `usuario_ref` em hash). Falta revogar o token da Apple (Edge Function com chave `.p8` criada por ele; segredos só no Supabase).
 
 ## Contas e itens que só ele cria (o Claude guia passo a passo)

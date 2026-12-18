@@ -70,7 +70,9 @@ struct RaizView: View {
             switch passo {
             case .boasVindas:
                 BoasVindasView(comecar: { passo = Configuracao.contaDisponivel && conta.sessao == nil ? .conta : .nome },
-                               importar: { importando = true })
+                               importar: { importando = true },
+                               emailConta: conta.email,
+                               trocarConta: conta.sessao == nil ? nil : { usarOutraConta() })
                     .sheet(isPresented: $importando) {
                         ImportarView(voltar: { importando = false })
                     }
@@ -124,6 +126,15 @@ struct RaizView: View {
             .mask { Rectangle().ignoresSafeArea() }
             // Fora do corte: o fundo cobre também a área da hora/bateria e a de baixo.
             .background(Color.fundo.ignoresSafeArea())
+        }
+    }
+
+    /// Nesta tela não há dados que valham guardar (com dados, a pessoa estaria no Início ou no "Tudo pronto").
+    private func usarOutraConta() {
+        Task {
+            await conta.sair()
+            loja.limparAparelho()
+            passo = .conta
         }
     }
 

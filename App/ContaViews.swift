@@ -705,7 +705,7 @@ struct MinhaContaView: View {
                         Divider().overlay(Color.linha)
                         toque("rectangle.portrait.and.arrow.right", "Sair da conta") { sub = .sair }
                         Divider().overlay(Color.linha)
-                        toque("trash", "Excluir conta") { sub = .excluir }
+                        toque("trash", "Excluir conta e dados") { sub = .excluir }
                     }
                 }
                 .padding(18)

@@ -538,16 +538,8 @@ final class Loja: ObservableObject {
         ofensivaDoDia = nil
         UserDefaults.standard.removeObject(forKey: chave)
         UserDefaults.standard.removeObject(forKey: chave + ".copia")
+        UserDefaults.standard.removeObject(forKey: "limiar.somDesligado")
         sincronizador.zerar()
-        Avisos.reagendar(dados)
-    }
-
-    func apagarTudo() {
-        dados = Dados()
-        retorno = nil
-        ofensivaDoDia = nil
-        UserDefaults.standard.removeObject(forKey: chave)
-        UserDefaults.standard.removeObject(forKey: chave + ".copia")
         Avisos.reagendar(dados)
     }
 }

@@ -89,7 +89,7 @@ struct NomeView: View {
     }
 }
 
-/// Exportar, importar e apagar ficam juntos para economizar espaço em Ajustes.
+/// Exportar e importar ficam juntos para economizar espaço em Ajustes.
 struct MeusDadosView: View {
     @EnvironmentObject private var nav: Navegador
 
@@ -101,8 +101,6 @@ struct MeusDadosView: View {
                     linha("square.and.arrow.up", "Exportar meus dados", .exportar)
                     Divider().overlay(Color.linha)
                     linha("square.and.arrow.down", "Importar backup", .importar)
-                    Divider().overlay(Color.linha)
-                    linha("trash", "Apagar meus dados", .apagar)
                 }
                 .padding(18)
             }

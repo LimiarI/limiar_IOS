@@ -3,6 +3,9 @@ import SwiftUI
 struct BoasVindasView: View {
     let comecar: () -> Void
     var importar: (() -> Void)?
+    /// Com conta aberta e sem dados neste iPhone: mostra qual é e deixa trocar (os Ajustes só existem depois do guia).
+    var emailConta: String?
+    var trocarConta: (() -> Void)?
 
     private let itens = [
         ("clock", "Veja seu tempo livre crescer"),
@@ -43,6 +46,22 @@ struct BoasVindasView: View {
             .fundoCartao(20)
             .padding(.horizontal, 24)
             .padding(.top, 32)
+
+            if let trocarConta {
+                VStack(spacing: 0) {
+                    Text((emailConta ?? "").isEmpty ? "Conta conectada" : "Conectado como \(emailConta ?? "")")
+                        .font(.footnote)
+                        .foregroundStyle(Color.apagado)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    Button("Usar outra conta", action: trocarConta)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.apagado)
+                        .frame(minHeight: 44)
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 14)
+            }
 
             Spacer(minLength: 24)
 
