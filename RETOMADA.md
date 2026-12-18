@@ -1,9 +1,9 @@
 # Retomada
 
-Atualizado em 18/12/2026 (1.2.4: Sora removida dos números; só o widget mudou de fonte; sem teste dele ainda).
+Atualizado em 18/12/2026 (1.2.5: ícone novo do app, claro e escuro; antes, 1.2.4: Sora removida dos números; só o widget mudou de fonte; sem teste dele ainda).
 
 ## Situação
-- **Versão atual:** 1.2.4 = 1.2.3 + "Dias seguidos" e Bons hábitos também de volta à fonte do sistema (ele pediu: a fonte nova é só do widget; Sora só no nome Limiar). 1.2.3 = 1.2.2 + número do anel do Início de volta à fonte do sistema heavy (a Sora tinha entrado por engano; ele quer o contador como antes, a fonte nova é só do widget). Sora segue em "Dias seguidos" e no número de Bons hábitos. 1.2.2 = 1.2.1 + contador do widget com a fonte do widget de referência dele (SF normal, não arredondada; "N dias" numa linha só, 30 bold; relógio 21 semibold; título 13 medium; medidas estimadas pela foto). 1.2.1 = 1.2.0 + ícones dos bons hábitos de volta ao verde (checks seguem âmbar), botão "Novo plano" compacto, aviso flutuante dispensável arrastando (todas as telas). 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
+- **Versão atual:** 1.2.5 = 1.2.4 + ícone novo (A4 refinada, claro e escuro; ver `docs/identidade.md`); sem teste dele no iPhone. 1.2.4 = 1.2.3 + "Dias seguidos" e Bons hábitos também de volta à fonte do sistema (ele pediu: a fonte nova é só do widget; Sora só no nome Limiar). 1.2.3 = 1.2.2 + número do anel do Início de volta à fonte do sistema heavy (a Sora tinha entrado por engano; ele quer o contador como antes, a fonte nova é só do widget). Sora segue em "Dias seguidos" e no número de Bons hábitos. 1.2.2 = 1.2.1 + contador do widget com a fonte do widget de referência dele (SF normal, não arredondada; "N dias" numa linha só, 30 bold; relógio 21 semibold; título 13 medium; medidas estimadas pela foto). 1.2.1 = 1.2.0 + ícones dos bons hábitos de volta ao verde (checks seguem âmbar), botão "Novo plano" compacto, aviso flutuante dispensável arrastando (todas as telas). 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
 - **Testado no iPhone pelo Kenidy:** 1.1.14 a 1.1.16 (nome, importar backup, Planos com deslize). A 1.1.17 foi testada no protótipo; no app ele ainda vai testar. Itens só do app, sem teste: transições, cápsula do menu, deslize no Diário, vibração, onda do SOS que corre, widget com pílula SOS, Calendário novo, Início com botões novos.
 - Última versão que ele confirmou no aparelho: 1.1.16.
 
@@ -27,6 +27,7 @@ Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os teste
 - **1.1.17:** transições, cápsula do menu, deslize no Diário, vibração, botão flutuante (lápis e "+"), tela "Novo bom hábito", explicações no Progresso.
 
 ## Pendências e pontos em aberto
+- **Ícone (18/12):** aprovado por ele no chat de design/marca (A4 refinada). Falta ele ver no iPhone (claro e escuro) e, se o nome do app mudar, revisar o ícone e o texto da loja juntos.
 - **Nome e frase da loja:** trocar (não gostou de "Livre há" nem do slogan). Nome de exibição no `project.yml`; na loja, em App Store Connect > Informações do app (bundle `app.limiar` e SKU não mudam). Atualizar também boas-vindas, ícone, subtítulo e palavras-chave.
 - **Trilha do som:** hoje só a chuva (fade-in 4 s, em laço). Escolha de trilha em Ajustes fica para depois (`design/som/trilhas.py` tem as outras).
 - **Servidor/banco de dados:** provável em breve. Quando vier: refazer exportar/importar/backup; tela de abertura com a cor do fundo e fade de 0,25 s; só então um carregamento tipo "esqueleto" faz sentido (dados locais abrem na hora).
@@ -67,6 +68,7 @@ Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os teste
 | 1.2.4 | Números de Dias seguidos e Bons hábitos de volta à fonte de antes |
 | 1.2.3 | Contador do Início volta à fonte de antes |
 | 1.2.2 | Widget: contador na fonte do sistema, mais leve, "N dias" na mesma linha e tamanho |
+| 1.2.5 | Ícone novo do app: onda-superfície com ponto pousado e reflexo; versões clara e escura (iOS 18+) |
 | 1.2.1 | Bons hábitos com ícones verdes, "Novo plano" menor, aviso flutuante arrastável para baixo ou para os lados |
 | 1.2.0 | Visual do protótipo: ícones do menu (Tabler), cores por significado, cartões com contorno e sombra, ponto âmbar no anel, carinhas em 5 tons, Sora nos números grandes, checks âmbar |
 
