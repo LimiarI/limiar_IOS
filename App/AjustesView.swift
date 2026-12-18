@@ -16,9 +16,13 @@ struct AjustesView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     grupo("Meu caminho") {
+                        item("pencil", "Seu nome", (loja.dados.nomePessoa ?? "").isEmpty ? "Não informado" : (loja.dados.saudacao ?? loja.dados.nomePessoa ?? "")) { nav.fluxo = .nome }
                         item("target", "O que quero mudar", "\(loja.dados.habitos.count)") { nav.fluxo = .meusHabitos }
                         item("heart", "Meus motivos", "\(loja.dados.motivos.count)") { nav.fluxo = .meusMotivos }
                         item("water.waves", "Meus momentos difíceis") { nav.fluxo = .meusMomentos }
+                    }
+                    grupo("Apoio") {
+                        item("bubble.left", "Falar com alguém") { nav.fluxo = .ajuda }
                     }
                     grupo("Preferências") {
                         item("bell", "Lembretes e horários") { nav.fluxo = .lembretes }
@@ -26,19 +30,28 @@ struct AjustesView: View {
                     }
                     grupo("Privacidade e dados") {
                         chave("faceid", "Face ID", faceID)
-                        chave("eye.slash", "Esconder o nome do hábito", Binding(
+                        chave("eye.slash", "Modo discreto", Binding(
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
                         item("square.and.arrow.up", "Exportar meus dados") { nav.fluxo = .exportar }
+                        item("square.and.arrow.down", "Importar backup") { nav.fluxo = .importar }
                         item("trash", "Apagar meus dados") { nav.fluxo = .apagar }
                     }
-                    grupo("Apoio") {
-                        item("bubble.left", "Falar com alguém") { nav.fluxo = .ajuda }
-                    }
+                    Text("Limiar · versão \(versao)")
+                        .font(.footnote)
+                        .foregroundStyle(Color.apagado)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 2)
                 }
                 .padding(18)
             }
         }
+    }
+
+    private var versao: String {
+        let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
+        let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? ""
+        return b.isEmpty ? v : "\(v) (\(b))"
     }
 
     private var faceID: Binding<Bool> {

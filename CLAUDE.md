@@ -34,7 +34,7 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - Ao criar ou mudar tela, rotina ou função, atualizar `docs/conexoes.md`, `docs/fluxo.md` e a tela "Mapa do fluxo" do protótipo.
 - Campos novos em `Dados` são opcionais, para os dados já salvos continuarem abrindo.
 
-- Todo dado informado responde na hora com `loja.avisar(...)`. Exceção: o humor do dia responde dentro do próprio cartão (título "Hoje está …"), sem faixa no topo.
+- Todo dado informado responde na hora com `loja.avisar(...)`. Exceção: quando o efeito já aparece na própria tela (humor no cartão "Hoje está …", vitória, plano feito, recaída desfeita no lugar do botão, meta alcançada no lugar da próxima meta). O aviso é uma pílula pequena e clara, acima do menu inferior, que some em 3 s.
 - Função nova declara a técnica e o que medir na tabela de `docs/conexoes.md`.
 
 ## Textos

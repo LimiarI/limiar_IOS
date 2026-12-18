@@ -6,39 +6,38 @@ struct RetornoView: View {
 
     var body: some View {
         VStack {
+            Spacer()
             if let retorno = loja.retorno {
-                HStack(spacing: 12) {
-                    Image(systemName: "checkmark.circle")
-                        .font(.system(size: 22, weight: .light))
-                        .foregroundStyle(Color.destaque)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(retorno.texto).font(.subheadline.weight(.semibold))
-                        if let extra = retorno.extra {
-                            Text(extra).font(.caption.weight(.bold)).foregroundStyle(Color.destaque)
-                        }
+                VStack(spacing: 2) {
+                    Text(retorno.texto).font(.subheadline.weight(.semibold))
+                    if let extra = retorno.extra {
+                        Text(extra).font(.caption.weight(.bold)).foregroundStyle(Color.destaque)
                     }
-                    Spacer(minLength: 0)
                 }
+                .multilineTextAlignment(.center)
                 .foregroundStyle(Color.texto)
-                .padding(14)
-                .background(Color.cartao, in: RoundedRectangle(cornerRadius: 18))
-                .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.destaque.opacity(0.5), lineWidth: 1))
-                .padding(.horizontal, 14)
+                .padding(.horizontal, 18)
+                .padding(.vertical, 10)
+                .frame(minHeight: 44)
+                .background(Color.cartao, in: Capsule())
+                .overlay(Capsule().stroke(Color.destaque.opacity(0.45), lineWidth: 1))
                 .shadow(color: .black.opacity(0.12), radius: 10, y: 4)
-                .padding(.top, 8)
+                .padding(.horizontal, 28)
+                // Acima do menu inferior, sem empurrar nada.
+                .padding(.bottom, 96)
                 .onTapGesture { loja.retorno = nil }
-                .transition(.move(edge: .top).combined(with: .opacity))
+                .transition(.move(edge: .bottom).combined(with: .opacity))
                 .accessibilityElement(children: .combine)
                 .task(id: retorno.id) {
                     UIAccessibility.post(notification: .announcement,
                                          argument: [retorno.texto, retorno.extra].compactMap { $0 }.joined(separator: ". "))
-                    try? await Task.sleep(for: .seconds(3.5))
+                    try? await Task.sleep(for: .seconds(3))
                     if !Task.isCancelled { loja.retorno = nil }
                 }
             }
-            Spacer()
         }
-        .animation(.snappy, value: loja.retorno)
+        .animation(.easeOut(duration: 0.25), value: loja.retorno?.id)
+        .allowsHitTesting(loja.retorno != nil)
     }
 }
 

@@ -70,7 +70,7 @@ final class Avisos: NSObject, ObservableObject, UNUserNotificationCenterDelegate
                             generico ? "Hora de uma pausa." : "\(livres) \(livres == 1 ? "dia" : "dias") sem recaída.",
                             generico ? "Respire por um minuto." : "Este costuma ser um horário difícil. Respire por um minuto.", "sos")
                 case .humor:
-                    agendar(adiante, item.hora, item.minuto, "Como você acordou hoje?", "Responda com um toque.", "inicio")
+                    agendar(adiante, item.hora, item.minuto, "Como você acordou hoje\(dados.sufixoNome)?", "Responda com um toque.", "inicio")
                 case .boas:
                     agendar(adiante, item.hora, item.minuto, "Algum bom hábito até agora?", "Marque o que já fez hoje.", "boas")
                 case .ofensiva:

@@ -20,7 +20,6 @@ struct DiarioView: View {
             HStack {
                 Text("Diário").font(.title.bold()).foregroundStyle(Color.texto)
                 Spacer()
-                BotaoIcone(icone: "plus", nome: "Nova anotação", acao: novo)
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -51,6 +50,21 @@ struct DiarioView: View {
                     }
                     .padding(18)
                 }
+            }
+        }
+        .overlay(alignment: .bottomTrailing) {
+            if !registros.isEmpty {
+                Button(action: novo) {
+                    Image(systemName: "pencil")
+                        .font(.system(size: 22, weight: .regular))
+                        .foregroundStyle(Color.sobreDestaque)
+                        .frame(width: 56, height: 56)
+                        .background(Color.destaque, in: Circle())
+                        .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+                }
+                .accessibilityLabel("Nova anotação")
+                .padding(.trailing, 20)
+                .padding(.bottom, 40)
             }
         }
         .alert("Apagar esta anotação?", isPresented: Binding(
@@ -240,7 +254,7 @@ struct RegistroView: View {
                             .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
                         }
                     }
-                    Text("Se quiser anotar. O que você costuma sentir vem primeiro.")
+                    Text("Opcional. O que você costuma sentir já vem marcado.")
                         .font(.footnote).foregroundStyle(Color.apagado)
                     if registro.tipo == .vitoria, let feitas = registro.ajudou, !feitas.isEmpty {
                         Text("O que você fez ajudou?").font(.headline).foregroundStyle(Color.texto)
@@ -251,8 +265,8 @@ struct RegistroView: View {
                         }
                         Text("Toque para tirar o que não ajudou.").modifier(Apoio())
                     }
-                    grupo("Como você estava?", sentimentos, \.emocao)
-                    grupo("Onde?", Opcoes.locais, \.onde)
+                    grupo("Como você se sentia?", sentimentos, \.emocao)
+                    grupo("Onde você estava?", Opcoes.locais, \.onde)
                     Text(pergunta).font(.headline).foregroundStyle(Color.texto)
                     TextField(exemplo, text: $registro.pensamento, axis: .vertical)
                         .lineLimit(3...6)
@@ -269,11 +283,16 @@ struct RegistroView: View {
                         Text("Sua resposta aparece no próximo SOS.").modifier(Apoio())
                     }
                     if novo && registro.tipo == .novo {
-                        Toggle("Venci uma vontade agora", isOn: $venci)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.texto)
-                            .tint(Color.destaque)
-                            .modifier(Caixa())
+                        Button { venci.toggle() } label: {
+                            Label("Venci uma vontade", systemImage: "water.waves")
+                                .font(.subheadline.weight(venci ? .semibold : .regular))
+                                .foregroundStyle(Color.texto)
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 44)
+                                .background(venci ? Color.suave : Color.cartao, in: Capsule())
+                                .overlay(Capsule().stroke(venci ? Color.destaque : Color.linha, lineWidth: venci ? 1.5 : 1))
+                        }
+                        .accessibilityAddTraits(venci ? .isSelected : [])
                     }
                     if salva {
                         Button("Apagar anotação") { confirmar = true }
@@ -287,7 +306,7 @@ struct RegistroView: View {
 
             HStack(spacing: 10) {
                 Button(action: sair) {
-                    Text("Pular")
+                    Text(novo ? "Cancelar" : "Pular")
                         .font(.headline)
                         .foregroundStyle(Color.texto)
                         .frame(maxWidth: .infinity, minHeight: 54)
@@ -339,7 +358,7 @@ struct RegistroView: View {
 
     private var titulo: String {
         switch registro.tipo {
-        case .vitoria: "O que funcionou"
+        case .vitoria: "Anotar a vontade vencida"
         case .recaida: "O que aconteceu?"
         case .novo: novo ? "Nova anotação" : "Anotação"
         }
@@ -355,12 +374,16 @@ struct RegistroView: View {
         switch registro.tipo {
         case .vitoria: "O que ajudou?"
         case .recaida: "O que passou pela cabeça?"
-        case .novo: "Quer escrever algo?"
+        case .novo: "Observações (opcional)"
         }
     }
 
     private var exemplo: String {
-        registro.tipo == .vitoria ? "Ex.: saí para caminhar" : "Ex.: só hoje não tem problema"
+        switch registro.tipo {
+        case .vitoria: "Ex.: saí para caminhar"
+        case .novo: "Ex.: dia puxado, mas segui firme"
+        case .recaida: "Ex.: só hoje não tem problema"
+        }
     }
 
     private func sair() {

@@ -44,6 +44,21 @@ struct Dados: Codable, Equatable {
     /// Para sincronizar no futuro: versão do formato e o que foi apagado.
     var versao: Int?
     var apagados: [String: Date]?
+    /// Como a pessoa quer ser chamada (opcional). Só aparece em momentos sensíveis.
+    var nomePessoa: String?
+
+    /// Até 12 letras, o nome inteiro; maior que isso, só a primeira palavra.
+    /// Vazio com "Modo discreto" ligado ou quando a pessoa não informou.
+    var saudacao: String? {
+        guard nomeDiscreto != true else { return nil }
+        let bruto = (nomePessoa ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !bruto.isEmpty else { return nil }
+        if bruto.count <= 12 { return bruto }
+        return bruto.split(whereSeparator: \.isWhitespace).first.map(String.init)
+    }
+
+    /// ", Ana" ou vazio, para encaixar no fim de uma frase que também lê bem sem nome.
+    var sufixoNome: String { saudacao.map { ", " + $0 } ?? "" }
 
     mutating func alternarAlivio(_ nome: String) { alivio = Dados.alternado(nome, em: alivio) }
 
@@ -449,6 +464,16 @@ final class Loja: ObservableObject {
         let resumo = Resumo(inicio: dados.contagens?[dados.habitoEmTela]?.inicio,
                             tema: dados.tema ?? "mare", luz: dados.luz ?? "claro")
         if resumo.gravar() { WidgetCenter.shared.reloadAllTimelines() }
+    }
+
+    /// Restaura um backup. O nome é um campo mais novo: se o arquivo não tem, o atual fica.
+    func restaurar(_ novos: Dados) {
+        var d = novos
+        if (d.nomePessoa ?? "").isEmpty { d.nomePessoa = dados.nomePessoa }
+        dados = d
+        retorno = nil
+        Avisos.reagendar(dados)
+        avisar("Backup importado.", ofensiva: false)
     }
 
     func apagarTudo() {

@@ -65,14 +65,14 @@ struct TopoGuia: View {
             }
             .accessibilityLabel("Voltar")
             HStack(spacing: 6) {
-                ForEach(1...3, id: \.self) { n in
+                ForEach(1...4, id: \.self) { n in
                     Capsule()
                         .fill(n <= passo ? Color.destaque : Color.linha)
                         .frame(height: 5)
                 }
             }
             .accessibilityElement()
-            .accessibilityLabel("Passo \(passo) de 3")
+            .accessibilityLabel("Passo \(passo) de 4")
             // Mesmo espaço do botão voltar, para o progresso ficar no centro.
             Color.clear.frame(width: 44, height: 44)
                 .accessibilityHidden(true)

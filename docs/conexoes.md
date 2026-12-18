@@ -63,3 +63,6 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Vontade vencida declarada | confirmação da pessoa | total, diário, calendário | auto-eficácia | vontades vencidas |
 | Avisos nos horários difíceis | horários das anotações | lembrete antes do horário | intenção de implementação | horários com aviso |
 | Exportar meus dados | nenhum | arquivo JSON da pessoa | autonomia | exportações |
+| Importar backup | arquivo da exportação | substitui os dados do aparelho (o nome atual fica se o arquivo não tiver); contador volta com o mesmo início | autonomia | importações concluídas |
+| Seu nome (guia e Ajustes) | texto opcional, só no aparelho | Vitória, Recaída, SOS passo 1, "Tudo pronto", aviso da manhã; nada no Início/widget; "Modo discreto" esconde | vínculo sem pressão | nome preenchido; frases com e sem nome |
+| Versão do app | nenhum | rodapé de Ajustes ("Limiar · versão X (build)") | suporte | — |

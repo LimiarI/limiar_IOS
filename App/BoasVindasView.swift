@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BoasVindasView: View {
     let comecar: () -> Void
+    var importar: (() -> Void)?
 
     private let itens = [
         ("clock", "Veja seu tempo livre crescer"),
@@ -45,6 +46,12 @@ struct BoasVindasView: View {
 
             Spacer(minLength: 24)
 
+            if let importar {
+                Button("Já tenho um backup", action: importar)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.apagado)
+                    .frame(minHeight: 44)
+            }
             RodapeMar(titulo: "Vamos começar", acao: comecar)
         }
         .background(Color.fundo.ignoresSafeArea())

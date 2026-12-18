@@ -8,6 +8,7 @@ struct PassoGuia<Conteudo: View>: View {
     let voltar: () -> Void
     let seguir: () -> Void
     var pular: (() -> Void)?
+    var rotuloPular = "Ainda não sei"
     @ViewBuilder let conteudo: Conteudo
 
     var body: some View {
@@ -32,7 +33,7 @@ struct PassoGuia<Conteudo: View>: View {
             VStack(spacing: 4) {
                 BotaoPrincipal(titulo: "Continuar", acao: seguir)
                 if let pular {
-                    Button("Ainda não sei", action: pular)
+                    Button(rotuloPular, action: pular)
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.apagado)
                         .frame(minHeight: 44)
@@ -63,7 +64,7 @@ struct TudoProntoView: View {
 
             ScrollView {
                 VStack(spacing: 14) {
-                    Text("Tudo pronto")
+                    Text("Tudo pronto\(loja.dados.sufixoNome)")
                         .font(.title2.bold())
                         .foregroundStyle(Color.texto)
                     Text("A contagem começa quando você tocar no botão.")
@@ -132,7 +133,6 @@ struct TudoProntoView: View {
             RodapeMar(titulo: "Começar agora") {
                 loja.dados.comecar(em: Date())
                 Avisos.reagendar(loja.dados)
-                loja.avisar("Contagem iniciada.")
             }
         }
         .background(Color.fundo.ignoresSafeArea())

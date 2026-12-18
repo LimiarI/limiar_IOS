@@ -1,12 +1,13 @@
 import SwiftUI
 
 struct RaizView: View {
-    private enum Passo { case boasVindas, habitos, motivos, momentos }
+    private enum Passo { case boasVindas, nome, habitos, motivos, momentos }
 
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
     @State private var passo = Passo.boasVindas
     @State private var trancado = false
+    @State private var importando = false
     @State private var iniciado = false
     /// Uma chamada automática ao Face ID por abertura; se a pessoa cancelar, fica o botão.
     @State private var pedir = false
@@ -52,10 +53,21 @@ struct RaizView: View {
         } else {
             switch passo {
             case .boasVindas:
-                BoasVindasView { passo = .habitos }
+                BoasVindasView(comecar: { passo = .nome }, importar: { importando = true })
+                    .sheet(isPresented: $importando) {
+                        ImportarView(voltar: { importando = false })
+                    }
+            case .nome:
+                PassoGuia(passo: 1, titulo: "Como podemos chamar você?", texto: "Opcional. Só o primeiro nome basta.",
+                          voltar: { passo = .boasVindas }, seguir: { passo = .habitos },
+                          pular: { loja.dados.nomePessoa = nil; passo = .habitos }, rotuloPular: "Pular") {
+                    Text("Como você quer ser chamado?").font(.headline).foregroundStyle(Color.texto)
+                    CampoProprio(exemplo: "Ex.: Ana", campo: \.nomePessoa)
+                    Text("Aparece em alguns momentos do app, como na vitória. Fica só neste iPhone.").modifier(Apoio())
+                }
             case .habitos:
-                PassoGuia(passo: 1, titulo: "O que você quer mudar?", texto: "Escolha um ou mais.",
-                          voltar: { passo = .boasVindas }, seguir: { passo = .motivos }) {
+                PassoGuia(passo: 2, titulo: "O que você quer mudar?", texto: "Escolha um ou mais.",
+                          voltar: { passo = .nome }, seguir: { passo = .motivos }) {
                     Blocos(opcoes: Opcoes.habitos, marcados: loja.dados.habitos) {
                         loja.dados.alternar($0, em: \.habitos)
                     }
@@ -64,7 +76,7 @@ struct RaizView: View {
                     }
                 }
             case .motivos:
-                PassoGuia(passo: 2, titulo: "O que você quer ganhar?", texto: "Seus motivos aparecem quando você usar o SOS.",
+                PassoGuia(passo: 3, titulo: "O que você quer ganhar?", texto: "Seus motivos aparecem quando você usar o SOS.",
                           voltar: { passo = .habitos }, seguir: { passo = .momentos }) {
                     Blocos(opcoes: Opcoes.motivos, marcados: loja.dados.motivos) {
                         loja.dados.alternar($0, em: \.motivos)
@@ -72,7 +84,7 @@ struct RaizView: View {
                     CampoProprio(exemplo: "Com suas palavras (opcional)", campo: \.motivoProprio)
                 }
             case .momentos:
-                PassoGuia(passo: 3, titulo: "Quando é mais difícil?", texto: "Para avisar você antes desses horários.",
+                PassoGuia(passo: 4, titulo: "Quando é mais difícil?", texto: "Para avisar você antes desses horários.",
                           voltar: { passo = .motivos }, seguir: concluir, pular: concluir) {
                     Text("Em que horário?").font(.headline).foregroundStyle(Color.texto)
                     Fichas(opcoes: Opcoes.horarios, marcados: loja.dados.horarios) {

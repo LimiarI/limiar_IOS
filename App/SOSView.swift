@@ -61,7 +61,6 @@ struct SOSView: View {
     private func registrar() {
         guard onda == nil else { return }
         onda = loja.dados.registrarOnda(em: Date(), antes: antes, depois: depois, ajudou: acoesAgora).id
-        loja.avisar("Vitória registrada no diário e no calendário.")
     }
 
     private var passoAnterior: Passo? {
@@ -78,21 +77,18 @@ struct SOSView: View {
     // MARK: passos
 
     private var respirar: some View {
-        moldura(1, "Respire comigo", proximo: ("Já respirei", .surfar)) {
+        moldura(1, "Respire comigo\(loja.dados.sufixoNome)", proximo: ("Já respirei", .surfar)) {
             Text("Siga o círculo. Soltar o ar devagar ajuda o corpo a desacelerar.").modifier(Apoio())
             Respiro()
             if let linha = loja.dados.contexto().linhaCurta() {
                 Text(linha).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
             }
-            Text("Quão forte está a vontade? (opcional)").font(.headline).foregroundStyle(Color.texto)
-            Intensidade(marcado: antes) { antes = $0 }
-            apoio((antes ?? 0) >= 3)
         }
     }
 
     private var surfar: some View {
-        moldura(2, "Observe a vontade", proximo: ("Próximo", .lembrar)) {
-            Text("A vontade sobe, atinge um pico e tende a baixar. Observe, sem agir.").modifier(Apoio())
+        moldura(2, "Só observe", proximo: ("Próximo", .lembrar)) {
+            Text("Isso sobe, chega a um pico e tende a baixar. Observe, sem agir.").modifier(Apoio())
             TimelineView(.animation) { linha in
                 let t = linha.date.timeIntervalSinceReferenceDate
                 ZStack(alignment: .top) {
@@ -105,17 +101,17 @@ struct SOSView: View {
             }
             .padding(.horizontal, -18)
             .accessibilityHidden(true)
-            Text("E agora, como está?").font(.headline).foregroundStyle(Color.texto)
-            Intensidade(marcado: depois) { depois = $0 }
-            if let depois {
-                Text(recados[depois])
+            Text("Quão forte está agora?").font(.headline).foregroundStyle(Color.texto)
+            Intensidade(marcado: antes) { antes = $0 }
+            if let antes {
+                Text(recados[antes])
                     .font(.headline)
                     .foregroundStyle(Color.texto)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(14)
                     .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
             }
-            apoio((depois ?? 0) >= 3)
+            apoio((antes ?? 0) >= 3)
         }
     }
 
@@ -167,7 +163,6 @@ struct SOSView: View {
                     Button(feito ? "✓ Feito" : "Marcar como feito") {
                         feito.toggle()
                         loja.dados.marcarPlanoFeito(feito)
-                        if feito { loja.avisar("Plano feito. Fica no seu calendário.") }
                     }
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(feito ? Color.sobreDestaque : Color.texto)
@@ -236,7 +231,6 @@ struct SOSView: View {
                     Blocos(opcoes: loja.dados.acoesDeAlivio, marcados: Array(acoes)) { nome in
                         if acoes.insert(nome).inserted {
                             acoesAgora.append(nome)
-                            loja.avisar("Anotado. Vai aparecer primeiro quando ajudar de novo.")
                         } else {
                             acoes.remove(nome)
                             acoesAgora.removeAll { $0 == nome }
@@ -266,12 +260,12 @@ struct SOSView: View {
         if onda == nil {
             VStack(spacing: 16) {
                 Spacer()
-                Text("A vontade passou?").modifier(Titulo())
+                Text("Já passou?").modifier(Titulo())
                 Text("Você decide se conta como vontade vencida.")
                     .modifier(Apoio())
                     .multilineTextAlignment(.center)
                 Spacer()
-                BotaoPrincipal(titulo: "Sim, venci a vontade") { registrar() }
+                BotaoPrincipal(titulo: "Sim, passou") { registrar() }
                 secundario("Ainda não") { passo = .escolher }
                 Button("Voltar ao início", action: fechar).modifier(Link2())
             }
@@ -280,18 +274,19 @@ struct SOSView: View {
             VStack(spacing: 16) {
                 Spacer()
                 Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
-                Text("Você venceu a vontade").modifier(Titulo())
-                Text("Você sentiu a vontade e não agiu por ela.").modifier(Apoio())
-                if let antes, let depois {
-                    Text("Vontade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
-                        .font(.title3.bold())
-                        .foregroundStyle(Color.texto)
-                } else if let onda {
-                    Text("Como ficou a vontade?").font(.headline).foregroundStyle(Color.texto)
+                Text(loja.dados.saudacao.map { "Você venceu, \($0)" } ?? "Você venceu a vontade").modifier(Titulo())
+                Text("Você sentiu e não agiu.").modifier(Apoio())
+                if let onda {
+                    Text("E agora, como ficou?").font(.headline).foregroundStyle(Color.texto)
                     Intensidade(marcado: depois) {
                         depois = $0
                         loja.dados.medirDepois($0, em: onda)
                     }
+                }
+                if let antes, let depois {
+                    Text("Intensidade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundStyle(Color.texto)
                 }
                 VStack(spacing: 2) {
                     Text("Vontades vencidas").font(.footnote).foregroundStyle(Color.apagado)

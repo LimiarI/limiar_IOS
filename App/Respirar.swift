@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Círculo, contagem e botão de som da respiração. Usado no SOS e na tela Respirar.
 struct Respiro: View {
+    var aoContar: (() -> Void)?
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
     @StateObject private var som = SomRespiracao()
@@ -17,13 +18,13 @@ struct Respiro: View {
                 let escala = puxando ? 0.6 + 0.4 * suave(p / 4) : 1 - 0.4 * suave((p - 4) / 6)
                 VStack(spacing: 14) {
                     ZStack {
-                        Circle().fill(Color.suave).frame(width: 230, height: 230).scaleEffect(escala)
-                        Circle().fill(Color.destaque.opacity(0.25)).frame(width: 160, height: 160).scaleEffect(escala)
+                        Circle().fill(Color.suave).frame(width: 262, height: 262).scaleEffect(escala)
+                        Circle().fill(Color.destaque.opacity(0.25)).frame(width: 178, height: 178).scaleEffect(escala)
                         Text(puxando ? "Puxe o ar" : "Solte")
                             .font(.title2.bold())
                             .foregroundStyle(Color.texto)
                     }
-                    .frame(height: 250)
+                    .frame(height: 280)
                     Text("respiração \(Respiracao.numero(em: t)) de \(Respiracao.ciclos)")
                         .font(.footnote)
                         .monospacedDigit()
@@ -59,7 +60,7 @@ struct Respiro: View {
             try? await Task.sleep(for: .seconds(Respiracao.ciclo * 3))
             guard !Task.isCancelled else { return }
             loja.dados.respirar()
-            loja.avisar("Respiração feita. Fica no seu calendário.")
+            aoContar?()
         }
         .onDisappear { som.parar() }
         .onChange(of: fase) { _, nova in
@@ -78,7 +79,9 @@ struct Respiro: View {
 
 /// Só a respiração, sem os passos do SOS.
 struct RespirarView: View {
+    @EnvironmentObject private var loja: Loja
     let fechar: () -> Void
+    @State private var contou = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -92,11 +95,14 @@ struct RespirarView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Siga o círculo. Puxe pelo nariz, solte devagar.").modifier(Apoio())
-                    Respiro()
+                    Respiro { contou = true }
                 }
                 .padding(18)
             }
-            BotaoPrincipal(titulo: "Concluir", acao: fechar)
+            BotaoPrincipal(titulo: "Concluir") {
+                if contou { loja.avisar("Respiração feita. Fica no seu calendário.") }
+                fechar()
+            }
                 .padding(.horizontal, 18)
                 .padding(.bottom, 8)
         }

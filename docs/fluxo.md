@@ -28,6 +28,9 @@ flowchart TD
   I --> Pl[Planos] --> N
   I --> B[Bons hábitos] --> E[Editar lista]
   I --> Aj[Ajustes] --> Del[Apagar dados] --> A
+  Aj --> Nm[Seu nome]
+  Aj --> Im[Importar backup]
+  Bv[Boas-vindas] -.->|Já tenho um backup| Im
 ```
 
 ## Regras de ligação
