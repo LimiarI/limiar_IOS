@@ -103,3 +103,9 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Versão 1.2.6: `App/Sincronizar.swift` (ponte `Dados` <-> `DadosSync` e fila local em `Application Support/limiar-sync.json`), ligada ao `Loja` no `didSet` e no fim do `init`. Sem mudança visível. `Compilar` passou; TestFlight disparado.
 - Falta o passo 4: teste dele no iPhone (dados abrem iguais, nada diferente).
 - Workflow `manter-ativo.yml` pronto; só funciona depois dos segredos `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no GitHub.
+
+## Decisão 18/12/2026: login do Google fica para depois
+- Motivo: a conta Google criada para o app ainda não tem MFA e ele não tem certeza de manter acesso. Se perder, cria outra e faz a configuração nela.
+- Segue sem o Google: telas de conta (com o botão do Google previsto), login Apple e e-mail, sincronização, exclusão de conta.
+- Quando voltar: seguir as 3 partes (projeto e consentimento; credenciais Web e iOS; IDs no Supabase). Trocar a conta muda os Client IDs, então exige nova versão do app.
+- Domínio ainda não existe: e-mail de envio (SMTP) e política de privacidade ficam para a onda 5.
