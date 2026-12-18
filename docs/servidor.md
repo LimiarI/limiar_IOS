@@ -66,3 +66,9 @@ Pode começar já, em paralelo às ondas 1 e 2. Nada de senha, `service_role` ou
 5. **Google Cloud:** tela de consentimento e clientes de login (iOS e web).
 6. **GitHub:** segredos do repositório (endereço do banco para o backup, chave pública do backup) e um repositório privado para os backups.
 7. **App Store Connect (só na assinatura):** contrato de apps pagos e dados fiscais.
+
+## Repositório: público agora, privado no fim
+- Decisão (18/12): fica público até a versão final; depois é fechado.
+- Fechar não apaga cópias: o histórico, clones e forks que já existirem continuam com o conteúdo. Por isso nada de segredo, chave privada, dado pessoal ou backup no repositório, desde já.
+- **Compilação:** em repositório público o GitHub Actions é grátis. Em privado, o plano grátis dá 2.000 minutos por mês e o macOS gasta 10x. Uma compilação (~2 min) gasta uns 30 minutos da cota, então dá para umas 60 por mês (um TestFlight gasta o mesmo). Saídas: plano Pro (3.000 minutos), rodar os testes do `Core` em Linux (custa 1x) e compilar no macOS só quando o app muda, ou pagar o excedente.
+- **Páginas públicas** (política de privacidade, suporte): em repositório privado o GitHub Pages exige plano pago. Alternativa: um repositório público pequeno só para as páginas, sem código do app.
