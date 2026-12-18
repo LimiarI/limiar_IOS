@@ -188,7 +188,7 @@ def chuvinha():
         circ_add(trovao, r * 1.4, ini)
     pia = np.zeros(N)
     melodia(pia, vel=1.0, omitir=0.45, brilho=0.3, passo=3.0, grave=False)
-    mix = chuva_ + 0.05 * pingos + trovao * 0.7 + 0.16 * reverb(pia, 2.4, 0.4)
+    mix = chuva_ + 0.05 * pingos + trovao * 0.7 + 0.07 * reverb(pia, 2.4, 0.4)
     return final(mix, alvo_db=-30, corte=2800)
 
 if __name__ == '__main__':
