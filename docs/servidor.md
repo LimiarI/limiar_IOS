@@ -38,7 +38,7 @@ Pronto quando: testes e compilação passam e, no seu iPhone, tudo está igual (
 Pronto quando: você aprova no protótipo.
 
 **Onda 3 de 7: servidor e login.**
-1. Projeto Supabase, tabelas, RLS e testes de isolamento entre contas.
+1. Projeto Supabase, tabelas, RLS e testes de isolamento entre contas. Projeto criado em 18/12 (São Paulo); esquema e teste em `supabase/` (testados num Postgres local; falta rodar no Supabase).
 2. Login com Apple, Google e e-mail no app (telas da onda 2).
 3. Manter ativo (agendado no GitHub, a cada 3 dias, chama `ping()`) e backup diário (age, repositório privado).
 Pronto quando: duas contas de teste não enxergam os dados uma da outra e o login funciona no seu iPhone (teste seu).
