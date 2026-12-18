@@ -1,6 +1,7 @@
 # Limiar: instruções para o Claude
 
 ## Ao começar um chat
+0. `git pull` (há outro chat, de design e marca, que também envia commits).
 1. Leia `RETOMADA.md`, `docs/escopo-v1.md`, `docs/fluxo.md` e `docs/conexoes.md`.
 2. Continue dos "Próximos passos" da retomada.
 
@@ -44,6 +45,7 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 
 ## Design
 - Prototipar e aprovar cada tela num artefato (Design) antes de codar. Fonte: `design/gerar.py` (editar o gerador, nunca os arquivos em `design/project/`).
+- Fontes: Sora só no nome "Limiar"; contadores do app na fonte do sistema; o widget usa fonte mais leve. Não trocar fonte de contador sem ele pedir.
 - Interface limpa, harmoniosa, confortável e simples. Princípios sólidos de UX/UI.
 - Sem estética genérica de IA: nada de excesso de gradiente, brilho ou enfeite.
 - Ícones de traço fino; emoji só em troféu e pódio.

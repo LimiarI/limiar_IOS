@@ -14,6 +14,8 @@ SOS → registro curto → o app mostra o padrão → a pessoa escreve o plano "
 - **Ajustes:** escolhas do guia, lembretes, temas (Maré, Portal, Aurora; claro, escuro, automático), seu nome (opcional), Modo discreto, Face ID, Meus dados (exportar, importar backup e apagar) e versão do app.
 - **Progresso:** somado, recorde, vencidas, melhores tempos e marcos, com explicação curta ao tocar.
 - **Widgets:** pequeno e médio, os dois com botão SOS.
+- **Avisos:** pílula flutuante em todas as telas, que some em 3 s ou ao arrastar.
+- **Ícone do app:** claro e escuro (iOS 18 ou mais); menu com ícones próprios (ver `docs/identidade.md`).
 
 ## Fora
 Bloqueio de apps, conta, servidor, módulo de comida, Android.
