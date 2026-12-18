@@ -174,7 +174,7 @@ tela('inicio', f'''<sc-if value="{{{{ desfazivel }}}}" hint-placeholder-val="{{{
 <div class="topo" style="gap:8px"><button class="chip" onClick="{{{{ trocar }}}}" aria-label="Trocar hábito">{{{{ habito }}}} ▾</button><span style="flex:1"></span><button class="chip" aria-label="Dias seguidos: {{{{ ofensiva }}}}" onClick="{{{{ go.ofensiva }}}}" style="display:flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--chama) 40%,transparent);background:var(--card);font-weight:800;padding:0 13px"><span style="color:var(--chama);display:flex">{sv("chama",20,2.2).replace("fill=\"none\"","fill=\"currentColor\"")}</span>{{{{ ofensiva }}}}</button></div>
 <div class="corpo" style="gap:12px;flex:1;justify-content:space-evenly;padding-top:8px;padding-bottom:8px">{ANEL}
 <div style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:15px;font-weight:700;color:var(--ac)">{{{{ metaTxt }}}}</span><span style="font-size:13px;font-weight:600;color:var(--mut)">Somado: 41 dias · Ver progresso ›</span></div>
-<div class="card" style="padding:12px 14px;gap:6px"><h2>{{{{ pergunta }}}}</h2><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
+<div class="card" style="padding:12px 14px;gap:6px"><div style="min-height:24px;display:flex;align-items:center"><sc-if value="{{{{ normal }}}}" hint-placeholder-val="{{{{ true }}}}"><h2 style="white-space:nowrap">{{{{ pergunta }}}}</h2></sc-if><sc-if value="{{{{ pesado }}}}" hint-placeholder-val="{{{{ false }}}}"><button style="font-size:17px;font-weight:700;color:var(--tx);text-align:left;white-space:nowrap" onClick="{{{{ ajudaInicio }}}}">Dia pesado? <span style="color:var(--ac)">Falar com alguém ›</span></button></sc-if></div><div style="display:flex;justify-content:space-between"><sc-for list="{{{{ humor }}}}" as="h" hint-placeholder-count="5"><button aria-label="{{{{ h.l }}}}" aria-pressed="{{{{ h.sel }}}}" onClick="{{{{ h.tap }}}}" style="width:52px;height:46px;border-radius:16px;font-size:26px;background:{{{{ h.fundo }}}};display:flex;align-items:center;justify-content:center">{SVH("{{ h.d }}", 30)}</button></sc-for></div></div>
 <i hidden></i></div>
 <div class="rodape" style="padding:6px 24px 0;gap:10px">{btn("sosb",sv("boia",24,1.7)+' SOS: Enfrentando um impulso',"comecarSos"," style=\"font-size:20px\"")}{btn("txt",RECAIR+' Registrar recaída',"go.recai"," style=\"align-self:center;display:flex;align-items:center;gap:7px;padding:0 20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--mut) 45%,transparent)\"")}</div><div style="height:14px"></div>{abas("inicio")}''')
 
@@ -327,7 +327,7 @@ class Component extends DCLogic {
     const faces = ['Calma','Leve','Média','Forte','Demais'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.nivel === i, cls: st.nivel === i ? 'on' : '', tap: () => this.setState({ nivel: i }) }));
     const recados = ['Ótimo. Fique mais um instante com essa calma.','Está baixando. Continue só observando.','Onde você sente? Peito, barriga, mãos?','Está no alto. O pico passa, respire fundo.','Está difícil mesmo. Um minuto de cada vez.'];
     const respostas = ['Que bom. Aproveite esse momento.','Boa. Um passo de cada vez.','Tudo bem estar assim.','Seu plano está aqui se precisar.','Dia pesado. Que tal respirar agora?'];
-    const humor = ['Ótimo','Bem','Mais ou menos','Mal','Muito mal'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.humor === i, fundo: st.humor === i ? 'var(--soft)' : 'transparent', tap: () => this.setState({ humor: i, comemora: true }) }));
+    const humor = ['Ótimo','Bem','Mais ou menos','Mal','Muito mal'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.humor === i, fundo: st.humor === i ? 'var(--soft)' : 'transparent', tap: () => this.setState({ humor: i, humorEm: Date.now() }) }));
     const sw = {};
     Object.keys(st.sw).forEach((k) => { sw[k] = { on: st.sw[k], cls: st.sw[k] ? 'sw on' : 'sw', tap: () => this.setState({ sw: { ...st.sw, [k]: !st.sw[k] } }) }; });
     const ideias = [['Noite','eu deitar com o celular','deixar o celular na sala'],['Tédio','eu ficar sem nada para fazer','caminhar por 5 minutos'],['Ansiedade','eu me sentir ansioso','respirar 6 vezes']].map(([l, se, entao]) => ({ l, cls: st.se === se ? 'chip on' : 'chip', tap: () => this.setState({ se, entao }) }));
@@ -382,7 +382,9 @@ class Component extends DCLogic {
       dias: d, diasRotulo: d === 1 ? 'dia' : 'dias',
       relogio: p(Math.floor(s / 3600) % 24) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60),
       metaTxt: 'próxima meta: ' + m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1),
-      pergunta: st.humor === undefined ? 'Como você está hoje?' : respostas[st.humor],
+      pergunta: (st.humorEm && Date.now() - st.humorEm < 3500) ? '✓ Anotado. Fica no seu calendário.' : 'Como você está hoje?',
+      pesado: st.humor === 4 && !(st.humorEm && Date.now() - st.humorEm < 3500), normal: !(st.humor === 4 && !(st.humorEm && Date.now() - st.humorEm < 3500)),
+      ajudaInicio: () => ir('ajuda', { origem: 'inicio' }),
       recado: recados[st.nivel],
       fase: seg % 10 < 4 ? 'Puxe o ar' : 'Solte', ciclo: Math.min(6, Math.floor(seg / 10) + 1),
       resta: p(Math.floor(q / 60)) + ':' + p(q % 60), anel5: (427.3 * (1 - q / 300)).toFixed(1),
