@@ -31,14 +31,24 @@ struct CalendarioView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     grade
-                    Text(resumoDoMes).modifier(Apoio())
-                    Text(dia.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "pt_BR"))))
+                    Text(tituloDoDia)
                         .font(.headline).foregroundStyle(Color.texto)
+                        .padding(.leading, 4)
+                        .accessibilityAddTraits(.isHeader)
                     detalhes
+                    Text("No mês").font(.headline).foregroundStyle(Color.texto)
+                        .padding(.leading, 4).padding(.top, 6)
+                        .accessibilityAddTraits(.isHeader)
+                    resumoMes
                 }
                 .padding(18)
             }
         }
+    }
+
+    private var tituloDoDia: String {
+        let texto = dia.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "pt_BR")))
+        return texto.prefix(1).uppercased() + texto.dropFirst()
     }
 
     private var grade: some View {
@@ -77,6 +87,7 @@ struct CalendarioView: View {
             }
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(escolhido ? Color.suave : .clear, in: RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.destaque, lineWidth: escolhido ? 1.5 : 0))
         }
         .disabled(futuro)
         .opacity(futuro ? 0.35 : 1)
@@ -97,59 +108,95 @@ struct CalendarioView: View {
     }
 
     /// Linhas do dia: rótulo e valor, só do que existe.
-    private func linhas(_ d: Date) -> [(String, String)] {
+    private func linhas(_ d: Date) -> [(String, String, String)] {
         let chave = Dia.chave(d)
         let dados = loja.dados
-        var saida: [(String, String)] = []
+        var saida: [(String, String, String)] = []
         let nomes = ["Ótimo", "Bem", "Mais ou menos", "Mal", "Muito mal"]
-        if let nivel = dados.humor?[chave], nomes.indices.contains(nivel) { saida.append(("Como você estava", nomes[nivel])) }
-        if let boas = dados.boas?[chave], !boas.isEmpty { saida.append(("Bons hábitos", boas.joined(separator: ", "))) }
-        if dados.diasRespirados?.contains(chave) == true { saida.append(("Respiração", "Feita")) }
-        if dados.planoFeito?.contains(chave) == true { saida.append(("Plano", "Feito")) }
-        if let usado = dados.alivioUsado?[chave], !usado.isEmpty { saida.append(("O que você fez", usado.joined(separator: ", "))) }
+        if let nivel = dados.humor?[chave], nomes.indices.contains(nivel) { saida.append(("Como você estava", nomes[nivel], "face.smiling")) }
+        if let boas = dados.boas?[chave], !boas.isEmpty { saida.append(("Bons hábitos", boas.joined(separator: ", "), "checkmark")) }
+        if dados.diasRespirados?.contains(chave) == true { saida.append(("Respiração", "Feita", "wind")) }
+        if dados.planoFeito?.contains(chave) == true { saida.append(("Plano", "Feito", "target")) }
+        if let usado = dados.alivioUsado?[chave], !usado.isEmpty { saida.append(("O que você fez", usado.joined(separator: ", "), "leaf")) }
         return saida
     }
 
     private func temAlgo(_ d: Date) -> Bool { !linhas(d).isEmpty || !registros(d).isEmpty }
 
-    private var resumoDoMes: String {
+    /// O mês em três linhas: o que mais interessa, sem frase comprida.
+    private var resumoMes: some View {
         let comAlgo = dias.filter(temAlgo).count
         let ondas = (loja.dados.ondas ?? []).filter { calendario.isDate($0, equalTo: mes, toGranularity: .month) }.count
-        var texto = "No mês: \(comAlgo) \(comAlgo == 1 ? "dia" : "dias") com atividade · \(ondas) \(ondas == 1 ? "vontade vencida" : "vontades vencidas")"
         let boas = dias.flatMap { loja.dados.boas?[Dia.chave($0)] ?? [] }
         let contagem = Dictionary(grouping: boas, by: { $0 }).mapValues(\.count)
-        if let maior = contagem.max(by: { ($0.value, $1.key) < ($1.value, $0.key) }) {
-            texto += " · bom hábito mais marcado: \(maior.key)"
+        let maior = contagem.max(by: { ($0.value, $1.key) < ($1.value, $0.key) })?.key
+        return Cartao {
+            resumoLinha("sun.max", "Dias com atividade", "\(comAlgo)")
+            Divider().overlay(Color.linha)
+            resumoLinha("water.waves", "Vontades vencidas", "\(ondas)")
+            if let maior {
+                Divider().overlay(Color.linha)
+                resumoLinha("checkmark", "Hábito mais marcado", maior)
+            }
         }
-        return texto
+    }
+
+    private func resumoLinha(_ icone: String, _ nome: String, _ valor: String) -> some View {
+        HStack(spacing: 12) {
+            Selo(icone: icone)
+            Text(nome).font(.subheadline).foregroundStyle(Color.texto)
+            Spacer(minLength: 8)
+            Text(valor)
+                .font(.system(size: valor.count > 3 ? 15 : 20, weight: .bold))
+                .foregroundStyle(Color.destaque)
+                .multilineTextAlignment(.trailing)
+        }
+        .frame(minHeight: 56)
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var detalhes: some View {
         let doDia = linhas(dia)
         let anotados = registros(dia)
         if doDia.isEmpty && anotados.isEmpty {
-            Text("Nada marcado neste dia.").modifier(Apoio())
+            Cartao { item("Sem anotações", "Nada marcado neste dia.", "pencil") }
         } else {
             Cartao {
-                ForEach(doDia, id: \.0) { rotulo, valor in
-                    item(rotulo, valor)
+                ForEach(Array(doDia.enumerated()), id: \.offset) { posicao, linha in
+                    item(linha.0, linha.1, linha.2)
+                    if posicao < doDia.count - 1 || !anotados.isEmpty { Divider().overlay(Color.linha) }
                 }
-                ForEach(anotados) { registro in
+                ForEach(Array(anotados.enumerated()), id: \.element.id) { posicao, registro in
                     Button { nav.fluxo = .registro(registro, novo: false) } label: {
-                        item(cabecalho(registro), resumo(registro))
+                        item(cabecalho(registro), resumo(registro), iconeDe(registro))
                     }
+                    .buttonStyle(.plain)
+                    if posicao < anotados.count - 1 { Divider().overlay(Color.linha) }
                 }
             }
         }
     }
 
-    private func item(_ rotulo: String, _ valor: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(rotulo).font(.footnote).foregroundStyle(Color.apagado)
-            Text(valor).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
-                .multilineTextAlignment(.leading)
+    private func iconeDe(_ r: Registro) -> String {
+        switch r.tipo {
+        case .vitoria: "water.waves"
+        case .recaida: "arrow.counterclockwise"
+        case .novo: "pencil"
         }
-        .frame(maxWidth: .infinity, minHeight: 50, alignment: .leading)
+    }
+
+    private func item(_ rotulo: String, _ valor: String, _ icone: String) -> some View {
+        HStack(spacing: 12) {
+            Selo(icone: icone)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(rotulo).font(.footnote).foregroundStyle(Color.apagado)
+                Text(valor).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                    .multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, minHeight: 60, alignment: .leading)
+        .contentShape(Rectangle())
     }
 
     private func cabecalho(_ r: Registro) -> String {

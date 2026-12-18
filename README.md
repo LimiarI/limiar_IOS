@@ -1,13 +1,13 @@
 # Limiar
 
 App para iPhone que ajuda a atravessar impulsos e mudar hábitos, sem culpa.
-Na loja: **Limiar: Livre há**. É apoio, não tratamento.
+Nome e frase da loja ainda serão trocados. É apoio, não tratamento.
 
-## O que tem hoje (0.9.1, em testes no TestFlight)
-- Contador "Livre há" por hábito, com recorde, total, metas e widgets.
-- SOS em passos e tela Respirar, com som de mar.
-- Diário, calendário, padrões e planos "se X, faço Y".
-- Bons hábitos, ofensiva, lembretes, temas e Face ID.
+## O que tem hoje (1.1.18, em testes no TestFlight)
+- Contador "Seu progresso" por hábito, com recorde, total, metas e widgets com botão SOS.
+- SOS em passos e tela Respirar, com som de chuva.
+- Diário, calendário, padrões e planos "quando X, vou Y".
+- Bons hábitos, dias seguidos, lembretes, temas, nome opcional, Face ID, exportar e importar backup.
 
 Dados só no aparelho, sem conta.
 

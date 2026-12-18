@@ -88,4 +88,6 @@ extension Color {
     static var ambar: Color { cor(9) }
     static var sos: Color { cor(10) }
     static var sobreSos: Color { cor(11) }
+    /// Botão SOS do Início e do widget: terracota fechada com texto branco (contraste 5,0), igual em todos os temas.
+    static var sosBotao: Color { Color(red: 0xC2 / 255, green: 0x45 / 255, blue: 0x2A / 255) }
 }

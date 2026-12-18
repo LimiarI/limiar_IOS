@@ -67,3 +67,6 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Importar backup | arquivo da exportação | substitui os dados do aparelho (o nome atual fica se o arquivo não tiver); contador volta com o mesmo início | autonomia | importações concluídas |
 | Seu nome (guia e Ajustes) | texto opcional, só no aparelho | Vitória, Recaída, SOS passo 1, "Tudo pronto", aviso da manhã; nada no Início/widget; "Modo discreto" esconde | vínculo sem pressão | nome preenchido; frases com e sem nome |
 | Versão do app | nenhum | rodapé de Ajustes ("Limiar · versão X (build)") | suporte | — |
+| Widget: pílula SOS | toque no widget pequeno | abre o app direto no SOS (destino guardado no grupo do app e lido ao abrir) | acesso rápido na hora da vontade | aberturas do SOS pelo widget (ainda não medido) |
+| Calendário (dia e mês) | nenhum (só mostra) | título do dia, linhas com ícone e "No mês": dias com atividade, vontades vencidas, hábito mais marcado | automonitoramento | — |
+| Progresso (cartões e títulos) | nenhum (só explica) | texto curto de cada número; "Ver no Diário" nas vencidas | clareza | — |

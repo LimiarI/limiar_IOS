@@ -28,6 +28,7 @@ struct RaizView: View {
         .onOpenURL { url in Avisos.atual.destino = url.host }
         .onAppear {
             Luz.aplicar(loja.dados.luz)
+            lerDestinoPendente()
             guard !iniciado else { return }
             iniciado = true
             if loja.dados.faceID {
@@ -41,7 +42,7 @@ struct RaizView: View {
                 trancado = true
                 pedir = true
             }
-            if nova == .active { pedirSeAtivo() }
+            if nova == .active { pedirSeAtivo(); lerDestinoPendente() }
             if nova != .inactive { Avisos.reagendar(loja.dados) }
         }
     }
@@ -106,6 +107,14 @@ struct RaizView: View {
             .animation(.easeInOut(duration: 0.3), value: passo)
             .clipped()
         }
+    }
+
+    /// O widget deixa o destino aqui quando o toque abre o app (ex.: pílula SOS).
+    private func lerDestinoPendente() {
+        let grupo = UserDefaults(suiteName: AbrirSOSIntent.grupo)
+        guard let destino = grupo?.string(forKey: AbrirSOSIntent.chave) else { return }
+        grupo?.removeObject(forKey: AbrirSOSIntent.chave)
+        Avisos.atual.destino = destino
     }
 
     private func concluir() {

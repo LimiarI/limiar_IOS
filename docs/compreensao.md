@@ -12,7 +12,7 @@ Caminhos principais (SOS, recaída, bons hábitos, humor) se explicam. Conceitos
 | Onda / onda atravessada | Nunca é explicada | "Vontade vencida"; manter "onda" só no passo 2 do SOS |
 | Ofensiva | Jargão; no Início é só um número | "Dias seguidos" |
 | Anotar / Registro / Anotações | Três nomes para a mesma coisa | "Anotar" e "Anotações" |
-| Nome discreto no Início | Não diz o efeito | "Esconder o nome do hábito" |
+| Nome discreto no Início | Não diz o efeito | "Modo discreto" (esconde hábito e nome) |
 | Texto discreto | Não diz onde | "Avisos sem citar o hábito" |
 | Como você está e ofensiva | Confuso | "Lembrar de manhã e à noite" |
 | Marcar bons hábitos (lembrete) | Parece ação | "Lembrar dos bons hábitos (15 h)" |

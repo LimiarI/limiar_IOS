@@ -164,17 +164,18 @@ struct InicioView: View {
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
         let desfazivel = contagem.podeDesfazer && atual < 15
-        return VStack(spacing: 10) {
+        return VStack(spacing: 8) {
             Button { nav.fluxo = .sos } label: {
                 Label("SOS: Enfrentando um impulso", systemImage: "lifepreserver")
-                    .font(.title3.bold())
+                    .font(.headline)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                    .foregroundStyle(Color.sobreSos)
-                    .frame(maxWidth: .infinity, minHeight: 62)
-                    .background(Color.sos, in: Capsule())
+                    .foregroundStyle(Color.white)
+                    .frame(maxWidth: .infinity, minHeight: 54)
+                    .background(Color.sosBotao, in: Capsule())
             }
-            .padding(.horizontal, 24)
+            .buttonStyle(EncolheAoToque())
+            .padding(.horizontal, 32)
 
             if desfazivel {
                 // No lugar do "Registrar recaída", sem empurrar o resto.
@@ -194,12 +195,13 @@ struct InicioView: View {
             Button { nav.fluxo = .recaida } label: {
                 Label("Registrar recaída", systemImage: "arrow.counterclockwise")
                     .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.apagado)
-                    .padding(.horizontal, 20)
-                    .frame(minHeight: 44)
-                    .overlay(Capsule().stroke(Color.apagado.opacity(0.45), lineWidth: 1))
+                    .foregroundStyle(Color.texto)
+                    .frame(maxWidth: .infinity, minHeight: 46)
+                    .background(Color.suave, in: Capsule())
                     .contentShape(Capsule())
             }
+            .buttonStyle(EncolheAoToque())
+            .padding(.horizontal, 32)
             }
         }
         .animation(.easeInOut(duration: 0.2), value: desfazivel)

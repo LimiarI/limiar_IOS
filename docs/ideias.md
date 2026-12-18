@@ -3,8 +3,8 @@
 - App aprender os horários de risco pelos registros.
 - Responder pela própria notificação.
 - Frases de incentivo variadas, com o que a pessoa já fez.
-- Widget com "Estou com vontade" (abre o SOS) e "Recaí" (abre a confirmação); nada zera direto.
-- Widget pequeno com dias, horas, minutos e segundos.
+- Escolha de trilha calma em Ajustes (hoje só chuva, com fade-in).
+- Carregamento ao abrir o app (tela com a cor do fundo e fade) quando houver servidor.
 - Login/servidor ou só iCloud, para não perder os dados.
 - Bloqueio de apps.
 - Android.

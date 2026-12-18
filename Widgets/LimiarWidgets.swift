@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -68,22 +69,22 @@ struct Contador: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(Rotulos.semRecaidaTitulo)
-                .font(.subheadline.weight(.semibold))
+                .font(.system(size: 12, weight: .semibold))
                 .foregroundStyle(paleta.tituloW)
             if let inicio = instante.resumo.inicio {
                 let dias = max(0, Int(instante.date.timeIntervalSince(inicio) / 86_400))
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text("\(dias)")
-                        .font(.system(size: 48, weight: .heavy, design: .rounded))
+                        .font(.system(size: 42, weight: .heavy, design: .rounded))
                         .foregroundStyle(paleta.numeroW)
                     Text(dias == 1 ? "dia" : "dias")
-                        .font(.title3.weight(.bold))
+                        .font(.system(size: 17, weight: .bold))
                         .foregroundStyle(paleta.numeroW)
                 }
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
                 Text(inicio.addingTimeInterval(Double(dias) * 86_400), style: .timer)
-                    .font(.system(size: 24, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 17, weight: .semibold, design: .rounded).monospacedDigit())
                     .foregroundStyle(paleta.tempoW)
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
@@ -116,9 +117,9 @@ struct LimiarWidgetView: View {
                                 Label("SOS", systemImage: "lifepreserver").font(.title3.weight(.heavy))
                                 Text("Enfrentando um impulso").font(.caption2.weight(.semibold)).minimumScaleFactor(0.7).lineLimit(1)
                             }
-                            .foregroundStyle(paleta.sobreSos)
+                            .foregroundStyle(Color.white)
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(paleta.sos, in: RoundedRectangle(cornerRadius: 18))
+                            .background(Color.sosBotao, in: RoundedRectangle(cornerRadius: 18))
                         }
                         Link(destination: URL(string: "limiar://recaida")!) {
                             Text("Recaí")
@@ -130,6 +131,22 @@ struct LimiarWidgetView: View {
                         }
                     }
                 }
+            } else if tamanho == .systemSmall && instante.resumo.inicio != nil {
+                VStack(spacing: 0) {
+                    Contador(instante: instante, paleta: paleta)
+                    Spacer(minLength: 6)
+                    Button(intent: AbrirSOSIntent()) {
+                        Label("SOS", systemImage: "lifepreserver")
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(Color.white)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 30)
+                            .background(Color.sosBotao, in: Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("SOS: Enfrentando um impulso")
+                }
+                .widgetURL(URL(string: "limiar://inicio"))
             } else {
                 Contador(instante: instante, paleta: paleta)
                     .widgetURL(URL(string: "limiar://inicio"))

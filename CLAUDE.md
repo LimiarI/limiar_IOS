@@ -48,4 +48,6 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - Sem estética genérica de IA: nada de excesso de gradiente, brilho ou enfeite.
 - Ícones de traço fino; emoji só em troféu e pódio.
 - Textos neutros: não repetir avisos como "não é tratamento".
+- Movimento suave e curto (0,2 a 0,4 s), conforme `docs/fluxo.md`; respeitar "Reduzir movimento".
+- Botão SOS: terracota `#C2452A` com texto branco (`Color.sosBotao`), igual no Início e no widget.
 - Voz de conversa só nos momentos sensíveis (SOS, recaída, registro, avisos): acolher, devolver a escolha à pessoa, sem cobrar, sem prometer e sem se passar por uma pessoa. No resto, texto direto.

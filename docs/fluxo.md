@@ -2,12 +2,13 @@
 
 ## Navegação
 5 abas: **Início**, **Planos**, **Diário**, **Bons hábitos**, **Ajustes**.
-Atalhos do Início: Respirar, Motivos, Anotar. O SOS abre em tela cheia.
+O Início não tem atalhos: SOS em tela cheia, círculo (Progresso), chama (Dias seguidos) e humor do dia. Respirar abre pelo humor difícil e pela Ajuda; Motivos, pelos Ajustes; anotação nova, pelo lápis do Diário.
+Widget pequeno e médio têm o botão SOS (abre direto no SOS).
 
 ```mermaid
 flowchart TD
   L[Face ID, se ligado] --> I
-  A[Boas-vindas] --> G1[Hábitos] --> G2[Motivos] --> G3[Momentos] --> P[Tudo pronto]
+  A[Boas-vindas] --> Nm0[Seu nome] --> G1[Hábitos] --> G2[Motivos] --> G3[Momentos] --> P[Tudo pronto]
   P -->|Começar| I[Início]
   I -->|SOS| S1[1 Respirar] --> S2[2 Surfar] --> S3[3 Motivos] --> S4[4 Escolher]
   S1 & S2 & S3 & S4 -->|Estou melhor| V[Vitória]
@@ -16,20 +17,21 @@ flowchart TD
   M -->|Falar com alguém| H[CVV 188]
   I -->|Registrar recaída| R[Confirmar] -->|Recomeçar| Rg[Registro]
   V -->|Anotar| Rg
-  I -->|Respirar| Re[Respirar]
-  I -->|Motivos| Mo[Meus motivos]
-  I -->|Anotar| Rg
+  Wd[Widget] -->|SOS| S1
   I -->|Círculo| Pr[Progresso]
   I -->|Ofensiva| O[Ofensiva]
-  I -->|Humor difícil| Re
+  I -->|Humor difícil| Re[Respirar]
   I -->|Humor pesado| H
   I --> Di[Diário] --> Cal[Calendário]
+  Di -->|Lápis| Rg
+  Pr -->|Ver no Diário| Di
   Di --> Pa[Padrões] --> N[Plano]
   I --> Pl[Planos] --> N
   I --> B[Bons hábitos] --> E[Editar lista]
   B --> Nb[Novo bom hábito]
   I --> Aj[Ajustes]
   Aj --> Nm[Seu nome]
+  Aj --> Mo[Meus motivos]
   Aj --> Md[Meus dados] --> Ex[Exportar]
   Md --> Im[Importar backup]
   Md --> Del[Apagar dados] --> A
@@ -42,12 +44,15 @@ flowchart TD
 | "Estou melhor" nos passos do SOS | Saída sempre visível |
 | Fechar o SOS volta ao Início sem cobrar | Sem culpa |
 | Recaída pede confirmação e permite desfazer | Evita zerar por engano |
-| Registro pode ser pulado | Menos atrito |
+| Registro pode ser pulado ("Cancelar" se for novo) | Menos atrito |
 | Voltar e Salvar retornam à tela de origem | Sem desvios |
 
 ## Retorno
-Um só formato no alto da tela, por 3,5 s. Meta alcançada aparece no Início com confete até tocar em Ok.
+Pílula pequena e clara acima do menu inferior, por 3 s, com vibração leve. Só aparece onde o efeito não é visível na própria tela (humor, vitória, plano feito, recaída desfeita e meta alcançada mostram o resultado no lugar). Meta alcançada troca a linha "próxima meta" por "Meta alcançada: X" (toque fecha). Recaída registrada mostra "Nova contagem iniciada · Desfazer" por 15 s no lugar de "Registrar recaída".
 No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Demais.
+
+## Transições
+Abas: fade de 0,2 s e a cápsula do menu desliza. Telas de detalhe entram da direita e voltam pela direita (0,3 s). SOS e Respirar entram com fade e zoom leve; os passos do SOS e do guia deslizam. Vitória aparece em sequência. Trocas no lugar (meta, Desfazer) em fade de 0,2 s. Botões encolhem 3% ao toque. "Reduzir movimento" troca tudo por fade e deixa a onda do SOS parada.
 
 ## Metas e dias seguidos
 - Metas: 1 h, 3 h, 6 h, 12 h; 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias; 1 ano, 1 ano e meio, 2 anos.
