@@ -163,3 +163,8 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Cuidados de projeto: comparação semântica do JSON (o servidor reescreve ordem/números) para não ficar recarimbando; aparelho novo adota a conta; troca de conta zera `enviados` e cursor.
 - Testar (dele): 1) abrir Conta e ver "Última sincronização"; 2) conferir `itens` no Supabase; 3) Sair e entrar de novo: dados voltam; 4) Apagar tudo com conta apaga na conta também (cuidado).
 - Falta (4.3): excluir conta (função `excluir_minha_conta` já no servidor; revogar token da Apple) e login obrigatório.
+
+### Resultado da 1.4.0/1.4.1 (18/12, 16:51)
+- Sincronização OK: 32 itens na conta; sair e entrar pela Apple devolve os dados (1.4.1). Na 1.4.0 o app abriu o guia sem baixar os dados (falha silenciosa; causa não confirmada) e ele concluiu o guia, que sobrescreveu guia/contador na conta; restaurado com o backup. 1.4.1 mostra o motivo e não abre o guia se falhar.
+- Lição: nunca empurrar antes de uma primeira baixada bem-sucedida em aparelho que já tem dados de fábrica alterados; a 1.4.1 só segue se a sincronização terminar.
+- 1.4.2: faixas brancas no topo e rodapé da tela de conta (fundo fora do `clipped` em `RaizView`).

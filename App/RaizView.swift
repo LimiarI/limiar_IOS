@@ -121,6 +121,8 @@ struct RaizView: View {
             }
             .animation(.easeInOut(duration: 0.3), value: passo)
             .clipped()
+            // Fora do corte: o fundo cobre também a área da hora/bateria e a de baixo.
+            .background(Color.fundo.ignoresSafeArea())
         }
     }
 
