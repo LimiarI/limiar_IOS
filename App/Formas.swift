@@ -63,3 +63,36 @@ struct Mar: Shape {
         return c
     }
 }
+
+/// Mar que corre para o lado, com a bolinha boiando na onda. Com "Reduzir movimento", fica parado.
+struct MarVivo: View {
+    @Environment(\.accessibilityReduceMotion) private var reduzir
+
+    var body: some View {
+        TimelineView(.animation(paused: reduzir)) { linha in
+            let t = reduzir ? 0 : linha.date.timeIntervalSinceReferenceDate
+            GeometryReader { g in
+                let w = g.size.width
+                let fase = CGFloat(t) * 0.9
+                let altura: (CGFloat) -> CGFloat = { x in 50 - 20 * sin(x / (w / 2) * 2 * .pi - fase) }
+                let linhaDaOnda = Path { p in
+                    p.move(to: CGPoint(x: 0, y: altura(0)))
+                    stride(from: CGFloat(4), through: w, by: 4).forEach { p.addLine(to: CGPoint(x: $0, y: altura($0))) }
+                }
+                ZStack {
+                    Path { p in
+                        p.addPath(linhaDaOnda)
+                        p.addLine(to: CGPoint(x: w, y: g.size.height))
+                        p.addLine(to: CGPoint(x: 0, y: g.size.height))
+                        p.closeSubpath()
+                    }
+                    .fill(Color.destaque.opacity(0.22))
+                    linhaDaOnda.stroke(Color.destaque, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                    Circle().fill(Color.sos).frame(width: 28, height: 28)
+                        .position(x: w / 2, y: altura(w / 2))
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}

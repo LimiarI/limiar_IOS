@@ -96,16 +96,8 @@ struct SOSView: View {
     private var surfar: some View {
         moldura(2, "Só observe", proximo: ("Próximo", .lembrar)) {
             Text("Isso sobe, chega a um pico e tende a baixar. Observe, sem agir.").modifier(Apoio())
-            TimelineView(.animation) { linha in
-                let t = linha.date.timeIntervalSinceReferenceDate
-                ZStack(alignment: .top) {
-                    Mar().fill(Color.destaque.opacity(0.22))
-                    Mar(fechado: false).stroke(Color.destaque, lineWidth: 4)
-                    Circle().fill(Color.sos).frame(width: 28, height: 28)
-                        .offset(y: 4 + CGFloat(sin(t * 1.6)) * 8)
-                }
+            MarVivo()
                 .frame(height: 110)
-            }
             .padding(.horizontal, -18)
             .accessibilityHidden(true)
             Text("Quão forte está agora?").font(.headline).foregroundStyle(Color.texto)
