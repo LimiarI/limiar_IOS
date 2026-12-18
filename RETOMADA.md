@@ -148,3 +148,4 @@ Pronto quando: disponível na App Store.
 - Progresso: cartões e títulos abrem explicação curta ("Ver no Diário" em vencidas).
 - Protótipo: Progresso e link "Ver progresso" corrigidos, contraste das explicações, estrela do Diário trocada por traço (check).
 - A testar no iPhone: transições, cápsula do menu, deslize no Diário, vibração, botão flutuante, explicações do Progresso.
+- 18/12 08:00: 1.1.17 compilou e foi enviada ao TestFlight. Widget pequeno: proposta desenhada no chat (texto sobe, "dias" 40/16, cronômetro 16, pílula SOS com ícone de boia embaixo, 34 de altura), aguardando aprovação; depois aplicar em `Widgets/LimiarWidgets.swift` (pequeno) e no protótipo. Médio fica como está.
