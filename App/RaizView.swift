@@ -5,6 +5,7 @@ struct RaizView: View {
 
     @EnvironmentObject private var loja: Loja
     @Environment(\.scenePhase) private var fase
+    @Environment(\.accessibilityReduceMotion) private var reduzir
     @State private var passo = Passo.boasVindas
     @State private var trancado = false
     @State private var importando = false
@@ -51,6 +52,8 @@ struct RaizView: View {
         } else if loja.dados.guiaConcluido {
             TudoProntoView()
         } else {
+            ZStack {
+            Group {
             switch passo {
             case .boasVindas:
                 BoasVindasView(comecar: { passo = .nome }, importar: { importando = true })
@@ -96,6 +99,12 @@ struct RaizView: View {
                     }
                 }
             }
+            }
+            .id(passo)
+            .transition(reduzir ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
+            }
+            .animation(.easeInOut(duration: 0.3), value: passo)
+            .clipped()
         }
     }
 

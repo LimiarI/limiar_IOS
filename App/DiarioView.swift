@@ -27,44 +27,61 @@ struct DiarioView: View {
             if registros.isEmpty {
                 vazio
             } else {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 14) {
-                        SemanaView(registros: registros)
-                        ResumoSemana()
-                        botaoCalendario
-                        if let padroes = Padroes(registros: loja.dados.registrosDoHabito), padroes.temPico {
-                            cartaoPadrao(padroes)
-                        }
-                        ForEach(dias, id: \.dia) { grupo in
-                            Text(nome(grupo.dia)).font(.footnote).foregroundStyle(Color.apagado)
-                            Cartao {
-                                ForEach(grupo.itens) { registro in
-                                    Deslizavel(fundo: .cartao, apagar: { paraApagar = registro }) {
-                                        Button { nav.fluxo = .registro(registro, novo: false) } label: {
-                                            linha(registro)
-                                        }
+                // Lista nativa: o deslize para apagar é o mesmo dos Planos.
+                List {
+                    linhaSolta { SemanaView(registros: registros) }
+                    linhaSolta { ResumoSemana() }
+                    linhaSolta { botaoCalendario }
+                    if let padroes = Padroes(registros: loja.dados.registrosDoHabito), padroes.temPico {
+                        linhaSolta { cartaoPadrao(padroes) }
+                    }
+                    ForEach(dias, id: \.dia) { grupo in
+                        Text(nome(grupo.dia))
+                            .font(.footnote).foregroundStyle(Color.apagado)
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 4, trailing: 18))
+                        ForEach(Array(grupo.itens.enumerated()), id: \.element.id) { posicao, registro in
+                            let primeira = posicao == 0
+                            let ultima = posicao == grupo.itens.count - 1
+                            Button { nav.fluxo = .registro(registro, novo: false) } label: {
+                                linha(registro)
+                                    .padding(.horizontal, 14)
+                                    .frame(maxWidth: .infinity)
+                                    .background(
+                                        UnevenRoundedRectangle(topLeadingRadius: primeira ? 20 : 0, bottomLeadingRadius: ultima ? 20 : 0,
+                                                               bottomTrailingRadius: ultima ? 20 : 0, topTrailingRadius: primeira ? 20 : 0)
+                                            .fill(Color.cartao)
+                                    )
+                                    .overlay(alignment: .bottom) {
+                                        if !ultima { Divider().overlay(Color.linha).padding(.horizontal, 14) }
                                     }
-                                }
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.borderless)
+                            .listRowBackground(Color.clear)
+                            .listRowSeparator(.hidden)
+                            .listRowInsets(EdgeInsets(top: 0, leading: 18, bottom: 0, trailing: 18))
+                            .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                Button { paraApagar = registro } label: { Label("Apagar", systemImage: "trash") }
+                                    .tint(Color.destaque)
                             }
                         }
                     }
-                    .padding(18)
+                    // Espaço para o botão flutuante não cobrir o último item.
+                    Color.clear.frame(height: 84)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
+                        .listRowInsets(EdgeInsets())
                 }
+                .listStyle(.plain)
+                .scrollContentBackground(.hidden)
+                .animation(.easeOut(duration: 0.25), value: registros.map(\.id))
             }
         }
         .overlay(alignment: .bottomTrailing) {
             if !registros.isEmpty {
-                Button(action: novo) {
-                    Image(systemName: "pencil")
-                        .font(.system(size: 22, weight: .regular))
-                        .foregroundStyle(Color.sobreDestaque)
-                        .frame(width: 56, height: 56)
-                        .background(Color.destaque, in: Circle())
-                        .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
-                }
-                .accessibilityLabel("Nova anotação")
-                .padding(.trailing, 20)
-                .padding(.bottom, 40)
+                BotaoFlutuante(icone: "pencil", nome: "Nova anotação", acao: novo)
             }
         }
         .alert("Apagar esta anotação?", isPresented: Binding(
@@ -77,6 +94,13 @@ struct DiarioView: View {
                 }
             }
         }
+    }
+
+    private func linhaSolta<C: View>(@ViewBuilder _ conteudo: () -> C) -> some View {
+        conteudo()
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 7, leading: 18, bottom: 7, trailing: 18))
     }
 
     private var botaoCalendario: some View {
@@ -164,58 +188,99 @@ struct ResumoSemana: View {
     var body: some View {
         let semana = loja.dados.semana()
         if !semana.vazia || !loja.dados.revisaoSemanal.isEmpty {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Seus últimos 7 dias").font(.headline).foregroundStyle(Color.texto)
-                ForEach(linhas(semana), id: \.self) { Text($0).modifier(Apoio()) }
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Seus últimos 7 dias").font(.headline).foregroundStyle(Color.texto).padding(.leading, 4)
+                let itens = linhas(semana)
+                if !itens.isEmpty {
+                    Cartao {
+                        ForEach(Array(itens.enumerated()), id: \.offset) { posicao, item in
+                            HStack(spacing: 12) {
+                                Selo(icone: item.0)
+                                Text(item.1)
+                                Spacer()
+                                Text("\(item.2)").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.destaque)
+                            }
+                            .font(.subheadline)
+                            .foregroundStyle(Color.texto)
+                            .frame(minHeight: 56)
+                            .accessibilityElement(children: .combine)
+                            if posicao < itens.count - 1 { Divider().overlay(Color.linha) }
+                        }
+                    }
+                }
+                if semana.medidas > 0 {
+                    Text("A vontade baixou em \(semana.baixou) de \(semana.medidas)").modifier(Apoio()).padding(.leading, 4)
+                }
                 ForEach(loja.dados.revisaoSemanal, id: \.self) {
-                    Text($0).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                    Text($0).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto).padding(.leading, 4)
                 }
             }
-            .modifier(Caixa())
-            .accessibilityElement(children: .combine)
         }
     }
 
-    private func linhas(_ s: Semana) -> [String] {
-        var saida: [String] = []
-        if s.sos > 0 { saida.append("SOS usado: \(s.sos) \(s.sos == 1 ? "vez" : "vezes")") }
-        if s.ondas > 0 { saida.append("Vontades vencidas: \(s.ondas)") }
-        if s.baixou > 0 { saida.append("A vontade baixou em \(s.baixou) de \(s.medidas)") }
-        if s.diasBons > 0 { saida.append("Dias com bons hábitos: \(s.diasBons)") }
-        if s.anotacoes > 0 { saida.append("Anotações: \(s.anotacoes)") }
+    private func linhas(_ s: Semana) -> [(String, String, Int)] {
+        var saida: [(String, String, Int)] = []
+        if s.sos > 0 { saida.append(("heart", "SOS usado", s.sos)) }
+        if s.ondas > 0 { saida.append(("water.waves", "Vontades vencidas", s.ondas)) }
+        if s.diasBons > 0 { saida.append(("checkmark", "Dias com bons hábitos", s.diasBons)) }
+        if s.anotacoes > 0 { saida.append(("pencil", "Anotações", s.anotacoes)) }
         return saida
     }
 }
 
-/// A semana atual, de segunda a domingo.
+/// A semana atual, de segunda a domingo, com um ícone para cada tipo de dia.
 struct SemanaView: View {
     let registros: [Registro]
+
+    private func icone(_ doDia: [Registro]) -> String? {
+        if doDia.contains(where: { $0.tipo == .recaida }) { return "arrow.counterclockwise" }
+        if doDia.contains(where: { $0.tipo == .vitoria }) { return "water.waves" }
+        if !doDia.isEmpty { return "pencil" }
+        return nil
+    }
 
     var body: some View {
         var calendario = Calendar.current
         calendario.firstWeekday = 2
         let inicio = calendario.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
-        return HStack {
-            ForEach(0..<7, id: \.self) { i in
-                let dia = calendario.date(byAdding: .day, value: i, to: inicio) ?? inicio
-                let doDia = registros.filter { calendario.isDate($0.data, inSameDayAs: dia) }
-                let recaida = doDia.contains { $0.tipo == .recaida }
-                VStack(spacing: 6) {
-                    Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
-                    ZStack {
-                        Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.quente : Color.suave))
-                        if !doDia.isEmpty {
-                            Image(systemName: recaida ? "arrow.counterclockwise" : "water.waves")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Color.destaque)
+        return VStack(spacing: 10) {
+            HStack {
+                ForEach(0..<7, id: \.self) { i in
+                    let dia = calendario.date(byAdding: .day, value: i, to: inicio) ?? inicio
+                    let doDia = registros.filter { calendario.isDate($0.data, inSameDayAs: dia) }
+                    let recaida = doDia.contains { $0.tipo == .recaida }
+                    VStack(spacing: 6) {
+                        Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
+                        ZStack {
+                            Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.quente : Color.suave))
+                            if let nome = icone(doDia) {
+                                Image(systemName: nome)
+                                    .font(.system(size: 13))
+                                    .foregroundStyle(Color.destaque)
+                            }
                         }
+                        .frame(width: 32, height: 32)
                     }
-                    .frame(width: 32, height: 32)
+                    .frame(maxWidth: .infinity)
                 }
-                .frame(maxWidth: .infinity)
             }
+            HStack(spacing: 14) {
+                legenda("water.waves", "vontade vencida")
+                legenda("pencil", "anotação")
+                legenda("arrow.counterclockwise", "recaída")
+            }
+            .font(.footnote)
+            .foregroundStyle(Color.apagado)
+            .accessibilityElement(children: .combine)
         }
         .modifier(Caixa())
+    }
+
+    private func legenda(_ icone: String, _ texto: String) -> some View {
+        HStack(spacing: 4) {
+            Image(systemName: icone).font(.system(size: 11))
+            Text(texto).lineLimit(1).minimumScaleFactor(0.8)
+        }
     }
 }
 

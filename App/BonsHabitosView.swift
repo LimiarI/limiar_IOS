@@ -3,7 +3,6 @@ import SwiftUI
 struct BonsHabitosView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
-    @State private var nova = ""
 
     private var feitos: [String] { loja.dados.boasDeHoje() }
 
@@ -36,24 +35,14 @@ struct BonsHabitosView: View {
                         }
                     }
 
-                    HStack(spacing: 8) {
-                        TextField("Outro bom hábito", text: $nova)
-                            .foregroundStyle(Color.texto)
-                            .submitLabel(.done)
-                            .onSubmit(adicionar)
-                            .modifier(Caixa())
-                        Button(action: adicionar) {
-                            Image(systemName: "plus")
-                                .foregroundStyle(Color.sobreDestaque)
-                                .frame(width: 52, height: 52)
-                                .background(Color.destaque, in: Circle())
-                        }
-                        .accessibilityLabel("Adicionar")
-                    }
+                    // Espaço para o botão flutuante não cobrir o último item.
+                    Color.clear.frame(height: 72)
                 }
                 .padding(18)
             }
-            .scrollDismissesKeyboard(.interactively)
+        }
+        .overlay(alignment: .bottomTrailing) {
+            BotaoFlutuante(icone: "plus", nome: "Novo bom hábito") { nav.fluxo = .novaBoa }
         }
     }
 
@@ -83,12 +72,45 @@ struct BonsHabitosView: View {
         }
         .accessibilityAddTraits(marcado ? .isSelected : [])
     }
+}
+
+/// Tela para criar um bom hábito próprio.
+struct NovoBomHabitoView: View {
+    @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+    @State private var nome = ""
+    @FocusState private var foco: Bool
+
+    private var vazio: Bool { nome.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Cabecalho(titulo: "Novo bom hábito") { nav.fluxo = nil }
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Algo simples que você fez ou quer fazer hoje.").modifier(Apoio())
+                TextField("Ex.: caminhar 10 minutos", text: $nome)
+                    .foregroundStyle(Color.texto)
+                    .focused($foco)
+                    .submitLabel(.done)
+                    .onSubmit(adicionar)
+                    .modifier(Caixa())
+            }
+            .padding(18)
+            Spacer()
+            BotaoPrincipal(titulo: "Adicionar", acao: adicionar)
+                .opacity(vazio ? 0.45 : 1)
+                .disabled(vazio)
+                .padding(.horizontal, 18)
+                .padding(.bottom, 8)
+        }
+        .onAppear { foco = true }
+    }
 
     private func adicionar() {
-        guard !nova.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
-        loja.dados.adicionarBoa(nova)
+        guard !vazio else { return }
+        loja.dados.adicionarBoa(nome)
         loja.avisar("Adicionado e marcado hoje.")
-        nova = ""
+        nav.fluxo = nil
     }
 }
 

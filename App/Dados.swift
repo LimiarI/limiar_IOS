@@ -420,6 +420,7 @@ final class Loja: ObservableObject {
 
     /// Um formato só para todo retorno: o que aconteceu e onde isso volta.
     func avisar(_ texto: String, ofensiva: Bool = true) {
+        Toque.leve()
         retorno = Retorno(texto: texto, extra: ofensiva ? ofensivaDoDia : nil)
         ofensivaDoDia = nil
     }

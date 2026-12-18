@@ -1,5 +1,61 @@
 import SwiftUI
 
+/// Vibração leve ao confirmar algo.
+enum Toque {
+    static func leve() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+}
+
+/// Botão que encolhe um pouco ao toque.
+struct EncolheAoToque: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+/// Aparece em sequência: sobe um pouco e clareia, uma peça depois da outra.
+private struct Surge: ViewModifier {
+    let ordem: Double
+    @Environment(\.accessibilityReduceMotion) private var reduzir
+    @State private var visivel = false
+
+    func body(content: Content) -> some View {
+        content
+            .opacity(visivel ? 1 : 0)
+            .offset(y: visivel || reduzir ? 0 : 10)
+            .onAppear {
+                withAnimation(.easeOut(duration: 0.4).delay(ordem * 0.12)) { visivel = true }
+            }
+    }
+}
+
+extension View {
+    func surge(_ ordem: Double) -> some View { modifier(Surge(ordem: ordem)) }
+}
+
+/// O botão redondo de criar, igual no Diário e nos Bons hábitos.
+struct BotaoFlutuante: View {
+    let icone: String
+    let nome: String
+    let acao: () -> Void
+
+    var body: some View {
+        Button(action: acao) {
+            Image(systemName: icone)
+                .font(.system(size: 22, weight: .regular))
+                .foregroundStyle(Color.sobreDestaque)
+                .frame(width: 56, height: 56)
+                .background(Color.destaque, in: Circle())
+                .shadow(color: .black.opacity(0.18), radius: 8, y: 4)
+        }
+        .buttonStyle(EncolheAoToque())
+        .accessibilityLabel(nome)
+        .padding(.trailing, 20)
+        .padding(.bottom, 40)
+    }
+}
+
 struct BotaoPrincipal: View {
     let titulo: String
     let acao: () -> Void
@@ -12,6 +68,7 @@ struct BotaoPrincipal: View {
                 .frame(maxWidth: .infinity, minHeight: 54)
                 .background(Color.destaque, in: Capsule())
         }
+        .buttonStyle(EncolheAoToque())
     }
 }
 

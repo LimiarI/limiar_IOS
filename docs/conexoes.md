@@ -39,6 +39,7 @@ flowchart LR
 | Sentimentos comuns | Guia, Momentos difíceis | Plano sugerido, ordem no Registro | Análise funcional | — |
 | O que ajuda | Momentos difíceis | Sugestões do SOS e plano sugerido | Enfrentamento | Ações marcadas |
 | Humor do dia | Início | Resposta no próprio cartão ("Hoje está …", altura fixa); "Respirar 1 minuto" se difícil, "Falar com alguém" se pesado; calendário | Automonitoramento | Dias difíceis |
+| Bom hábito novo (botão "+") | Bons hábitos | Lista de hoje, calendário, resumo de 7 dias | Ativação comportamental | Dias marcados |
 | Bons hábitos | Aba Bons hábitos | Calendário, resumo de 7 dias, recaída | Ativação comportamental | Dias marcados |
 | Respiração (3 ciclos) | SOS, Respirar | Calendário, ofensiva | Regulação | — |
 | Abertura do SOS | automático | Resumo de 7 dias | Automonitoramento | Uso do SOS |

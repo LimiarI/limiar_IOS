@@ -27,6 +27,7 @@ flowchart TD
   Di --> Pa[Padrões] --> N[Plano]
   I --> Pl[Planos] --> N
   I --> B[Bons hábitos] --> E[Editar lista]
+  B --> Nb[Novo bom hábito]
   I --> Aj[Ajustes]
   Aj --> Nm[Seu nome]
   Aj --> Md[Meus dados] --> Ex[Exportar]

@@ -8,6 +8,7 @@ struct SOSView: View {
     let anotar: (UUID?) -> Void
 
     @EnvironmentObject private var loja: Loja
+    @Environment(\.accessibilityReduceMotion) private var reduzir
     @State private var passo = Passo.respirar
     @State private var antes: Int?
     @State private var depois: Int?
@@ -27,17 +28,23 @@ struct SOSView: View {
                            "Está difícil mesmo. Um minuto de cada vez."]
 
     var body: some View {
-        Group {
-            switch passo {
-            case .respirar: respirar
-            case .surfar: surfar
-            case .lembrar: lembrar
-            case .escolher: escolher
-            case .mais5: maisCinco
-            case .vitoria: vitoria
-            case .ajuda: ajuda
+        ZStack {
+            Group {
+                switch passo {
+                case .respirar: respirar
+                case .surfar: surfar
+                case .lembrar: lembrar
+                case .escolher: escolher
+                case .mais5: maisCinco
+                case .vitoria: vitoria
+                case .ajuda: ajuda
+                }
             }
+            .id(passo)
+            .transition(reduzir ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
         }
+        .animation(.easeInOut(duration: 0.3), value: passo)
+        .clipped()
         .voltarComGesto(passoAnterior.map { anterior in { passo = anterior } })
         .background(Color.fundo.ignoresSafeArea())
         .onAppear {
@@ -273,15 +280,16 @@ struct SOSView: View {
         } else {
             VStack(spacing: 16) {
                 Spacer()
-                Text("🏆").font(.system(size: 64)).accessibilityHidden(true)
-                Text(loja.dados.saudacao.map { "Você venceu, \($0)" } ?? "Você venceu a vontade").modifier(Titulo())
-                Text("Você sentiu e não agiu.").modifier(Apoio())
+                Text("🏆").font(.system(size: 64)).accessibilityHidden(true).surge(0)
+                Text(loja.dados.saudacao.map { "Você venceu, \($0)" } ?? "Você venceu a vontade").modifier(Titulo()).surge(0)
+                Text("Você sentiu e não agiu.").modifier(Apoio()).surge(1)
                 if let onda {
-                    Text("E agora, como ficou?").font(.headline).foregroundStyle(Color.texto)
+                    Text("E agora, como ficou?").font(.headline).foregroundStyle(Color.texto).surge(2)
                     Intensidade(marcado: depois) {
                         depois = $0
                         loja.dados.medirDepois($0, em: onda)
                     }
+                    .surge(2)
                 }
                 if let antes, let depois {
                     Text("Intensidade: \(Intensidade.nomes[antes]) → \(Intensidade.nomes[depois])")
@@ -297,9 +305,10 @@ struct SOSView: View {
                 .frame(minWidth: 200)
                 .padding(14)
                 .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                .surge(3)
                 Spacer()
-                BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }
-                Button("Voltar ao início", action: fechar).modifier(Link2())
+                BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }.surge(4)
+                Button("Voltar ao início", action: fechar).modifier(Link2()).surge(4)
             }
             .padding(18)
             .overlay { Confete() }

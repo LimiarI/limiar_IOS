@@ -30,6 +30,7 @@ enum Fluxo: Equatable {
     case respirar
     case calendario
     case editarBoas
+    case novaBoa
     case recaida
     case progresso
     case registro(Registro, novo: Bool)
@@ -51,24 +52,51 @@ struct PrincipalView: View {
     @StateObject private var nav = Navegador()
     @ObservedObject private var avisos = Avisos.atual
 
+    @Environment(\.accessibilityReduceMotion) private var reduzir
+
+    /// SOS e Respirar entram com fade e uma aproximação leve; as outras telas deslizam da direita.
+    private func transicao(_ fluxo: Fluxo) -> AnyTransition {
+        if reduzir { return .opacity }
+        switch fluxo {
+        case .sos, .respirar: return .opacity.combined(with: .scale(scale: 0.96))
+        default: return .move(edge: .trailing)
+        }
+    }
+
+    private func nomeDoCaso(_ fluxo: Fluxo) -> String {
+        String(String(describing: fluxo).prefix { $0 != "(" })
+    }
+
     var body: some View {
-        Group {
+        ZStack {
             if let fluxo = nav.fluxo {
                 destino(fluxo)
                     .voltarComGesto(voltar(de: fluxo))
+                    .id(nomeDoCaso(fluxo))
+                    .background(Color.fundo.ignoresSafeArea())
+                    .transition(transicao(fluxo))
+                    .zIndex(1)
             } else {
                 VStack(spacing: 0) {
-                    switch nav.aba {
-                    case .inicio: InicioView()
-                    case .planos: PlanosView()
-                    case .diario: DiarioView()
-                    case .boas: BonsHabitosView()
-                    case .ajustes: AjustesView()
+                    ZStack {
+                        switch nav.aba {
+                        case .inicio: InicioView()
+                        case .planos: PlanosView()
+                        case .diario: DiarioView()
+                        case .boas: BonsHabitosView()
+                        case .ajustes: AjustesView()
+                        }
                     }
+                    .id(nav.aba)
+                    .transition(.opacity)
+                    .animation(.easeInOut(duration: 0.2), value: nav.aba)
                     BarraAbas()
                 }
+                .background(Color.fundo.ignoresSafeArea())
+                .transition(.opacity)
             }
         }
+        .animation(.easeInOut(duration: 0.3), value: nav.fluxo)
         // Redesenha tudo quando o tema muda.
         .id(Tema.atual)
         .background(Color.fundo.ignoresSafeArea())
@@ -120,6 +148,8 @@ struct PrincipalView: View {
             CalendarioView()
         case .editarBoas:
             EditarBoasView()
+        case .novaBoa:
+            NovoBomHabitoView()
         case .recaida:
             if let contagem = loja.dados.contagens?[loja.dados.habitoEmTela] {
                 RecaidaView(contagem: contagem, agora: Date(), boasDeHoje: loja.dados.boasDeHoje(),
@@ -168,17 +198,23 @@ struct PrincipalView: View {
 
 struct BarraAbas: View {
     @EnvironmentObject private var nav: Navegador
+    @Namespace private var capsula
 
     var body: some View {
         HStack(spacing: 0) {
             ForEach(Aba.allCases, id: \.self) { aba in
                 let ativa = nav.aba == aba
-                Button { nav.aba = aba } label: {
+                Button { withAnimation(.easeInOut(duration: 0.25)) { nav.aba = aba } } label: {
                     VStack(spacing: 2) {
                         Image(systemName: aba.icone)
                             .font(.system(size: 20, weight: .regular))
                             .frame(width: 54, height: 30)
-                            .background(ativa ? Color.destaque.opacity(0.17) : .clear, in: Capsule())
+                            .background {
+                                if ativa {
+                                    Capsule().fill(Color.destaque.opacity(0.17))
+                                        .matchedGeometryEffect(id: "capsula", in: capsula)
+                                }
+                            }
                         Text(aba.nome)
                             .font(.caption.weight(ativa ? .heavy : .semibold))
                             .lineLimit(1)
@@ -187,6 +223,7 @@ struct BarraAbas: View {
                     .foregroundStyle(ativa ? Color.destaque : Color.texto.opacity(0.74))
                     .frame(maxWidth: .infinity, minHeight: 54)
                 }
+                .buttonStyle(EncolheAoToque())
                 .accessibilityAddTraits(ativa ? .isSelected : [])
             }
         }

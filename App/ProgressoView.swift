@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ProgressoView: View {
     @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var nav: Navegador
+    @State private var aberta: String?
 
     let habito: String
     let contagem: Contagem
@@ -28,12 +30,20 @@ struct ProgressoView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 10) {
-                        numero("clock", Duracao.curta(contagem.total(em: agora)), "somado")
-                        numero("trophy", Duracao.curta(contagem.recorde(em: agora)), "recorde")
-                        numero("water.waves", "\(loja.dados.ondas?.count ?? 0)", "vencidas")
+                        numero("clock", Duracao.curta(contagem.total(em: agora)), "somado", chave: "total")
+                        numero("trophy", Duracao.curta(contagem.recorde(em: agora)), "recorde", chave: "recorde")
+                        numero("water.waves", "\(loja.dados.ondas?.count ?? 0)", "vencidas", chave: "vencidas")
+                    }
+                    explicacao("total", "Tempo total sem recaída, somando todas as contagens. Esse total nunca diminui.")
+                    explicacao("recorde", "Sua contagem mais longa até hoje.")
+                    explicacao("vencidas", "Vezes em que você sentiu a vontade e não agiu.", atalho: "Ver no Diário") {
+                        aberta = nil
+                        nav.aba = .diario
+                        nav.fluxo = nil
                     }
 
-                    titulo("Seus melhores tempos")
+                    titulo("Seus melhores tempos", chave: "melhores")
+                    explicacao("melhores", "Suas três contagens mais longas e o mês em que terminaram.")
                     Cartao {
                         ForEach(Array(melhores.enumerated()), id: \.offset) { posicao, periodo in
                             HStack(spacing: 12) {
@@ -49,7 +59,8 @@ struct ProgressoView: View {
                         }
                     }
 
-                    titulo("Marcos")
+                    titulo("Marcos", chave: "marcos")
+                    explicacao("marcos", "Metas de tempo sem recaída. Cada uma é marcada como feita quando você chega nela; a próxima aparece no Início.")
                     Cartao {
                         ForEach(marcos, id: \.0.nome) { marco, estado in
                             Linha(icone: estado == "feito" ? "checkmark" : "target", nome: marco.nome, valor: estado)
@@ -88,24 +99,56 @@ struct ProgressoView: View {
         .modifier(Caixa())
     }
 
-    private func titulo(_ texto: String) -> some View {
-        Text(texto)
-            .font(.headline)
-            .foregroundStyle(Color.texto)
-            .accessibilityAddTraits(.isHeader)
+    private func alternar(_ chave: String) {
+        withAnimation(.easeOut(duration: 0.22)) { aberta = aberta == chave ? nil : chave }
     }
 
-    private func numero(_ icone: String, _ valor: String, _ nome: String) -> some View {
-        VStack(spacing: 4) {
-            Image(systemName: icone)
-                .font(.system(size: 22, weight: .light))
-                .foregroundStyle(Color.destaque)
-            Text(valor).font(.title3.bold()).foregroundStyle(Color.texto)
-            Text(nome).font(.footnote).foregroundStyle(Color.apagado)
+    /// Explicação curta que abre abaixo do que foi tocado.
+    @ViewBuilder private func explicacao(_ chave: String, _ texto: String, atalho: String? = nil,
+                                         acao: (() -> Void)? = nil) -> some View {
+        if aberta == chave {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(texto).font(.subheadline).foregroundStyle(Color.texto)
+                if let atalho, let acao {
+                    Button(atalho, action: acao).modifier(Link2())
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(14)
+            .background(Color.suave, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.destaque.opacity(0.35), lineWidth: 1))
+            .transition(.opacity.combined(with: .move(edge: .top)))
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 14)
-        .background(Color.cartao, in: RoundedRectangle(cornerRadius: 18))
-        .accessibilityElement(children: .combine)
+    }
+
+    private func titulo(_ texto: String, chave: String) -> some View {
+        Button { alternar(chave) } label: {
+            Text("\(texto) ›")
+                .font(.headline)
+                .foregroundStyle(Color.texto)
+                .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityHint("Mostra o que significa")
+    }
+
+    private func numero(_ icone: String, _ valor: String, _ nome: String, chave: String) -> some View {
+        Button { alternar(chave) } label: {
+            VStack(spacing: 4) {
+                Image(systemName: icone)
+                    .font(.system(size: 22, weight: .light))
+                    .foregroundStyle(Color.destaque)
+                Text(valor).font(.title3.bold()).foregroundStyle(Color.texto)
+                Text(nome).font(.footnote).foregroundStyle(Color.apagado)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).stroke(Color.destaque, lineWidth: aberta == chave ? 2 : 0))
+            .accessibilityElement(children: .combine)
+        }
+        .buttonStyle(EncolheAoToque())
+        .accessibilityHint("Mostra o que significa")
     }
 }

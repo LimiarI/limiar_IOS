@@ -140,3 +140,11 @@ Pronto quando: disponível na App Store.
 - Progresso: cartões e títulos tocáveis abrem uma explicação curta (somado, recorde, vencidas com atalho ao Diário, melhores tempos, marcos).
 - Diário: trocar o gesto de deslizar por lista nativa com swipeActions (mesmo padrão dos Planos); hoje o deslize abre a anotação por engano.
 - FUTURO (quando houver servidor): tela de abertura com a cor do fundo e fade de 0,25 s ao entrar; só aí um carregamento tipo "esqueleto" faz sentido (dados locais carregam na hora).
+
+## 1.1.17 (18/12) — enviada para teste
+- Transições: abas (fade 0,2 s + cápsula do menu desliza), telas de detalhe entram da direita, SOS/Respirar fade + zoom leve, passos do SOS e do guia deslizam, Vitória em sequência, trocas no lugar (meta, Desfazer) em fade, botões encolhem ao toque, vibração leve a cada aviso, "Reduzir movimento" vira só fade.
+- Botão flutuante único (`BotaoFlutuante`): lápis no Diário, "+" nos Bons hábitos (abre "Novo bom hábito", `Fluxo.novaBoa`).
+- Diário: lista nativa com deslizar para apagar (igual aos Planos; `Deslizavel` removido); semana com ícone por tipo + legenda; "Seus últimos 7 dias" em linhas com número.
+- Progresso: cartões e títulos abrem explicação curta ("Ver no Diário" em vencidas).
+- Protótipo: Progresso e link "Ver progresso" corrigidos, contraste das explicações, estrela do Diário trocada por traço (check).
+- A testar no iPhone: transições, cápsula do menu, deslize no Diário, vibração, botão flutuante, explicações do Progresso.

@@ -163,8 +163,8 @@ struct InicioView: View {
     }
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
-        VStack(spacing: 10) {
-            let desfazivel = contagem.podeDesfazer && atual < 15
+        let desfazivel = contagem.podeDesfazer && atual < 15
+        return VStack(spacing: 10) {
             Button { nav.fluxo = .sos } label: {
                 Label("SOS: Enfrentando um impulso", systemImage: "lifepreserver")
                     .font(.title3.bold())
@@ -202,6 +202,7 @@ struct InicioView: View {
             }
             }
         }
+        .animation(.easeInOut(duration: 0.2), value: desfazivel)
     }
 
     private func nomeNaTela(_ habito: String) -> String {

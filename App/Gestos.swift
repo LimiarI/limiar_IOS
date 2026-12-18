@@ -51,52 +51,6 @@ private struct PuxarParaFechar: ViewModifier {
     }
 }
 
-/// Deslizar para a esquerda mostra o botão de apagar.
-struct Deslizavel<Conteudo: View>: View {
-    let fundo: Color
-    let apagar: () -> Void
-    @ViewBuilder let conteudo: Conteudo
-
-    @State private var aberto = false
-    @GestureState private var arrasto: CGFloat = 0
-
-    private let largura: CGFloat = 72
-
-    var body: some View {
-        let dx = min(0, max(-largura * 1.3, (aberto ? -largura : 0) + arrasto))
-        ZStack(alignment: .trailing) {
-            Button {
-                aberto = false
-                apagar()
-            } label: {
-                Image(systemName: "trash")
-                    .foregroundStyle(Color.sobreDestaque)
-                    .frame(width: largura - 8)
-                    .frame(maxHeight: .infinity)
-                    .background(Color.destaque, in: RoundedRectangle(cornerRadius: 14))
-            }
-            .accessibilityLabel("Apagar")
-            .opacity(dx < 0 ? 1 : 0)
-            .allowsHitTesting(dx < 0)
-            conteudo
-                .background(fundo)
-                .offset(x: dx)
-        }
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 20)
-                .updating($arrasto) { valor, estado, _ in
-                    guard abs(valor.translation.width) > abs(valor.translation.height) else { return }
-                    estado = valor.translation.width
-                }
-                .onEnded { valor in
-                    guard abs(valor.translation.width) > abs(valor.translation.height) else { return }
-                    withAnimation(.snappy) { aberto = valor.translation.width < -36 }
-                }
-        )
-        .accessibilityAction(named: "Apagar", apagar)
-    }
-}
-
 extension View {
     func voltarComGesto(_ acao: (() -> Void)?) -> some View { modifier(VoltarComGesto(acao: acao)) }
     func puxarParaFechar(_ acao: @escaping () -> Void) -> some View { modifier(PuxarParaFechar(acao: acao)) }
