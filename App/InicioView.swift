@@ -91,7 +91,7 @@ struct InicioView: View {
                             .foregroundStyle(Color.apagado)
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Text("\(dias)")
-                                .font(.sora(60))
+                                .font(.system(size: 60, weight: .heavy))
                             Text(dias == 1 ? "dia" : "dias")
                                 .font(.title3.weight(.bold))
                         }
