@@ -164,12 +164,22 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 <sc-if value="{{ t.bloqueio }}" hint-placeholder-val="{{ false }}"><div class="corpo centro"><svg viewBox="0 12 100 76" width="150" aria-hidden="true" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M8 50C13 12 25 12 31 50S45 78 51 50S61 36 67 50" style="stroke:var(--ac)"/><path d="M67 50H92" style="stroke:var(--amb)"/></svg><span style="font-family:Sora,Inter,sans-serif;font-weight:700;font-size:40px;color:var(--ac);letter-spacing:-1px">limiar</span></div><div class="mar"><div class="onda" aria-hidden="true"><svg viewBox="0 0 780 170" height="170" preserveAspectRatio="none"><path d="M0 30Q48.75 4 97.5 30Q146.25 56 195.0 30Q243.75 4 292.5 30Q341.25 56 390.0 30Q438.75 4 487.5 30Q536.25 56 585.0 30Q633.75 4 682.5 30Q731.25 56 780.0 30V170H0Z" style="fill:var(--ac);opacity:.22"/><path d="M0 30Q48.75 4 97.5 30Q146.25 56 195.0 30Q243.75 4 292.5 30Q341.25 56 390.0 30Q438.75 4 487.5 30Q536.25 56 585.0 30Q633.75 4 682.5 30Q731.25 56 780.0 30" fill="none" stroke-width="3" style="stroke:var(--ac)"/></svg></div><div class="rodape" style="padding-bottom:24px"><button class="pri" onClick="{{ go.inicio }}">Entrar com Face ID</button></div></div></sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"inicio": {"editor": "enum", "options": ["bem", "habitos", "motivos", "momentos", "parado", "inicio", "iniciocomconvite", "iniciometa", "ofensiva", "boas", "sos1", "respirar", "sos2", "sos3", "sos4", "mais5", "vontadepassou", "vitoria", "recai", "registro", "diario", "diariovazio", "calendario", "editarboas", "padroes", "planos", "novoplano", "editarplano", "progresso", "ajustes", "lembretes", "notificacoes", "meushabitos", "meusmotivos", "aparencia", "meusmomentos", "ajuda", "exportar", "apagar", "bloqueio"], "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "marca": {"editor": "enum", "options": ["mare", "portal", "aurora"], "default": "mare"}, "$preview": {"width": 390, "height": 844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"inicio": {"editor": "enum", "options": ["bem", "habitos", "motivos", "momentos", "parado", "inicio", "iniciocomconvite", "iniciometa", "ofensiva", "boas", "sos1", "respirar", "sos2", "sos3", "sos4", "mais5", "vontadepassou", "vitoria", "recai", "registro", "diario", "diariovazio", "calendario", "editarboas", "padroes", "planos", "novoplano", "editarplano", "progresso", "ajustes", "lembretes", "notificacoes", "meushabitos", "meusmotivos", "aparencia", "meusmomentos", "ajuda", "exportar", "apagar", "bloqueio"], "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "marca": {"editor": "enum", "options": ["mare", "portal", "aurora"], "default": "mare"}, "fixo": {"editor": "boolean", "default": false}, "$preview": {"width": 390, "height": 844}}'>
 
 class Component extends DCLogic {
   state = { boas: [], extras: [], nova: '',  sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [], precisa: [], horarios: ['Noite'], locais: [], gatilhos: ['Tédio'], alivio: ['Respirar','Mudar de cômodo'] }, nivel: 2, sw: { nome: false, discreto: true, face: false, lembrete: true, frase: true, p1: true, p2: true }, feitas: [] };
-  componentDidMount(){ this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now(); this.timer = setInterval(() => this.forceUpdate(), 1000); }
-  componentWillUnmount(){ clearInterval(this.timer); this.calar(); }
+  get fixo(){ const f = this.props.fixo; return f === true || f === 'true'; }
+  componentDidMount(){
+    this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now();
+    if (!this.fixo) { try { const r = JSON.parse(localStorage.getItem('limiar.proto.v1') || 'null'); if (r && typeof r === 'object') this.setState({ ...r, t0: Date.now() }); } catch (e) {} }
+    this.timer = setInterval(() => { this.guardar(); this.forceUpdate(); }, 1000);
+    this.guardarJa = () => this.guardar(); window.addEventListener('pagehide', this.guardarJa);
+  }
+  guardar(){
+    if (this.fixo) return;
+    try { const { t0, salvou, comemora, copiado, aberto, mudo, ...resto } = this.state; const j = JSON.stringify(resto); if (j !== this.ult) { localStorage.setItem('limiar.proto.v1', j); this.ult = j; } } catch (e) {}
+  }
+  componentWillUnmount(){ clearInterval(this.timer); this.guardar(); window.removeEventListener('pagehide', this.guardarJa); this.calar(); }
   calar(){ if (this.fonte) { try { this.fonte.stop(); } catch (e) {} this.fonte = null; } }
   soar(t0){
     const AC = window.AudioContext || window.webkitAudioContext;

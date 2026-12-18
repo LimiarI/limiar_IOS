@@ -269,8 +269,18 @@ S = re.sub(r'@@(\w+)', lambda m: sv(m.group(1), 60, 1.2), S)
 JS = r'''
 class Component extends DCLogic {
   state = { boas: [], extras: [], nova: '',  sel: { habitos: ['Redes sociais','Pornografia'], motivos: ['Dormir melhor','Estar presente'], onde: [], quem: [], emocao: [], precisa: [], horarios: ['Noite'], locais: [], gatilhos: ['Tédio'], alivio: ['Respirar','Mudar de cômodo'] }, nivel: 2, sw: { nome: false, discreto: true, face: false, lembrete: true, frase: true, p1: true, p2: true }, feitas: [] };
-  componentDidMount(){ this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now(); this.timer = setInterval(() => this.forceUpdate(), 1000); }
-  componentWillUnmount(){ clearInterval(this.timer); this.calar(); }
+  get fixo(){ const f = this.props.fixo; return f === true || f === 'true'; }
+  componentDidMount(){
+    this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now();
+    if (!this.fixo) { try { const r = JSON.parse(localStorage.getItem('limiar.proto.v1') || 'null'); if (r && typeof r === 'object') this.setState({ ...r, t0: Date.now() }); } catch (e) {} }
+    this.timer = setInterval(() => { this.guardar(); this.forceUpdate(); }, 1000);
+    this.guardarJa = () => this.guardar(); window.addEventListener('pagehide', this.guardarJa);
+  }
+  guardar(){
+    if (this.fixo) return;
+    try { const { t0, salvou, comemora, copiado, aberto, mudo, ...resto } = this.state; const j = JSON.stringify(resto); if (j !== this.ult) { localStorage.setItem('limiar.proto.v1', j); this.ult = j; } } catch (e) {}
+  }
+  componentWillUnmount(){ clearInterval(this.timer); this.guardar(); window.removeEventListener('pagehide', this.guardarJa); this.calar(); }
   calar(){ if (this.fonte) { try { this.fonte.stop(); } catch (e) {} this.fonte = null; } }
   soar(t0){
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -412,7 +422,7 @@ class Component extends DCLogic {
 def doc(title, body, props, js):
     return f'<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<title>{title}</title>\n<script src="./support.js"></script>\n</head>\n<body>\n<x-dc>\n{body}\n</x-dc>\n<script type="text/x-dc" data-dc-script data-props=\'{json.dumps(props, ensure_ascii=False)}\'>\n{js}\n</script>\n</body>\n</html>\n'
 EMPTY = 'class Component extends DCLogic { renderVals() { return {}; } }'
-props = {"inicio": {"editor": "enum", "options": TELAS, "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "marca": {"editor": "enum", "options": ["mare", "portal", "aurora"], "default": "mare"}, "$preview": {"width": 390, "height": 844}}
+props = {"inicio": {"editor": "enum", "options": TELAS, "default": "bem"}, "tema": {"editor": "enum", "options": ["claro", "escuro"], "default": "claro"}, "marca": {"editor": "enum", "options": ["mare", "portal", "aurora"], "default": "mare"}, "fixo": {"editor": "boolean", "default": False}, "$preview": {"width": 390, "height": 844}}
 open(f'{D}/Main.dc.html', 'w').write(doc('Limiar: protótipo navegável', f'<helmet>{FONT}<style>{CSS}</style></helmet>\n<div class="{{{{ classe }}}}">\n{S}</div>', props, JS))
 
 # ---------- mapa do fluxo ----------
@@ -430,7 +440,7 @@ open(f'{D}/Fluxo.dc.html', 'w').write(doc('Limiar: mapa do fluxo', mapa, {"$prev
 NOMES = {'bem':'Boas-vindas','habitos':'Hábitos','motivos':'Motivos','parado':'Início parado','inicio':'Início','calendario':'Calendário','editarboas':'Editar bons hábitos','sos1':'SOS 1 Respirar','respirar':'Só respirar','sos2':'SOS 2 Surfar','sos3':'SOS 3 Lembrar','sos4':'SOS 4 Escolher','mais5':'Mais 5 minutos','vitoria':'Vitória','recai':'Confirmar recaída','registro':'Anotação','diario':'Diário','diariovazio':'Diário vazio','padroes':'Padrões','planos':'Planos','novoplano':'Novo plano','editarplano':'Editar plano','progresso':'Progresso','ajustes':'Ajustes','meushabitos':'O que quero mudar','meusmotivos':'Meus motivos','ajuda':'Falar com alguém','apagar':'Apagar dados','bloqueio':'Bloqueio','boas':'Bons hábitos','ofensiva':'Dias seguidos','vontadepassou':'A vontade passou?','exportar':'Exportar dados','iniciocomconvite':'Início com convite','iniciometa':'Início com meta','notificacoes':'Notificações','momentos':'Momentos difíceis','aparencia':'Aparência','gatilhos':'Gatilhos','meusmomentos':'Meus momentos','lembretes':'Lembretes'}
 GRUPOS = [('Primeira vez',['bem','habitos','motivos','momentos','parado']),('Início e progresso',['inicio','respirar','iniciocomconvite','iniciometa','ofensiva','boas','editarboas','progresso','bloqueio']),('SOS',['sos1','sos2','sos3','sos4','vontadepassou','mais5','vitoria']),('Recaída e registro',['recai','registro']),('Diário e planos',['diario','calendario','diariovazio','padroes','planos','novoplano','editarplano']),('Ajustes',['ajustes','aparencia','lembretes','notificacoes','meushabitos','meusmotivos','meusmomentos','ajuda','exportar','apagar'])]
 def quadro(fn, nome, attrs):
-    open(f'{D}/{fn}', 'w').write(doc(nome, f'<helmet>{FONT}<style>body{{margin:0}}</style></helmet>\n<dc-import name="Main" {attrs} hint-size="390px,844px"></dc-import>', {"$preview": {"width": 390, "height": 844}}, EMPTY))
+    open(f'{D}/{fn}', 'w').write(doc(nome, f'<helmet>{FONT}<style>body{{margin:0}}</style></helmet>\n<dc-import name="Main" {attrs} fixo="true" hint-size="390px,844px"></dc-import>', {"$preview": {"width": 390, "height": 844}}, EMPTY))
 boards = {"Main.dc.html": {"x":0,"y":0,"w":390,"h":844,"title":"Protótipo navegável (toque em Play)","is_interactive":True,"page":"claro"}, "Fluxo.dc.html": {"x":470,"y":0,"w":520,"h":900,"title":"Mapa do fluxo","page":"claro"}}
 for i, (m, tm, nome) in enumerate([('portal','claro','Tema Portal'),('portal','escuro','Portal escuro'),('aurora','claro','Tema Aurora'),('aurora','escuro','Aurora escuro')]):
     quadro(f'tema-{m}-{tm}.dc.html', nome, f'inicio="inicio" tema="{tm}" marca="{m}"')

@@ -78,3 +78,4 @@ Pronto quando: disponível na App Store.
 - Atualizado em 17/12 para a 1.1.7 (versão 1797553481-1e52 do artefato).
 - Pranchas (PNG) só quando o Kenidy pedir (17/12). O artefato segue atualizado a cada versão.
 - 17/12 20:35: Início redesenhado SÓ NO PROTÓTIPO (artefato atualizado, app ainda não): "Seu progresso" dentro do círculo, acima do número; "dias sem recaída" abaixo; "próxima meta" fora do círculo; topo só com hábito e chama; chip de recorde removido do Início; "Somado: X · Ver progresso ›" mantido. Falta o Kenidy aprovar; depois aplicar no app (InicioView, Rotulos.contador) e no widget, na próxima remessa do TestFlight.
+- 17/12 20:36: protótipo navegável (Main) agora guarda o progresso no navegador (localStorage `limiar.proto.v1`: tela, escolhas do guia, marcas, tema, contador). Quadros usam `fixo="true"` e não guardam. Para recomeçar o guia: Ajustes › Apagar meus dados (ou limpar dados do site).
