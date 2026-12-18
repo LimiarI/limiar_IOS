@@ -71,3 +71,8 @@ Pronto quando: disponível na App Store.
 - SOS: "SOS: Enfrentando um impulso", ícone lifepreserver, laranja #F4805F (Maré claro). Início: sem atalhos, blocos com respiro flexível. Textos caption→footnote (caption2→caption). Humor x vontades (Core/Humor.swift) em Padrões. Rótulo do contador "Firme há" (provisório, em Compartilhado/Resumo.swift: Rotulos.contador). Chama com Color.chama.
 - Protótipo e pranchas atualizados (design/gerar.py, design/prancha.py). REGRA: a cada mudança de tela no app, atualizar o protótipo na mesma versão.
 - Nome e slogan ainda a trocar.
+
+## Protótipo = artefato (Design) — 17/12/2026
+- "Atualizar o protótipo" significa atualizar o ARTEFATO "Limiar: protótipo do app" (https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn, slug b1f37208-feda-4730-9bda-5f688f6ea301), não só design/gerar.py.
+- Como: rodar `python3 design/gerar.py`, conferir a prancha (`design/prancha.py`) e publicar de design/project/ no artefato (publish_files, mode patch, Main, Fluxo, canvas.json e quadros novos/alterados). Ler o canvas.json do artefato antes, para não desfazer posições mexidas por ele.
+- Atualizado em 17/12 para a 1.1.7 (versão 1797553481-1e52 do artefato).
