@@ -31,11 +31,24 @@ struct Provedor: TimelineProvider {
 /// Cores do tema escolhido no app.
 struct Paleta {
     let cores: [UInt32]
+    let escuro: Bool
 
     init(_ resumo: Resumo, sistema: ColorScheme) {
         let tema = Tema(rawValue: resumo.tema) ?? .mare
-        let escuro = resumo.luz == "escuro" || (resumo.luz == "auto" && sistema == .dark)
+        escuro = resumo.luz == "escuro" || (resumo.luz == "auto" && sistema == .dark)
         cores = escuro ? tema.escuro : tema.claro
+    }
+
+    /// Widget sempre escuro e firme: no tema claro, o fundo é o destaque aprofundado e o texto é claro.
+    var tituloW: Color { escuro ? texto.opacity(0.85) : Color.white.opacity(0.8) }
+    var numeroW: Color { escuro ? texto : .white }
+    var tempoW: Color { escuro ? destaque : clarear(0.72) }
+    var apagadoW: Color { escuro ? apagado : Color.white.opacity(0.75) }
+
+    private func clarear(_ f: CGFloat) -> Color {
+        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+        UIColor(hex: cores[5]).getRed(&r, green: &g, blue: &b, alpha: &a)
+        return Color(red: r + (1 - r) * f, green: g + (1 - g) * f, blue: b + (1 - b) * f)
     }
 
     private func cor(_ i: Int) -> Color { Color(uiColor: UIColor(hex: cores[i])) }
@@ -56,28 +69,28 @@ struct Contador: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(Rotulos.semRecaidaTitulo)
                 .font(.subheadline.weight(.semibold))
-                .foregroundStyle(paleta.texto.opacity(0.85))
+                .foregroundStyle(paleta.tituloW)
             if let inicio = instante.resumo.inicio {
                 let dias = max(0, Int(instante.date.timeIntervalSince(inicio) / 86_400))
                 HStack(alignment: .firstTextBaseline, spacing: 5) {
                     Text("\(dias)")
                         .font(.system(size: 48, weight: .heavy, design: .rounded))
-                        .foregroundStyle(paleta.texto)
+                        .foregroundStyle(paleta.numeroW)
                     Text(dias == 1 ? "dia" : "dias")
                         .font(.title3.weight(.bold))
-                        .foregroundStyle(paleta.texto)
+                        .foregroundStyle(paleta.numeroW)
                 }
                 .minimumScaleFactor(0.6)
                 .lineLimit(1)
                 Text(inicio.addingTimeInterval(Double(dias) * 86_400), style: .timer)
                     .font(.system(size: 24, weight: .semibold, design: .rounded).monospacedDigit())
-                    .foregroundStyle(paleta.destaque)
+                    .foregroundStyle(paleta.tempoW)
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
             } else {
                 Text("Toque para começar")
                     .font(.headline)
-                    .foregroundStyle(paleta.texto)
+                    .foregroundStyle(paleta.numeroW)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -110,10 +123,10 @@ struct LimiarWidgetView: View {
                         Link(destination: URL(string: "limiar://recaida")!) {
                             Text("Recaí")
                                 .font(.caption.weight(.semibold))
-                                .foregroundStyle(paleta.apagado)
+                                .foregroundStyle(paleta.apagadoW)
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 6)
-                                .overlay(Capsule().stroke(paleta.apagado.opacity(0.45), lineWidth: 1))
+                                .overlay(Capsule().stroke(paleta.apagadoW.opacity(0.5), lineWidth: 1))
                         }
                     }
                 }
@@ -123,9 +136,10 @@ struct LimiarWidgetView: View {
             }
         }
         .containerBackground(for: .widget) {
-            ZStack {
-                paleta.fundo
-                paleta.destaque.opacity(0.2)
+            if paleta.escuro {
+                ZStack { paleta.fundo; paleta.destaque.opacity(0.18) }
+            } else {
+                ZStack { paleta.destaque; Color.black.opacity(0.28) }
             }
         }
     }

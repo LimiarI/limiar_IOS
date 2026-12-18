@@ -169,7 +169,7 @@ struct BarraAbas: View {
                 Button { nav.aba = aba } label: {
                     VStack(spacing: 3) {
                         Image(systemName: aba.icone)
-                            .font(.system(size: 24, weight: .regular))
+                            .font(.system(size: 21, weight: .regular))
                             .frame(width: 60, height: 32)
                             .background(ativa ? Color.destaque.opacity(0.17) : .clear, in: Capsule())
                         Text(aba.nome)
