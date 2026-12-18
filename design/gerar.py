@@ -56,9 +56,9 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .pontos span{height:6px;border-radius:3px;flex:1;background:var(--lin)}
 .pontos span.on{background:var(--ac)}
 .abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);padding:8px 6px 16px;border-top:1px solid var(--lin)}
-.aba{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:color-mix(in srgb,var(--tx) 74%,var(--bg))}
-.aba i{display:flex;padding:4px 0;width:54px;justify-content:center;border-radius:16px}
-.aba.on{color:var(--ac);font-weight:800}.aba.on i{background:color-mix(in srgb,var(--ac) 17%,var(--card))}
+.aba{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut)}
+.aba i{display:flex;padding:3px 0;width:56px;justify-content:center;border-radius:16px}
+.aba.on{color:var(--ac)}.aba.on i{background:color-mix(in srgb,var(--ac) 17%,var(--card))}
 .centro{align-items:center;text-align:center;justify-content:center}
 .field{font:inherit;font-size:15.5px;color:var(--tx);background:var(--card);border:1.5px solid var(--lin);border-radius:16px;padding:13px 14px;width:100%;box-sizing:border-box}
 .marca{width:28px;height:28px;border-radius:14px;border:1.5px solid var(--lin);display:flex;align-items:center;justify-content:center;font-size:15px;flex:none}
@@ -165,10 +165,23 @@ def chips(g): return f'<div class="chips"><sc-for list="{{{{ g.{g} }}}}" as="c" 
 def blocos(g): return f'<div class="blocos"><sc-for list="{{{{ g.{g} }}}}" as="c" hint-placeholder-count="6"><button class="{{{{ c.bcls }}}}" aria-pressed="{{{{ c.sel }}}}" onClick="{{{{ c.tap }}}}"><b>{SVH("{{ c.d }}", 28)}</b>{{{{ c.texto }}}}</button></sc-for></div>'
 FACES2 = '<div class="faces"><sc-for list="{{ faces2 }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
 FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
+# Ícones do menu: família Tabler (MIT), grade 24, traço 1,9. Ativo = mesmo desenho com miolo preenchido.
+TABIC = {
+    'inicio': ('M5 12l-2 0l9 -9l9 9l-2 0v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z', ['M5 12l-2 0l9 -9l9 9l-2 0', 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7', 'M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6']),
+    'planos': ('M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4', ['M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0', 'M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4', 'M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5']),
+    'diario': ('M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1z', ['M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-11a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1m3 0v18', 'M13 8l2 0', 'M13 12l2 0']),
+    'boas': ('M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3zM12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3z', ['M12 10a6 6 0 0 0 -6 -6h-3v2a6 6 0 0 0 6 6h3', 'M12 14a6 6 0 0 1 6 -6h3v1a6 6 0 0 1 -6 6h-3', 'M12 20l0 -10']),
+    'ajustes': ('M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z', ['M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065', 'M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0']),
+}
+def tabic(k, on):
+    fill, tracos = TABIC[k]
+    miolo = f'<path d="{fill}" fill="currentColor" fill-opacity=".22" stroke="none"/>' if on else ''
+    return (f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" '
+            f'stroke-linecap="round" stroke-linejoin="round">{miolo}' + ''.join(f'<path d="{d}"/>' for d in tracos) + '</svg>')
 def abas5(a): return abas(a)
 def abas(a):
-    def b(k, l, d): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{ic(d, 21, 1.8)}</i>{l}</button>'
-    return '<nav class="abas">' + b('inicio', 'Início', 'M4 11l8-7 8 7v9H4z') + b('planos', 'Planos', 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 17l8 4 8-4') + b('diario', 'Diário', 'M6 4h12v16H6zM9 9h6M9 13h6') + b('boas', 'Bons hábitos', IC['estrela']) + b('ajustes', 'Ajustes', 'M4 8h10M18 8h2M4 16h2M10 16h10M16 6v4M8 14v4') + '</nav>'
+    def b(k, l): return f'<button class="aba {"on" if a == k else ""}" onClick="{{{{ go.{k} }}}}"><i>{tabic(k, a == k)}</i>{l}</button>'
+    return '<nav class="abas">' + b('inicio', 'Início') + b('planos', 'Planos') + b('diario', 'Diário') + b('boas', 'Bons hábitos') + b('ajustes', 'Ajustes') + '</nav>'
 def linha(e, l, r, fn): return f'<button class="item" onClick="{{{{ {fn} }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></button>'
 def item(e, l, r): return f'<div class="item"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="peq fim">{r}</span></div>'
 def chave(e, l, k): return f'<button class="item" role="switch" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span>{l}</span><span class="{{{{ sw.{k}.cls }}}} fim" aria-hidden="true"></span></button>'

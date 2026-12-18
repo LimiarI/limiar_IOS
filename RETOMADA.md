@@ -1,6 +1,6 @@
 # Retomada
 
-Atualizado em 18/12/2026.
+Atualizado em 18/12/2026 (menu do protótipo redesenhado, app ainda na 1.1.18).
 
 ## Situação
 - **Versão atual:** 1.1.18, no TestFlight (enviada em 18/12 depois de compilar).
@@ -8,9 +8,13 @@ Atualizado em 18/12/2026.
 - Última versão que ele confirmou no aparelho: 1.1.16.
 
 ## Próximos passos
-1. **Ele testa a 1.1.18** e relata (roteiro abaixo).
-2. Ajustes que saírem do teste, em ondas.
-3. Pendências: ver abaixo.
+Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os testes da 1.1.18. Regra: tudo primeiro no protótipo, ele valida, e só então sobe idêntico para o app.
+1. **Onda 1 de 4, menu inferior (protótipo feito, aguarda validação dele):** 5 ícones próprios (casa, rota, caderno, broto, engrenagem), ativo com miolo preenchido, rótulo do mesmo peso, inativo na cor "apagado". No app ainda são símbolos do sistema (`Aba.icone` em Navegador.swift): trocar por `Shape` desenhados com os mesmos caminhos de `TABIC` em `design/gerar.py` (traço 1,9; grade 24; miolo a 22%). Ícones da família Tabler (MIT): incluir o aviso de licença quando for para o app.
+2. **Onda 2, cor e profundidade no tema claro:** fundo um degrau mais fundo com cartões brancos; âmbar como segunda cor (ponta do anel, chama, metas, checks); selos em três tons por significado (verde-mar vontade vencida/plano, âmbar bons hábitos, terracota claro recaída); carinhas do humor com cor suave ao marcar; Sora nos números grandes.
+3. **Onda 3, Início:** dois "dias" lado a lado (chama = dias seguidos, anel = sem recaída) confundem; quatro números de tempo; "Ver progresso" repete o toque do anel; faixa de onda suave atrás do anel; botão SOS do protótipo ainda está no tom antigo (`--sos`), o app usa terracota `#C2452A`.
+4. **Onda 4, auditoria de dados e conexões** no código (`Dados.swift` linha a linha). Dúvida de produto: Planos só serve ao SOS e ocupa uma aba; Dias seguidos só abre pela chama.
+5. **Testes da 1.1.18** (roteiro abaixo) quando ele quiser; ajustes em ondas.
+6. Pendências: ver abaixo.
 
 ### Roteiro de teste da 1.1.18
 - **Início:** botão SOS terracota com texto branco (54 de altura); "Registrar recaída" na mesma largura, sem borda.
