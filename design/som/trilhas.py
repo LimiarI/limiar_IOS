@@ -172,13 +172,13 @@ def chuvinha():
     # Chuva sozinha no centro, com um piano baixinho e espaçado por cima.
     t = np.arange(N) / SR
     rajada = 0.8 + 0.2 * np.sin(2 * np.pi * 0.07 * t) + 0.12 * np.sin(2 * np.pi * 0.19 * t + 1.3)
-    fina = hp(lp(rng.standard_normal(N), 5000), 1500) * 0.016
-    grossa = hp(lp(rng.standard_normal(N), 2200), 250) * 0.085
+    fina = hp(lp(rng.standard_normal(N), 2600), 900) * 0.012
+    grossa = hp(lp(rng.standard_normal(N), 1500), 200) * 0.1
     chuva_ = (fina + grossa) * rajada
     pingos = np.zeros(N)
     for _ in range(DUR * 9):
         n = int(0.09 * SR); tt = np.arange(n) / SR
-        f = rng.uniform(1800, 3600)
+        f = rng.uniform(700, 1400)
         gota = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.012) * rng.uniform(0.15, 0.5)
         circ_add(pingos, gota, rng.uniform(0, DUR))
     trovao = np.zeros(N)
@@ -188,8 +188,8 @@ def chuvinha():
         circ_add(trovao, r * 1.4, ini)
     pia = np.zeros(N)
     melodia(pia, vel=1.0, omitir=0.45, brilho=0.3, passo=3.0, grave=False)
-    mix = chuva_ + 0.03 * pingos + trovao * 0.7 + 0.16 * reverb(pia, 2.4, 0.4)
-    return final(mix, alvo_db=-30, corte=4600)
+    mix = chuva_ + 0.05 * pingos + trovao * 0.7 + 0.16 * reverb(pia, 2.4, 0.4)
+    return final(mix, alvo_db=-30, corte=2800)
 
 if __name__ == '__main__':
     saida = sys.argv[1] if len(sys.argv) > 1 else '.'
