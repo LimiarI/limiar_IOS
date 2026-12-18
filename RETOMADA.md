@@ -125,3 +125,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 ## Textos das telas de conta e aceite dos termos (18/12/2026)
 - Textos enxugados (tom profissional, sem explicar demais): "Entrar ou criar conta", "Guarde seu progresso e acesse de qualquer aparelho.", rodapé "Ao continuar, você concorda com os Termos de Uso e a Política de Privacidade."
 - **Pendente de decisão dele: como provar o aceite.** Proposta: tabela `aceites` só de inserção (usuário, documento, versão, hash do texto, data do servidor, versão do app), função `registrar_aceite`, bloqueio da sincronização sem aceite da versão atual, textos versionados no repositório e publicados por GitHub Pages (sem domínio). Para os termos valerem como prova, o aceite precisa ser uma ação clara (caixa marcada ou tela de aceite) antes de criar a conta. Dados do app podem ser sensíveis (LGPD art. 11), então vale advogado revisar Termos e Política antes da loja. Retenção do comprovante após excluir conta: decidir com o advogado.
+
+## Aceite no protótipo (18/12/2026)
+- Artefato atualizado: caixa de aceite em "Entrar ou criar conta" (botões esmaecidos até marcar), telas Termos de Uso, Política de Privacidade e Termos atualizados, e linhas em Ajustes > Conta. Mapa do fluxo atualizado.
+- Falta: aprovação dele. No servidor: migration `0002` com tabela `aceites` (só inserção, RLS), `registrar_aceite` e bloqueio de `enviar_itens` sem aceite da versão atual. Textos reais: rascunho para advogado revisar; publicar por GitHub Pages.

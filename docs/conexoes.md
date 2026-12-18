@@ -92,3 +92,5 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | E-mail e senha | Entrar, Ajustes > Conta (e-mail) |
 | Código de 6 números | Confirma a conta |
 | Sair / Excluir conta | Tela inicial de entrada; dados removidos do aparelho |
+
+| Aceite dos termos (caixa marcada) | Ajustes > Conta ("Termos aceitos" com a data); registro de versão, texto (hash) e data do servidor |
