@@ -17,5 +17,13 @@ SOS → registro curto → o app mostra o padrão → a pessoa escreve o plano "
 - **Avisos:** pílula flutuante em todas as telas, que some em 3 s ou ao arrastar.
 - **Ícone do app:** claro e escuro (iOS 18 ou mais); menu com ícones próprios (ver `docs/identidade.md`).
 
+## Entra antes da publicação (decidido em 18/12/2026)
+A primeira publicação na loja já sai com conta e servidor; não haverá versão só local.
+- **Conta:** login obrigatório (Apple, Google e e-mail), sair, recuperar senha e excluir conta dentro do app.
+- **Offline primeiro:** tudo é gravado no aparelho na hora; uma fila envia ao servidor quando houver internet, sem aviso de erro para a pessoa. Primeiro acesso precisa de internet uma vez.
+- **Servidor:** Supabase (plano grátis no lançamento; Pro quando houver usuários ou assinantes que sustentem). Sem criptografia de ponta a ponta. Acesso por linha em todas as tabelas. Backup próprio, fora do repositório.
+- **Dados atuais:** sobem para a conta no primeiro login.
+- **Assinatura mensal e anual:** depois do servidor (ver `docs/ideias.md`).
+
 ## Fora
-Bloqueio de apps, conta, servidor, módulo de comida, Android.
+Bloqueio de apps, módulo de comida, Android (trilha à parte, com o mesmo servidor).

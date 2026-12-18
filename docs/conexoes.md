@@ -71,6 +71,13 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Calendário (dia e mês) | nenhum (só mostra) | título do dia, linhas com ícone e "No mês": dias com atividade, vontades vencidas, hábito mais marcado | automonitoramento | — |
 | Progresso (cartões e títulos) | nenhum (só explica) | texto curto de cada número; "Ver no Diário" nas vencidas | clareza | — |
 
+## Planejado 18/12/2026 (conta e servidor; ainda não está no app)
+| Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
+|---|---|---|---|---|
+| Conta | e-mail ou Apple/Google | Ajustes > Conta; dados em outro aparelho; recuperar senha | continuidade | contas criadas |
+| Sincronização | nenhum (automática) | mesmos dados em qualquer aparelho; "Última sincronização" em Ajustes | continuidade | — |
+| Excluir conta | confirmação | dados apagados do servidor e do aparelho | autonomia | — |
+
 ## Auditoria 18/12/2026 (campos que faltavam na tabela)
 | Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
 |---|---|---|---|---|

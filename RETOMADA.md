@@ -13,7 +13,13 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - **Há mais de um chat mexendo no repositório** (este, de produto, e um de design e marca). Sempre `git pull` antes de começar e antes de subir versão.
 
 ## Próximos passos
-1. **Ele testar no iPhone a 1.2.x** (roteiro abaixo) e relatar; corrigir em ondas.
+**Plano até a publicação (decidido em 18/12):** a primeira publicação já sai com conta e servidor (Supabase), login obrigatório (Apple, Google, e-mail), offline primeiro, sem criptografia de ponta a ponta, acesso por linha em tudo. Assinatura mensal e anual vem depois do servidor.
+- **Trilha do servidor, em ondas:** (1) registros com identificador e fila offline, ainda sem servidor, dados atuais abrem iguais; (2) telas de login e conta, prototipadas e aprovadas; (3) servidor e login (Apple, Google, e-mail) com RLS e testes de isolamento; (4) sincronização, migração dos dados locais e exclusão de conta; (5) política de privacidade, LGPD, textos da loja e conta de demonstração para a Apple; (6) uso real e beta externo; (7) envio à revisão, só com aprovação dele.
+- **Depois:** assinatura (StoreKit 2; Play Billing no Android), Android, avisos pontuais de avanço (ver `docs/ideias.md`).
+- **Cuidados do servidor:** plano grátis do Supabase pausa após 1 semana sem atividade e não tem backup automático. Fazer backup próprio diário, criptografado e fora deste repositório (público); ping de atividade; subir para o Pro ao chegar a ~300 MB de banco, ~1.000 usuários ativos ou os primeiros assinantes. O aparelho guarda cópia completa, então dá para reenviar.
+- **Contas que só ele cria:** Supabase, cliente de login do Google, Entrar com Apple no portal; contrato de apps pagos no App Store Connect.
+
+1. **Ele testar no iPhone a 1.2.x** (roteiro abaixo) e relatar; corrigir em ondas. Em andamento ("sem novas objeções" em 18/12, segue avaliando).
 2. **Licenças:** colocar em Ajustes uma linha "Licenças" com o aviso MIT do Tabler (texto pronto em `docs/licencas.md`). Antes, atualizar `docs/fluxo.md`, `docs/conexoes.md` e a tela "Mapa do fluxo" do protótipo, porque nasce uma tela.
 3. **Decisões de produto em aberto** (da auditoria de 18/12; nada quebrado, só dúvidas): Planos ocupa uma aba e só serve ao SOS; Dias seguidos só abre pela chama; Progresso tem duas entradas (anel e "Ver progresso"); Padrões só abre pelo Diário. Sugestão: não mexer em fluxo junto com visual.
 4. **Padronizar ícones das outras telas** (missões, Calendário, selos ainda em símbolos do sistema); só depois de ele validar o menu no aparelho.
@@ -34,7 +40,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - **Ícone (18/12):** aprovado por ele no chat de design e marca (A4 refinada), já na 1.2.5. Falta ele ver no iPhone (claro e escuro) e, se o nome do app mudar, revisar o ícone e o texto da loja juntos.
 - **Loja (decidido em 18/12):** nome "Limiar: Mudança de Hábitos" e subtítulo "Sua pausa antes de agir"; textos e checklist em `docs/loja.md`. Falta ele editar nome e subtítulo no App Store Connect (Informações do app) e o app aceitar o nome. Nome na tela do iPhone continua "Limiar". Ainda pendente: palavras-chave e descrição (rascunhos prontos), INPI, política de privacidade, capturas de tela.
 - **Trilha do som:** hoje só a chuva (fade-in 4 s, em laço). Escolha de trilha em Ajustes fica para depois (`design/som/trilhas.py` tem as outras).
-- **Servidor/banco de dados:** provável em breve. Quando vier: refazer exportar/importar/backup; tela de abertura com a cor do fundo e fade de 0,25 s; só então um carregamento tipo "esqueleto" faz sentido (dados locais abrem na hora).
+- **Servidor/banco de dados:** decidido em 18/12 (ver Próximos passos). Ao fazer: refazer exportar/importar/backup; tela de abertura com a cor do fundo e fade de 0,25 s; só então um carregamento tipo "esqueleto" faz sentido (dados locais abrem na hora).
 - Contador: guarda só a data de início; relógio mexido à mão altera o tempo (aviso de "relógio voltou" foi recusado por ora). Troca de fuso não altera.
 - Contador já iniciado na primeira abertura: relatado, não reproduzido.
 - Antes de abril/2027: compilar com o SDK do iOS 27 (aviso ITMS-90725).
@@ -53,10 +59,10 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Nome **Limiar**; bundle `app.limiar` (não mudar). iPhone, sem Mac. Repositório público por enquanto.
 - Fontes: Sora só no nome "Limiar". Contadores do app (Início, Dias seguidos, Bons hábitos) ficam na fonte do sistema heavy/bold, como eram. O widget usa a fonte do sistema mais leve (decisão dele em 18/12: "só do widget, por ser pequeno"). Não trocar fonte de contador do app sem ele pedir.
 - Identidade: Maré (claro por padrão); Portal e Aurora são temas. Botão SOS do Início e do widget: terracota `#C2452A` com texto branco (igual em todos os temas).
-- Dados só no aparelho na versão 1; adulto; sem culpa (ver `CLAUDE.md`).
+- Dados no aparelho primeiro, com cópia na conta (Supabase, sem criptografia de ponta a ponta); adulto; sem culpa (ver `CLAUDE.md`).
 - Textos: "anotação", "vontade vencida", "dias seguidos", "O que quero mudar" (igual ao guia; "melhorar" foi descartado).
 - Nome da pessoa: opcional; `saudacao` usa o nome inteiro se tiver até 12 caracteres, senão a primeira palavra; vazio no Modo discreto.
-- Depois da versão 1: bloqueio de apps, login/servidor (ou iCloud) e Android.
+- Servidor com login obrigatório entra antes da primeira publicação (18/12). Depois: assinatura, Android e bloqueio de apps.
 
 ## Histórico de versões
 | Versão | O que entrou |

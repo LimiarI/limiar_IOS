@@ -27,8 +27,9 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - O total acumulado nunca diminui.
 - Comida fica fora do contador: nunca contar jejum, calorias ou peso.
 - Não rotular a pessoa de viciada nem prometer cura.
-- Dados só no aparelho na versão 1. Público adulto.
-- Não gravar dados pessoais de ninguém neste repositório. Segredos só no GitHub.
+- Dados no aparelho primeiro (tudo funciona offline); cópia na conta do servidor (Supabase), com login obrigatório, sem criptografia de ponta a ponta (decidido em 18/12/2026). Público adulto.
+- Servidor: regra de acesso por linha (RLS) em toda tabela, só o dono lê e grava o que é dele; a chave privilegiada (`service_role`) nunca vai no app; testar que uma conta não enxerga a outra. Exclusão de conta dentro do app.
+- Não gravar dados pessoais de ninguém neste repositório (é público). Segredos só no GitHub. Backups do servidor ficam fora daqui, em local privado.
 
 ## Conexões
 - Tudo que a pessoa informa precisa voltar para ela (única exceção possível: texto livre do diário). Nada só para lançar.

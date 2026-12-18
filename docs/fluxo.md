@@ -62,5 +62,8 @@ Abas: fade de 0,2 s e a cápsula do menu desliza. Telas de detalhe entram da dir
 ## Lembretes
 Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias; depois, reforços leves até 60 dias. Antes dos horários difíceis (abrem o SOS), de manhã, à tarde (bons hábitos) e à noite (ofensiva). Texto discreto por padrão. Tudo agendado no aparelho.
 
+## Planejado: conta e sincronização (ainda não está no app)
+Antes do guia: **Entrar** (Apple, Google, e-mail) e **Criar conta**; em Ajustes, **Conta** (e-mail, sair, excluir conta, última sincronização). Offline: grava local e envia depois, sem aviso de erro. Telas serão prototipadas e aprovadas antes do código; o "Mapa do fluxo" do protótipo é atualizado junto.
+
 ## Base de UX
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
