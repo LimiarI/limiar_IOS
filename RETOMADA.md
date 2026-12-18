@@ -144,3 +144,13 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Provisório até a onda 4: ver "Conta no app (1.3.0)" em `docs/fluxo.md`.
 - Falta: `Compilar` passar; disparar TestFlight (autorizado) e ele testar: criar conta por e-mail (código de 6 dígitos), entrar, Apple, sair. Se o primeiro build reclamar de Sign in with Apple, ativar a capacidade no portal da Apple.
 - Limite do envio de e-mail do Supabase padrão: só para membros da organização (testar com o e-mail dele).
+
+### Teste da 1.3.0 no iPhone dele (18/12, 15:14–15:54)
+- Apple: conta criada, e-mail privado da Apple, "Termos aceitos" com data do servidor; 2 linhas em `aceites` no Supabase. OK.
+- E-mail: o modelo padrão do Supabase manda LINK (sem SMTP próprio não dá para editar o modelo). Contorno: abrir o link (a página não carrega, mas confirma) e entrar com e-mail e senha: funcionou.
+- Pendências conhecidas: código de 6 dígitos e "Esqueci a senha" dependem de SMTP/domínio; e-mail longo da Apple quebra em duas linhas em Conta (arrumar na 1.4).
+- Ainda não testado por ele: Sair e entrar de novo pela Apple (mesma conta).
+## Onda 4 (próxima): sincronização
+1. Servidor: migração 0003 (receber itens desde um cursor, `excluir_minha_conta`) + testes.
+2. App: enviar e receber (fila já existe), migrar dados locais no primeiro login, "Guardando seus dados" real.
+3. Excluir conta e Sair removendo dados do aparelho, no protótipo e no app; login obrigatório.
