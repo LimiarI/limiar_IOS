@@ -91,3 +91,4 @@ Pronto quando: disponível na App Store.
 - Avisos: "X dia(s) sem recaída." (aviso do horário difícil e exemplo em Lembretes). Sumiu o "livre há".
 - FICA PARA 1.1.9: cartão de humor de altura fixa (aguardando aprovação do Kenidy).
 - Para testar: Início (espaços, círculo com 3 dígitos), widget pequeno e médio no Maré claro/escuro e com texto grande, menu inferior, aviso de teste em Ajustes › Lembretes.
+- 17/12 20:52: humor (protótipo, versão para 1.1.9): sem mensagem que some. O título do cartão vira "Hoje: Bem" (nome do que a pessoa marcou) e fica; rosto marcado em destaque; "Muito mal" → "Dia pesado? Falar com alguém ›". Substitui a versão "✓ Anotado" de 3,5 s. Aguardando aprovação.
