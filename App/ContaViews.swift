@@ -1,4 +1,3 @@
-import LimiarCore
 import SwiftUI
 
 // MARK: peças
