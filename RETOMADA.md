@@ -92,3 +92,4 @@ Pronto quando: disponível na App Store.
 - FICA PARA 1.1.9: cartão de humor de altura fixa (aguardando aprovação do Kenidy).
 - Para testar: Início (espaços, círculo com 3 dígitos), widget pequeno e médio no Maré claro/escuro e com texto grande, menu inferior, aviso de teste em Ajustes › Lembretes.
 - 17/12 20:52: humor (protótipo, versão para 1.1.9): sem mensagem que some. O título do cartão vira "Hoje: Bem" (nome do que a pessoa marcou) e fica; rosto marcado em destaque; "Muito mal" → "Dia pesado? Falar com alguém ›". Substitui a versão "✓ Anotado" de 3,5 s. Aguardando aprovação.
+- 17/12 20:55: humor v3 (protótipo, para 1.1.9): título "Hoje está ótimo/bem/mais ou menos/difícil/pesado" (fixo, 1 linha); em "difícil" link "Respirar 1 minuto ›" (abre Só respirar); em "pesado" link "Falar com alguém ›". Aguardando aprovação. Checar se a tela Ajuda oferece "Respirar um minuto" antes dos contatos externos.
