@@ -37,7 +37,7 @@ struct Respiro: View {
                     somDesligado = true
                 } else {
                     somDesligado = false
-                    som.tocar(desde: Date().timeIntervalSince(comeco))
+                    som.tocar()
                 }
             } label: {
                 Label(som.tocando ? "Som ligado" : "Ligar som",
@@ -52,7 +52,7 @@ struct Respiro: View {
         .frame(maxWidth: .infinity)
         .onAppear {
             comeco = Date()
-            if !somDesligado { som.tocar(desde: 0) }
+            if !somDesligado { som.tocar() }
         }
         // Só conta depois de 3 respirações de verdade na tela.
         .task {
@@ -63,9 +63,9 @@ struct Respiro: View {
         }
         .onDisappear { som.parar() }
         .onChange(of: fase) { _, nova in
-            if nova == .background { som.parar() }
+            if nova == .background { som.parar(suave: false) }
             if nova == .active, !somDesligado, !som.tocando {
-                som.tocar(desde: Date().timeIntervalSince(comeco))
+                som.tocar()
             }
         }
     }
