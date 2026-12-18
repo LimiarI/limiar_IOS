@@ -136,5 +136,5 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 
 ## Onda 3, passo 1 (18/12/2026): servidor com aceite
 - Escrita a migração `0002_aceites.sql` e o teste `aceites.sql`; `isolamento.sql` atualizado. Passaram em Postgres 16 local. **Falta ele rodar no Supabase** (SQL Editor: 0002, depois isolamento, depois aceites; esperado `isolamento ok` e `aceites ok`).
-- Cliente de login no Core (`Autenticacao.swift`, testes em `AutenticacaoTests.swift`) enviado; aguardando `Compilar`. Ele disse ter rodado os 3 scripts no Supabase (18/12, 14:29); o resultado exato (`isolamento ok` / `aceites ok`) ainda não foi confirmado por ele.
+- Cliente de login no Core (`Autenticacao.swift`, testes em `AutenticacaoTests.swift`) enviado; aguardando `Compilar`. Ele disse ter rodado os 3 scripts no Supabase (18/12, 14:29); ele confirmou "tudo certo no BD" (14:30): 0002, isolamento e aceites passaram no Supabase real.
 - Próximo: passo 2 (cliente de autenticação no Core, com testes) e passo 3 (telas e Sign in with Apple no app, versão 1.3.0).
