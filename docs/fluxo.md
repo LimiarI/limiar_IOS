@@ -27,11 +27,11 @@ flowchart TD
   Di --> Pa[Padrões] --> N[Plano]
   I --> Pl[Planos] --> N
   I --> B[Bons hábitos] --> E[Editar lista]
-  I --> Aj[Ajustes] --> Del[Apagar dados] --> A
+  I --> Aj[Ajustes]
   Aj --> Nm[Seu nome]
   Aj --> Md[Meus dados] --> Ex[Exportar]
   Md --> Im[Importar backup]
-  Md --> Del2[Apagar dados]
+  Md --> Del[Apagar dados] --> A
   Bv[Boas-vindas] -.->|Já tenho um backup| Im
 ```
 
