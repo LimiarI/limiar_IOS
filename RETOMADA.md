@@ -93,3 +93,8 @@ Pronto quando: disponível na App Store.
 - Para testar: Início (espaços, círculo com 3 dígitos), widget pequeno e médio no Maré claro/escuro e com texto grande, menu inferior, aviso de teste em Ajustes › Lembretes.
 - 17/12 20:52: humor (protótipo, versão para 1.1.9): sem mensagem que some. O título do cartão vira "Hoje: Bem" (nome do que a pessoa marcou) e fica; rosto marcado em destaque; "Muito mal" → "Dia pesado? Falar com alguém ›". Substitui a versão "✓ Anotado" de 3,5 s. Aguardando aprovação.
 - 17/12 20:55: humor v3 (protótipo, para 1.1.9): título "Hoje está ótimo/bem/mais ou menos/difícil/pesado" (fixo, 1 linha); em "difícil" link "Respirar 1 minuto ›" (abre Só respirar); em "pesado" link "Falar com alguém ›". Aguardando aprovação. Checar se a tela Ajuda oferece "Respirar um minuto" antes dos contatos externos.
+
+## Trilhas calmas para a respiração (17/12 20:58) — em escolha
+- Som atual (mar sintetizado, ciclo de 10 s, `App/Som.swift` + `App/Sons/respiracao.wav`) é considerado agudo e alto. Plano: trocar por trilhas calmas sintetizadas por `design/som/trilhas.py` (laços de 60 s sem emenda, ~-30 dBFS, sem agudos, centróide ~400 Hz para soar em alto-falante de celular). Amostras enviadas: 1 Névoa (pads), 2 Piano lo-fi (piano suave + vinil leve), 3 Chuva e sinos.
+- A decidir com o Kenidy: ficar com 1 ou oferecer as 3 para escolher; volume padrão mais baixo; opção "sem som" continua.
+- Implementação (depois de escolher): AVAudioPlayer em laço com fade de entrada/saída ~2 s, `.playback` + `.mixWithOthers`, escolha em Ajustes (campo opcional em Dados), WAV mono 22,05 kHz (~2,6 MB cada). Registrar na tabela de docs/conexoes.md (escolha de som → SOS e Respirar).
