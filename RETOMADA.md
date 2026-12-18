@@ -102,3 +102,4 @@ Pronto quando: disponível na App Store.
 - 17/12 21:12: trilhas v3 (pedido: mais alegres, chuva só chuva + piano baixinho). Tudo em tom maior (C–F–C–G), melodia em pentatônica mais brilhante. Névoa: pads maiores que respiram a cada 10 s. Piano alegre: melodia à frente + pulso leve. Chuva: só chuva (fina+grossa, rajadas, pingos, trovão distante) com piano espaçado e baixo. Aguardando escolha.
 - 17/12 21:25: chuva v4 escurecida (sem pingos agudos, corte 2,8 kHz, só 3,5% acima de 2 kHz). Névoa e Piano alegre v3 mantidas.
 - 17/12 21:30: chuva v5, piano ainda mais baixo (0,16 → 0,07).
+- 17/12 21:35: chuva v5 aprovada. Requisito do som no app: começar com volume baixo e subir gradualmente (fade-in ~4 s, de 0 até volume final baixo); fade-out ao parar. Falta ele dizer quais trilhas entram (só chuva ou as 3 com escolha em Ajustes).
