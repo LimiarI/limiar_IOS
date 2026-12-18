@@ -19,7 +19,7 @@ struct BonsHabitosView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 14) {
                         Text("\(feitos.count)")
-                            .font(.sora(40))
+                            .font(.system(size: 40, weight: .bold))
                         Text(frase).font(.headline)
                         Spacer()
                     }

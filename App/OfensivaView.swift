@@ -18,7 +18,7 @@ struct OfensivaView: View {
                             .background(Color.quente, in: Circle())
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("\(ofensiva.dias)").font(.sora(56)).foregroundStyle(Color.texto)
+                            Text("\(ofensiva.dias)").font(.system(size: 56, weight: .heavy)).foregroundStyle(Color.texto)
                             Text(ofensiva.dias == 1 ? "dia" : "dias seguidos").modifier(Apoio())
                         }
                     }

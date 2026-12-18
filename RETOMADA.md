@@ -1,9 +1,9 @@
 # Retomada
 
-Atualizado em 18/12/2026 (1.2.3: contador do Início volta à fonte de antes; sem teste dele ainda).
+Atualizado em 18/12/2026 (1.2.4: Sora removida dos números; só o widget mudou de fonte; sem teste dele ainda).
 
 ## Situação
-- **Versão atual:** 1.2.3 = 1.2.2 + número do anel do Início de volta à fonte do sistema heavy (a Sora tinha entrado por engano; ele quer o contador como antes, a fonte nova é só do widget). Sora segue em "Dias seguidos" e no número de Bons hábitos. 1.2.2 = 1.2.1 + contador do widget com a fonte do widget de referência dele (SF normal, não arredondada; "N dias" numa linha só, 30 bold; relógio 21 semibold; título 13 medium; medidas estimadas pela foto). 1.2.1 = 1.2.0 + ícones dos bons hábitos de volta ao verde (checks seguem âmbar), botão "Novo plano" compacto, aviso flutuante dispensável arrastando (todas as telas). 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
+- **Versão atual:** 1.2.4 = 1.2.3 + "Dias seguidos" e Bons hábitos também de volta à fonte do sistema (ele pediu: a fonte nova é só do widget; Sora só no nome Limiar). 1.2.3 = 1.2.2 + número do anel do Início de volta à fonte do sistema heavy (a Sora tinha entrado por engano; ele quer o contador como antes, a fonte nova é só do widget). Sora segue em "Dias seguidos" e no número de Bons hábitos. 1.2.2 = 1.2.1 + contador do widget com a fonte do widget de referência dele (SF normal, não arredondada; "N dias" numa linha só, 30 bold; relógio 21 semibold; título 13 medium; medidas estimadas pela foto). 1.2.1 = 1.2.0 + ícones dos bons hábitos de volta ao verde (checks seguem âmbar), botão "Novo plano" compacto, aviso flutuante dispensável arrastando (todas as telas). 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
 - **Testado no iPhone pelo Kenidy:** 1.1.14 a 1.1.16 (nome, importar backup, Planos com deslize). A 1.1.17 foi testada no protótipo; no app ele ainda vai testar. Itens só do app, sem teste: transições, cápsula do menu, deslize no Diário, vibração, onda do SOS que corre, widget com pílula SOS, Calendário novo, Início com botões novos.
 - Última versão que ele confirmou no aparelho: 1.1.16.
 
@@ -64,6 +64,7 @@ Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os teste
 | 1.1.16 | Planos com lista nativa e deslize para apagar |
 | 1.1.17 | Transições, botão flutuante único, Novo bom hábito, Diário em lista nativa com ícones e resumo, Progresso com explicações, vibração leve |
 | 1.1.18 | Botão SOS terracota e recaída suave no Início, widget pequeno com pílula SOS, Calendário reorganizado, onda do SOS que corre |
+| 1.2.4 | Números de Dias seguidos e Bons hábitos de volta à fonte de antes |
 | 1.2.3 | Contador do Início volta à fonte de antes |
 | 1.2.2 | Widget: contador na fonte do sistema, mais leve, "N dias" na mesma linha e tamanho |
 | 1.2.1 | Bons hábitos com ícones verdes, "Novo plano" menor, aviso flutuante arrastável para baixo ou para os lados |
