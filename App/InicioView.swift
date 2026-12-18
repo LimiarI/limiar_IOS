@@ -91,7 +91,7 @@ struct InicioView: View {
                             .foregroundStyle(Color.apagado)
                         HStack(alignment: .firstTextBaseline, spacing: 6) {
                             Text("\(dias)")
-                                .font(.system(size: 60, weight: .heavy))
+                                .font(.sora(60))
                             Text(dias == 1 ? "dia" : "dias")
                                 .font(.title3.weight(.bold))
                         }
@@ -107,6 +107,7 @@ struct InicioView: View {
                     .foregroundStyle(Color.texto)
                 }
                 .frame(width: 236, height: 236)
+                .overlay { pontaDoAnel(marco.map { atual / $0.segundos } ?? 1) }
             }
             .accessibilityHint("Abre o progresso")
 
@@ -160,6 +161,18 @@ struct InicioView: View {
 
         }
         .padding(.top, 16)
+    }
+
+    /// Ponto âmbar na ponta do anel: mostra até onde a contagem chegou.
+    private func pontaDoAnel(_ fracao: Double) -> some View {
+        let f = min(1, max(0, fracao))
+        let ang = 2 * Double.pi * f
+        return Circle()
+            .fill(Color.ambar)
+            .overlay(Circle().stroke(Color.cartao, lineWidth: 3))
+            .frame(width: 17, height: 17)
+            .position(x: 118 + 118 * CGFloat(sin(ang)), y: 118 - 118 * CGFloat(cos(ang)))
+            .accessibilityHidden(true)
     }
 
     private func rodape(_ contagem: Contagem, _ atual: TimeInterval, _ agora: Date) -> some View {
@@ -317,7 +330,7 @@ struct Cartao<Conteudo: View>: View {
         VStack(spacing: 0) { conteudo }
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity)
-            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+            .fundoCartao(20)
     }
 }
 
@@ -325,10 +338,11 @@ struct Linha: View {
     let icone: String
     let nome: String
     let valor: String
+    var tom: TomSelo = .padrao
 
     var body: some View {
         HStack(spacing: 12) {
-            Selo(icone: icone)
+            Selo(icone: icone, tom: tom)
             Text(nome)
             Spacer()
             Text(valor).foregroundStyle(Color.apagado)

@@ -18,7 +18,7 @@ struct OfensivaView: View {
                             .background(Color.quente, in: Circle())
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text("\(ofensiva.dias)").font(.system(size: 56, weight: .heavy)).foregroundStyle(Color.texto)
+                            Text("\(ofensiva.dias)").font(.sora(56)).foregroundStyle(Color.texto)
                             Text(ofensiva.dias == 1 ? "dia" : "dias seguidos").modifier(Apoio())
                         }
                     }
@@ -84,7 +84,7 @@ struct OfensivaView: View {
                             if ativo || descanso {
                                 Image(systemName: ativo ? "checkmark" : "wind")
                                     .font(.system(size: 13))
-                                    .foregroundStyle(Color.destaque)
+                                    .foregroundStyle(ativo ? Color.destaque : Color.ambarTinta)
                             }
                             if Calendar.current.isDateInToday(dias[i]) {
                                 Circle().stroke(Color.ambar, lineWidth: 2)
@@ -115,9 +115,7 @@ struct OfensivaView: View {
                 Selo(icone: icone)
                 Text(nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 Spacer()
-                Image(systemName: feita ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 24, weight: .light))
-                    .foregroundStyle(feita ? Color.destaque : Color.linha)
+                CheckMarca(feita: feita)
             }
             .frame(minHeight: 50)
         }
@@ -161,10 +159,10 @@ struct HumorView: View {
                         loja.dados.anotarHumor(i)
                     } label: {
                         Rosto(nivel: i)
-                            .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+                            .stroke(hoje == i ? Escala.tinta(i) : Color.texto, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
                             .frame(width: 30, height: 30)
                             .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(hoje == i ? Color.suave : .clear, in: RoundedRectangle(cornerRadius: 14))
+                            .background(hoje == i ? Escala.fundo(i) : .clear, in: RoundedRectangle(cornerRadius: 14))
                     }
                     .accessibilityLabel(nomes[i])
                     .accessibilityAddTraits(hoje == i ? .isSelected : [])

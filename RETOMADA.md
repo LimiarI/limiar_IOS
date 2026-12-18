@@ -1,15 +1,15 @@
 # Retomada
 
-Atualizado em 18/12/2026 (menu do protótipo redesenhado, app ainda na 1.1.18).
+Atualizado em 18/12/2026 (1.2.0 portada do protótipo, compilando; ainda sem teste dele).
 
 ## Situação
-- **Versão atual:** 1.1.18, no TestFlight (enviada em 18/12 depois de compilar).
+- **Versão atual:** 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
 - **Testado no iPhone pelo Kenidy:** 1.1.14 a 1.1.16 (nome, importar backup, Planos com deslize). A 1.1.17 foi testada no protótipo; no app ele ainda vai testar. Itens só do app, sem teste: transições, cápsula do menu, deslize no Diário, vibração, onda do SOS que corre, widget com pílula SOS, Calendário novo, Início com botões novos.
 - Última versão que ele confirmou no aparelho: 1.1.16.
 
 ## Próximos passos
 Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os testes da 1.1.18. Regra: tudo primeiro no protótipo, ele valida, e só então sobe idêntico para o app.
-1. **Ondas 1 a 3 feitas no protótipo (aguardam validação dele; o app segue na 1.1.18).** Depois da validação, subir tudo idêntico para o app numa versão só (1.2.0), em etapas pequenas.
+1. **1.2.0 portada (18/12).** Falta ele testar no iPhone: menu, cores, carinhas, anel, cartões. Pendente: tela ou linha de licenças em Ajustes com o aviso MIT do Tabler (texto em `docs/licencas.md`). Ícones gerados por `python3 design/gerar_icones_aba.py` (não editar `App/IconesAba.swift` à mão).
    - **Menu:** 5 ícones próprios da família Tabler (MIT; incluir aviso de licença no app): casa (Início), alvo com flecha (Planos), caderno (Diário), broto (Bons hábitos), controles horizontais (Ajustes). Ativo = miolo preenchido a 22% (Ajustes 50%) além da cápsula; rótulo do mesmo peso; inativo na cor "apagado". Caminhos em `TABIC` (`design/gerar.py`), traço 1,9, grade 24. No app: trocar `Aba.icone` (Navegador.swift) por `Shape` com esses caminhos.
    - **Cor e profundidade (Maré claro):** fundo, linha e suave ficam como estavam (o fundo mais escuro foi recusado em 18/12); cartão branco com anel de 1 px e sombra suave. Tons novos: terracota claro `#FBE3DA` com tinta `#A9381D` (recaída, Forte/Demais), âmbar claro `#FFF0D2` com tinta `#8A5200` (bons hábitos, folga, Difícil). Selos por significado: verde-mar (vontade vencida, plano), âmbar (bons hábitos), terracota (recaída), cinza (anotação). Check dos bons hábitos e das missões em âmbar. Ponta do anel com bolinha âmbar. Carinhas (humor do Início e intensidade do SOS) ganham cor ao marcar, escala de 5 tons bem distintos (a primeira versão, com verde-mar e cinza, foi recusada por parecer igual): 0 verde-folha `#D3EED8`/tinta `#1F6B3A`, 1 verde-mar (destaque a 20% sobre o cartão)/tinta destaque, 2 areia `#EFE7D6`/tinta `#6B5A3A`, 3 âmbar claro, 4 terracota claro. No escuro: `#1E3A2A`/`#7BD99A` e `#3A3426`/`#D8C9A3`. Números grandes em Sora (anel, dias seguidos, bons hábitos). Folga em âmbar, nunca terracota. Outros temas e o escuro receberam só os tons novos; o ajuste de fundo é só do Maré claro.
    - **Início:** continua como estava. Mantido só o pontinho âmbar na ponta do anel. Recusados em 18/12: chip "N dias seguidos" (grande demais, chama atenção), "Somado: N dias ›" (informação demais) e o mar animado atrás do SOS.
@@ -64,6 +64,7 @@ Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os teste
 | 1.1.16 | Planos com lista nativa e deslize para apagar |
 | 1.1.17 | Transições, botão flutuante único, Novo bom hábito, Diário em lista nativa com ícones e resumo, Progresso com explicações, vibração leve |
 | 1.1.18 | Botão SOS terracota e recaída suave no Início, widget pequeno com pílula SOS, Calendário reorganizado, onda do SOS que corre |
+| 1.2.0 | Visual do protótipo: ícones do menu (Tabler), cores por significado, cartões com contorno e sombra, ponto âmbar no anel, carinhas em 5 tons, Sora nos números grandes, checks âmbar |
 
 ## Detalhes técnicos que ajudam
 - Dados em UserDefaults (`Dados` Codable); campos novos são opcionais. `Loja.avisar(...)` mostra a pílula e vibra.

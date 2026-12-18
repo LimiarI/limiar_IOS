@@ -19,7 +19,7 @@ struct BonsHabitosView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 14) {
                         Text("\(feitos.count)")
-                            .font(.system(size: 40, weight: .bold))
+                            .font(.sora(40))
                         Text(frase).font(.headline)
                         Spacer()
                     }
@@ -61,12 +61,10 @@ struct BonsHabitosView: View {
             if !marcado { loja.avisar("Marcado. Fica no seu calendário.") }
         } label: {
             HStack(spacing: 12) {
-                Selo(icone: item.icone)
+                Selo(icone: item.icone, tom: .ambar)
                 Text(item.nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 Spacer()
-                Image(systemName: marcado ? "checkmark.circle.fill" : "circle")
-                    .font(.system(size: 24, weight: .light))
-                    .foregroundStyle(marcado ? Color.destaque : Color.linha)
+                CheckMarca(feita: marcado)
             }
             .frame(minHeight: 50)
         }

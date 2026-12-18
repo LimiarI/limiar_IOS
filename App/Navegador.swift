@@ -12,16 +12,6 @@ enum Aba: CaseIterable {
         case .ajustes: "Ajustes"
         }
     }
-
-    var icone: String {
-        switch self {
-        case .inicio: "house"
-        case .planos: "square.stack.3d.up"
-        case .diario: "book.closed"
-        case .boas: "star"
-        case .ajustes: "slider.horizontal.3"
-        }
-    }
 }
 
 /// Telas que ocupam a tela inteira, por cima das abas.
@@ -206,9 +196,8 @@ struct BarraAbas: View {
                 let ativa = nav.aba == aba
                 Button { withAnimation(.easeInOut(duration: 0.25)) { nav.aba = aba } } label: {
                     VStack(spacing: 2) {
-                        Image(systemName: aba.icone)
-                            .font(.system(size: 20, weight: .regular))
-                            .frame(width: 54, height: 30)
+                        IconeAba(aba: aba, ativa: ativa)
+                            .frame(width: 56, height: 30)
                             .background {
                                 if ativa {
                                     Capsule().fill(Color.destaque.opacity(0.17))
@@ -216,11 +205,11 @@ struct BarraAbas: View {
                                 }
                             }
                         Text(aba.nome)
-                            .font(.caption.weight(ativa ? .heavy : .semibold))
+                            .font(.caption.weight(.semibold))
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                     }
-                    .foregroundStyle(ativa ? Color.destaque : Color.texto.opacity(0.74))
+                    .foregroundStyle(ativa ? Color.destaque : Color.apagado)
                     .frame(maxWidth: .infinity, minHeight: 54)
                 }
                 .buttonStyle(EncolheAoToque())
@@ -232,5 +221,27 @@ struct BarraAbas: View {
         .padding(.bottom, 2)
         .background(Color.cartao.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Color.linha).frame(height: 1) }
+    }
+}
+
+/// Ícone do menu: traço fino de 1,9 na grade de 24; ativo ganha miolo suave (Ajustes, um pouco mais forte).
+struct IconeAba: View {
+    let aba: Aba
+    let ativa: Bool
+
+    var body: some View {
+        ZStack {
+            if ativa {
+                FormaSVG(d: aba.preenchimento)
+                    .fill(Color.destaque.opacity(aba == .ajustes ? 0.5 : 0.22))
+            }
+            ForEach(Array(aba.tracos.enumerated()), id: \.offset) { _, d in
+                FormaSVG(d: d)
+                    .stroke(ativa ? Color.destaque : Color.apagado,
+                            style: StrokeStyle(lineWidth: 1.9, lineCap: .round, lineJoin: .round))
+            }
+        }
+        .frame(width: 24, height: 24)
+        .accessibilityHidden(true)
     }
 }

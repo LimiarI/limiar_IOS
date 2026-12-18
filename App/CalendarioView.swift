@@ -143,7 +143,7 @@ struct CalendarioView: View {
 
     private func resumoLinha(_ icone: String, _ nome: String, _ valor: String) -> some View {
         HStack(spacing: 12) {
-            Selo(icone: icone)
+            Selo(icone: icone, tom: icone == "checkmark" ? .ambar : .padrao)
             Text(nome).font(.subheadline).foregroundStyle(Color.texto)
             Spacer(minLength: 8)
             Text(valor)
@@ -187,7 +187,7 @@ struct CalendarioView: View {
 
     private func item(_ rotulo: String, _ valor: String, _ icone: String) -> some View {
         HStack(spacing: 12) {
-            Selo(icone: icone)
+            Selo(icone: icone, tom: icone == "arrow.counterclockwise" ? .recomeco : (icone == "pencil" ? .neutro : .padrao))
             VStack(alignment: .leading, spacing: 1) {
                 Text(rotulo).font(.footnote).foregroundStyle(Color.apagado)
                 Text(valor).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)

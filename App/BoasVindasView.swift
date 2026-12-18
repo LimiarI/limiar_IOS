@@ -40,7 +40,7 @@ struct BoasVindasView: View {
                 }
             }
             .padding(.horizontal, 14)
-            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+            .fundoCartao(20)
             .padding(.horizontal, 24)
             .padding(.top, 32)
 

@@ -54,12 +54,14 @@ struct Intensidade: View {
                 Button { tocar(i) } label: {
                     VStack(spacing: 4) {
                         Rosto(nivel: i)
-                            .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
+                            .stroke(marcado == i ? Escala.tinta(i) : Color.texto, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
                             .frame(width: 30, height: 30)
                         Text(Intensidade.nomes[i]).font(.caption).foregroundStyle(Color.texto)
                     }
                     .frame(maxWidth: .infinity, minHeight: 58)
-                    .background(marcado == i ? Color.suave : .clear, in: RoundedRectangle(cornerRadius: 14))
+                    .background(marcado == i ? Escala.fundo(i) : .clear, in: RoundedRectangle(cornerRadius: 14))
+                    .overlay(RoundedRectangle(cornerRadius: 14)
+                        .stroke(marcado == i ? Escala.borda(i) : .clear, lineWidth: 1.5))
                 }
                 .accessibilityAddTraits(marcado == i ? .isSelected : [])
             }

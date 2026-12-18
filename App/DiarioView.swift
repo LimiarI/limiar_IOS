@@ -171,7 +171,8 @@ struct DiarioView: View {
         }
         let hora = registro.data.formatted(.dateTime.hour().minute().locale(Locale(identifier: "pt_BR")))
         let valor = [hora, registro.emocao.first?.lowercased()].compactMap { $0 }.joined(separator: " · ")
-        return Linha(icone: icone, nome: nome, valor: valor)
+        let tom: TomSelo = registro.tipo == .recaida ? .recomeco : (registro.tipo == .novo ? .neutro : .padrao)
+        return Linha(icone: icone, nome: nome, valor: valor, tom: tom)
     }
 
     private func nome(_ dia: Date) -> String {
@@ -195,7 +196,7 @@ struct ResumoSemana: View {
                     Cartao {
                         ForEach(Array(itens.enumerated()), id: \.offset) { posicao, item in
                             HStack(spacing: 12) {
-                                Selo(icone: item.0)
+                                Selo(icone: item.0, tom: item.0 == "checkmark" ? .ambar : .padrao)
                                 Text(item.1)
                                 Spacer()
                                 Text("\(item.2)").font(.system(size: 20, weight: .bold)).foregroundStyle(Color.destaque)
@@ -249,14 +250,15 @@ struct SemanaView: View {
                     let dia = calendario.date(byAdding: .day, value: i, to: inicio) ?? inicio
                     let doDia = registros.filter { calendario.isDate($0.data, inSameDayAs: dia) }
                     let recaida = doDia.contains { $0.tipo == .recaida }
+                    let venceu = doDia.contains { $0.tipo == .vitoria }
                     VStack(spacing: 6) {
                         Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
                         ZStack {
-                            Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.quente : Color.suave))
+                            Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.recomecoFundo : (venceu ? Color.suave : Color.linha)))
                             if let nome = icone(doDia) {
                                 Image(systemName: nome)
                                     .font(.system(size: 13))
-                                    .foregroundStyle(Color.destaque)
+                                    .foregroundStyle(recaida ? Color.recomecoTinta : (venceu ? Color.destaque : Color.apagado))
                             }
                         }
                         .frame(width: 32, height: 32)

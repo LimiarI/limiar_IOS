@@ -96,7 +96,7 @@ struct TudoProntoView: View {
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
-                        .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                        .fundoCartao(20)
                         .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.destaque.opacity(0.4), lineWidth: 1))
                     }
 
@@ -111,7 +111,7 @@ struct TudoProntoView: View {
                     .tint(Color.destaque)
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
-                    .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                    .fundoCartao(20)
 
                     Button {
                         Avisos.pedir { avisando = $0 }
@@ -128,7 +128,7 @@ struct TudoProntoView: View {
                         }
                         .padding(.horizontal, 14)
                         .padding(.vertical, 10)
-                        .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                        .fundoCartao(20)
                     }
                     .disabled(avisando)
 

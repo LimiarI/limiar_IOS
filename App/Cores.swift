@@ -51,6 +51,26 @@ enum Tema: String, CaseIterable {
     }
 }
 
+extension Tema {
+    // Tons por significado. Ordem: verde (fundo, tinta), areia (fundo, tinta), recomeço (fundo, tinta), âmbar-tinta.
+    // Mesmos valores do protótipo (--v-t, --v-ink, --s-t, --s-ink, --rec-t, --rec-ink, --amb-ink).
+    var tonsClaro: [UInt32] {
+        switch self {
+        case .mare: [0xD3EED8, 0x1F6B3A, 0xEFE7D6, 0x6B5A3A, 0xFBE3DA, 0xA9381D, 0x8A5200]
+        case .portal: [0xD3EED8, 0x1F6B3A, 0xEFE7D6, 0x6B5A3A, 0xFFE4DE, 0xB03A2A, 0x8A5200]
+        case .aurora: [0xD3EED8, 0x1F6B3A, 0xEFE7D6, 0x6B5A3A, 0xFFE0D4, 0xA8301F, 0x8A4A12]
+        }
+    }
+
+    var tonsEscuro: [UInt32] {
+        switch self {
+        case .mare: [0x1E3A2A, 0x7BD99A, 0x3A3426, 0xD8C9A3, 0x3A2420, 0xFF9A80, 0xFFC453]
+        case .portal: [0x1E3A2A, 0x7BD99A, 0x3A3426, 0xD8C9A3, 0x3B2530, 0xFF9A8C, 0xFFB547]
+        case .aurora: [0x1E3A2A, 0x7BD99A, 0x3A3426, 0xD8C9A3, 0x3A2520, 0xFF9A80, 0xFF9361]
+        }
+    }
+}
+
 extension UIColor {
     convenience init(hex v: UInt32) {
         self.init(red: CGFloat((v >> 16) & 0xFF) / 255,
@@ -75,6 +95,21 @@ extension Color {
             UIColor(hex: modo.userInterfaceStyle == .dark ? escuro : 0xD9600B)
         })
     }
+
+    private static func tom(_ i: Int) -> Color {
+        let claro = Tema.atual.tonsClaro[i], escuro = Tema.atual.tonsEscuro[i]
+        return Color(uiColor: UIColor { modo in
+            UIColor(hex: modo.userInterfaceStyle == .dark ? escuro : claro)
+        })
+    }
+
+    static var verdeFundo: Color { tom(0) }
+    static var verdeTinta: Color { tom(1) }
+    static var areiaFundo: Color { tom(2) }
+    static var areiaTinta: Color { tom(3) }
+    static var recomecoFundo: Color { tom(4) }
+    static var recomecoTinta: Color { tom(5) }
+    static var ambarTinta: Color { tom(6) }
 
     static var fundo: Color { cor(0) }
     static var cartao: Color { cor(1) }

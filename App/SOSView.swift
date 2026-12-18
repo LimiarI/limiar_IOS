@@ -296,7 +296,7 @@ struct SOSView: View {
                 }
                 .frame(minWidth: 200)
                 .padding(14)
-                .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                .fundoCartao(20)
                 .surge(3)
                 Spacer()
                 BotaoPrincipal(titulo: "Anotar o que ajudou") { anotar(onda) }.surge(4)
