@@ -98,3 +98,8 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 ## Links
 - Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn
 - Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR
+
+## Onda 1, passo 3 (18/12/2026)
+- Versão 1.2.6: `App/Sincronizar.swift` (ponte `Dados` <-> `DadosSync` e fila local em `Application Support/limiar-sync.json`), ligada ao `Loja` no `didSet` e no fim do `init`. Sem mudança visível. `Compilar` passou; TestFlight disparado.
+- Falta o passo 4: teste dele no iPhone (dados abrem iguais, nada diferente).
+- Workflow `manter-ativo.yml` pronto; só funciona depois dos segredos `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no GitHub.
