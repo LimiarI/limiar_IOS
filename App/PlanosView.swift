@@ -50,10 +50,17 @@ struct PlanosView: View {
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            BotaoPrincipal(titulo: "Novo plano") {
+            Button {
                 nav.fluxo = .plano(Plano(se: "", entao: ""), novo: true)
+            } label: {
+                Text("Novo plano")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.sobreDestaque)
+                    .padding(.horizontal, 28)
+                    .frame(minHeight: 44)
+                    .background(Color.destaque, in: Capsule())
             }
-            .padding(.horizontal, 18)
+            .buttonStyle(EncolheAoToque())
             .padding(.bottom, 10)
         }
         .alert("Apagar este plano?", isPresented: Binding(

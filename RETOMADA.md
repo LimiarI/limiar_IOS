@@ -1,9 +1,9 @@
 # Retomada
 
-Atualizado em 18/12/2026 (1.2.0 portada do protótipo, compilando; ainda sem teste dele).
+Atualizado em 18/12/2026 (1.2.1: ajustes pedidos após a 1.2.0; sem teste dele ainda).
 
 ## Situação
-- **Versão atual:** 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
+- **Versão atual:** 1.2.1 = 1.2.0 + ícones dos bons hábitos de volta ao verde (checks seguem âmbar), botão "Novo plano" compacto, aviso flutuante dispensável arrastando (todas as telas). 1.2.0 (visual do protótipo aprovado em 18/12: menu com ícones Tabler, cores por significado, cartões com contorno e sombra, anel com ponto âmbar, carinhas de 5 tons, Sora nos números grandes, checks âmbar). A 1.1.18 foi a última testada no TestFlight antes dela.
 - **Testado no iPhone pelo Kenidy:** 1.1.14 a 1.1.16 (nome, importar backup, Planos com deslize). A 1.1.17 foi testada no protótipo; no app ele ainda vai testar. Itens só do app, sem teste: transições, cápsula do menu, deslize no Diário, vibração, onda do SOS que corre, widget com pílula SOS, Calendário novo, Início com botões novos.
 - Última versão que ele confirmou no aparelho: 1.1.16.
 
@@ -64,6 +64,7 @@ Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os teste
 | 1.1.16 | Planos com lista nativa e deslize para apagar |
 | 1.1.17 | Transições, botão flutuante único, Novo bom hábito, Diário em lista nativa com ícones e resumo, Progresso com explicações, vibração leve |
 | 1.1.18 | Botão SOS terracota e recaída suave no Início, widget pequeno com pílula SOS, Calendário reorganizado, onda do SOS que corre |
+| 1.2.1 | Bons hábitos com ícones verdes, "Novo plano" menor, aviso flutuante arrastável para baixo ou para os lados |
 | 1.2.0 | Visual do protótipo: ícones do menu (Tabler), cores por significado, cartões com contorno e sombra, ponto âmbar no anel, carinhas em 5 tons, Sora nos números grandes, checks âmbar |
 
 ## Detalhes técnicos que ajudam

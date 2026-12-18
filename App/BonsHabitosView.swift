@@ -61,7 +61,7 @@ struct BonsHabitosView: View {
             if !marcado { loja.avisar("Marcado. Fica no seu calendário.") }
         } label: {
             HStack(spacing: 12) {
-                Selo(icone: item.icone, tom: .ambar)
+                Selo(icone: item.icone)
                 Text(item.nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 Spacer()
                 CheckMarca(feita: marcado)

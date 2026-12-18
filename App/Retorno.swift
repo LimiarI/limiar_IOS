@@ -3,6 +3,10 @@ import SwiftUI
 /// Retorno do que a pessoa informou. Um só formato no app inteiro, no alto da tela.
 struct RetornoView: View {
     @EnvironmentObject private var loja: Loja
+    /// Quanto a pessoa já arrastou o aviso (para baixo ou para os lados).
+    @State private var arrasto: CGSize = .zero
+
+    private func dispensar() { withAnimation(.easeOut(duration: 0.25)) { loja.retorno = nil } }
 
     var body: some View {
         VStack {
@@ -25,7 +29,21 @@ struct RetornoView: View {
                 .padding(.horizontal, 28)
                 // Acima do menu inferior, sem empurrar nada.
                 .padding(.bottom, 96)
-                .onTapGesture { loja.retorno = nil }
+                .offset(arrasto)
+                .opacity(1 - min(0.6, Double(max(abs(arrasto.width), arrasto.height)) / 200))
+                .gesture(DragGesture(minimumDistance: 8)
+                    .onChanged { v in arrasto = CGSize(width: v.translation.width, height: max(0, v.translation.height)) }
+                    .onEnded { v in
+                        let sai = v.translation.height > 40 || abs(v.translation.width) > 60
+                            || v.predictedEndTranslation.height > 100 || abs(v.predictedEndTranslation.width) > 160
+                        if sai {
+                            dispensar()
+                        } else {
+                            withAnimation(.easeOut(duration: 0.2)) { arrasto = .zero }
+                        }
+                    })
+                .onTapGesture { dispensar() }
+                .accessibilityAction(named: "Dispensar") { dispensar() }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
                 .accessibilityElement(children: .combine)
                 .task(id: retorno.id) {
@@ -37,6 +55,7 @@ struct RetornoView: View {
             }
         }
         .animation(.easeOut(duration: 0.25), value: loja.retorno?.id)
+        .onChange(of: loja.retorno?.id) { _, _ in arrasto = .zero }
         .allowsHitTesting(loja.retorno != nil)
     }
 }
