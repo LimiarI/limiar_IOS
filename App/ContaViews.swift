@@ -505,9 +505,9 @@ struct ContaFlow: View {
             Spacer()
             Logo(largura: 110)
             Text("Guardando seus dados").modifier(Titulo()).font(.title.bold())
-            if let falhaSync {
+            if let motivo = falhaSync {
                 VStack(spacing: 12) {
-                    AvisoAmbar(texto: "Não deu para guardar e carregar seus dados. \(falhaSync)")
+                    AvisoAmbar(texto: "Não deu para guardar e carregar seus dados. \(motivo)")
                     BotaoPrincipal(titulo: "Tentar de novo") { falhaSync = nil; tentativa += 1 }
                 }
                 .padding(.horizontal, 24)
