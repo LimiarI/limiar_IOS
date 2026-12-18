@@ -65,22 +65,21 @@ struct Deslizavel<Conteudo: View>: View {
     var body: some View {
         let dx = min(0, max(-largura * 1.3, (aberto ? -largura : 0) + arrasto))
         ZStack(alignment: .trailing) {
-            if dx < 0 {
-                Button {
-                    aberto = false
-                    apagar()
-                } label: {
-                    Image(systemName: "trash")
-                        .foregroundStyle(Color.sobreDestaque)
-                        .frame(width: largura - 8)
-                        .frame(maxHeight: .infinity)
-                        .background(Color.destaque, in: RoundedRectangle(cornerRadius: 14))
-                }
-                .accessibilityLabel("Apagar")
+            Button {
+                aberto = false
+                apagar()
+            } label: {
+                Image(systemName: "trash")
+                    .foregroundStyle(Color.sobreDestaque)
+                    .frame(width: largura - 8)
+                    .frame(maxHeight: .infinity)
+                    .background(Color.destaque, in: RoundedRectangle(cornerRadius: 14))
             }
+            .accessibilityLabel("Apagar")
+            .opacity(dx < 0 ? 1 : 0)
+            .allowsHitTesting(dx < 0)
             conteudo
                 .background(fundo)
-                .disabled(arrasto != 0)
                 .offset(x: dx)
         }
         .simultaneousGesture(

@@ -13,32 +13,43 @@ struct PlanosView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 18)
                 .padding(.top, 12)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("O que fazer quando a vontade vier.").modifier(Apoio())
-                    ForEach(loja.dados.listaPlanos) { plano in
-                        Deslizavel(fundo: .fundo, apagar: { paraApagar = plano }) {
-                        HStack(spacing: 12) {
-                            Button { nav.fluxo = .plano(plano, novo: false) } label: {
-                                VStack(alignment: .leading, spacing: 3) {
-                                    Text("Quando \(plano.se)").font(.footnote).foregroundStyle(Color.apagado)
-                                    Text("vou \(plano.entao)").font(.headline).foregroundStyle(Color.texto)
-                                    Text(plano.ativo ? "Aparece no SOS" : "Não aparece no SOS")
-                                        .font(.caption.weight(.semibold)).foregroundStyle(Color.destaque)
-                                }
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+            // Lista nativa: o deslize para apagar é fluido e não confunde com o interruptor.
+            List {
+                Text("O que fazer quando a vontade vier.")
+                    .modifier(Apoio())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 12, leading: 18, bottom: 6, trailing: 18))
+                ForEach(loja.dados.listaPlanos) { plano in
+                    HStack(spacing: 12) {
+                        Button { nav.fluxo = .plano(plano, novo: false) } label: {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Quando \(plano.se)").font(.footnote).foregroundStyle(Color.apagado)
+                                Text("vou \(plano.entao)").font(.headline).foregroundStyle(Color.texto)
+                                Text(plano.ativo ? "Aparece no SOS" : "Não aparece no SOS")
+                                    .font(.caption.weight(.semibold)).foregroundStyle(Color.destaque)
                             }
-                            Toggle("Plano ativo", isOn: ativo(plano))
-                                .labelsHidden()
-                                .tint(Color.destaque)
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
-                        .modifier(Caixa())
-                        }
+                        .buttonStyle(.borderless)
+                        Toggle("Plano ativo", isOn: ativo(plano))
+                            .labelsHidden()
+                            .tint(Color.destaque)
+                    }
+                    .modifier(Caixa())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets(top: 6, leading: 18, bottom: 6, trailing: 18))
+                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                        Button { paraApagar = plano } label: { Label("Apagar", systemImage: "trash") }
+                            .tint(Color.destaque)
                     }
                 }
-                .padding(18)
             }
+            .listStyle(.plain)
+            .scrollContentBackground(.hidden)
             BotaoPrincipal(titulo: "Novo plano") {
                 nav.fluxo = .plano(Plano(se: "", entao: ""), novo: true)
             }

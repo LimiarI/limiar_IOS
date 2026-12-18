@@ -129,3 +129,6 @@ Pronto quando: disponível na App Store.
 
 ## 1.1.15 (18/12/2026)
 - Tudo pronto: plano em cartão (Quando / Eu vou, Editar plano); sem 'só neste iPhone'. Ajustes: Exportar, Importar e Apagar dentro de 'Meus dados'.
+
+## 1.1.16 (18/12/2026)
+- Planos: lista nativa com deslize para apagar (swipeActions), sem engasgos e sem acionar o interruptor por engano. Diário: gesto de deslizar sem reconstruir a linha durante o arrasto.
