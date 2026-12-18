@@ -9,7 +9,7 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight; conta e s
 - **Há mais de um chat mexendo no repositório** (este, de produto, e um de design e marca). Sempre `git pull` antes de começar e antes de subir versão.
 
 ## Próximos passos (ordem)
-1. **Onda 4.3: excluir conta** (próxima, ele pediu para fazer logo).
+1. **Onda 4.3: excluir conta** (em andamento). 4.3a: protótipo (`excluirconta`, `excluirerro`), fluxo e conexões atualizados em 18/12; falta a aprovação dele e o código.
    - a) App: linha "Excluir conta" em Ajustes > Conta, tela de confirmação do protótipo (`excluirconta`), chamar `rpc/excluir_minha_conta` (já existe e passou nos testes), sair, limpar o aparelho (`Loja.limparAparelho()`), voltar às boas-vindas. Texto: "Sua conta e tudo o que está guardado nela serão apagados, também deste iPhone. Não dá para desfazer." Atualizar protótipo, `docs/fluxo.md`, `docs/conexoes.md`, Mapa do fluxo antes de codar.
    - b) Revogar o token da Apple (exigência da Apple para quem entra com Apple). Precisa de função de servidor (Supabase Edge Function) com chave `.p8` de "Sign in with Apple" criada por ele no portal da Apple; segredos só no Supabase. O app mandaria o `authorizationCode` na exclusão. Antes do envio à loja; guiar passo a passo e nunca receber a chave no chat.
    - c) Login obrigatório para todos (hoje é opcional para quem já usava o app; Ajustes > Conta > Entrar).

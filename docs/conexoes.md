@@ -76,7 +76,7 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 |---|---|---|---|---|
 | Conta | e-mail ou Apple/Google | Ajustes > Conta; dados em outro aparelho; recuperar senha | continuidade | contas criadas |
 | Sincronização | nenhum (automática) | mesmos dados em qualquer aparelho; "Última sincronização" em Ajustes | continuidade | — |
-| Excluir conta | confirmação | dados apagados do servidor e do aparelho | autonomia | — |
+| Excluir conta | confirmação (tela "Excluir conta?") | Boas-vindas; dados apagados do servidor e do aparelho; sem internet, aviso e nada é apagado | autonomia | — |
 
 ## Auditoria 18/12/2026 (campos que faltavam na tabela)
 | Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
@@ -94,4 +94,4 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Aceite dos termos (caixa marcada) | Conta > "Termos aceitos" (data do servidor); registro de versão, hash e data | Prova no servidor; medir aceites sem falha de rede |
 | Todos os dados do app | Voltam ao entrar em outro aparelho; Conta > "Última sincronização" | Fila local e envio em lotes; medir itens pendentes e falhas |
 | Sair da conta | Boas-vindas; dados removidos do iPhone e mantidos na conta | — |
-| Excluir conta (4.3) | Boas-vindas; dados apagados da conta e do aparelho | — |
+| Excluir conta (4.3a) | Boas-vindas; dados apagados da conta e do aparelho; o aceite fica sem dono no servidor | — |
