@@ -9,12 +9,15 @@ Atualizado em 18/12/2026 (menu do protótipo redesenhado, app ainda na 1.1.18).
 
 ## Próximos passos
 Em 18/12 ele pediu revisão completa (fluxo, conexões, design) e adiou os testes da 1.1.18. Regra: tudo primeiro no protótipo, ele valida, e só então sobe idêntico para o app.
-1. **Onda 1 de 4, menu inferior (protótipo feito, aguarda validação dele):** 5 ícones próprios (casa, rota, caderno, broto, engrenagem), ativo com miolo preenchido, rótulo do mesmo peso, inativo na cor "apagado". No app ainda são símbolos do sistema (`Aba.icone` em Navegador.swift): trocar por `Shape` desenhados com os mesmos caminhos de `TABIC` em `design/gerar.py` (traço 1,9; grade 24; miolo a 22%). Ícones da família Tabler (MIT): incluir o aviso de licença quando for para o app.
-2. **Onda 2, cor e profundidade no tema claro:** fundo um degrau mais fundo com cartões brancos; âmbar como segunda cor (ponta do anel, chama, metas, checks); selos em três tons por significado (verde-mar vontade vencida/plano, âmbar bons hábitos, terracota claro recaída); carinhas do humor com cor suave ao marcar; Sora nos números grandes.
-3. **Onda 3, Início:** dois "dias" lado a lado (chama = dias seguidos, anel = sem recaída) confundem; quatro números de tempo; "Ver progresso" repete o toque do anel; faixa de onda suave atrás do anel; botão SOS do protótipo ainda está no tom antigo (`--sos`), o app usa terracota `#C2452A`.
-4. **Onda 4, auditoria de dados e conexões** no código (`Dados.swift` linha a linha). Dúvida de produto: Planos só serve ao SOS e ocupa uma aba; Dias seguidos só abre pela chama.
-5. **Testes da 1.1.18** (roteiro abaixo) quando ele quiser; ajustes em ondas.
-6. Pendências: ver abaixo.
+1. **Ondas 1 a 3 feitas no protótipo (aguardam validação dele; o app segue na 1.1.18).** Depois da validação, subir tudo idêntico para o app numa versão só (1.2.0), em etapas pequenas.
+   - **Menu:** 5 ícones próprios da família Tabler (MIT; incluir aviso de licença no app): casa (Início), alvo com flecha (Planos), caderno (Diário), broto (Bons hábitos), controles horizontais (Ajustes). Ativo = miolo preenchido a 22% (Ajustes 50%) além da cápsula; rótulo do mesmo peso; inativo na cor "apagado". Caminhos em `TABIC` (`design/gerar.py`), traço 1,9, grade 24. No app: trocar `Aba.icone` (Navegador.swift) por `Shape` com esses caminhos.
+   - **Cor e profundidade (Maré claro):** fundo `#E8F2EE` (era `#F1F7F5`), linha `#D3E2DD`, suave `#D4EAE2`, cartão branco com anel de 1 px e sombra suave. Tons novos: terracota claro `#FBE3DA` com tinta `#A9381D` (recaída, Forte/Demais), âmbar claro `#FFF0D2` com tinta `#8A5200` (bons hábitos, folga, Difícil). Selos por significado: verde-mar (vontade vencida, plano), âmbar (bons hábitos), terracota (recaída), cinza (anotação). Check dos bons hábitos e das missões em âmbar. Ponta do anel com bolinha âmbar. Carinhas do humor ganham cor ao marcar (0 a 2 verde/neutro, 3 âmbar, 4 terracota claro). Números grandes em Sora (anel, dias seguidos, bons hábitos). Folga em âmbar, nunca terracota. Outros temas e o escuro receberam só os tons novos; o ajuste de fundo é só do Maré claro.
+   - **Início:** chip "N dias seguidos" (antes só o número, que brigava com o "dias" do anel); "Somado: N dias ›" no lugar de "Somado · Ver progresso ›"; mar fino (9%) atrás do SOS e da recaída; "Registrar recaída" em cartão branco sobre o mar. O SOS já era terracota `#C2452A` no protótipo.
+   - Falta decidir/rever no app: ícones de outras telas ainda são símbolos do sistema (missões, Calendário); depois da validação, padronizar.
+2. **Onda 4, auditoria de dados e conexões** no código (`Dados.swift` linha a linha). Dúvida de produto: Planos só serve ao SOS e ocupa uma aba; Dias seguidos só abre pela chama.
+3. **Portar para o app** (depois de validar o protótipo): menu, `Cores.swift` (tokens novos e fundo), selos por tom (`Selo` com parâmetro de tom), anel, humor, mar do Início, Sora nos números; atualizar `docs/fluxo.md` e a tela "Mapa do fluxo" se algo de fluxo mudar.
+4. **Testes da 1.1.18** (roteiro abaixo) quando ele quiser; ajustes em ondas.
+5. Pendências: ver abaixo.
 
 ### Roteiro de teste da 1.1.18
 - **Início:** botão SOS terracota com texto branco (54 de altura); "Registrar recaída" na mesma largura, sem borda.
