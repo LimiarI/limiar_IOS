@@ -78,7 +78,7 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - Erros em âmbar, sem vermelho: "Confira o e-mail e a senha.", "A senha precisa ter pelo menos 8 caracteres.", "O código tem 6 números.".
 
 ## Aceite dos termos (protótipo de 18/12/2026, aguardando aprovação)
-- Em **Entrar ou criar conta**, caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (começa desmarcada) acima dos botões. Sem marcar, os botões ficam esmaecidos e, ao tocar, aparece "Marque a caixa para continuar." (âmbar).
+- Em **Entrar ou criar conta**, caixa "Aceito os Termos de Uso e a Política de Privacidade" (começa desmarcada) acima dos botões. Sem marcar, os botões ficam esmaecidos e, ao tocar, aparece "Aceite os termos para continuar." (âmbar).
 - Os links abrem **Termos de Uso** e **Política de Privacidade** (resumo, versão e data; "Ler texto completo" ainda sem destino) e voltam para a tela de origem.
 - **Termos atualizados**: tela de aceite quando sair uma versão nova (mesma caixa; "Sair da conta" como saída).
 - **Ajustes > Conta**: "Termos aceitos" com a data, e atalhos para Termos e Política.

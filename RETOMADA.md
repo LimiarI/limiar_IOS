@@ -129,3 +129,7 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 ## Aceite no protótipo (18/12/2026)
 - Artefato atualizado: caixa de aceite em "Entrar ou criar conta" (botões esmaecidos até marcar), telas Termos de Uso, Política de Privacidade e Termos atualizados, e linhas em Ajustes > Conta. Mapa do fluxo atualizado.
 - Falta: aprovação dele. No servidor: migration `0002` com tabela `aceites` (só inserção, RLS), `registrar_aceite` e bloqueio de `enviar_itens` sem aceite da versão atual. Textos reais: rascunho para advogado revisar; publicar por GitHub Pages.
+
+## Decisões sobre o aceite (18/12/2026)
+- Aprovou a posição: caixa de aceite acima dos botões de conta. Texto da caixa: "Aceito os Termos de Uso e a Política de Privacidade"; aviso sem a caixa: "Aceite os termos para continuar."
+- Textos reais dos Termos e da Política: **onda própria de documentação** (rascunho meu, revisão com advogado, publicação por GitHub Pages), antes do envio à loja. Os resumos do protótipo são provisórios.
