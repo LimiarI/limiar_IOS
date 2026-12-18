@@ -67,24 +67,20 @@ struct Contador: View {
     let paleta: Paleta
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 3) {
             Text(Rotulos.semRecaidaTitulo)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 13, weight: .medium))
                 .foregroundStyle(paleta.tituloW)
             if let inicio = instante.resumo.inicio {
                 let dias = max(0, Int(instante.date.timeIntervalSince(inicio) / 86_400))
-                HStack(alignment: .firstTextBaseline, spacing: 5) {
-                    Text("\(dias)")
-                        .font(.system(size: 42, weight: .heavy, design: .rounded))
-                        .foregroundStyle(paleta.numeroW)
-                    Text(dias == 1 ? "dia" : "dias")
-                        .font(.system(size: 17, weight: .bold))
-                        .foregroundStyle(paleta.numeroW)
-                }
-                .minimumScaleFactor(0.6)
-                .lineLimit(1)
+                // Número e unidade no mesmo tamanho e na mesma linha, fonte do sistema (sem arredondado).
+                Text("\(dias) \(dias == 1 ? "dia" : "dias")")
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(paleta.numeroW)
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
                 Text(inicio.addingTimeInterval(Double(dias) * 86_400), style: .timer)
-                    .font(.system(size: 17, weight: .semibold, design: .rounded).monospacedDigit())
+                    .font(.system(size: 21, weight: .semibold).monospacedDigit())
                     .foregroundStyle(paleta.tempoW)
                     .minimumScaleFactor(0.7)
                     .lineLimit(1)
