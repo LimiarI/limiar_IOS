@@ -26,7 +26,7 @@ Resumo: a primeira publicação já sai com conta e servidor. Nada de versão s�
 ## Ondas até a publicação
 **Onda 1 de 7: dados prontos para sincronizar (sem tela, sem servidor).**
 1. Motor no `Core` com testes (feito em 18/12; testes e compilação passaram no CI).
-2. Mapear `Dados` em itens e voltar (com chaves ordenadas no JSON) e refazer o contador pelas recaídas.
+2. Mapear `Dados` em itens e voltar (com chaves ordenadas no JSON) e refazer o contador pelas recaídas (feito em 18/12, `DadosSync.swift`, testes passando no CI).
 3. Ligar à `Loja`: registrar a cada mudança, guardar a fila e um identificador do aparelho.
 4. Conferir que os dados atuais abrem iguais (ida e volta).
 Pronto quando: testes e compilação passam e, no seu iPhone, tudo está igual (teste seu).
