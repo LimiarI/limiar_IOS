@@ -86,6 +86,12 @@ public enum Sincronia {
 }
 
 extension Contagem {
+    /// Quando a contagem começou de verdade, antes de qualquer recaída.
+    public var inicioOriginal: Date { periodos.first?.inicio ?? inicio }
+
+    /// Os momentos de recaída, em ordem.
+    public var recaidas: [Date] { periodos.map(\.fim) }
+
     /// Refaz a contagem a partir do começo e das datas de recaída. Cada aparelho registra as suas;
     /// juntas, em qualquer ordem, dão sempre o mesmo resultado, e nenhum tempo vivido se perde.
     public static func reconstruir(inicio: Date, recaidas: [Date]) -> Contagem {
