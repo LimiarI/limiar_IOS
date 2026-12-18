@@ -29,7 +29,9 @@ flowchart TD
   I --> B[Bons hábitos] --> E[Editar lista]
   I --> Aj[Ajustes] --> Del[Apagar dados] --> A
   Aj --> Nm[Seu nome]
-  Aj --> Im[Importar backup]
+  Aj --> Md[Meus dados] --> Ex[Exportar]
+  Md --> Im[Importar backup]
+  Md --> Del2[Apagar dados]
   Bv[Boas-vindas] -.->|Já tenho um backup| Im
 ```
 

@@ -63,7 +63,7 @@ struct RaizView: View {
                           pular: { loja.dados.nomePessoa = nil; passo = .habitos }, rotuloPular: "Pular") {
                     Text("Como você quer ser chamado?").font(.headline).foregroundStyle(Color.texto)
                     CampoProprio(exemplo: "Ex.: Ana", campo: \.nomePessoa)
-                    Text("Aparece em alguns momentos do app, como na vitória. Fica só neste iPhone.").modifier(Apoio())
+                    Text("Aparece em alguns momentos do app, como na vitória.").modifier(Apoio())
                 }
             case .habitos:
                 PassoGuia(passo: 2, titulo: "O que você quer mudar?", texto: "Escolha um ou mais.",

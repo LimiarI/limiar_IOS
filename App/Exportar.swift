@@ -8,7 +8,7 @@ struct ExportarView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Cabecalho(titulo: "Exportar meus dados") { nav.fluxo = nil }
+            Cabecalho(titulo: "Exportar meus dados") { nav.fluxo = .meusDados }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Gera um arquivo com tudo o que está guardado neste iPhone: contadores, anotações, planos e escolhas.")

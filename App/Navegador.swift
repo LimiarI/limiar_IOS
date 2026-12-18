@@ -36,7 +36,7 @@ enum Fluxo: Equatable {
     case padroes
     case ofensiva
     case meusHabitos, meusMotivos, meusMomentos
-    case aparencia, lembretes, apagar, ajuda, exportar, importar, nome
+    case aparencia, lembretes, apagar, ajuda, exportar, importar, nome, meusDados
     case plano(Plano, novo: Bool)
 }
 
@@ -94,6 +94,8 @@ struct PrincipalView: View {
             return nil
         case .calendario:
             return { nav.fluxo = nil; nav.aba = .diario }
+        case .exportar, .importar, .apagar:
+            return { nav.fluxo = .meusDados }
         default:
             return { nav.fluxo = nil }
         }
@@ -148,10 +150,12 @@ struct PrincipalView: View {
             LembretesView()
         case .apagar:
             ApagarView()
+        case .meusDados:
+            MeusDadosView()
         case .exportar:
             ExportarView()
         case .importar:
-            ImportarView(voltar: { nav.fluxo = nil })
+            ImportarView(voltar: { nav.fluxo = .meusDados })
         case .nome:
             NomeView(voltar: { nav.fluxo = nil })
         case .ajuda:

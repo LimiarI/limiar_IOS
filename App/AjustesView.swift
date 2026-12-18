@@ -28,14 +28,12 @@ struct AjustesView: View {
                         item("bell", "Lembretes e horários") { nav.fluxo = .lembretes }
                         item("paintpalette", "Aparência", Tema.atual.nome) { nav.fluxo = .aparencia }
                     }
-                    grupo("Privacidade e dados") {
+                    grupo("Privacidade") {
                         chave("faceid", "Face ID", faceID)
                         chave("eye.slash", "Modo discreto", Binding(
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
-                        item("square.and.arrow.up", "Exportar meus dados") { nav.fluxo = .exportar }
-                        item("square.and.arrow.down", "Importar backup") { nav.fluxo = .importar }
-                        item("trash", "Apagar meus dados") { nav.fluxo = .apagar }
+                        item("externaldrive", "Meus dados") { nav.fluxo = .meusDados }
                     }
                     Text("Limiar · versão \(versao)")
                         .font(.footnote)
@@ -373,7 +371,7 @@ struct ApagarView: View {
                 .modifier(Apoio())
                 .multilineTextAlignment(.center)
             Spacer()
-            BotaoPrincipal(titulo: "Manter meus dados") { nav.fluxo = nil }
+            BotaoPrincipal(titulo: "Manter meus dados") { nav.fluxo = .meusDados }
             Button("Apagar tudo") {
                 UserDefaults.standard.removeObject(forKey: "limiar.somDesligado")
                 loja.apagarTudo()

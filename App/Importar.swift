@@ -74,7 +74,7 @@ struct NomeView: View {
                     Text("Opcional. Só o primeiro nome basta.").modifier(Apoio())
                     Text("Como você quer ser chamado?").font(.headline).foregroundStyle(Color.texto)
                     CampoProprio(exemplo: "Ex.: Ana", campo: \.nomePessoa)
-                    Text("Aparece em alguns momentos do app, como na vitória. Fica só neste iPhone.")
+                    Text("Aparece em alguns momentos do app, como na vitória.")
                         .modifier(Apoio())
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -86,5 +86,42 @@ struct NomeView: View {
         }
         .background(Color.fundo.ignoresSafeArea())
         .voltarComGesto(voltar)
+    }
+}
+
+/// Exportar, importar e apagar ficam juntos para economizar espaço em Ajustes.
+struct MeusDadosView: View {
+    @EnvironmentObject private var nav: Navegador
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Cabecalho(titulo: "Meus dados") { nav.fluxo = nil }
+            ScrollView {
+                Cartao {
+                    linha("square.and.arrow.up", "Exportar meus dados", .exportar)
+                    Divider().overlay(Color.linha)
+                    linha("square.and.arrow.down", "Importar backup", .importar)
+                    Divider().overlay(Color.linha)
+                    linha("trash", "Apagar meus dados", .apagar)
+                }
+                .padding(18)
+            }
+        }
+        .background(Color.fundo.ignoresSafeArea())
+        .voltarComGesto { nav.fluxo = nil }
+    }
+
+    private func linha(_ icone: String, _ nome: String, _ destino: Fluxo) -> some View {
+        Button { nav.fluxo = destino } label: {
+            HStack(spacing: 12) {
+                Selo(icone: icone)
+                Text(nome).font(.subheadline).foregroundStyle(Color.texto)
+                Spacer()
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
+            }
+            .padding(.vertical, 11)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
     }
 }

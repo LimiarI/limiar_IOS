@@ -126,3 +126,6 @@ Pronto quando: disponível na App Store.
 - Não testado no iPhone. Contador usa só data de início, então backup mantém o tempo certo.
 - 18/12 00:25: protótipo (para 1.1.15, aguardando aprovação): plano 'Quando for de noite e sentir tédio, eu vou respirar 6 vezes.' (acrescenta 'eu vou'; sugestão sem 'eu sentir'); removidos avisos 'Tudo fica só neste iPhone' e 'Fica só neste iPhone'; Ajustes: Exportar/Importar/Apagar ficam dentro de 'Meus dados' (grupo Privacidade: Face ID, Modo discreto, Meus dados). Obs.: com servidor, backup/exportar/importar serão refeitos.
 - 18/12 00:35: protótipo 'Tudo pronto': 'Seu primeiro plano' como título e cartão branco com borda de destaque, 'Quando …' e 'Eu vou …' em duas linhas rotuladas, botão 'Editar plano' (antes parecia balão de ajuda). Frase do plano volta ao texto original ('vou'). Para 1.1.15 com 'Meus dados'.
+
+## 1.1.15 (18/12/2026)
+- Tudo pronto: plano em cartão (Quando / Eu vou, Editar plano); sem 'só neste iPhone'. Ajustes: Exportar, Importar e Apagar dentro de 'Meus dados'.

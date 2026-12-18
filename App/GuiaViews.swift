@@ -74,21 +74,31 @@ struct TudoProntoView: View {
 
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Seu primeiro plano")
-                            .font(.footnote)
-                            .foregroundStyle(Color.apagado)
-                        Text("Quando \(loja.dados.se), vou \(loja.dados.entao).")
                             .font(.headline)
                             .foregroundStyle(Color.texto)
-                        Button("Ajustar") { ajustando = true }
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Color.texto)
-                            .padding(.horizontal, 16)
-                            .frame(minHeight: 44)
-                            .background(Color.cartao, in: Capsule())
+                            .padding(.leading, 4)
+                        VStack(alignment: .leading, spacing: 12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Quando").font(.footnote.weight(.bold)).foregroundStyle(Color.destaque)
+                                Text(loja.dados.se).font(.title3.bold()).foregroundStyle(Color.texto)
+                            }
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Eu vou").font(.footnote.weight(.bold)).foregroundStyle(Color.destaque)
+                                Text(loja.dados.entao).font(.title3.bold()).foregroundStyle(Color.texto)
+                            }
+                            Button("Editar plano") { ajustando = true }
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Color.texto)
+                                .padding(.horizontal, 16)
+                                .frame(minHeight: 44)
+                                .background(Color.cartao, in: Capsule())
+                                .overlay(Capsule().stroke(Color.linha, lineWidth: 1))
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                        .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+                        .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color.destaque.opacity(0.4), lineWidth: 1))
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(14)
-                    .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
 
                     Toggle(isOn: faceID) {
                         HStack(spacing: 12) {
@@ -122,9 +132,6 @@ struct TudoProntoView: View {
                     }
                     .disabled(avisando)
 
-                    Text("Tudo fica só neste iPhone.")
-                        .font(.footnote)
-                        .foregroundStyle(Color.apagado)
                 }
                 .padding(18)
                 .padding(.top, 20)
