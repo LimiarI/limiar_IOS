@@ -126,6 +126,11 @@ button:active{transform:scale(.97)}
 .prog{height:6px;border-radius:3px;background:var(--lin);overflow:hidden;width:180px}
 .prog i{display:block;height:100%;width:60%;background:var(--ac);border-radius:3px;animation:enche 1.6s ease-in-out infinite alternate}
 @keyframes enche{from{width:20%}to{width:90%}}
+.pri.med{min-height:48px;border-radius:24px;font-size:15.5px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:16px;padding:4px;gap:4px}
+.seg button{min-height:42px;border-radius:12px;font-weight:600;font-size:15px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--tx);box-shadow:var(--sombra)}
+.ver{font-size:13px;font-weight:700;color:var(--ac);min-height:28px;padding:0 4px}
 .aviso-c{color:var(--amb-ink);font-size:14px;line-height:1.4;font-weight:600}
 '''
 
@@ -326,14 +331,24 @@ def campo(i, rot, ph, bind, muda, tipo='text', extra=''): return f'<div class="c
 ERRO = '<sc-if value="{{ temErro }}" hint-placeholder-val="{{ false }}"><span class="aviso-c" role="alert">{{ erroConta }}</span></sc-if>'
 def hero(ic_, t, sub_=''): return f'<div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:10px 0 6px"><span class="medalha" style="width:84px;height:84px;border-radius:42px" aria-hidden="true">{sv(ic_,38)}</span><h1>{t}</h1>' + (f'<p>{sub_}</p>' if sub_ else '') + '</div>'
 def topov(back): return f'<div class="topo">{voltar(back)}</div>'
+def campo2(i, rot, ph, bind, muda, senha=False, extra='', botao=True):
+    tipo = '{{ tipoSenha }}' if senha else 'email'
+    ver = '<button class="ver" onClick="{{ verSenha }}">{{ rotVer }}</button>' if (senha and botao) else ''
+    return f'<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;align-items:center;justify-content:space-between"><label class="peq" for="{i}">{rot}</label>{ver}</div><input id="{i}" class="field" type="{tipo}" value="{{{{ {bind} }}}}" onChange="{{{{ {muda} }}}}" placeholder="{ph}" autocomplete="off" {extra}></div>'
+def seg(on): return '<div class="seg" role="tablist"><button class="' + ('on' if on == 'e' else '') + '" onClick="{{ go.entraremail }}">Entrar</button><button class="' + ('on' if on == 'c' else '') + '" onClick="{{ go.criarconta }}">Criar conta</button></div>'
+def cabeca(t, sub_): return f'<div style="display:flex;flex-direction:column;gap:6px;padding:4px 0 2px"><h1>{t}</h1><p>{sub_}</p></div>'
+F_EMAIL = campo2('em','E-mail','voce@email.com','email','mudaEmail')
+F_SENHA = campo2('sn','Senha','Sua senha','senha','mudaSenha',True)
+F_SENHA_N = campo2('sn','Senha','Pelo menos 8 caracteres','senha','mudaSenha',True)
+F_SENHA2 = campo2('s2','Repetir senha','Digite a senha de novo','senha2','mudaSenha2',True,'',False)
 EMAIL = campo('em','E-mail','voce@email.com','email','mudaEmail','email')
 CAMPO_COD = campo("cd","Código","000000","codigo","mudaCodigo","text",'inputmode="numeric" maxlength="6"')
-tela('entrar', f'<div class="topo">{voltar("go.bem")}</div><div class="corpo centro" style="gap:26px">{logo(96)}<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><h1>Crie sua conta</h1><p style="text-align:center">Para guardar seu progresso e abrir o Limiar em qualquer aparelho.</p></div><div class="lista" style="align-self:stretch;text-align:left">{item("nuvem","Dados guardados na sua conta","")}{item("celular","Seus dados em qualquer aparelho","")}{item("cadeado","Só você acessa o que é seu","")}</div></div><div class="rodape" style="gap:10px"><button class="apl" onClick="{{{{ entrarApple }}}}">{APPLE}Continuar com a Apple</button><button class="goo" onClick="{{{{ entrarGoogle }}}}">{GOOGLE}Continuar com o Google</button><button class="goo" onClick="{{{{ go.entraremail }}}}">{sv("email",24)}Continuar com e-mail</button><span class="peq" style="text-align:center;padding-top:4px">Ao continuar, você aceita os termos e a política de privacidade.</span></div>')
-tela('entraremail', f'{topov("go.entrar")}<div class="corpo">{hero("email","Entrar com e-mail","Use o e-mail da sua conta.")}{EMAIL}{campo("sn","Senha","Sua senha","senha","mudaSenha","password")}{ERRO}</div><div class="rodape">{pri("Entrar","entrarEmail")}{txt("Esqueci a senha","go.recuperar")}{txt("Criar conta com e-mail","go.criarconta")}</div>')
-tela('criarconta', f'{topov("go.entraremail")}<div class="corpo">{hero("usuario","Criar conta","Enviamos um código de 6 números para confirmar o e-mail.")}{EMAIL}{campo("sn","Senha","Pelo menos 8 caracteres","senha","mudaSenha","password")}{ERRO}</div><div class="rodape">{pri("Criar conta","criarConta")}</div>')
+tela('entrar', f'<div class="topo">{voltar("go.bem")}</div><div class="corpo centro" style="gap:26px">{logo(96)}<div style="display:flex;flex-direction:column;gap:8px;align-items:center"><h1>Entre ou crie sua conta</h1><p style="text-align:center">Para guardar seu progresso e abrir o Limiar em qualquer aparelho.</p></div><div class="lista" style="align-self:stretch;text-align:left">{item("nuvem","Dados guardados na sua conta","")}{item("celular","Seus dados em qualquer aparelho","")}{item("cadeado","Só você acessa o que é seu","")}</div></div><div class="rodape" style="gap:10px"><button class="apl" onClick="{{{{ entrarApple }}}}">{APPLE}Continuar com a Apple</button><button class="goo" onClick="{{{{ entrarGoogle }}}}">{GOOGLE}Continuar com o Google</button><button class="goo" onClick="{{{{ go.entraremail }}}}">{sv("email",24)}Continuar com e-mail</button><span class="peq" style="text-align:center;padding-top:4px">Com Apple ou Google, criamos sua conta se for a primeira vez. Ao continuar, você aceita os termos e a política de privacidade.</span></div>')
+tela('entraremail', f'{topov("go.entrar")}<div class="corpo" style="gap:16px">{cabeca("Entrar com e-mail","Use o e-mail e a senha da sua conta.")}{seg("e")}<div class="card" style="gap:14px">{F_EMAIL}{F_SENHA}</div>{ERRO}<button class="pri med" onClick="{{{{ entrarEmail }}}}">Entrar</button><button class="txt" onClick="{{{{ go.recuperar }}}}">Esqueci a senha</button></div>')
+tela('criarconta', f'{topov("go.entrar")}<div class="corpo" style="gap:16px">{cabeca("Criar conta com e-mail","Enviamos um código para confirmar o e-mail.")}{seg("c")}<div class="card" style="gap:14px">{F_EMAIL}{F_SENHA_N}{F_SENHA2}</div>{ERRO}<button class="pri med" onClick="{{{{ criarConta }}}}">Criar conta</button><span class="peq" style="text-align:center">Ao continuar, você aceita os termos e a política de privacidade.</span></div>')
 tela('codigo', f'{topov("go.entraremail")}<div class="corpo">{hero("email","Digite o código","Enviamos 6 números para {{ emailMostrado }}.")}{CAMPO_COD}{ERRO}<span class="peq" style="text-align:center">Não chegou? Veja a caixa de spam ou peça outro.</span></div><div class="rodape">{pri("Confirmar","confirmarCodigo")}{txt("Enviar de novo","nada")}</div>')
 tela('recuperar', f'{topov("go.entraremail")}<div class="corpo">{hero("cadeado","Recuperar senha","Digite o e-mail da sua conta. Enviamos um código para criar uma senha nova.")}{EMAIL}{ERRO}</div><div class="rodape">{pri("Enviar código","enviarRecup")}</div>')
-tela('novasenha', f'<div class="topo"></div><div class="corpo">{hero("cadeado","Nova senha","Escolha uma senha que você não usa em outro lugar.")}{campo("sn","Nova senha","Pelo menos 8 caracteres","senha","mudaSenha","password")}{ERRO}</div><div class="rodape">{pri("Salvar senha","salvarSenha")}</div>')
+tela('novasenha', f'<div class="topo"></div><div class="corpo" style="gap:16px">{cabeca("Nova senha","Escolha uma senha que você não usa em outro lugar.")}<div class="card" style="gap:14px">{F_SENHA_N}{F_SENHA2}</div>{ERRO}<button class="pri med" onClick="{{{{ salvarSenha }}}}">Salvar senha</button></div>')
 tela('sincronizando', f'<div class="corpo centro" style="gap:22px">{logo(110)}<h1>Guardando seus dados</h1><p style="text-align:center">Leva só alguns segundos.</p><div class="prog" aria-hidden="true"><i></i></div></div><div class="rodape">{pri("Continuar","fimSync")}</div>')
 tela('semconexao', f'<div class="corpo centro" style="gap:16px"><span class="medalha" aria-hidden="true">{sv("wifi-off",44)}</span><h1>Sem internet</h1><p style="text-align:center">Na primeira vez, precisamos de internet para entrar. Depois disso o app funciona sem conexão.</p></div><div class="rodape">{pri("Tentar de novo","go.entrar")}</div>')
 tela('conta', f'{titulo("Conta","go.ajustes")}<div class="corpo" style="gap:14px"><div class="lista">{item("email","E-mail","{{ emailMostrado }}")}{item("usuario","Entrou com","E-mail")}{item("nuvem","Última sincronização","agora")}</div><p>Seus dados ficam neste iPhone e na sua conta. Sem internet, o app continua funcionando e envia o que mudou quando a conexão voltar.</p>{grupo("", linha("sair","Sair da conta","›","go.sair")+linha("🗑️","Excluir conta","›","go.excluirconta"))}</div>')
@@ -391,7 +406,7 @@ class Component extends DCLogic {
     const nomeCurto = nomeBruto.length <= 12 ? nomeBruto : nomeBruto.split(/\s+/)[0];
     const nomeUso = st.sw.nome ? '' : nomeCurto;
     const sNome = nomeUso ? ', ' + nomeUso : '';
-    const ir = (n, mais) => this.calar() || this.setState({ tela: n, t0: Date.now(), salvou: false, comemora: false, info: null, erroConta: '', ...mais });
+    const ir = (n, mais) => this.calar() || this.setState({ tela: n, t0: Date.now(), salvou: false, comemora: false, info: null, erroConta: '', ver: false, ...mais });
     const info = {};
     ['total','recorde','venc','melhores','marcos'].forEach((k) => { const on = st.info === k; const K = k[0].toUpperCase() + k.slice(1); info['info' + K + 'On'] = on; info['info' + K + 'Cls'] = on ? 'card on' : 'card'; info['info' + K + 'Tap'] = () => this.setState({ info: on ? null : k }); });
     const nomes = __TELAS__;
@@ -493,14 +508,15 @@ class Component extends DCLogic {
       voltarAjuda: () => ir(st.origem || 'ajustes'), daInicio: st.origem === 'inicio',
       dob: Object.fromEntries(['horarios','gatilhos','alivio'].map((k) => [k, { aberto: st.aberto === k, sinal: st.aberto === k ? '▲' : '▼', resumo: (st.sel[k] || []).join(', ') || 'Escolher', tap: () => this.setState({ aberto: st.aberto === k ? null : k }) }])),
       msgTxt: st.copiado ? '✓ Mensagem copiada' : 'Copiar mensagem', copiar: () => this.setState({ copiado: true }), nada: () => {},
+      senha2: st.senha2 || '', mudaSenha2: (e) => this.setState({ senha2: e.target.value }), tipoSenha: st.ver ? 'text' : 'password', rotVer: st.ver ? 'Ocultar' : 'Mostrar', verSenha: () => this.setState({ ver: !st.ver }),
       email: st.email || '', senha: st.senha || '', codigo: st.codigo || '', emailMostrado: st.email || 'voce@email.com', erroConta: st.erroConta || '', temErro: !!st.erroConta,
       mudaEmail: (e) => this.setState({ email: e.target.value }), mudaSenha: (e) => this.setState({ senha: e.target.value }), mudaCodigo: (e) => this.setState({ codigo: e.target.value.replace(/\D/g, '').slice(0, 6) }),
       entrarApple: () => ir('sincronizando', { novaConta: true }), entrarGoogle: () => ir('sincronizando', { novaConta: true }), fimSync: () => st.novaConta ? ir('nome') : ir('inicio'),
       entrarEmail: () => (/\S+@\S+\.\S+/.test(st.email || '') && (st.senha || '').length > 0) ? ir('sincronizando', { novaConta: false }) : this.setState({ erroConta: 'Confira o e-mail e a senha.' }),
-      criarConta: () => !/\S+@\S+\.\S+/.test(st.email || '') ? this.setState({ erroConta: 'Digite um e-mail válido.' }) : (st.senha || '').length < 8 ? this.setState({ erroConta: 'A senha precisa ter pelo menos 8 caracteres.' }) : ir('codigo', { recup: false }),
+      criarConta: () => !/\S+@\S+\.\S+/.test(st.email || '') ? this.setState({ erroConta: 'Digite um e-mail válido.' }) : (st.senha || '').length < 8 ? this.setState({ erroConta: 'A senha precisa ter pelo menos 8 caracteres.' }) : (st.senha || '') !== (st.senha2 || '') ? this.setState({ erroConta: 'As senhas não são iguais.' }) : ir('codigo', { recup: false }),
       enviarRecup: () => /\S+@\S+\.\S+/.test(st.email || '') ? ir('codigo', { recup: true }) : this.setState({ erroConta: 'Digite um e-mail válido.' }),
       confirmarCodigo: () => (st.codigo || '').length === 6 ? (st.recup ? ir('novasenha') : ir('nome')) : this.setState({ erroConta: 'O código tem 6 números.' }),
-      salvarSenha: () => (st.senha || '').length >= 8 ? ir('sincronizando', { novaConta: false }) : this.setState({ erroConta: 'A senha precisa ter pelo menos 8 caracteres.' }),
+      salvarSenha: () => (st.senha || '').length < 8 ? this.setState({ erroConta: 'A senha precisa ter pelo menos 8 caracteres.' }) : (st.senha || '') !== (st.senha2 || '') ? this.setState({ erroConta: 'As senhas não são iguais.' }) : ir('sincronizando', { novaConta: false }),
       comecar: () => ir('inicio', { base: Date.now() }),
       recair: () => ir('registro', doCostume({ anterior: base, base: Date.now(), recaiEm: Date.now(), tipo: 'recaida' })),
       anotarVitoria: () => ir('registro', doCostume({ tipo: 'vitoria' })),
