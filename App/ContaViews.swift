@@ -670,7 +670,18 @@ struct MinhaContaView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     Cartao {
-                        Linha(icone: "envelope", nome: "E-mail", valor: conta.email.isEmpty ? "Oculto pela Apple" : conta.email)
+                        HStack(spacing: 12) {
+                            Selo(icone: "envelope")
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("E-mail").font(.subheadline).foregroundStyle(Color.texto)
+                                Text(conta.email.isEmpty ? "Oculto pela Apple" : conta.email)
+                                    .font(.footnote).foregroundStyle(Color.apagado)
+                                    .lineLimit(1).truncationMode(.middle)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 11)
+                        .accessibilityElement(children: .combine)
                         Divider().overlay(Color.linha)
                         Linha(icone: "person", nome: "Entrou com", valor: conta.provedor)
                         Divider().overlay(Color.linha)
