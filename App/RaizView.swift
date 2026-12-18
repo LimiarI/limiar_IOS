@@ -78,7 +78,7 @@ struct RaizView: View {
                 ContaFlow(voltar: { passo = .boasVindas }, concluir: { passo = .nome })
             case .nome:
                 PassoGuia(passo: 1, titulo: "Como podemos chamar você?", texto: "Opcional. Só o primeiro nome basta.",
-                          voltar: { passo = Configuracao.contaDisponivel ? .conta : .boasVindas }, seguir: { passo = .habitos },
+                          voltar: { passo = Configuracao.contaDisponivel && conta.sessao == nil ? .conta : .boasVindas }, seguir: { passo = .habitos },
                           pular: { loja.dados.nomePessoa = nil; passo = .habitos }, rotuloPular: "Pular") {
                     Text("Como você quer ser chamado?").font(.headline).foregroundStyle(Color.texto)
                     CampoProprio(exemplo: "Ex.: Ana", campo: \.nomePessoa)
@@ -120,7 +120,8 @@ struct RaizView: View {
             .transition(reduzir ? .opacity : .asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .leading)))
             }
             .animation(.easeInOut(duration: 0.3), value: passo)
-            .clipped()
+            // Corta nas bordas da tela, mas deixa o mar do rodapé e o fundo passarem pela área segura de baixo.
+            .mask { Rectangle().ignoresSafeArea() }
             // Fora do corte: o fundo cobre também a área da hora/bateria e a de baixo.
             .background(Color.fundo.ignoresSafeArea())
         }

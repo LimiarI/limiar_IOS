@@ -61,6 +61,7 @@ Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.0 em 
 | 1.3.0 | Conta: Apple e e-mail, aceite dos termos, logo novo, Sign in with Apple |
 | 1.4.0 a 1.4.2 | Sincronização com a conta, Sair com guarda e limpeza do aparelho, motivo visível de falha, fundo da área segura, e-mail longo em Conta |
 | 1.5.0 | Excluir conta (4.3a), Ajustes em 3 grupos, texto "Esta ação é permanente." |
+| 1.5.1 | Faixa branca no rodapé das telas com o mar (corte não cobria a área segura de baixo); Voltar do guia, já logado, volta às Boas-vindas (não à tela de conta) |
 
 ## Detalhes técnicos que ajudam
 - Dados em UserDefaults (`Dados` Codable); campos novos são opcionais. `Loja.avisar(...)` mostra a pílula e vibra.
