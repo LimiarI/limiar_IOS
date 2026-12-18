@@ -413,6 +413,8 @@ struct Retorno: Equatable, Identifiable {
 
 final class Loja: ObservableObject {
     private let chave = "limiar.dados"
+    /// Anota o que mudou para a conta (fila local, funciona sem internet).
+    private let sincronizador = Sincronizador()
     /// Preenchido quando a ação da vez foi a primeira participação do dia.
     private var ofensivaDoDia: String?
 
@@ -441,6 +443,7 @@ final class Loja: ObservableObject {
             if let bytes = try? JSONEncoder().encode(dados) {
                 UserDefaults.standard.set(bytes, forKey: chave)
             }
+            sincronizador.registrar(dados)
             atualizarWidget()
         }
     }
@@ -458,6 +461,7 @@ final class Loja: ObservableObject {
             dados = Dados()
         }
         Tema.atual = Tema(rawValue: dados.tema ?? "") ?? .mare
+        sincronizador.registrar(dados)
         atualizarWidget()
     }
 
