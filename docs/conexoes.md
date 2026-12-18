@@ -70,3 +70,12 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Widget: pílula SOS | toque no widget pequeno | abre o app direto no SOS (destino guardado no grupo do app e lido ao abrir) | acesso rápido na hora da vontade | aberturas do SOS pelo widget (ainda não medido) |
 | Calendário (dia e mês) | nenhum (só mostra) | título do dia, linhas com ícone e "No mês": dias com atividade, vontades vencidas, hábito mais marcado | automonitoramento | — |
 | Progresso (cartões e títulos) | nenhum (só explica) | texto curto de cada número; "Ver no Diário" nas vencidas | clareza | — |
+
+## Auditoria 18/12/2026 (campos que faltavam na tabela)
+| Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
+|---|---|---|---|---|
+| Aparência | tema e luz | cores do app e do widget na hora | conforto | — |
+| Lembretes | avisos de bons hábitos, frase do dia, texto discreto, aviso padrão | notificações nos horários escolhidos | intenção de implementação | avisos ligados |
+| Face ID | liga ou desliga | tranca ao abrir o app | privacidade | — |
+| Contato (Falar com alguém) | nome e telefone | botão "Ligar para …" na hora, na mesma tela | apoio social | — |
+
