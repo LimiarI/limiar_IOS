@@ -131,21 +131,34 @@ struct HumorView: View {
     @EnvironmentObject private var nav: Navegador
 
     private let nomes = ["Ótimo", "Bem", "Mais ou menos", "Mal", "Muito mal"]
-    private let respostas = ["Ótimo.", "Que bom.",
-                             "Tudo bem estar assim.", "Tenha seu plano por perto.",
-                             "Dia pesado. Você não precisa passar por ele só."]
+    private let estados = ["ótimo", "bem", "mais ou menos", "difícil", "pesado"]
 
     var body: some View {
         let hoje = loja.dados.humor?[Dia.chave(Date())]
+        // Altura fixa: o cartão não cresce nem pula quando a pessoa responde.
         return VStack(alignment: .leading, spacing: 6) {
-            Text(hoje.map { respostas[$0] } ?? "Como você está hoje?")
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Color.texto)
+            HStack(spacing: 8) {
+                Text(hoje.map { "Hoje está \(estados[$0])" } ?? "Como você está hoje?")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(Color.texto)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Spacer(minLength: 0)
+                if let hoje, hoje >= 3 {
+                    if hoje == 4 || loja.dados.semanaPesada {
+                        Button("Falar com alguém ›") { nav.fluxo = .ajuda }
+                            .modifier(Link2())
+                    } else {
+                        Button("Respirar 1 minuto ›") { nav.fluxo = .respirar }
+                            .modifier(Link2())
+                    }
+                }
+            }
+            .frame(minHeight: 44)
             HStack {
                 ForEach(0..<5, id: \.self) { i in
                     Button {
                         loja.dados.anotarHumor(i)
-                        loja.avisar("Anotado. Fica no seu calendário.")
                     } label: {
                         Rosto(nivel: i)
                             .stroke(Color.destaque, style: StrokeStyle(lineWidth: 1.6, lineCap: .round))
@@ -157,15 +170,8 @@ struct HumorView: View {
                     .accessibilityAddTraits(hoje == i ? .isSelected : [])
                 }
             }
-            if let hoje, hoje >= 3 {
-                if let plano = loja.dados.planoDoSOS {
-                    Text("Quando \(plano.se), vou \(plano.entao).").modifier(Apoio())
-                }
-                if hoje == 4 || loja.dados.semanaPesada {
-                    Button("Falar com alguém") { nav.fluxo = .ajuda }.modifier(Link2())
-                }
-            }
         }
         .modifier(Caixa())
+        .animation(.easeInOut(duration: 0.2), value: hoje)
     }
 }

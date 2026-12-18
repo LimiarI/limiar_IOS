@@ -38,7 +38,7 @@ flowchart LR
 | Horários difíceis | Guia, Momentos difíceis, Lembretes | Hora dos avisos, plano sugerido | Antecipação de gatilho | SOS aberto por aviso (ainda não medido) |
 | Sentimentos comuns | Guia, Momentos difíceis | Plano sugerido, ordem no Registro | Análise funcional | — |
 | O que ajuda | Momentos difíceis | Sugestões do SOS e plano sugerido | Enfrentamento | Ações marcadas |
-| Humor do dia | Início | Resposta na hora, plano ou apoio se ruim, calendário | Automonitoramento | Dias difíceis |
+| Humor do dia | Início | Resposta no próprio cartão ("Hoje está …", altura fixa); "Respirar 1 minuto" se difícil, "Falar com alguém" se pesado; calendário | Automonitoramento | Dias difíceis |
 | Bons hábitos | Aba Bons hábitos | Calendário, resumo de 7 dias, recaída | Ativação comportamental | Dias marcados |
 | Respiração (3 ciclos) | SOS, Respirar | Calendário, ofensiva | Regulação | — |
 | Abertura do SOS | automático | Resumo de 7 dias | Automonitoramento | Uso do SOS |

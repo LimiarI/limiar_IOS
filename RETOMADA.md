@@ -105,3 +105,4 @@ Pronto quando: disponível na App Store.
 - 17/12 21:35: chuva v5 aprovada. Requisito do som no app: começar com volume baixo e subir gradualmente (fade-in ~4 s, de 0 até volume final baixo); fade-out ao parar. Falta ele dizer quais trilhas entram (só chuva ou as 3 com escolha em Ajustes).
 - 17/12 21:40: 1.1.9 = só o som novo (chuva v5 em laço, fade-in 4 s, fade-out 1,5 s, volume 0,8; App/Som.swift + App/Sons/chuva.wav; respiracao.wav removido). Escolha de trilha em Ajustes fica para depois. Cartão de humor continua pendente (1.1.10).
 - 17/12 21:50: 1.1.8 NÃO chegou ao TestFlight (runner macOS sem capacidade, falhou após 15 min). 1.1.9 compilou e foi disparada ao TestFlight (inclui tudo da 1.1.8).
+- 17/12 21:55: 1.1.10 = cartão de humor novo no app (altura fixa, "Hoje está …", link Respirar 1 minuto/Falar com alguém, sem faixa no topo). Usuário notou que não veio na 1.1.9 (eu tinha avisado que ficava para depois).
