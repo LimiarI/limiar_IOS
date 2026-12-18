@@ -163,7 +163,7 @@ tela('bem', f'<div class="corpo centro" style="gap:32px"><div style="display:fle
 tela('habitos', f'<div class="topo">{voltar("go.bem")}{pontos(1,3)}</div><div class="corpo"><h1>O que você quer mudar?</h1><p>Escolha um ou mais.</p>{blocos("habitos")}</div><div class="rodape">{pri("Continuar","go.motivos")}</div>')
 tela('motivos', f'<div class="topo">{voltar("go.habitos")}{pontos(2,3)}</div><div class="corpo"><h1>O que você quer ganhar?</h1><p>Vamos lembrar você disso na hora certa.</p>{blocos("motivos")}</div><div class="rodape">{pri("Continuar","go.momentos")}</div>')
 tela('momentos', f'<div class="topo">{voltar("go.motivos")}{pontos(3,3)}</div><div class="corpo"><h1>Quando é mais difícil?</h1><p>Vamos agir antes.</p><h2>Em que horário?</h2>{chips("horarios")}<h2>Como você costuma estar?</h2>{chips("gatilhos")}</div><div class="rodape">{pri("Continuar","go.parado")}{txt("Ainda não sei","go.parado")}</div>')
-def formplano(): return '<div class="card"><label class="peq" for="se">Quando acontecer…</label><textarea id="se" class="field" rows="2" style="resize:none" value="{{ se }}" onChange="{{ mudaSe }}" placeholder="eu deitar com o celular"></textarea><label class="peq" for="en">eu vou…</label><input id="en" class="field" value="{{ entao }}" onChange="{{ mudaEntao }}" placeholder="deixar o celular na sala"></div><span class="peq">Ideias prontas</span><div class="chips"><sc-for list="{{ ideias }}" as="i" hint-placeholder-count="3"><button class="{{ i.cls }}" onClick="{{ i.tap }}">{{ i.l }}</button></sc-for></div>'
+def formplano(): return '<div class="card"><label class="peq" for="se">Quando acontecer…</label><textarea id="se" class="field" rows="2" style="resize:none" value="{{ novoSe }}" onChange="{{ mudaNovoSe }}" placeholder="eu deitar com o celular"></textarea><label class="peq" for="en">eu vou…</label><input id="en" class="field" value="{{ novoEntao }}" onChange="{{ mudaNovoEntao }}" placeholder="deixar o celular na sala"></div><span class="peq">Ideias prontas</span><div class="chips"><sc-for list="{{ ideias }}" as="i" hint-placeholder-count="3"><button class="{{ i.cls }}" onClick="{{ i.tap }}">{{ i.l }}</button></sc-for></div>'
 tela('parado', f'{titulo("Seu progresso")}<div class="corpo centro" style="gap:14px"><h1>Tudo pronto</h1><p>Quando você quiser, a gente começa a contar.</p><div class="card" style="align-self:stretch;text-align:left;background:var(--soft)"><span class="peq">Seu primeiro plano</span><h2>Quando {{{{ se }}}}, vou {{{{ entao }}}}.</h2>{btn("chip","Ajustar","go.editarplano",' style="align-self:flex-start"')}</div><div class="lista" style="align-self:stretch;text-align:left">{chave("🔒","Proteger com Face ID","face")}</div><span class="peq">Tudo fica só neste iPhone.</span></div>{mar(pri("Começar agora","comecar"),14)}{abas("inicio")}')
 
 # ---------- início ----------
@@ -242,8 +242,8 @@ tela('padroes', f'{titulo("Padrões","go.diario")}<div class="corpo"><div class=
 
 # ---------- planos ----------
 def plano(e, q, a, k): return f'<div class="card" style="flex-direction:row;align-items:center;gap:12px"><button style="display:flex;gap:12px;align-items:center;flex:1;min-height:52px;text-align:left" onClick="{{{{ go.editarplano }}}}"><span class="emo" aria-hidden="true">{G(e,20)}</span><span style="display:flex;flex-direction:column"><span class="peq">{q}</span><h2>{a}</h2></span></button><button role="switch" aria-label="Plano ativo" aria-checked="{{{{ sw.{k}.on }}}}" onClick="{{{{ sw.{k}.tap }}}}" style="min-height:44px"><span class="{{{{ sw.{k}.cls }}}}" style="display:block"></span></button></div>'
-tela('planos', f'{titulo("Planos")}<div class="corpo"><p>Suas respostas prontas para a hora difícil.</p>{plano("🌙","Quando {{ se }}","vou {{ entao }}","p1")}{plano("🔁","Quando pensar “já estraguei o dia”","recomeço agora","p2")}</div><div class="rodape" style="padding-bottom:14px">{pri("Novo plano","go.novoplano")}</div>{abas("planos")}')
-tela('novoplano', f'{titulo("Novo plano","go.planos")}<div class="corpo">{formplano()}</div><div class="rodape">{pri("Salvar plano","go.planos")}</div>')
+tela('planos', f'{titulo("Planos")}<div class="corpo"><p>Suas respostas prontas para a hora difícil.</p>{plano("🌙","Quando {{ se }}","vou {{ entao }}","p1")}{plano("🔁","Quando pensar “já estraguei o dia”","recomeço agora","p2")}<sc-for list="{{{{ planosNovos }}}}" as="n" hint-placeholder-count="0"><div class="card" style="gap:2px"><span class="peq">Quando {{{{ n.se }}}}</span><h2>vou {{{{ n.entao }}}}</h2></div></sc-for></div><div class="rodape" style="padding-bottom:14px">{pri("Novo plano","go.novoplano")}</div>{abas("planos")}')
+tela('novoplano', f'{titulo("Novo plano","go.planos")}<div class="corpo">{formplano()}</div><div class="rodape">{pri("Salvar plano","salvarNovo")}</div>')
 tela('editarplano', f'{titulo("Editar plano","go.planos")}<div class="corpo"><div class="card"><label class="peq" for="s3">Quando acontecer…</label><textarea id="s3" class="field" rows="2" style="resize:none" value="{{ se }}" onChange="{{ mudaSe }}"></textarea><label class="peq" for="e3">eu vou…</label><input id="e3" class="field" value="{{ entao }}" onChange="{{ mudaEntao }}"></div></div><div class="rodape">{pri("Salvar","go.planos")}{txt("Apagar plano","go.planos")}</div>')
 
 # ---------- progresso e ajustes ----------
@@ -275,12 +275,13 @@ class Component extends DCLogic {
   componentDidMount(){
     this.base = Date.now() - (3*86400+7*3600+12*60)*1000; this.t0 = Date.now();
     if (!this.fixo) { try { const r = JSON.parse(localStorage.getItem('limiar.proto.v1') || 'null'); if (r && typeof r === 'object') this.setState({ ...r, t0: Date.now() }); } catch (e) {} }
+    if (!this.fixo) { try { window.claude && window.claude.use('db').then((db) => { if (!db) return; this.ref = db.doc('pieces/estado'); this.ref.get().then((sn) => { const d = sn.exists ? sn.data() : null; let loc = 0; try { loc = +localStorage.getItem('limiar.proto.em') || 0; } catch (e) {} if (d && d.estado && (d.em || 0) > loc) { try { this.setState({ ...JSON.parse(d.estado), t0: Date.now() }); } catch (e) {} } this.dbPronto = true; }).catch(() => {}); }).catch(() => {}); } catch (e) {} }
     this.timer = setInterval(() => { this.guardar(); this.forceUpdate(); }, 1000);
     this.guardarJa = () => this.guardar(); window.addEventListener('pagehide', this.guardarJa);
   }
   guardar(){
     if (this.fixo) return;
-    try { const { t0, salvou, comemora, copiado, aberto, mudo, ...resto } = this.state; const j = JSON.stringify(resto); if (j !== this.ult) { localStorage.setItem('limiar.proto.v1', j); this.ult = j; } } catch (e) {}
+    try { const { t0, salvou, comemora, copiado, aberto, mudo, ...resto } = this.state; const j = JSON.stringify(resto); if (j !== this.ult) { this.ult = j; const em = Date.now(); try { localStorage.setItem('limiar.proto.v1', j); localStorage.setItem('limiar.proto.em', String(em)); } catch (e) {} if (this.ref && this.dbPronto) { this.ref.set({ estado: j, em }).catch(() => {}); } } } catch (e) {}
   }
   componentWillUnmount(){ clearInterval(this.timer); this.guardar(); window.removeEventListener('pagehide', this.guardarJa); this.calar(); }
   calar(){ if (this.fonte) { try { this.fonte.stop(); } catch (e) {} this.fonte = null; } }
@@ -334,7 +335,7 @@ class Component extends DCLogic {
     const humor = ['Ótimo','Bem','Mais ou menos','Mal','Muito mal'].map((l, i) => ({ d: ICONES['f' + i], l, sel: st.humor === i, fundo: st.humor === i ? 'var(--soft)' : 'transparent', tap: () => this.setState({ humor: i, humorEm: Date.now() }) }));
     const sw = {};
     Object.keys(st.sw).forEach((k) => { sw[k] = { on: st.sw[k], cls: st.sw[k] ? 'sw on' : 'sw', tap: () => this.setState({ sw: { ...st.sw, [k]: !st.sw[k] } }) }; });
-    const ideias = [['Noite','eu deitar com o celular','deixar o celular na sala'],['Tédio','eu ficar sem nada para fazer','caminhar por 5 minutos'],['Ansiedade','eu me sentir ansioso','respirar 6 vezes']].map(([l, se, entao]) => ({ l, cls: st.se === se ? 'chip on' : 'chip', tap: () => this.setState({ se, entao }) }));
+    const ideias = [['Noite','eu deitar com o celular','deixar o celular na sala'],['Tédio','eu ficar sem nada para fazer','caminhar por 5 minutos'],['Ansiedade','eu me sentir ansioso','respirar 6 vezes']].map(([l, se, entao]) => ({ l, cls: st.novoSe === se ? 'chip on' : 'chip', tap: () => this.setState({ novoSe: se, novoEntao: entao }) }));
     const acoes = opts.alivio.filter(([, l]) => st.sel.alivio.includes(l)).concat(opts.alivio.filter(([, l]) => !st.sel.alivio.includes(l))).slice(0, 4).map(([ico, l]) => { const on = st.feitas.includes(l); return { d: ICONES[ico], l, sel: on, cls: on ? 'bloco on' : 'bloco', tap: () => this.setState({ feitas: on ? st.feitas.filter((x) => x !== l) : [...st.feitas, l] }) }; });
     const primeiro = (k, padrao) => st.sel[k][0] || padrao;
     const FAZER = { 'Respirar': 'respirar 6 vezes', 'Caminhar': 'caminhar por 5 minutos', 'Beber água': 'beber um copo de água', 'Tomar um banho': 'tomar um banho', 'Falar com alguém': 'chamar alguém', 'Mudar de cômodo': 'mudar de cômodo', 'Ouvir música': 'ouvir uma música', 'Ler': 'ler uma página' };
@@ -400,7 +401,7 @@ class Component extends DCLogic {
       maisCinco: () => ir('mais5', { fim5: Date.now() + 300000 }),
       feito: !!st.feito, feitoCls: st.feito ? 'chip on' : 'chip', feitoTxt: st.feito ? '✓ Feito' : 'Marcar como feito', marcarFeito: () => this.setState({ feito: !st.feito }),
       meusMotivos: g.motivos.filter((x) => x.sel).slice(0, 3),
-      se: st.se ?? sugSe, entao: st.entao ?? sugEntao, horaRisco: horas[0] || '21:30', horasAviso: horas.join(' e ') || '21:30', resumoRisco: [st.sel.horarios[0] || 'Noite', primeiro('gatilhos', 'Tédio').toLowerCase()].join(' · '), mudaSe: (e) => this.setState({ se: e.target.value }), mudaEntao: (e) => this.setState({ entao: e.target.value }),
+      planosNovos: st.planosNovos || [], novoSe: st.novoSe || '', novoEntao: st.novoEntao || '', mudaNovoSe: (e) => this.setState({ novoSe: e.target.value }), mudaNovoEntao: (e) => this.setState({ novoEntao: e.target.value }), salvarNovo: () => { const a = (st.novoSe || '').trim(), b = (st.novoEntao || '').trim(); if (a && b) ir('planos', { planosNovos: [...(st.planosNovos || []), { se: a, entao: b }], novoSe: '', novoEntao: '' }); }, se: st.se ?? sugSe, entao: st.entao ?? sugEntao, horaRisco: horas[0] || '21:30', horasAviso: horas.join(' e ') || '21:30', resumoRisco: [st.sel.horarios[0] || 'Noite', primeiro('gatilhos', 'Tédio').toLowerCase()].join(' · '), mudaSe: (e) => this.setState({ se: e.target.value }), mudaEntao: (e) => this.setState({ entao: e.target.value }),
       qtHabitos: st.sel.habitos.length, qtMotivos: st.sel.motivos.length,
       ajudaSos: () => ir('ajuda', { origem: 'mais5' }), ajudaAjustes: () => ir('ajuda', { origem: 'ajustes' }),
       voltarAjuda: () => ir(st.origem || 'ajustes'), daInicio: st.origem === 'inicio',
@@ -419,7 +420,7 @@ class Component extends DCLogic {
       mais: !!st.mais, menos: !st.mais, abrirMais: () => this.setState({ mais: true }),
       desfazivel: !!st.anterior,
       desfazer: () => this.setState({ base: st.anterior, anterior: null }),
-      apagarTudo: () => ir('bem', { boas: [], extras: [], anterior: null, base: null, humor: undefined, se: undefined, entao: undefined, sel: { habitos: [], motivos: [], onde: [], quem: [], emocao: [], precisa: [], horarios: [], locais: [], gatilhos: [], alivio: [] } }),
+      apagarTudo: () => ir('bem', { boas: [], extras: [], anterior: null, base: null, humor: undefined, se: undefined, entao: undefined, planosNovos: [], novoSe: '', novoEntao: '', sel: { habitos: [], motivos: [], onde: [], quem: [], emocao: [], precisa: [], horarios: [], locais: [], gatilhos: [], alivio: [] } }),
     };
   }
 }
