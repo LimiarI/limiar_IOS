@@ -114,3 +114,10 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Artefato atualizado com 11 telas: Criar conta, Entrar com e-mail, Criar conta com e-mail, Código, Recuperar senha, Nova senha, Guardando dados, Sem internet, Conta (Ajustes), Sair, Excluir conta. Ajustes ganhou o grupo "Conta"; Boas-vindas agora leva a "Criar conta". `docs/fluxo.md` e "Mapa do fluxo" atualizados.
 - Decisões de desenho a confirmar com ele: código de 6 números por e-mail (sem link, sem domínio de deep link); Sair remove os dados do aparelho (ficam na conta) para uma conta não misturar com outra; botão do Google presente, ligado só quando a configuração do Google existir.
 - Falta: aprovação dele; depois onda 3 (login Apple e e-mail no código).
+
+## Retorno dele sobre as telas de conta (18/12/2026)
+- Aprovou as 3 decisões (código de 6 números, Sair remove dados do aparelho, Google no desenho e oculto até existir).
+- Pediu: marca nova nas boas-vindas (o app também usa a marca antiga em `Logo`, em `BoasVindasView` e `Tranca`; só o ícone da tela inicial é o novo da 1.2.5), telas menos coladas no topo, tela de conta menos seca, logos reais da Apple e do Google (maiores), e mais telas depois do clique no provedor.
+- Protótipo ajustado: `logo()` agora é a marca do ícone (onda, ponto âmbar e reflexo, sem o quadrado); "Criar conta" com marca, 3 motivos e botões grandes com logos reais; telas de formulário com ícone no alto; Apple/Google levam a "Guardando seus dados" e depois ao nome (conta nova) ou Início.
+- **A fazer no app (código):** trocar `Logo` em `App/Formas.swift` para a marca nova (usada em boas-vindas, bloqueio e aviso de Ajustes) junto com as telas de conta. Os botões reais usam `SignInWithAppleButton` do sistema; o do Google usa o logo oficial multicolorido.
+- Entre a escolha do provedor e "Guardando seus dados" o iPhone mostra a janela do sistema (Apple) ou do Google; essa janela não se desenha no protótipo.
