@@ -124,3 +124,4 @@ Pronto quando: disponível na App Store.
 - Nome: 1ª pergunta do guia (guia agora tem 4 passos), Ajustes › Seu nome, Dados.nomePessoa (opcional); saudacao: ≤12 caracteres inteiro, senão 1ª palavra; vazio se Modo discreto.
 - Ajustes: ordem Meu caminho, Apoio, Preferências, Privacidade e dados; "Modo discreto"; versão no rodapé; Importar backup (e "Já tenho um backup" nas boas-vindas).
 - Não testado no iPhone. Contador usa só data de início, então backup mantém o tempo certo.
+- 18/12 00:25: protótipo (para 1.1.15, aguardando aprovação): plano 'Quando for de noite e sentir tédio, eu vou respirar 6 vezes.' (acrescenta 'eu vou'; sugestão sem 'eu sentir'); removidos avisos 'Tudo fica só neste iPhone' e 'Fica só neste iPhone'; Ajustes: Exportar/Importar/Apagar ficam dentro de 'Meus dados' (grupo Privacidade: Face ID, Modo discreto, Meus dados). Obs.: com servidor, backup/exportar/importar serão refeitos.
