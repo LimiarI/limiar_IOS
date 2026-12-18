@@ -2,7 +2,7 @@
 
 ## Ao começar um chat
 0. `git pull` (há outro chat, de design e marca, que também envia commits).
-1. Leia `RETOMADA.md`, `docs/escopo-v1.md`, `docs/fluxo.md` e `docs/conexoes.md`.
+1. Leia `RETOMADA.md`, `docs/escopo-v1.md`, `docs/fluxo.md`, `docs/conexoes.md` e `docs/servidor.md`.
 2. Continue dos "Próximos passos" da retomada.
 
 ## Como trabalhar
@@ -10,9 +10,14 @@
 - Trabalhar em ondas: um objetivo, 2 a 4 passos, "pronto quando" claro. Mostrar só a etapa atual e o progresso.
 - Ao fim de cada etapa, atualizar `RETOMADA.md`.
 - Não afirmar que algo está no iPhone da pessoa sem o teste dela.
+- Antes de ele testar algo que mexe nos dados ou na conta, pedir um backup (Meus dados > Exportar).
+- Nunca pedir nem aceitar no chat senha, `service_role`, chave `.p8` da Apple, segredo do Google ou senha do banco; só URL do projeto e chave pública.
 
 ## Compilar e enviar
 - Sem Mac: GitHub Actions. `Compilar` roda no push em `main` (testa o Core e compila). Subir `MARKETING_VERSION` em `project.yml` a cada versão.
+- O arquivo `App/Configuracao.swift` fica vazio no repositório: o CI o preenche com os segredos `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` (em `build.yml` e `testflight.yml`). Sem eles o app sai sem conta.
+- O Core é compilado junto com o app (sem módulo): não usar `import LimiarCore` em `App/`. Só o CI compila; erros de Swift só aparecem lá.
+- SQL novo: testar num Postgres 16 local (ver `supabase/README.md`), depois ele roda no SQL Editor e relata.
 - Se a fila cancelar por falta de máquina, disparar `build.yml` de novo por `workflow_dispatch`.
 - `Enviar ao TestFlight` é manual. Autorizado em 17/12/2026: disparar sempre que preciso, sem perguntar, depois que `Compilar` passar. Avisar qual versão foi.
 - Envio para a App Store continua pedindo aprovação.
@@ -28,6 +33,7 @@ gh api -X POST repos/LimiarI/limiar_IOS/actions/workflows/testflight.yml/dispatc
 - Comida fica fora do contador: nunca contar jejum, calorias ou peso.
 - Não rotular a pessoa de viciada nem prometer cura.
 - Dados no aparelho primeiro (tudo funciona offline); cópia na conta do servidor (Supabase), com login obrigatório, sem criptografia de ponta a ponta (decidido em 18/12/2026). Público adulto.
+- Sincronização: nunca enviar antes de baixar com sucesso; aparelho novo adota a conta; comparar JSON de forma semântica; "Sair" só remove dados do aparelho depois de guardar tudo.
 - Servidor: regra de acesso por linha (RLS) em toda tabela, só o dono lê e grava o que é dele; a chave privilegiada (`service_role`) nunca vai no app; testar que uma conta não enxerga a outra. Exclusão de conta dentro do app.
 - Não gravar dados pessoais de ninguém neste repositório (é público). Segredos só no GitHub. Backups do servidor ficam fora daqui, em local privado.
 

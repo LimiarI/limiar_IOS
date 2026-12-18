@@ -3,6 +3,7 @@
 Só estrutura e regras; nenhum dado nem segredo. Projeto criado em 18/12/2026 (região São Paulo).
 
 - `migrations/0001_itens.sql`: tabela de itens, regra de acesso por dono, envio com "o mais recente vence" (`enviar_itens`) e `ping()` para manter o projeto ativo. Rodar no SQL Editor.
+- `migrations/0002_aceites.sql` e `0003_excluir_conta.sql`: ver abaixo.
 - `testes/isolamento.sql`: prova que uma conta não vê nem altera o que é de outra, e que ninguém escreve direto na tabela. Termina em ROLLBACK. Esperado: `isolamento ok`.
 
 Regras: RLS em toda tabela; escrita só pela função (o dono vem do login); a chave `service_role` e a senha do banco nunca entram no app nem neste repositório. A chave pública (publishable) pode ir no app.
@@ -19,3 +20,8 @@ Os dois testes terminam em ROLLBACK e não deixam nada no banco.
 No SQL Editor, nesta ordem: `migrations/0003_excluir_conta.sql`, depois `testes/exclusao.sql` (esperado: `exclusao ok`).
 Receber itens não precisa de função: o app lê a tabela `itens` com a chave pública e o login da pessoa.
 Pendente para a exclusão completa: revogar o token da Apple (exige função do servidor com chave da Apple; ver RETOMADA).
+
+## Testar no Postgres 16 local (a rede do Claude não alcança o Supabase)
+Criar um banco, rodar um stub com os roles `anon` e `authenticated`, o esquema `auth`, `auth.users` (id, instance_id, aud, role, email) e `auth.uid()` lendo `request.jwt.claims`; depois as migrações em ordem e os testes (`isolamento`, `aceites`, `exclusao`) com `ON_ERROR_STOP=1`. Todos terminam em ROLLBACK. Usar `{}` e não string vazia em `request.jwt.claims` no stub.
+
+Status: 0001, 0002 e 0003 e os três testes passaram no projeto real em 18/12/2026.

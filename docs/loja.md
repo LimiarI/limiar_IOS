@@ -39,13 +39,15 @@ O que você encontra:
 • Bons hábitos e metas curtas: reconheça o que está dando certo.
 • Lembretes e widget: acompanhe o contador na tela inicial.
 
-Seus dados ficam no seu aparelho.
+Seus dados ficam no seu aparelho e na sua conta, e o app funciona sem internet.
 
 Regras do texto (do `CLAUDE.md`): não rotular a pessoa de viciada, não prometer cura, não usar "onda" nem "ofensiva", palavras que a pessoa já usa.
 
 ## Antes de enviar à revisão (pendente)
 - [ ] Checar marcas parecidas no INPI (nome "Limiar").
-- [ ] Política de privacidade (URL pública) e URL de suporte.
+- [ ] Política de privacidade (URL pública) e URL de suporte (precisa descrever conta, servidor e sincronização; o texto da loja não pode dizer "dados só no aparelho").
+- [ ] Excluir conta dentro do app, com revogação do token da Apple (exigência da App Store).
+- [ ] Conta de demonstração (e-mail e senha) para a revisão da Apple, sem expor segredo neste repositório.
 - [ ] Capturas de tela do iPhone nos tamanhos exigidos, geradas do app real ou do protótipo.
 - [ ] Categoria (Saúde e fitness ou Estilo de vida) e classificação etária (público adulto).
 - [ ] Ícone: já aplicado na 1.2.5 (claro e escuro); a loja usa o claro.

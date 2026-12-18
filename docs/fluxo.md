@@ -8,7 +8,7 @@ Widget pequeno e médio têm o botão SOS (abre direto no SOS).
 ```mermaid
 flowchart TD
   L[Face ID, se ligado] --> I
-  A[Boas-vindas] --> Nm0[Seu nome] --> G1[Hábitos] --> G2[Motivos] --> G3[Momentos] --> P[Tudo pronto]
+  A[Boas-vindas] --> Ct[Entrar ou criar conta] --> Nm0[Seu nome] --> G1[Hábitos] --> G2[Motivos] --> G3[Momentos] --> P[Tudo pronto]
   P -->|Começar| I[Início]
   I -->|SOS| S1[1 Respirar] --> S2[2 Surfar] --> S3[3 Motivos] --> S4[4 Escolher]
   S1 & S2 & S3 & S4 -->|Estou melhor| V[Vitória]
@@ -31,6 +31,7 @@ flowchart TD
   B --> Nb[Novo bom hábito]
   I --> Aj[Ajustes]
   Aj --> Nm[Seu nome]
+  Aj --> Co[Conta] --> Sa[Sair da conta] --> A
   Aj --> Mo[Meus motivos]
   Aj --> Md[Meus dados] --> Ex[Exportar]
   Md --> Im[Importar backup]
@@ -62,37 +63,19 @@ Abas: fade de 0,2 s e a cápsula do menu desliza. Telas de detalhe entram da dir
 ## Lembretes
 Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias; depois, reforços leves até 60 dias. Antes dos horários difíceis (abrem o SOS), de manhã, à tarde (bons hábitos) e à noite (ofensiva). Texto discreto por padrão. Tudo agendado no aparelho.
 
-## Planejado: conta e sincronização (ainda não está no app)
-Antes do guia: **Entrar** (Apple, Google, e-mail) e **Criar conta**; em Ajustes, **Conta** (e-mail, sair, excluir conta, última sincronização). Offline: grava local e envia depois, sem aviso de erro. Telas serão prototipadas e aprovadas antes do código; o "Mapa do fluxo" do protótipo é atualizado junto.
-
 ## Base de UX
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
 
-## Telas de conta (protótipo de 18/12/2026, aguardando aprovação)
-- Boas-vindas > **Criar conta** (Apple, Google, e-mail) > Seu nome > guia. Quem já tem conta entra por aqui também.
-- **Entrar com e-mail**: e-mail e senha > Guardando seus dados > Início. Links: Esqueci a senha, Criar conta com e-mail.
-- **Criar conta com e-mail**: e-mail e senha (mín. 8) > **Código de confirmação** (6 números) > Seu nome.
-- **Recuperar senha**: e-mail > Código > **Nova senha** > Guardando seus dados.
-- **Guardando seus dados**: aparece na entrada; sobe o que já está no aparelho. **Sem internet**: só na primeira entrada.
-- **Ajustes > Conta**: e-mail, entrou com, última sincronização; Sair da conta (remove dados do aparelho, ficam na conta); Excluir conta (apaga servidor e aparelho).
-- Erros em âmbar, sem vermelho: "Confira o e-mail e a senha.", "A senha precisa ter pelo menos 8 caracteres.", "O código tem 6 números.".
-
-## Aceite dos termos (protótipo de 18/12/2026, aguardando aprovação)
-- Em **Entrar ou criar conta**, caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (começa desmarcada) acima dos botões. Sem marcar, os botões ficam esmaecidos e, ao tocar, aparece "Aceite os termos para continuar." (âmbar).
-- Os links abrem **Termos de Uso** e **Política de Privacidade** (resumo, versão e data; "Ler texto completo" ainda sem destino) e voltam para a tela de origem.
-- **Termos atualizados**: tela de aceite quando sair uma versão nova (mesma caixa; "Sair da conta" como saída).
-- **Ajustes > Conta**: "Termos aceitos" com a data, e atalhos para Termos e Política.
-- Resumos de texto são provisórios, para revisão de advogado antes da loja.
-
-## Conta no app (1.3.0)
-- Novo usuário: Boas-vindas > "Vamos começar" > Entrar ou criar conta (aceite, Apple, e-mail) > "Preparando sua conta" > guia (nome...). Só aparece com o servidor configurado (secrets no CI).
-- Quem já usa o app: Ajustes > Conta > Minha conta (Entrar / dados da conta). O login obrigatório para todos entra junto com a sincronização (onda 4).
-- Diferenças provisórias em relação ao protótipo (voltam a ficar iguais na onda 4): sem "Última sincronização", sem "Excluir conta", "Sair da conta" mantém os dados no iPhone, "Preparando sua conta" no lugar de "Guardando seus dados", resumos de Termos/Política marcados como provisórios, sem "Ler texto completo", sem "Termos atualizados".
+## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo em "Conta (planejado)")
+- Novo usuário: Boas-vindas > "Vamos começar" > **Entrar ou criar conta** (caixa de aceite, Apple, e-mail) > **Guardando seus dados** > guia. Quem já tem dados na conta cai direto no Início (aparelho novo adota a conta inteira). Só aparece com o servidor configurado.
+- Quem já usava o app: **Ajustes > Conta > Minha conta** (Entrar, ou dados da conta). Login obrigatório para todos: onda 4.3.
+- **E-mail:** abas Entrar | Criar conta; criar pede e-mail, senha e repetir senha (mín. 8); confirmação por código de 6 números (hoje o Supabase manda link; código depende de SMTP próprio); "Esqueci a senha" leva a Recuperar senha > Código > Nova senha.
+- **Guardando seus dados:** baixa e envia; se falhar, mostra o motivo em âmbar e "Tentar de novo" (não abre o guia).
+- **Ajustes > Conta:** e-mail, entrou com, última sincronização, termos aceitos (data); Termos de Uso, Política de Privacidade (resumos provisórios), **Sair da conta**.
+- **Sair da conta:** guarda tudo antes; sem internet, avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
+- **Excluir conta:** onda 4.3 (tela já está no protótipo).
+- **Apagar tudo** (Meus dados) com conta apaga também da conta; o texto avisa.
+- **Sincronização:** ao voltar ao primeiro plano, 3 s depois de cada mudança e ao entrar. Sem internet nada se perde; tenta no próximo gatilho.
+- **Aceite:** caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (desmarcada) acima dos botões; sem marcar, "Aceite os termos para continuar." em âmbar. Termos reais: onda de documentação; "Termos atualizados" e "Ler texto completo" ainda não existem no app.
 - Botão do Google só aparece com `Configuracao.googleAtivo`.
-
-## Sincronização (1.4.0)
-- Ao abrir o app, 3 s depois de cada mudança e ao entrar: baixa o que veio da conta e envia a fila. Sem internet nada se perde; tenta de novo no próximo gatilho.
-- Primeiro login: dados deste iPhone sobem; aparelho novo (só valores de fábrica) adota a conta inteira.
-- Sair da conta: guarda tudo antes; se não der (sem internet), avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
-- Apagar tudo (Meus dados) com conta: apaga também da conta (o texto avisa).
-- Conta mostra "Última sincronização". Continua provisório: sem "Excluir conta", resumos de Termos/Política provisórios.
+- Erros em âmbar, sem vermelho.

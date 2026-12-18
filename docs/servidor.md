@@ -23,49 +23,36 @@ Resumo: a primeira publicação já sai com conta e servidor. Nada de versão s�
 - Widget e lembretes continuam lendo o aparelho.
 - No servidor: uma tabela de itens (dono, chave, valor, data, aparelho, apagado) com RLS por dono. Mais uma tabela `saude` e a função `ping()` para o "manter ativo".
 
-## Ondas até a publicação
-**Onda 1 de 7: dados prontos para sincronizar (sem tela, sem servidor).**
-1. Motor no `Core` com testes (feito em 18/12; testes e compilação passaram no CI).
-2. Mapear `Dados` em itens e voltar (com chaves ordenadas no JSON) e refazer o contador pelas recaídas (feito em 18/12, `DadosSync.swift`, testes passando no CI).
-3. Ligar à `Loja`: registrar a cada mudança, guardar a fila e um identificador do aparelho.
-4. Conferir que os dados atuais abrem iguais (ida e volta).
-Pronto quando: testes e compilação passam e, no seu iPhone, tudo está igual (teste seu).
+## Ondas até a publicação (estado em 18/12/2026)
+| Onda | O que | Estado |
+| --- | --- | --- |
+| 1 | Dados em itens, fila local, identificador do aparelho (`Sincronia`, `DadosSync`, `Sincronizar.swift`) | Pronta (1.2.6) |
+| 2 | Telas de conta no protótipo | Pronta e aprovada por ele |
+| 3 | Servidor (0001, 0002), login Apple e e-mail, aceite dos termos, manter ativo | Pronta (1.3.0); Google e SMTP/código por e-mail ficam para depois |
+| 4.1 a 4.2 | Migração 0003, envio e recebimento, Sair com guarda | Pronta (1.4.0 a 1.4.2), testada por ele |
+| 4.3 | Excluir conta (app + revogar token da Apple) e login obrigatório | Próxima |
+| 5 | Documentação: Termos, Política (GitHub Pages), LGPD, textos da loja, conta de demonstração, capturas, INPI | Pendente |
+| 6 | Domínio, SMTP, código por e-mail, Google, backup diário, testes de isolamento no projeto real via CI | Pendente |
+| 7 | Uso real e beta externo no TestFlight | Pendente |
+| 8 | Envio à revisão, só com aprovação dele | Pendente |
 
-**Onda 2 de 7: telas de conta (protótipo antes do código).**
-1. Entrar (Apple, Google, e-mail) e Criar conta; primeiro acesso sem internet.
-2. Recuperar senha; Ajustes > Conta (e-mail, sair, excluir conta, última sincronização).
-3. Atualizar fluxo, conexões e "Mapa do fluxo" do protótipo.
-Pronto quando: você aprova no protótipo.
+Detalhes de projeto da sincronização:
+- Itens: `guia`, `perfil`, `preferencias`, `boasLista`, `registro:<id>`, `plano:<id>`, `contagem:<hábito>` (início), `recaida:<hábito>|<ms>`, `humor:<dia>`, `dia:*`, `boa:*`, `marco:*` etc. (`DadosSync.swift`). Cada coisa que muda sozinha é um item, para dois aparelhos offline não apagarem o trabalho um do outro.
+- Receber: leitura direta da tabela `itens` (regra de acesso por dono), em ordem de `recebido_em`, a partir de um cursor com folga de 2 minutos; mesclagem idempotente.
+- Enviar: `rpc/enviar_itens`, em lotes de 200; o servidor só grava versões mais novas.
+- O servidor reescreve o JSON (ordem das chaves, `1.0` vira `1`): a comparação é semântica (`Sincronia.iguais`), senão cada volta viraria "mudança" e dois aparelhos ficariam se recarimbando.
+- Aparelho recém-instalado (só valores de fábrica) adota a conta inteira; quem já tem dados mescla pelo carimbo. Por isso nunca se envia antes de uma primeira baixada bem-sucedida na mesma rodada, e a tela "Guardando seus dados" só segue se a sincronização terminar (lição da 1.4.0: o guia concluído sobrescreveu guia e contador na conta).
+- Sair: guarda tudo, remove os dados do aparelho sem gerar "apagado" para a conta e zera o estado local. Apagar tudo com conta gera "apagado" de propósito.
+- Exclusão da conta: função `excluir_minha_conta` (0003) apaga `auth.users`; itens somem em cascata; aceites ficam sem dono (`user_id` nulo, `usuario_ref` em hash). Falta revogar o token da Apple (Edge Function com chave `.p8` criada por ele; segredos só no Supabase).
 
-**Onda 3 de 7: servidor e login.**
-1. Projeto Supabase, tabelas, RLS e testes de isolamento entre contas. Projeto criado em 18/12 (São Paulo); esquema e teste em `supabase/` (testados num Postgres local; migração 0001 e teste de isolamento rodados no Supabase em 18/12, os dois com sucesso, segundo ele; tabelas `itens` e `saude` visíveis no painel).
-2. Login com Apple, Google e e-mail no app (telas da onda 2).
-3. Manter ativo (agendado no GitHub, a cada 3 dias, chama `ping()`) e backup diário (age, repositório privado).
-Pronto quando: duas contas de teste não enxergam os dados uma da outra e o login funciona no seu iPhone (teste seu).
-
-**Onda 4 de 7: sincronização, migração e exclusão.**
-1. Enviar a fila e baixar mudanças (ao abrir, ao voltar a internet e depois de cada registro).
-2. Subir os dados atuais no primeiro login.
-3. Excluir conta (servidor e aparelho; revogar o token da Apple).
-Pronto quando: dois aparelhos se encontram sem perder nada, inclusive após uso em modo avião (teste seu).
-
-**Onda 5 de 7: política e loja.** Política de privacidade (URL pública), LGPD e texto da loja sem "dados só no aparelho", conta de demonstração para a revisão da Apple, capturas e INPI (`docs/loja.md`).
-
-**Onda 6 de 7: uso real e beta externo** no TestFlight, já com servidor.
-
-**Onda 7 de 7: envio à revisão**, só com a sua aprovação.
-
-Depois: assinatura, Android, avisos pontuais de avanço.
-
-## Contas e itens que só você cria (eu guio passo a passo)
-Pode começar já, em paralelo às ondas 1 e 2. Nada de senha, `service_role` ou chaves secretas no chat.
-1. **Supabase:** conta e projeto "limiar" na região de São Paulo. Pode me passar só o endereço do projeto e a chave pública (publishable/anon), que é pública por desenho.
-2. **E-mail de envio:** o e-mail padrão do Supabase serve só para testes; para confirmar conta e recuperar senha em produção precisa de envio próprio (SMTP), com domínio.
-3. **Domínio e páginas:** endereço para política de privacidade e suporte.
-4. **Apple Developer:** ativar "Entrar com Apple" no identificador `app.limiar`.
-5. **Google Cloud:** tela de consentimento e clientes de login (iOS e web).
-6. **GitHub:** segredos do repositório (endereço do banco para o backup, chave pública do backup) e um repositório privado para os backups.
-7. **App Store Connect (só na assinatura):** contrato de apps pagos e dados fiscais.
+## Contas e itens que só ele cria (o Claude guia passo a passo)
+Nada de senha, `service_role`, chave `.p8` ou segredos no chat. Estado em 18/12/2026:
+1. **Supabase:** feito (projeto `limiar`, São Paulo, MFA ligado). Falta um segundo Owner na organização.
+2. **Apple Developer:** "Entrar com Apple" ativo para `app.limiar` e provedor Apple ligado no Supabase: feito. Falta, para excluir conta: chave `.p8` de "Sign in with Apple" (Keys), guardada só nos segredos do Supabase.
+3. **GitHub:** `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY`: feito. Falta: repositório privado e chave pública para o backup diário.
+4. **E-mail de envio (SMTP), domínio e páginas:** pendente (sem domínio ainda). Sem SMTP próprio o Supabase manda link, só entrega a membros da organização e não deixa editar os modelos.
+5. **Google Cloud:** adiado (conta do app sem MFA); 3 partes quando voltar.
+6. **App Store Connect (só na assinatura):** contrato de apps pagos e dados fiscais.
 
 ## Repositório: público agora, privado no fim
 - Decisão (18/12): fica público até a versão final; depois é fechado.

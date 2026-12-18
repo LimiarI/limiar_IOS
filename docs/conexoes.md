@@ -86,18 +86,12 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Face ID | liga ou desliga | tranca ao abrir o app | privacidade | — |
 | Contato (Falar com alguém) | nome e telefone | botão "Ligar para …" na hora, na mesma tela | apoio social | — |
 
-## Telas de conta no protótipo (18/12/2026)
-| O que a pessoa informa | Volta para ela em |
-|---|---|
-| E-mail e senha | Entrar, Ajustes > Conta (e-mail) |
-| Código de 6 números | Confirma a conta |
-| Sair / Excluir conta | Tela inicial de entrada; dados removidos do aparelho |
-
-| Aceite dos termos (caixa marcada) | Ajustes > Conta ("Termos aceitos" com a data); registro de versão, texto (hash) e data do servidor |
-
-## Conta (1.3.0)
-| Dado informado | Volta para a pessoa em | Técnica / o que medir |
+## Conta e sincronização (1.4.x)
+| O que a pessoa informa | Volta para ela em | Técnica / o que medir |
 |---|---|---|
-| Aceite dos termos | Conta > "Termos aceitos" (data devolvida pelo servidor) | Registro de prova no servidor; medir aceites sem falha de rede |
-| E-mail / Apple | Conta > "E-mail" e "Entrou com" | — |
-| Dados do app (todos) | Voltam ao entrar em outro aparelho e em Conta > "Última sincronização" | Fila local + envio em lotes; medir itens pendentes e falhas de envio |
+| E-mail e senha, ou Apple | Conta > "E-mail" e "Entrou com" | — |
+| Código de 6 números (quando houver SMTP) | Confirma a conta | — |
+| Aceite dos termos (caixa marcada) | Conta > "Termos aceitos" (data do servidor); registro de versão, hash e data | Prova no servidor; medir aceites sem falha de rede |
+| Todos os dados do app | Voltam ao entrar em outro aparelho; Conta > "Última sincronização" | Fila local e envio em lotes; medir itens pendentes e falhas |
+| Sair da conta | Boas-vindas; dados removidos do iPhone e mantidos na conta | — |
+| Excluir conta (4.3) | Boas-vindas; dados apagados da conta e do aparelho | — |
