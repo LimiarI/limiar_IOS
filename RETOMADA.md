@@ -138,3 +138,9 @@ Atualizado em 18/12/2026 (app na 1.2.5, no TestFlight; visual novo ainda sem tes
 - Escrita a migração `0002_aceites.sql` e o teste `aceites.sql`; `isolamento.sql` atualizado. Passaram em Postgres 16 local. **Falta ele rodar no Supabase** (SQL Editor: 0002, depois isolamento, depois aceites; esperado `isolamento ok` e `aceites ok`).
 - Cliente de login no Core (`Autenticacao.swift`, testes em `AutenticacaoTests.swift`) enviado; aguardando `Compilar`. Ele disse ter rodado os 3 scripts no Supabase (18/12, 14:29); ele confirmou "tudo certo no BD" (14:30): 0002, isolamento e aceites passaram no Supabase real.
 - Próximo: passo 2 (cliente de autenticação no Core, com testes) e passo 3 (telas e Sign in with Apple no app, versão 1.3.0).
+
+## Onda 3, passo 3 (18/12) — telas de conta no app, versão 1.3.0
+- Feito: `Core/Aceites.swift` (+ testes), `App/Configuracao.swift` (CI grava URL e chave pública dos secrets), `App/Conta.swift` (sessão no Keychain, Apple, e-mail), `App/ContaViews.swift` (todas as telas), novo `Logo` (marca do ícone), entitlement Sign in with Apple, version 1.3.0.
+- Provisório até a onda 4: ver "Conta no app (1.3.0)" em `docs/fluxo.md`.
+- Falta: `Compilar` passar; disparar TestFlight (autorizado) e ele testar: criar conta por e-mail (código de 6 dígitos), entrar, Apple, sair. Se o primeiro build reclamar de Sign in with Apple, ativar a capacidade no portal da Apple.
+- Limite do envio de e-mail do Supabase padrão: só para membros da organização (testar com o e-mail dele).

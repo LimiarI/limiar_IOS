@@ -94,3 +94,9 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Sair / Excluir conta | Tela inicial de entrada; dados removidos do aparelho |
 
 | Aceite dos termos (caixa marcada) | Ajustes > Conta ("Termos aceitos" com a data); registro de versão, texto (hash) e data do servidor |
+
+## Conta (1.3.0)
+| Dado informado | Volta para a pessoa em | Técnica / o que medir |
+|---|---|---|
+| Aceite dos termos | Conta > "Termos aceitos" (data devolvida pelo servidor) | Registro de prova no servidor; medir aceites sem falha de rede |
+| E-mail / Apple | Conta > "E-mail" e "Entrou com" | — |

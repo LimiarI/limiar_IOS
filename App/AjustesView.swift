@@ -4,6 +4,7 @@ import UserNotifications
 struct AjustesView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    @EnvironmentObject private var conta: Conta
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,6 +21,11 @@ struct AjustesView: View {
                         item("target", "O que quero mudar", "\(loja.dados.habitos.count)") { nav.fluxo = .meusHabitos }
                         item("heart", "Meus motivos", "\(loja.dados.motivos.count)") { nav.fluxo = .meusMotivos }
                         item("water.waves", "Meus momentos difíceis") { nav.fluxo = .meusMomentos }
+                    }
+                    if Configuracao.contaDisponivel {
+                        grupo("Conta") {
+                            item("person", "Minha conta", conta.sessao == nil ? "Entrar" : "Conectado") { nav.fluxo = .conta }
+                        }
                     }
                     grupo("Apoio") {
                         item("bubble.left", "Falar com alguém") { nav.fluxo = .ajuda }

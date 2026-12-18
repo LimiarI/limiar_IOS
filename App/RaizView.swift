@@ -1,9 +1,10 @@
 import SwiftUI
 
 struct RaizView: View {
-    private enum Passo { case boasVindas, nome, habitos, motivos, momentos }
+    private enum Passo { case boasVindas, conta, nome, habitos, motivos, momentos }
 
     @EnvironmentObject private var loja: Loja
+    @EnvironmentObject private var conta: Conta
     @Environment(\.scenePhase) private var fase
     @Environment(\.accessibilityReduceMotion) private var reduzir
     @State private var passo = Passo.boasVindas
@@ -57,13 +58,16 @@ struct RaizView: View {
             Group {
             switch passo {
             case .boasVindas:
-                BoasVindasView(comecar: { passo = .nome }, importar: { importando = true })
+                BoasVindasView(comecar: { passo = Configuracao.contaDisponivel && conta.sessao == nil ? .conta : .nome },
+                               importar: { importando = true })
                     .sheet(isPresented: $importando) {
                         ImportarView(voltar: { importando = false })
                     }
+            case .conta:
+                ContaFlow(voltar: { passo = .boasVindas }, concluir: { passo = .nome })
             case .nome:
                 PassoGuia(passo: 1, titulo: "Como podemos chamar você?", texto: "Opcional. Só o primeiro nome basta.",
-                          voltar: { passo = .boasVindas }, seguir: { passo = .habitos },
+                          voltar: { passo = Configuracao.contaDisponivel ? .conta : .boasVindas }, seguir: { passo = .habitos },
                           pular: { loja.dados.nomePessoa = nil; passo = .habitos }, rotuloPular: "Pular") {
                     Text("Como você quer ser chamado?").font(.headline).foregroundStyle(Color.texto)
                     CampoProprio(exemplo: "Ex.: Ana", campo: \.nomePessoa)

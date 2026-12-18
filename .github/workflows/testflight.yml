@@ -41,6 +41,25 @@ jobs:
           if [ -n "$LATEST" ]; then sudo xcode-select -s "$LATEST/Contents/Developer"; fi
           xcodebuild -version | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Gravar o endereço e a chave pública do servidor (sem mostrar)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_PUBLISHABLE_KEY" ]; then
+            python3 - <<'PY'
+          import os, re
+          p = "App/Configuracao.swift"
+          s = open(p).read()
+          s = s.replace('static let urlBase = ""', 'static let urlBase = "%s"' % os.environ["SUPABASE_URL"].strip().rstrip("/"))
+          s = s.replace('static let chavePublica = ""', 'static let chavePublica = "%s"' % os.environ["SUPABASE_PUBLISHABLE_KEY"].strip())
+          open(p, "w").write(s)
+          PY
+            echo "Servidor configurado."
+          else
+            echo "::warning::Sem SUPABASE_URL/SUPABASE_PUBLISHABLE_KEY: o app sai sem conta."
+          fi
+
       - name: Instalar XcodeGen
         run: brew install xcodegen
 

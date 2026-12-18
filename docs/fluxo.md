@@ -83,3 +83,9 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - **Termos atualizados**: tela de aceite quando sair uma versão nova (mesma caixa; "Sair da conta" como saída).
 - **Ajustes > Conta**: "Termos aceitos" com a data, e atalhos para Termos e Política.
 - Resumos de texto são provisórios, para revisão de advogado antes da loja.
+
+## Conta no app (1.3.0)
+- Novo usuário: Boas-vindas > "Vamos começar" > Entrar ou criar conta (aceite, Apple, e-mail) > "Preparando sua conta" > guia (nome...). Só aparece com o servidor configurado (secrets no CI).
+- Quem já usa o app: Ajustes > Conta > Minha conta (Entrar / dados da conta). O login obrigatório para todos entra junto com a sincronização (onda 4).
+- Diferenças provisórias em relação ao protótipo (voltam a ficar iguais na onda 4): sem "Última sincronização", sem "Excluir conta", "Sair da conta" mantém os dados no iPhone, "Preparando sua conta" no lugar de "Guardando seus dados", resumos de Termos/Política marcados como provisórios, sem "Ler texto completo", sem "Termos atualizados".
+- Botão do Google só aparece com `Configuracao.googleAtivo`.

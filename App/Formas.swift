@@ -27,16 +27,37 @@ struct Calmaria: Shape {
     }
 }
 
+/// Onda da marca (mesmo desenho do ícone do app e do protótipo). Grade de 100 x 62; o desenho começa em y = 18.
+struct OndaMarca: Shape {
+    func path(in r: CGRect) -> Path {
+        let e = r.width / 100
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: r.minX + x * e, y: r.minY + (y - 18) * e) }
+        var c = Path()
+        c.move(to: p(12, 54))
+        c.addCurve(to: p(33, 54), control1: p(16, 22), control2: p(28, 22))
+        c.addCurve(to: p(52, 54), control1: p(38, 86), control2: p(46, 82))
+        c.addCurve(to: p(63, 54), control1: p(58, 26), control2: p(59, 44))
+        c.addCurve(to: p(74, 54), control1: p(67, 64), control2: p(68, 59))
+        c.addLine(to: p(90, 54))
+        return c
+    }
+}
+
 struct Logo: View {
     var largura: CGFloat
 
     var body: some View {
-        let traco = StrokeStyle(lineWidth: largura * 0.07, lineCap: .round, lineJoin: .round)
-        ZStack {
-            Onda().stroke(Color.destaque, style: traco)
-            Calmaria().stroke(Color.ambar, style: traco)
+        let e = largura / 100
+        ZStack(alignment: .topLeading) {
+            OndaMarca().stroke(Color.destaque, style: StrokeStyle(lineWidth: 6 * e, lineCap: .round, lineJoin: .round))
+            Circle().fill(Color.ambar)
+                .frame(width: 15 * e, height: 15 * e)
+                .offset(x: (82 - 7.5) * e, y: (43.5 - 7.5 - 18) * e)
+            Ellipse().fill(Color.ambar.opacity(0.5))
+                .frame(width: 20 * e, height: 6.4 * e)
+                .offset(x: (82 - 10) * e, y: (67 - 3.2 - 18) * e)
         }
-        .frame(width: largura, height: largura * 0.76)
+        .frame(width: largura, height: largura * 0.62, alignment: .topLeading)
         .accessibilityHidden(true)
     }
 }
