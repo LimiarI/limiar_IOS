@@ -11,7 +11,7 @@ SOS → registro curto → o app mostra o padrão → a pessoa escreve o plano "
 - **Planos:** criar, editar e apagar.
 - **Bons hábitos:** sugestões e itens próprios (botão "+" abre Novo bom hábito), com edição da lista.
 - **Dias seguidos:** dias de participação, folgas, missões e prêmios.
-- **Ajustes:** escolhas do guia, lembretes, temas (Maré, Portal, Aurora; claro, escuro, automático), seu nome (opcional), Modo discreto, Face ID, Meus dados (exportar, importar backup e apagar) e versão do app.
+- **Ajustes:** escolhas do guia, lembretes, temas (Maré, Portal, Aurora; claro, escuro, automático), seu nome (opcional), Modo discreto, Face ID, Conta (sair e Excluir conta e dados, único jeito de apagar), Meus dados (exportar e importar backup) e versão do app.
 - **Progresso:** somado, recorde, vencidas, melhores tempos e marcos, com explicação curta ao tocar.
 - **Widgets:** pequeno e médio, os dois com botão SOS.
 - **Avisos:** pílula flutuante em todas as telas, que some em 3 s ou ao arrastar.

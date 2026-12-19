@@ -3,12 +3,12 @@
 App para iPhone que ajuda a atravessar impulsos e mudar hábitos, sem culpa.
 Nome e frase da loja ainda serão trocados. É apoio, não tratamento.
 
-## O que tem hoje (1.4.2, em testes no TestFlight)
+## O que tem hoje (1.5.2, em testes no TestFlight)
 - Contador "Seu progresso" por hábito, com recorde, total, metas e widgets com botão SOS.
 - SOS em passos e tela Respirar, com som de chuva.
 - Diário, calendário, padrões e planos "quando X, vou Y".
 - Bons hábitos, dias seguidos, lembretes, temas, nome opcional, Face ID, exportar e importar backup.
-- Conta: entrar com Apple ou e-mail, aceite dos termos com prova no servidor, sincronização e sair da conta.
+- Conta: entrar com Apple ou e-mail, aceite dos termos com prova no servidor, sincronização, sair da conta e excluir conta e dados.
 
 Conta (Apple e e-mail) e sincronização: os dados ficam no aparelho e numa cópia na conta (Supabase). Tudo funciona sem internet.
 

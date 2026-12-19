@@ -1,16 +1,16 @@
 # Retomada
 
-Atualizado em 18/12/2026 (fim do dia). App na **1.4.2** no TestFlight (1.5.2 em compilação: excluir conta e dados, um botão só); conta e sincronização funcionando no iPhone dele.
+Atualizado em 18/12/2026 (fim do dia). App na **1.5.2** no TestFlight (excluir conta e dados, um botão só); conta e sincronização funcionando no iPhone dele. A 1.5.0 a 1.5.2 ainda não foram testadas por ele.
 
 ## Situação
 - **Pronto e testado por ele no iPhone:** login com Apple, login com e-mail (pelo link de confirmação), aceite dos termos com prova no servidor, sincronização (enviar, baixar, sair e entrar de novo devolve os dados).
-- **Última versão:** 1.4.2 (faixas brancas no topo e rodapé corrigidas; e-mail longo da Apple em Conta). Ele ainda vai conferir essas duas correções.
+- **Última versão:** 1.5.2. Falta ele conferir no iPhone (pedir backup antes, Meus dados > Exportar): faixa branca do rodapé nas Boas-vindas, Voltar do guia já logado, "Usar outra conta" e "Excluir conta e dados". Depois da exclusão, ele roda o SQL de contagem no Supabase (usuários e itens em 0; aceites = aceites sem dono).
 - **Servidor (Supabase, projeto `limiar`, São Paulo, plano grátis):** migrações 0001, 0002 e 0003 rodadas e testadas no projeto real por ele. Workflow `manter-ativo.yml` rodando. Segredos no GitHub: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (o CI grava `App/Configuracao.swift` antes de compilar; o repositório guarda esse arquivo vazio).
 - **Há mais de um chat mexendo no repositório** (este, de produto, e um de design e marca). Sempre `git pull` antes de começar e antes de subir versão.
 
 ## Próximos passos (ordem)
-1. **Onda 4.3: excluir conta** (em andamento). 4.3a: protótipo aprovado e código feito (1.5.0: Ajustes em 3 grupos, tela Excluir conta, `rpc/excluir_minha_conta`, texto "Esta ação é permanente."); falta ele testar no iPhone (pedir backup antes). Para testar a exclusão com Apple, esperar a 4.3b.
-   - a) App: linha "Excluir conta" em Ajustes > Conta, tela de confirmação do protótipo (`excluirconta`), chamar `rpc/excluir_minha_conta` (já existe e passou nos testes), sair, limpar o aparelho (`Loja.limparAparelho()`), voltar às boas-vindas. Texto: "Sua conta e tudo o que está guardado nela serão apagados, também deste iPhone. Não dá para desfazer." Atualizar protótipo, `docs/fluxo.md`, `docs/conexoes.md`, Mapa do fluxo antes de codar.
+1. **Onda 4.3: excluir conta** (em andamento). **4.3a feita** (1.5.0 a 1.5.2): Ajustes em 3 grupos, "Excluir conta e dados" (único jeito de apagar), `rpc/excluir_minha_conta`, "Usar outra conta" nas Boas-vindas; falta ele testar no iPhone. Faltam 4.3b e 4.3c.
+   - a) Feita: linha "Excluir conta e dados" em Ajustes > Conta, tela `excluirconta` do protótipo, `rpc/excluir_minha_conta`, sair, `Loja.limparAparelho()`, volta às Boas-vindas. Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente."
    - b) Revogar o token da Apple (exigência da Apple para quem entra com Apple). Precisa de função de servidor (Supabase Edge Function) com chave `.p8` de "Sign in with Apple" criada por ele no portal da Apple; segredos só no Supabase. O app mandaria o `authorizationCode` na exclusão. Antes do envio à loja; guiar passo a passo e nunca receber a chave no chat.
    - c) Login obrigatório para todos (hoje é opcional para quem já usava o app; Ajustes > Conta > Entrar).
 2. **Onda de documentação:** Termos de Uso e Política de Privacidade reais (rascunho do Claude, revisão de advogado, GitHub Pages, trocar `termos_vigentes` para a versão 1 com hash real e atualizar `Core/Aceites.swift`), LGPD (dados sensíveis, art. 11), retenção do aceite após excluir conta, uso do IP.
@@ -52,7 +52,7 @@ Em aberto (ordem de importância):
 ## Decisões
 - Nome **Limiar**; bundle `app.limiar` (não mudar). iPhone, sem Mac. Repositório público até a versão final, depois fechado.
 - Primeira publicação já sai com conta e servidor (sem versão só local). Login Apple e e-mail; Google depois. Sem criptografia de ponta a ponta. RLS em toda tabela; `service_role` nunca no app. Plano grátis do Supabase no lançamento.
-- Sincronização: dados no aparelho primeiro; itens com "o mais recente vence"; comparação semântica do JSON (o servidor reescreve a ordem das chaves e os números); aparelho recém-instalado adota a conta; trocar de conta zera `enviados` e cursor. Sair guarda tudo antes e depois remove os dados do iPhone. Apagar tudo com conta apaga também da conta.
+- Sincronização: dados no aparelho primeiro; itens com "o mais recente vence"; comparação semântica do JSON (o servidor reescreve a ordem das chaves e os números); aparelho recém-instalado adota a conta; trocar de conta zera `enviados` e cursor. Sair guarda tudo antes e depois remove os dados do iPhone. Não existe "Apagar tudo": o único jeito de apagar é "Excluir conta e dados" (apaga a conta, os itens por cascata e o aparelho).
 - Fontes: Sora só no nome "Limiar"; contadores do app na fonte do sistema; widget mais leve. Não trocar sem ele pedir.
 - Identidade: Maré (claro por padrão); Portal e Aurora são temas. Botão SOS terracota `#C2452A`. Logo do app e do protótipo: a marca do ícone (onda, ponto âmbar, reflexo).
 - Textos: "anotação", "vontade vencida", "dias seguidos", "O que quero mudar". Nome da pessoa opcional (`saudacao`).
@@ -69,8 +69,8 @@ Em aberto (ordem de importância):
 | 1.3.0 | Conta: Apple e e-mail, aceite dos termos, logo novo, Sign in with Apple |
 | 1.4.0 a 1.4.2 | Sincronização com a conta, Sair com guarda e limpeza do aparelho, motivo visível de falha, fundo da área segura, e-mail longo em Conta |
 | 1.5.0 | Excluir conta (4.3a), Ajustes em 3 grupos, texto "Esta ação é permanente." |
-| 1.5.2 | Um botão só para apagar (Excluir conta e dados), Boas-vindas já logado com Usar outra conta, Sair/Excluir esquecem aceite e provedor |
 | 1.5.1 | Faixa branca no rodapé das telas com o mar (corte não cobria a área segura de baixo); Voltar do guia, já logado, volta às Boas-vindas (não à tela de conta) |
+| 1.5.2 | Um botão só para apagar (Excluir conta e dados), Boas-vindas já logado com Usar outra conta, Sair/Excluir esquecem aceite e provedor |
 
 ## Detalhes técnicos que ajudam
 - Dados em UserDefaults (`Dados` Codable); campos novos são opcionais. `Loja.avisar(...)` mostra a pílula e vibra.

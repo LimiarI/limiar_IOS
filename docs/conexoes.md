@@ -71,12 +71,11 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Calendário (dia e mês) | nenhum (só mostra) | título do dia, linhas com ícone e "No mês": dias com atividade, vontades vencidas, hábito mais marcado | automonitoramento | — |
 | Progresso (cartões e títulos) | nenhum (só explica) | texto curto de cada número; "Ver no Diário" nas vencidas | clareza | — |
 
-## Planejado 18/12/2026 (conta e servidor; ainda não está no app)
+## Conta e servidor (planejado em 18/12/2026; no app desde a 1.3.0)
 | Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
 |---|---|---|---|---|
 | Conta | e-mail ou Apple/Google | Ajustes > Conta; dados em outro aparelho; recuperar senha | continuidade | contas criadas |
 | Sincronização | nenhum (automática) | mesmos dados em qualquer aparelho; "Última sincronização" em Ajustes | continuidade | — |
-| Excluir conta | confirmação (tela "Excluir conta?") | Boas-vindas; dados apagados do servidor e do aparelho; sem internet, aviso e nada é apagado | autonomia | — |
 
 ## Auditoria 18/12/2026 (campos que faltavam na tabela)
 | Função | Dado informado | Volta para a pessoa como | Técnica (TCC) | O que medir |
@@ -94,4 +93,5 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Aceite dos termos (caixa marcada) | Conta > "Termos aceitos" (data do servidor); registro de versão, hash e data | Prova no servidor; medir aceites sem falha de rede |
 | Todos os dados do app | Voltam ao entrar em outro aparelho; Conta > "Última sincronização" | Fila local e envio em lotes; medir itens pendentes e falhas |
 | Sair da conta | Boas-vindas; dados removidos do iPhone e mantidos na conta | — |
-| Excluir conta (4.3a) | Boas-vindas; dados apagados da conta e do aparelho; o aceite fica sem dono no servidor | — |
+| Excluir conta e dados (1.5.x; único jeito de apagar) | Confirmação em "Excluir conta?"; Boas-vindas com a pílula "Conta excluída."; dados apagados da conta e do aparelho; o aceite fica sem dono no servidor; sem internet ou com erro, aviso âmbar e nada é apagado | Autonomia; medir exclusões concluídas |
+| Usar outra conta (Boas-vindas, já logado) | Sai da conta, limpa o aparelho e abre Entrar ou criar conta; o e-mail da conta atual aparece acima como "Conectado como" | Evita ficar preso na conta errada; medir usos |

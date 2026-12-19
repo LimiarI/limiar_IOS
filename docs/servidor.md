@@ -30,7 +30,7 @@ Resumo: a primeira publicação já sai com conta e servidor. Nada de versão s�
 | 2 | Telas de conta no protótipo | Pronta e aprovada por ele |
 | 3 | Servidor (0001, 0002), login Apple e e-mail, aceite dos termos, manter ativo | Pronta (1.3.0); Google e SMTP/código por e-mail ficam para depois |
 | 4.1 a 4.2 | Migração 0003, envio e recebimento, Sair com guarda | Pronta (1.4.0 a 1.4.2), testada por ele |
-| 4.3 | Excluir conta (app + revogar token da Apple) e login obrigatório | Próxima |
+| 4.3 | 4.3a excluir conta no app (pronta, 1.5.0 a 1.5.2, falta teste dele); 4.3b revogar token da Apple; 4.3c login obrigatório | 4.3b e 4.3c próximas |
 | 5 | Documentação: Termos, Política (GitHub Pages), LGPD, textos da loja, conta de demonstração, capturas, INPI | Pendente |
 | 6 | Domínio, SMTP, código por e-mail, Google, backup diário, testes de isolamento no projeto real via CI | Pendente |
 | 7 | Uso real e beta externo no TestFlight | Pendente |

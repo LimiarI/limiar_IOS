@@ -37,6 +37,7 @@ flowchart TD
   Aj --> Md[Meus dados] --> Ex[Exportar]
   Md --> Im[Importar backup]
   Bv[Boas-vindas] -.->|Já tenho um backup| Im
+  Bv -.->|Usar outra conta, se logado| Ct
 ```
 
 ## Regras de ligação
@@ -69,7 +70,7 @@ Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias;
 ## Base de UX
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
 
-## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo em "Conta (planejado)")
+## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo no grupo "Conta")
 - **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: guia fechado no meio, ou conta nova sem dados): "Vamos começar" vai direto ao guia; abaixo da lista de benefícios, "Conectado como (e-mail)" e o link "Usar outra conta" (e "Já tenho um backup" continua), que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
 - Novo usuário: Boas-vindas > "Vamos começar" > **Entrar ou criar conta** (caixa de aceite, Apple, e-mail) > **Guardando seus dados** > guia. Quem já tem dados na conta cai direto no Início (aparelho novo adota a conta inteira). Só aparece com o servidor configurado.
 - Quem já usava o app: **Ajustes > Conta > Minha conta** (Entrar, ou dados da conta). Login obrigatório para todos: onda 4.3.

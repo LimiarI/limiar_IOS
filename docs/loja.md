@@ -46,7 +46,7 @@ Regras do texto (do `CLAUDE.md`): não rotular a pessoa de viciada, não promete
 ## Antes de enviar à revisão (pendente)
 - [ ] Checar marcas parecidas no INPI (nome "Limiar").
 - [ ] Política de privacidade (URL pública) e URL de suporte (precisa descrever conta, servidor e sincronização; o texto da loja não pode dizer "dados só no aparelho").
-- [ ] Excluir conta dentro do app, com revogação do token da Apple (exigência da App Store).
+- [ ] Excluir conta dentro do app: feita (1.5.x, falta teste dele); falta a revogação do token da Apple (4.3b), exigência da App Store.
 - [ ] Conta de demonstração (e-mail e senha) para a revisão da Apple, sem expor segredo neste repositório.
 - [ ] Capturas de tela do iPhone nos tamanhos exigidos, geradas do app real ou do protótipo.
 - [ ] Categoria (Saúde e fitness ou Estilo de vida) e classificação etária (público adulto).
