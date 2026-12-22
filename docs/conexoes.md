@@ -97,3 +97,5 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Sair da conta | Boas-vindas; dados removidos do iPhone e mantidos na conta | — |
 | Excluir conta e dados (1.5.x; único jeito de apagar) | Confirmação em "Excluir conta?"; Boas-vindas com a pílula "Conta excluída."; dados apagados da conta e do aparelho; o aceite fica sem dono no servidor; sem internet ou com erro, aviso âmbar e nada é apagado | Autonomia; medir exclusões concluídas |
 | Usar outra conta (Boas-vindas, já logado) | Sai da conta, limpa o aparelho e abre Entrar ou criar conta; o e-mail da conta atual aparece acima como "Conectado como" | Evita ficar preso na conta errada; medir usos |
+
+- Diário (22/12): "Para começar" abre Nova anotação com a pergunta; "Há um mês" abre o dia no Calendário; "Seus últimos 7 dias" voltou no Progresso.

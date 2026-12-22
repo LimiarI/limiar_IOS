@@ -87,3 +87,5 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - **Aceite:** caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (desmarcada) acima dos botões; sem marcar, "Aceite os termos para continuar." em âmbar. Termos reais: onda de documentação; "Termos atualizados" e "Ler texto completo" ainda não existem no app.
 - Botão do Google só aparece com `Configuracao.googleAtivo`.
 - Erros em âmbar, sem vermelho.
+
+- Diário (22/12): só anotações livres; Momentos (recaída/vitória) aparecem no Calendário, Padrões e SOS. Padrões e "Seus últimos 7 dias" abrem/ficam no Progresso.

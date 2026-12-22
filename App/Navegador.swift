@@ -34,6 +34,10 @@ enum Fluxo: Equatable {
 final class Navegador: ObservableObject {
     @Published var aba = Aba.inicio
     @Published var fluxo: Fluxo?
+    /// Pergunta do dia que o Diário passa para a Nova anotação (usada uma vez).
+    @Published var sugestao: String?
+    /// Dia que o Calendário abre ao entrar (usado uma vez).
+    @Published var diaDoCalendario: Date?
 }
 
 /// O app depois que a contagem começou.

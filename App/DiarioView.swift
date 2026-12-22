@@ -1,12 +1,52 @@
 import SwiftUI
 
+extension Dados {
+    static let sugestoesDeAnotacao = [
+        "Uma coisa boa de hoje",
+        "O que ajudou você hoje?",
+        "Do que você se orgulha esta semana?",
+        "Algo que você aprendeu sobre você",
+        "O que você diria a si mesmo daqui a um mês?",
+    ]
+
+    /// O Diário guarda só as anotações livres; recaída e vitória são Momentos.
+    var anotacoes: [Registro] { (registros ?? []).filter { $0.tipo == .novo } }
+
+    func sugestaoDeHoje(em agora: Date = Date()) -> String {
+        let n = Calendar.current.ordinality(of: .day, in: .year, for: agora) ?? 0
+        return Dados.sugestoesDeAnotacao[n % Dados.sugestoesDeAnotacao.count]
+    }
+
+    /// O mesmo dia, um mês atrás: uma anotação ou uma vontade vencida. Recaída nunca é destacada.
+    func haUmMes(em agora: Date = Date()) -> (dia: Date, texto: String)? {
+        let c = Calendar.current
+        guard let dia = c.date(byAdding: .month, value: -1, to: agora) else { return nil }
+        let doDia = (registros ?? []).filter { c.isDate($0.data, inSameDayAs: dia) }
+        if let nota = doDia.filter({ $0.tipo == .novo && !$0.pensamento.isEmpty }).max(by: { $0.data < $1.data }) {
+            return (dia, "“\(nota.pensamento)”")
+        }
+        if doDia.contains(where: { $0.tipo == .vitoria }) { return (dia, "Você venceu uma vontade.") }
+        return nil
+    }
+
+    /// Os últimos 7 dias, do mais antigo ao de hoje, marcando os dias com anotação.
+    func diasEscritos(em agora: Date = Date()) -> [(dia: Date, escreveu: Bool)] {
+        let c = Calendar.current
+        let notas = anotacoes
+        return (0..<7).reversed().compactMap { passo in
+            guard let d = c.date(byAdding: .day, value: -passo, to: agora) else { return nil }
+            return (d, notas.contains { c.isDate($0.data, inSameDayAs: d) })
+        }
+    }
+}
+
 struct DiarioView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
     @State private var paraApagar: Registro?
 
     private var registros: [Registro] {
-        (loja.dados.registros ?? []).sorted { $0.data > $1.data }
+        loja.dados.anotacoes.sorted { $0.data > $1.data }
     }
 
     private var dias: [(dia: Date, itens: [Registro])] {
@@ -20,6 +60,7 @@ struct DiarioView: View {
             HStack {
                 Text("Diário").font(.title.bold()).foregroundStyle(Color.texto)
                 Spacer()
+                Button("Calendário") { nav.fluxo = .calendario }.modifier(Link2())
             }
             .padding(.horizontal, 18)
             .padding(.top, 12)
@@ -29,15 +70,14 @@ struct DiarioView: View {
             } else {
                 // Lista nativa: o deslize para apagar é o mesmo dos Planos.
                 List {
-                    linhaSolta { SemanaView(registros: registros) }
-                    linhaSolta { ResumoSemana() }
-                    linhaSolta { botaoCalendario }
-                    if let padroes = Padroes(registros: loja.dados.registrosDoHabito), padroes.temPico {
-                        linhaSolta { cartaoPadrao(padroes) }
+                    linhaSolta { sugestao }
+                    if let mes = loja.dados.haUmMes() {
+                        linhaSolta { haUmMes(mes) }
                     }
+                    linhaSolta { cabecaDasAnotacoes }
                     ForEach(dias, id: \.dia) { grupo in
                         Text(nome(grupo.dia))
-                            .font(.footnote).foregroundStyle(Color.apagado)
+                            .font(.footnote.weight(.semibold)).foregroundStyle(Color.apagado)
                             .listRowBackground(Color.clear)
                             .listRowSeparator(.hidden)
                             .listRowInsets(EdgeInsets(top: 10, leading: 20, bottom: 4, trailing: 18))
@@ -81,7 +121,7 @@ struct DiarioView: View {
         }
         .overlay(alignment: .bottomTrailing) {
             if !registros.isEmpty {
-                BotaoFlutuante(icone: "pencil", nome: "Nova anotação", acao: novo)
+                BotaoFlutuante(icone: "pencil", nome: "Nova anotação", acao: { novo() })
             }
         }
         .alert("Apagar esta anotação?", isPresented: Binding(
@@ -103,14 +143,81 @@ struct DiarioView: View {
             .listRowInsets(EdgeInsets(top: 7, leading: 18, bottom: 7, trailing: 18))
     }
 
-    private var botaoCalendario: some View {
-        Button { nav.fluxo = .calendario } label: {
-            Label("Ver calendário", systemImage: "calendar")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(Color.texto)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color.suave, in: Capsule())
+    /// Convite para escrever: a pergunta do dia vira o título da anotação.
+    private var sugestao: some View {
+        let texto = loja.dados.sugestaoDeHoje()
+        return Button {
+            nav.sugestao = texto
+            novo()
+        } label: {
+            HStack(spacing: 12) {
+                Selo(icone: "pencil")
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Para começar").font(.footnote).foregroundStyle(Color.apagado)
+                    Text(texto).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
+            }
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .background(Color.cartao, in: RoundedRectangle(cornerRadius: 20))
+            .contentShape(Rectangle())
         }
+        .buttonStyle(.borderless)
+    }
+
+    /// O mesmo dia, um mês atrás; toque abre aquele dia no Calendário.
+    private func haUmMes(_ item: (dia: Date, texto: String)) -> some View {
+        Button {
+            nav.diaDoCalendario = item.dia
+            nav.fluxo = .calendario
+        } label: {
+            HStack(spacing: 12) {
+                Selo(icone: "clock.arrow.circlepath", tom: .ambar)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Há um mês · \(item.dia.formatted(.dateTime.day().month(.wide).locale(Locale(identifier: "pt_BR"))))")
+                        .font(.footnote).foregroundStyle(Color.apagado)
+                    Text(item.texto).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                        .lineLimit(2).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
+            }
+            .padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, minHeight: 64, alignment: .leading)
+            .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+    }
+
+    private var cabecaDasAnotacoes: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Suas anotações").font(.headline).foregroundStyle(Color.texto).padding(.leading, 4)
+                .accessibilityAddTraits(.isHeader)
+            HStack {
+                ForEach(Array(loja.dados.diasEscritos().enumerated()), id: \.offset) { _, item in
+                    let letra = ["D", "S", "T", "Q", "Q", "S", "S"][Calendar.current.component(.weekday, from: item.dia) - 1]
+                    VStack(spacing: 6) {
+                        Text(letra).font(.caption).foregroundStyle(Color.apagado)
+                        ZStack {
+                            Circle().fill(item.escreveu ? Color.suave : Color.linha.opacity(0.5))
+                            if item.escreveu {
+                                Image(systemName: "pencil").font(.system(size: 12)).foregroundStyle(Color.destaque)
+                            }
+                        }
+                        .frame(width: 28, height: 28)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel(item.dia.formatted(.dateTime.weekday(.wide).locale(Locale(identifier: "pt_BR"))))
+                    .accessibilityValue(item.escreveu ? "escreveu" : "")
+                }
+            }
+        }
+        .padding(.top, 6)
     }
 
     private var vazio: some View {
@@ -123,25 +230,12 @@ struct DiarioView: View {
                 .background(Color.suave, in: Circle())
                 .accessibilityHidden(true)
             Text("Seu diário começa aqui").font(.headline).foregroundStyle(Color.texto)
-            Text("Com 3 anotações, o app mostra seus padrões.").modifier(Apoio())
-            ResumoSemana()
-            if !contado.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("No guia, você marcou").font(.footnote).foregroundStyle(Color.apagado)
-                    Text(contado).font(.headline).foregroundStyle(Color.texto)
-                }
-                .modifier(Caixa())
-            }
+            Text("Escreva quando quiser, do seu jeito.").modifier(Apoio())
             Spacer()
-            botaoCalendario
-            BotaoPrincipal(titulo: "Fazer uma anotação", acao: novo)
+            sugestao
+            BotaoPrincipal(titulo: "Fazer uma anotação") { novo() }
         }
         .padding(18)
-    }
-
-    /// Horário e gatilho ditos no guia.
-    private var contado: String {
-        [loja.dados.horarios.first, loja.dados.gatilhos.first].compactMap { $0 }.joined(separator: " · ")
     }
 
     private func novo() {
@@ -149,30 +243,19 @@ struct DiarioView: View {
         nav.fluxo = .registro(registro, novo: true)
     }
 
-    private func cartaoPadrao(_ padroes: Padroes) -> some View {
-        Button { nav.fluxo = .padroes } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Um padrão apareceu").font(.headline).foregroundStyle(Color.texto)
-                Text("\(loja.dados.registrosDoHabito.filter(\.informa).count >= 6 ? "Por volta das \(Padroes.faixas[padroes.pico]) aparece com frequência nas suas anotações" : "Você anotou mais momentos por volta das \(Padroes.faixas[padroes.pico])")\(padroes.emocoes.first.map { ", com \($0.nome.lowercased())" } ?? ""). Ver →")
-                    .modifier(Apoio())
-                    .multilineTextAlignment(.leading)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(14)
-            .background(Color.quente, in: RoundedRectangle(cornerRadius: 20))
-        }
-    }
-
     private func linha(_ registro: Registro) -> some View {
-        let (icone, nome): (String, String) = switch registro.tipo {
-        case .vitoria: ("water.waves", "Venceu a vontade")
-        case .recaida: ("arrow.counterclockwise", "Recaída")
-        case .novo: ("pencil", "Anotação")
-        }
         let hora = registro.data.formatted(.dateTime.hour().minute().locale(Locale(identifier: "pt_BR")))
-        let valor = [hora, registro.emocao.first?.lowercased()].compactMap { $0 }.joined(separator: " · ")
-        let tom: TomSelo = registro.tipo == .recaida ? .recomeco : (registro.tipo == .novo ? .neutro : .padrao)
-        return Linha(icone: icone, nome: nome, valor: valor, tom: tom)
+        let texto = registro.pensamento.isEmpty ? (registro.emocao.first ?? "Sem texto") : registro.pensamento
+        return HStack(spacing: 12) {
+            Selo(icone: "pencil", tom: .neutro)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(hora).font(.footnote).foregroundStyle(Color.apagado)
+                Text(texto).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
+                    .lineLimit(2).multilineTextAlignment(.leading)
+            }
+            Spacer(minLength: 0)
+        }
+        .frame(minHeight: 64)
     }
 
     private func nome(_ dia: Date) -> String {
@@ -229,70 +312,16 @@ struct ResumoSemana: View {
     }
 }
 
-/// A semana atual, de segunda a domingo, com um ícone para cada tipo de dia.
-struct SemanaView: View {
-    let registros: [Registro]
-
-    private func icone(_ doDia: [Registro]) -> String? {
-        if doDia.contains(where: { $0.tipo == .recaida }) { return "arrow.counterclockwise" }
-        if doDia.contains(where: { $0.tipo == .vitoria }) { return "water.waves" }
-        if !doDia.isEmpty { return "pencil" }
-        return nil
-    }
-
-    var body: some View {
-        var calendario = Calendar.current
-        calendario.firstWeekday = 2
-        let inicio = calendario.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
-        return VStack(spacing: 10) {
-            HStack {
-                ForEach(0..<7, id: \.self) { i in
-                    let dia = calendario.date(byAdding: .day, value: i, to: inicio) ?? inicio
-                    let doDia = registros.filter { calendario.isDate($0.data, inSameDayAs: dia) }
-                    let recaida = doDia.contains { $0.tipo == .recaida }
-                    let venceu = doDia.contains { $0.tipo == .vitoria }
-                    VStack(spacing: 6) {
-                        Text(["S", "T", "Q", "Q", "S", "S", "D"][i]).font(.caption).foregroundStyle(Color.apagado)
-                        ZStack {
-                            Circle().fill(doDia.isEmpty ? Color.linha.opacity(0.5) : (recaida ? Color.recomecoFundo : (venceu ? Color.suave : Color.linha)))
-                            if let nome = icone(doDia) {
-                                Image(systemName: nome)
-                                    .font(.system(size: 13))
-                                    .foregroundStyle(recaida ? Color.recomecoTinta : (venceu ? Color.destaque : Color.apagado))
-                            }
-                        }
-                        .frame(width: 32, height: 32)
-                    }
-                    .frame(maxWidth: .infinity)
-                }
-            }
-            HStack(spacing: 14) {
-                legenda("water.waves", "vontade vencida")
-                legenda("pencil", "anotação")
-                legenda("arrow.counterclockwise", "recaída")
-            }
-            .font(.footnote)
-            .foregroundStyle(Color.apagado)
-            .accessibilityElement(children: .combine)
-        }
-        .modifier(Caixa())
-    }
-
-    private func legenda(_ icone: String, _ texto: String) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: icone).font(.system(size: 11))
-            Text(texto).lineLimit(1).minimumScaleFactor(0.8)
-        }
-    }
-}
-
 struct RegistroView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
     @State var registro: Registro
     let novo: Bool
     @State private var confirmar = false
-    @State private var venci = false
+    @State private var sugestao: String?
+
+    /// Anotação livre (Diário) ou Momento (recaída e vitória: "Como foi?").
+    private var livre: Bool { registro.tipo == .novo }
 
     /// Já está salva: pode ser apagada.
     private var salva: Bool { loja.dados.registros?.contains { $0.id == registro.id } == true }
@@ -331,8 +360,10 @@ struct RegistroView: View {
                             .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
                         }
                     }
-                    Text("Opcional. O que você costuma sentir já vem marcado.")
-                        .font(.footnote).foregroundStyle(Color.apagado)
+                    if !livre {
+                        Text("Opcional. O que você costuma sentir já vem marcado.")
+                            .font(.footnote).foregroundStyle(Color.apagado)
+                    }
                     if registro.tipo == .vitoria, let feitas = registro.ajudou, !feitas.isEmpty {
                         Text("O que você fez ajudou?").font(.headline).foregroundStyle(Color.texto)
                         Fichas(opcoes: feitas, marcados: registro.ajudou ?? []) { nome in
@@ -342,14 +373,16 @@ struct RegistroView: View {
                         }
                         Text("Toque para tirar o que não ajudou.").modifier(Apoio())
                     }
-                    grupo("Como você se sentia?", sentimentos, \.emocao)
-                    grupo("Onde você estava?", Opcoes.locais, \.onde)
+                    if !livre {
+                        grupo("Como você se sentia?", sentimentos, \.emocao)
+                        grupo("Onde você estava?", Opcoes.locais, \.onde)
+                    }
                     Text(pergunta).font(.headline).foregroundStyle(Color.texto)
                     TextField(exemplo, text: $registro.pensamento, axis: .vertical)
-                        .lineLimit(3...6)
+                        .lineLimit(livre ? 6...14 : 3...6)
                         .foregroundStyle(Color.texto)
                         .modifier(Caixa())
-                    if registro.tipo != .vitoria && !registro.pensamento.isEmpty {
+                    if registro.tipo == .recaida && !registro.pensamento.isEmpty {
                         Text("O que você responderia a esse pensamento?").font(.headline).foregroundStyle(Color.texto)
                         TextField("Ex.: já senti isso antes e passou", text: Binding(
                             get: { registro.resposta ?? "" },
@@ -359,20 +392,8 @@ struct RegistroView: View {
                             .modifier(Caixa())
                         Text("Sua resposta aparece no próximo SOS.").modifier(Apoio())
                     }
-                    if novo && registro.tipo == .novo {
-                        Button { venci.toggle() } label: {
-                            Label("Venci uma vontade", systemImage: "water.waves")
-                                .font(.subheadline.weight(venci ? .semibold : .regular))
-                                .foregroundStyle(Color.texto)
-                                .padding(.horizontal, 16)
-                                .frame(minHeight: 44)
-                                .background(venci ? Color.suave : Color.cartao, in: Capsule())
-                                .overlay(Capsule().stroke(venci ? Color.destaque : Color.linha, lineWidth: venci ? 1.5 : 1))
-                        }
-                        .accessibilityAddTraits(venci ? .isSelected : [])
-                    }
                     if salva {
-                        Button("Apagar anotação") { confirmar = true }
+                        Button(livre ? "Apagar anotação" : "Apagar este momento") { confirmar = true }
                             .modifier(Link2())
                             .frame(maxWidth: .infinity)
                     }
@@ -390,13 +411,9 @@ struct RegistroView: View {
                         .background(Color.suave, in: Capsule())
                 }
                 BotaoPrincipal(titulo: "Salvar") {
-                    if venci {
-                        loja.dados.venci(registro)
-                    } else {
-                        loja.dados.salvar(registro)
-                    }
+                    loja.dados.salvar(registro)
                     loja.avisar(mensagem)
-                    nav.aba = .diario
+                    nav.aba = livre ? .diario : .inicio
                     nav.fluxo = nil
                 }
             }
@@ -404,11 +421,17 @@ struct RegistroView: View {
             .padding(.bottom, 8)
         }
         .puxarParaFechar(sair)
-        .alert("Apagar esta anotação?", isPresented: $confirmar) {
+        .onAppear {
+            if let s = nav.sugestao {
+                sugestao = s
+                nav.sugestao = nil
+            }
+        }
+        .alert(livre ? "Apagar esta anotação?" : "Apagar este momento?", isPresented: $confirmar) {
             Button("Manter", role: .cancel) {}
             Button("Apagar", role: .destructive) {
                 loja.dados.apagar(registro)
-                loja.avisar("Anotação apagada.")
+                loja.avisar(livre ? "Anotação apagada." : "Momento apagado.")
                 sair()
             }
         }
@@ -416,7 +439,7 @@ struct RegistroView: View {
 
     /// Diz onde o que foi salvo vai voltar.
     private var mensagem: String {
-        if venci { return "Vontade vencida registrada. Entra no resumo e no calendário." }
+        if livre { return "Salvo. Entra no Diário e no calendário." }
         if registro.tipo == .vitoria && !(registro.ajudou ?? []).isEmpty && registro.baixou {
             return "Salvo. Isso aparece no SOS quando a vontade vier."
         }
@@ -435,8 +458,7 @@ struct RegistroView: View {
 
     private var titulo: String {
         switch registro.tipo {
-        case .vitoria: "Anotar a vontade vencida"
-        case .recaida: "O que aconteceu?"
+        case .vitoria, .recaida: "Como foi?"
         case .novo: novo ? "Nova anotação" : "Anotação"
         }
     }
@@ -451,7 +473,7 @@ struct RegistroView: View {
         switch registro.tipo {
         case .vitoria: "O que ajudou?"
         case .recaida: "O que passou pela cabeça?"
-        case .novo: "Observações (opcional)"
+        case .novo: sugestao ?? "Sua anotação"
         }
     }
 
@@ -488,7 +510,7 @@ struct PadroesView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Cabecalho(titulo: "Padrões") { nav.fluxo = nil }
+            Cabecalho(titulo: "Padrões") { nav.fluxo = .progresso }
             if let padroes = Padroes(registros: loja.dados.registrosDoHabito) {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {

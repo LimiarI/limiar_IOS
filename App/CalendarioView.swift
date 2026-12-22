@@ -6,6 +6,7 @@ struct CalendarioView: View {
     @EnvironmentObject private var nav: Navegador
     @State private var mes = Date()
     @State private var dia = Date()
+    @State private var aberto = false
 
     private var calendario: Calendar {
         var c = Calendar.current
@@ -28,6 +29,13 @@ struct CalendarioView: View {
     var body: some View {
         VStack(spacing: 0) {
             Cabecalho(titulo: "Calendário") { nav.fluxo = nil; nav.aba = .diario }
+                .onAppear {
+                    guard !aberto, let pedido = nav.diaDoCalendario else { return }
+                    aberto = true
+                    nav.diaDoCalendario = nil
+                    dia = pedido
+                    mes = calendario.dateInterval(of: .month, for: pedido)?.start ?? pedido
+                }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     grade
@@ -36,10 +44,6 @@ struct CalendarioView: View {
                         .padding(.leading, 4)
                         .accessibilityAddTraits(.isHeader)
                     detalhes
-                    Text("No mês").font(.headline).foregroundStyle(Color.texto)
-                        .padding(.leading, 4).padding(.top, 6)
-                        .accessibilityAddTraits(.isHeader)
-                    resumoMes
                 }
                 .padding(18)
             }
@@ -123,55 +127,40 @@ struct CalendarioView: View {
 
     private func temAlgo(_ d: Date) -> Bool { !linhas(d).isEmpty || !registros(d).isEmpty }
 
-    /// O mês em três linhas: o que mais interessa, sem frase comprida.
-    private var resumoMes: some View {
-        let comAlgo = dias.filter(temAlgo).count
-        let ondas = (loja.dados.ondas ?? []).filter { calendario.isDate($0, equalTo: mes, toGranularity: .month) }.count
-        let boas = dias.flatMap { loja.dados.boas?[Dia.chave($0)] ?? [] }
-        let contagem = Dictionary(grouping: boas, by: { $0 }).mapValues(\.count)
-        let maior = contagem.max(by: { ($0.value, $1.key) < ($1.value, $0.key) })?.key
-        return Cartao {
-            resumoLinha("sun.max", "Dias com atividade", "\(comAlgo)")
-            Divider().overlay(Color.linha)
-            resumoLinha("water.waves", "Vontades vencidas", "\(ondas)")
-            if let maior {
-                Divider().overlay(Color.linha)
-                resumoLinha("checkmark", "Hábito mais marcado", maior)
-            }
-        }
-    }
-
-    private func resumoLinha(_ icone: String, _ nome: String, _ valor: String) -> some View {
-        HStack(spacing: 12) {
-            Selo(icone: icone, tom: icone == "checkmark" ? .ambar : .padrao)
-            Text(nome).font(.subheadline).foregroundStyle(Color.texto)
-            Spacer(minLength: 8)
-            Text(valor)
-                .font(.system(size: valor.count > 3 ? 15 : 20, weight: .bold))
-                .foregroundStyle(Color.destaque)
-                .multilineTextAlignment(.trailing)
-        }
-        .frame(minHeight: 56)
-        .accessibilityElement(children: .combine)
-    }
-
+    /// Uma linha só com o que o dia teve; os blocos abaixo aparecem só quando existem.
     @ViewBuilder private var detalhes: some View {
         let doDia = linhas(dia)
-        let anotados = registros(dia)
-        if doDia.isEmpty && anotados.isEmpty {
+        let todos = registros(dia)
+        let momentos = todos.filter { $0.tipo != .novo }
+        let notas = todos.filter { $0.tipo == .novo }
+        if doDia.isEmpty && todos.isEmpty {
             Cartao { item("Sem anotações", "Nada marcado neste dia.", "pencil") }
         } else {
-            Cartao {
-                ForEach(Array(doDia.enumerated()), id: \.offset) { posicao, linha in
-                    item(linha.0, linha.1, linha.2)
-                    if posicao < doDia.count - 1 || !anotados.isEmpty { Divider().overlay(Color.linha) }
+            if !doDia.isEmpty {
+                Cartao {
+                    ForEach(Array(doDia.enumerated()), id: \.offset) { posicao, linha in
+                        item(linha.0, linha.1, linha.2)
+                        if posicao < doDia.count - 1 { Divider().overlay(Color.linha) }
+                    }
                 }
-                ForEach(Array(anotados.enumerated()), id: \.element.id) { posicao, registro in
+            }
+            bloco("Momentos", momentos)
+            bloco("Anotações", notas)
+        }
+    }
+
+    @ViewBuilder private func bloco(_ titulo: String, _ lista: [Registro]) -> some View {
+        if !lista.isEmpty {
+            Text(titulo).font(.headline).foregroundStyle(Color.texto)
+                .padding(.leading, 4).padding(.top, 4)
+                .accessibilityAddTraits(.isHeader)
+            Cartao {
+                ForEach(Array(lista.enumerated()), id: \.element.id) { posicao, registro in
                     Button { nav.fluxo = .registro(registro, novo: false) } label: {
                         item(cabecalho(registro), resumo(registro), iconeDe(registro))
                     }
                     .buttonStyle(.plain)
-                    if posicao < anotados.count - 1 { Divider().overlay(Color.linha) }
+                    if posicao < lista.count - 1 { Divider().overlay(Color.linha) }
                 }
             }
         }

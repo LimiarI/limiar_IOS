@@ -99,3 +99,8 @@ Em aberto (ordem de importância):
 ## Links
 - Protótipo: https://claude.ai/artifact/NyW1znDWftUSGzZ2dgPnqn
 - Identidade: https://claude.ai/artifact/SHfSRuLZ386kcjf6E6FAyR
+
+
+## Estado em 22/12 (noite)
+- Onda D em código (compilando no CI, sem teste no iPhone): Diário só com anotações livres (Para começar, Há um mês, faixa de 7 dias), recaída/vitória viram Momentos ("Como foi?", fora do Diário), Calendário mais leve (Momentos e Anotações separados), Padrões e "Seus últimos 7 dias" agora no Progresso.
+- Próximo: protótipo da criptografia (3 telas), depois E1 a E3, 4.3b e o teste grande (1.6.0).

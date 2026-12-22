@@ -68,6 +68,19 @@ struct ProgressoView: View {
                         }
                     }
 
+                    ResumoSemana()
+
+                    Cartao {
+                        Button { nav.fluxo = .padroes } label: {
+                            HStack {
+                                Linha(icone: "safari", nome: "Padrões", valor: "")
+                                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                    }
+
                     if !contagem.periodos.isEmpty {
                         periodos
                     }
