@@ -8,6 +8,8 @@ struct RaizView: View {
     @Environment(\.scenePhase) private var fase
     @Environment(\.accessibilityReduceMotion) private var reduzir
     @State private var passo = Passo.boasVindas
+    /// Entrada obrigatória aberta: fica até o "Guardando seus dados" terminar, mesmo com a sessão já criada.
+    @State private var portao = false
     @State private var trancado = false
     @State private var importando = false
     @State private var iniciado = false
@@ -36,6 +38,9 @@ struct RaizView: View {
         .onChange(of: loja.dados.guiaConcluido) { _, concluido in
             if !concluido { passo = .boasVindas }
         }
+        .onChange(of: temDados) { _, tem in
+            if !tem { portao = false }
+        }
         // Toques no widget: limiar://sos, limiar://recaida ou limiar://inicio.
         .onOpenURL { url in Avisos.atual.destino = url.host }
         .onAppear {
@@ -59,8 +64,19 @@ struct RaizView: View {
         }
     }
 
+    /// Há algo do uso do app neste iPhone (contador ou guia concluído).
+    private var temDados: Bool { loja.dados.contagens != nil || loja.dados.guiaConcluido }
+
+    /// Login obrigatório: com dados no aparelho e sem sessão, só se entra pela conta.
+    private var abrirPortao: Bool {
+        Configuracao.contaDisponivel && conta.sessao == nil && !conta.encerrando && temDados
+    }
+
     @ViewBuilder private var tela: some View {
-        if loja.dados.contagens != nil {
+        if portao || abrirPortao {
+            ContaFlow(voltar: nil, obrigatorio: true, concluir: { portao = false })
+                .onAppear { portao = true }
+        } else if loja.dados.contagens != nil {
             PrincipalView()
         } else if loja.dados.guiaConcluido {
             TudoProntoView()
@@ -134,6 +150,7 @@ struct RaizView: View {
         Task {
             await conta.sair()
             loja.limparAparelho()
+            conta.encerrou()
             passo = .conta
         }
     }

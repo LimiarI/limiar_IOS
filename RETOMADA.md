@@ -1,6 +1,6 @@
 # Retomada
 
-Atualizado em 22/12/2026. App na **1.5.2** no TestFlight (1.5.3 em compilação: confete e "Próxima meta"); conta e sincronização funcionando no iPhone dele. A 1.5.0 a 1.5.2 ainda não foram testadas por ele.
+Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Próxima meta"; 1.5.4: login obrigatório); conta e sincronização funcionando no iPhone dele. A 1.5.0 a 1.5.2 ainda não foram testadas por ele.
 
 ## Situação
 - **Pronto e testado por ele no iPhone:** login com Apple, login com e-mail (pelo link de confirmação), aceite dos termos com prova no servidor, sincronização (enviar, baixar, sair e entrar de novo devolve os dados).
@@ -12,7 +12,7 @@ Atualizado em 22/12/2026. App na **1.5.2** no TestFlight (1.5.3 em compilação:
 1. **Onda 4.3: excluir conta** (em andamento). **4.3a feita** (1.5.0 a 1.5.2): Ajustes em 3 grupos, "Excluir conta e dados" (único jeito de apagar), `rpc/excluir_minha_conta`, "Usar outra conta" nas Boas-vindas; falta ele testar no iPhone. Faltam 4.3b e 4.3c.
    - a) Feita: linha "Excluir conta e dados" em Ajustes > Conta, tela `excluirconta` do protótipo, `rpc/excluir_minha_conta`, sair, `Loja.limparAparelho()`, volta às Boas-vindas. Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente."
    - b) Revogar o token da Apple (exigência da Apple para quem entra com Apple). Precisa de função de servidor (Supabase Edge Function) com chave `.p8` de "Sign in with Apple" criada por ele no portal da Apple; segredos só no Supabase. O app mandaria o `authorizationCode` na exclusão. Antes do envio à loja; guiar passo a passo e nunca receber a chave no chat.
-   - c) Login obrigatório para todos (hoje é opcional para quem já usava o app; Ajustes > Conta > Entrar). **Protótipo `portao` pronto (22/12), aguardando aprovação dele; depois codar:** em `RaizView`, `Configuracao.contaDisponivel && (conta.sessao == nil || entrando)` e já há dados mostra `ContaFlow` sem Voltar; `entrando` só vira falso quando o "Guardando seus dados" termina (não abrir o app assim que a sessão nasce, senão pula o baixar antes de enviar). Decisão: sem botão de apagar no portão (um botão só); quem não quer conta apaga o app.
+   - c) Login obrigatório para todos (hoje é opcional para quem já usava o app; Ajustes > Conta > Entrar). **Feita na 1.5.4 (22/12, aprovada por ele; falta teste no iPhone):** `RaizView.abrirPortao` (`contaDisponivel`, sem sessão, com dados, fora de sair/excluir) mostra `ContaFlow(voltar: nil, obrigatorio: true)`; `portao` fica aberto até o "Guardando seus dados" terminar (senão abriria o app assim que a sessão nasce e pularia o baixar antes de enviar). `Conta.encerrando` evita o portão piscar entre Sair/Excluir e a limpeza do aparelho. Decisão: sem botão de apagar no portão (um botão só); quem não quer conta apaga o app.
 2. **Onda de documentação:** Termos de Uso e Política de Privacidade reais (rascunho do Claude, revisão de advogado, GitHub Pages, trocar `termos_vigentes` para a versão 1 com hash real e atualizar `Core/Aceites.swift`), LGPD (dados sensíveis, art. 11), retenção do aceite após excluir conta, uso do IP.
 3. **Domínio e e-mail:** domínio, SMTP próprio, modelos de e-mail com código de 6 dígitos (o app já espera código; hoje o Supabase manda link) e "Esqueci a senha" funcionando.
 4. **Google:** login do Google fica para depois (a conta Google do app ainda sem MFA). Quando voltar: projeto e consentimento, clientes Web e iOS, IDs no Supabase, `Configuracao.googleAtivo = true`; troca de conta muda os Client IDs e exige nova versão.
@@ -72,6 +72,7 @@ Em aberto (ordem de importância):
 | 1.5.1 | Faixa branca no rodapé das telas com o mar (corte não cobria a área segura de baixo); Voltar do guia, já logado, volta às Boas-vindas (não à tela de conta) |
 | 1.5.2 | Um botão só para apagar (Excluir conta e dados), Boas-vindas já logado com Usar outra conta, Sair/Excluir esquecem aceite e provedor |
 | 1.5.3 | Confete cai uma vez por meta e some sozinho (desenho novo); "Próxima meta" com P maiúsculo |
+| 1.5.4 | Login obrigatório (4.3c): sem sessão e com dados, o app só abre pela tela "Entre na sua conta" |
 
 ## Detalhes técnicos que ajudam
 - Dados em UserDefaults (`Dados` Codable); campos novos são opcionais. `Loja.avisar(...)` mostra a pílula e vibra.

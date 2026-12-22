@@ -101,6 +101,8 @@ final class Conta: ObservableObject {
     @Published private(set) var aceitoEm: Date?
     /// A caixa "Li e concordo…" da primeira tela de conta.
     @Published var aceiteMarcado = false
+    /// Sair ou excluir em andamento: até o aparelho ser limpo, o app não mostra a tela de entrada obrigatória.
+    @Published private(set) var encerrando = false
 
     private let cliente: ClienteAuth
     private let apple = LoginApple()
@@ -178,6 +180,7 @@ final class Conta: ObservableObject {
 
     /// Sai da conta neste iPhone. Quem chama guarda e limpa os dados antes. O aceite e o provedor eram desta conta.
     func sair() async {
+        encerrando = true
         await cliente.sair()
         esquecerDaConta()
     }
@@ -191,10 +194,14 @@ final class Conta: ObservableObject {
 
     /// Apaga a conta no servidor. Só limpa o que é local se o servidor confirmar; devolve o erro se falhar.
     func excluirConta() async -> ErroAuth? {
+        encerrando = true
         let erro = await executar { try await cliente.excluirConta() }
-        if erro == nil { esquecerDaConta() }
+        if erro == nil { esquecerDaConta() } else { encerrando = false }
         return erro
     }
+
+    /// Chamado depois de limpar o aparelho (ou se desistir): libera a tela de entrada obrigatória.
+    func encerrou() { encerrando = false }
 
     /// Registra no servidor o aceite dos documentos vigentes. Se falhar, tenta de novo na próxima abertura.
     func registrarAceites() async {

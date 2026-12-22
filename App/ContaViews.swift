@@ -122,7 +122,9 @@ struct ContaFlow: View {
     @EnvironmentObject private var conta: Conta
     @EnvironmentObject private var loja: Loja
     @Environment(\.accessibilityReduceMotion) private var reduzir
-    let voltar: () -> Void
+    /// Sem `voltar` (entrada obrigatória), a primeira tela não tem Voltar nem gesto de voltar.
+    let voltar: (() -> Void)?
+    var obrigatorio = false
     let concluir: () -> Void
 
     @State private var etapa = Etapa.entrar
@@ -183,13 +185,13 @@ struct ContaFlow: View {
 
     private var entrar: some View {
         VStack(spacing: 0) {
-            Voltar(acao: voltar)
+            if let voltar { Voltar(acao: voltar) }
             Spacer(minLength: 12)
             VStack(spacing: 22) {
                 Logo(largura: 96)
                 VStack(spacing: 8) {
-                    Text("Entrar ou criar conta").modifier(Titulo()).font(.title.bold())
-                    Text("Guarde seu progresso e acesse de qualquer aparelho.")
+                    Text(obrigatorio ? "Entre na sua conta" : "Entrar ou criar conta").modifier(Titulo()).font(.title.bold())
+                    Text(obrigatorio ? "Seus dados deste iPhone serão guardados nela." : "Guarde seu progresso e acesse de qualquer aparelho.")
                         .modifier(Apoio()).multilineTextAlignment(.center)
                 }
                 VStack(spacing: 0) {
@@ -728,6 +730,7 @@ struct MinhaContaView: View {
             }
             await conta.sair()
             loja.limparAparelho()
+            conta.encerrou()
             nav.fluxo = nil
             nav.aba = .inicio
         }
@@ -744,6 +747,7 @@ struct MinhaContaView: View {
                 return
             }
             loja.limparAparelho()
+            conta.encerrou()
             nav.fluxo = nil
             nav.aba = .inicio
             loja.avisar("Conta excluída.", ofensiva: false)
