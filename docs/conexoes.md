@@ -88,9 +88,9 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 ## Conta e sincronização (1.4.x)
 | O que a pessoa informa | Volta para ela em | Técnica / o que medir |
 |---|---|---|
-| E-mail e senha, ou Apple | Conta > "E-mail" e "Entrou com" | — |
+| E-mail e senha, ou Apple | Conta e dados > "E-mail" e "Entrou com" | — |
 | Código de 6 números (quando houver SMTP) | Confirma a conta | — |
-| Aceite dos termos (caixa marcada) | Conta > "Termos aceitos" (data do servidor); registro de versão, hash e data | Prova no servidor; medir aceites sem falha de rede |
+| Aceite dos termos (caixa marcada) | Termos de Uso > data do aceite (do servidor); registro de versão, hash e data | Prova no servidor; medir aceites sem falha de rede |
 | Login obrigatório (4.3c, 1.5.4) | Tela "Entre na sua conta" quando há dados no aparelho e nenhuma sessão | Depois do login, "Guardando seus dados" e o app abre; dados do aparelho sobem para a conta (mescla pelo carimbo) | Continuidade; medir entradas pelo portão e falhas |
 | Todos os dados do app | Voltam ao entrar em outro aparelho; Conta > "Última sincronização" | Fila local e envio em lotes; medir itens pendentes e falhas |
 | Sair da conta | Boas-vindas; dados removidos do iPhone e mantidos na conta | — |

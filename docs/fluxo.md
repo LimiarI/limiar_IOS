@@ -31,12 +31,11 @@ flowchart TD
   B --> Nb[Novo bom hábito]
   I --> Aj[Ajustes]
   Aj --> Nm[Seu nome]
-  Aj --> Co[Conta] --> Sa[Sair da conta] --> A
+  Aj --> Co[Conta e dados] --> Sa[Sair da conta] --> A
   Co --> Ec[Excluir conta] --> A
+  Co --> Ex[Exportar]
+  Co --> Im[Importar backup]
   Aj --> Mo[Meus motivos]
-  Aj --> Md[Meus dados] --> Ex[Exportar]
-  Md --> Im[Importar backup]
-  Bv[Boas-vindas] -.->|Já tenho um backup| Im
   Bv -.->|Usar outra conta, se logado| Ct
   Pt[Entrar obrigatório, sem sessão e com dados] --> Sy[Guardando seus dados] --> I
 ```
@@ -58,7 +57,7 @@ No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Dema
 Abas: fade de 0,2 s e a cápsula do menu desliza. Telas de detalhe entram da direita e voltam pela direita (0,3 s). SOS e Respirar entram com fade e zoom leve; os passos do SOS e do guia deslizam. Vitória aparece em sequência. Trocas no lugar (meta, Desfazer) em fade de 0,2 s. Botões encolhem 3% ao toque. "Reduzir movimento" troca tudo por fade e deixa a onda do SOS parada.
 
 ## Ajustes
-3 grupos: **Meu caminho** (Seu nome, O que quero mudar, Meus motivos, Meus momentos difíceis, Falar com alguém), **Preferências** (Lembretes e horários, Aparência, Face ID, Modo discreto) e **Conta e dados** (Minha conta, Meus dados). Ícones de traço fino, todos diferentes. Rodapé com a versão.
+3 grupos: **Meu caminho** (Seu nome, O que quero mudar, Meus motivos, Meus momentos difíceis, Falar com alguém), **Preferências** (Lembretes e horários, Aparência, Face ID, Modo discreto) e **Conta** (uma linha só: Conta e dados). Ícones de traço fino, todos diferentes. Rodapé com a versão.
 
 ## Metas e dias seguidos
 - Metas: 1 h, 3 h, 6 h, 12 h; 1, 2, 3, 5, 7, 10, 14, 21, 30, 45, 60, 90, 120, 180, 270 dias; 1 ano, 1 ano e meio, 2 anos.
@@ -72,15 +71,16 @@ Ligados só por escolha (o guia já oferece). No máximo 4 por dia, por 14 dias;
 Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou mais; gestos do iPhone (voltar pela borda, puxar para fechar, deslizar para apagar); cor nunca é o único sinal; sem vermelho de punição (terracota suave só como estado, como em recaída e humor pesado, nunca como erro).
 
 ## Conta e sincronização (no app desde a 1.3.0 e 1.4.0; protótipo no grupo "Conta")
-- **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: guia fechado no meio, ou conta nova sem dados): "Vamos começar" vai direto ao guia; abaixo da lista de benefícios, "Conectado como (e-mail)" e o link "Usar outra conta" (e "Já tenho um backup" continua), que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
+- **Boas-vindas já logado** (conta existe, mas sem dados no aparelho, ex.: guia fechado no meio, ou conta nova sem dados): "Vamos começar" vai direto ao guia; abaixo da lista de benefícios, "Conectado como (e-mail)" e o link "Usar outra conta", que sai da conta, limpa o aparelho e abre Entrar ou criar conta. Sem esse link a pessoa ficaria presa, pois o Ajustes só existe depois do guia. "Voltar" no guia, já logado, volta às Boas-vindas.
 - Novo usuário: Boas-vindas > "Vamos começar" > **Entrar ou criar conta** (caixa de aceite, Apple, e-mail) > **Guardando seus dados** > guia. Quem já tem dados na conta cai direto no Início (aparelho novo adota a conta inteira). Só aparece com o servidor configurado.
 - **Entrar (obrigatório)** (4.3c, no app desde a 1.5.4; protótipo: tela `portao`): quem abre o app sem sessão e já tem dados (app antigo, backup importado, conta apagada ou sessão perdida em outro aparelho) vê "Entre na sua conta / Seus dados deste iPhone serão guardados nela." com a caixa de aceite, Apple e e-mail, **sem Voltar** e sem entrar no app por outro caminho. Depois do login passa por "Guardando seus dados" (baixa antes de enviar; só então abre o Início). Quem não quer conta apaga o app. Fresh install segue Boas-vindas > Entrar ou criar conta > guia. Offline com sessão guardada abre normal; sem sessão e sem internet, "Sem conexão" e "Tentar de novo".
 - **E-mail:** abas Entrar | Criar conta; criar pede e-mail, senha e repetir senha (mín. 8); confirmação por código de 6 números (hoje o Supabase manda link; código depende de SMTP próprio); "Esqueci a senha" leva a Recuperar senha > Código > Nova senha.
 - **Guardando seus dados:** baixa e envia; se falhar, mostra o motivo em âmbar e "Tentar de novo" (não abre o guia).
-- **Ajustes > Conta:** e-mail, entrou com, última sincronização, termos aceitos (data); Termos de Uso, Política de Privacidade (resumos provisórios), **Sair da conta**.
+- **Onda A (protótipo de 22/12, app na 1.6.0):** Boas-vindas sem "Já tenho um backup" (importar só em Conta e dados); Planos com "+" flutuante no lugar da pílula "Novo plano"; na tela de recaída, a frase "Não precisa esperar amanhã. Recomeçar agora já conta."
+- **Ajustes > Conta e dados (protótipo de 22/12, app na 1.6.0)** (uma tela só, junta as antigas Minha conta e Meus dados): e-mail, entrou com, última sincronização; **Seus dados** (Exportar meus dados, Importar backup); Termos de Uso e Política de Privacidade (resumos provisórios; a data do aceite aparece dentro dos Termos); **Sair da conta** e **Excluir conta e dados**. Sem conta disponível (versão sem servidor), a tela mostra só Exportar e Importar.
 - **Sair da conta:** guarda tudo antes; sem internet, avisa em âmbar e não remove nada. Depois remove os dados do iPhone; voltam ao entrar de novo.
-- **Excluir conta e dados** (Ajustes > Conta, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente." e, menor, "Quer uma cópia? Exporte em Meus dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
-- **Um botão só para apagar:** "Excluir conta e dados" (Ajustes > Conta). Meus dados fica só com Exportar e Importar. O antigo "Apagar tudo" saiu (nasceu quando o app era só local).
+- **Excluir conta e dados** (Ajustes > Conta e dados, abaixo de Sair): tela "Excluir conta?" com "Manter minha conta" (principal) e "Excluir minha conta" (texto). Texto: "Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente." e, menor, "Quer uma cópia? Exporte antes, em Conta e dados." Ao confirmar, o botão vira "Excluindo conta…", chama `rpc/excluir_minha_conta`, sai, limpa o aparelho e volta às Boas-vindas com a pílula "Conta excluída." Sem internet ou erro do servidor: aviso âmbar "Não deu para excluir agora. Confira a conexão. Nada foi apagado." e nada é removido do aparelho. Onda 4.3b: quem entrou com Apple confirma com a Apple antes (para revogar o token). Protótipo: telas `excluirconta` e `excluirerro`.
+- **Um botão só para apagar:** "Excluir conta e dados" (Ajustes > Conta e dados). O antigo "Apagar tudo" saiu (nasceu quando o app era só local).
 - **Sincronização:** ao voltar ao primeiro plano, 3 s depois de cada mudança e ao entrar. Sem internet nada se perde; tenta no próximo gatilho.
 - **Aceite:** caixa "Li e concordo com os Termos de Uso e a Política de Privacidade" (desmarcada) acima dos botões; sem marcar, "Aceite os termos para continuar." em âmbar. Termos reais: onda de documentação; "Termos atualizados" e "Ler texto completo" ainda não existem no app.
 - Botão do Google só aparece com `Configuracao.googleAtivo`.
