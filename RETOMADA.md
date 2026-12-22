@@ -4,7 +4,8 @@ Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Pró
 
 ## Situação
 - **Pronto e testado por ele no iPhone:** login com Apple, login com e-mail (pelo link de confirmação), aceite dos termos com prova no servidor, sincronização (enviar, baixar, sair e entrar de novo devolve os dados).
-- **Última versão:** 1.5.2. Falta ele conferir no iPhone (pedir backup antes, Meus dados > Exportar): faixa branca do rodapé nas Boas-vindas, Voltar do guia já logado, "Usar outra conta" e "Excluir conta e dados". Depois da exclusão, ele roda o SQL de contagem no Supabase (usuários e itens em 0; aceites = aceites sem dono).
+- **Excluir conta (e-mail) testado por ele no projeto real (22/12):** depois da exclusão, `usuarios` = 0, `itens` = 0 e `aceites` = `aceites_sem_dono`. Falta testar com Apple (depende da 4.3b).
+- **Última versão (testar):** 1.5.4 (1.5.2 em diante: ver Histórico). Falta ele conferir no iPhone (pedir backup antes, Meus dados > Exportar): faixa branca do rodapé nas Boas-vindas, Voltar do guia já logado, "Usar outra conta" e "Excluir conta e dados". Depois da exclusão, ele roda o SQL de contagem no Supabase (usuários e itens em 0; aceites = aceites sem dono).
 - **Servidor (Supabase, projeto `limiar`, São Paulo, plano grátis):** migrações 0001, 0002 e 0003 rodadas e testadas no projeto real por ele. Workflow `manter-ativo.yml` rodando. Segredos no GitHub: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (o CI grava `App/Configuracao.swift` antes de compilar; o repositório guarda esse arquivo vazio).
 - **Há mais de um chat mexendo no repositório** (este, de produto, e um de design e marca). Sempre `git pull` antes de começar e antes de subir versão.
 
