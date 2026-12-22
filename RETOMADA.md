@@ -28,7 +28,7 @@ Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias 
 3. **Criptografia:** ele manda as anotações; avaliamos e decidimos o meio-termo (a Política de Privacidade depende disso).
 4. **4.3b** (revogar token da Apple): obrigatória antes da loja; ele cria a chave `.p8`.
 5. **Onda D:** Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha.
-6. Depois: convite do widget, aviso opcional 1 h depois da recaída, atalhos do SOS, documentação (Termos e Política reais).
+6. Depois: convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS (atalhos propostos não convenceram).
 Decisões pendentes dele: anel por meta (com "faltam X") ou outro; desenho do Diário.
 
 ## Revisão do fluxo de conta (18/12/2026, após 1.5.1)

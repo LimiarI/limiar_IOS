@@ -27,9 +27,9 @@
 - "Lembretes" no Diário: fica como ideia (anotação com lembrete), não entra na reorganização.
 
 **Motivação além do SOS (ideias; nada urgente)**
-- **Aviso 1 hora depois de recair**, em vez de sempre ligado: oferecer na tela de recomeço ("Quer um aviso em 1 hora?"), uma vez só, dentro do máximo de 4 por dia e com texto discreto. Casa com a regra "nada depois de recaída além do que a pessoa pedir" e evita repetição.
+- **(Parado por decisão dele em 22/12: não mexer por enquanto.)** **Aviso 1 hora depois de recair**, em vez de sempre ligado: oferecer na tela de recomeço ("Quer um aviso em 1 hora?"), uma vez só, dentro do máximo de 4 por dia e com texto discreto. Casa com a regra "nada depois de recaída além do que a pessoa pedir" e evita repetição.
 - **Usar o que a própria pessoa escreveu** em "o que eu poderia fazer" na recaída: mostrar dentro do app no dia seguinte (cartão no Início), não na notificação (a tela bloqueada é discreta).
-- **Impulso que não chega ao SOS** (relato real dele): atalhos mais perto do dedo: o app já tem um comando de abrir o SOS (`AbrirSOSIntent`), que pode virar atalho da Siri, Botão de Ação e, no iOS 18, controle na Central de Controle e na tela bloqueada. Hoje o app é iOS 17, então o controle precisa de decisão. Também: aviso antes dos horários difíceis (já existe).
+- **Impulso que não chega ao SOS** (relato real dele; **em debate**, a primeira proposta de atalhos não o convenceu, falta achar uma solução melhor): atalhos mais perto do dedo: o app já tem um comando de abrir o SOS (`AbrirSOSIntent`), que pode virar atalho da Siri, Botão de Ação e, no iOS 18, controle na Central de Controle e na tela bloqueada. Hoje o app é iOS 17, então o controle precisa de decisão. Também: aviso antes dos horários difíceis (já existe).
 - **Convite do widget** depois do guia: cartão dentro do app (não notificação) com 3 passos curtos e as opções "Adicionar agora", "Agora não" e "Não mostrar mais"; volta espaçado (por exemplo, 3 e 10 dias) e para sozinho quando o widget já estiver na tela (o app consegue ver os widgets instalados). O iOS não deixa o app adicionar o widget sozinho.
 - **Frases de motivação a partir dos dados** (horários, SOS, recaídas): continua em "frases variadas" acima.
 
