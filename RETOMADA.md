@@ -25,7 +25,7 @@ Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Pró
 Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias de 22/12/2026"). Ordem proposta, para casar com o que já estava:
 1. **Onda A (pequena):** sem "Já tenho um backup" nas Boas-vindas, "Novo plano" em botão flutuante "+", frase na hora da recaída. Protótipo primeiro; sai como 1.5.5.
 2. **Teste maior dele** (1.5.0 a 1.5.5), com backup antes.
-3. **Criptografia:** auditoria e proposta prontas em `docs/criptografia.md` (22/12). Recomendação: endurecer já (E0) e, antes da loja, cifra no app com chave automática no Keychain/Block Store e chave de recuperação (E1 a E5). Aguarda as 4 decisões dele (seção 10); a Política de Privacidade depende disso.
+3. **Criptografia:** auditoria e proposta prontas em `docs/criptografia.md` (22/12). Recomendação: endurecer já (E0) e, antes da loja, cifra no app com chave automática no Keychain/Block Store e chave de recuperação (E1 a E5). Decidido em 22/12: fazer completo (com chave de recuperação), pensando no Android futuro. A chave fica no Keychain/Block Store do aparelho, não no método de login; todos os logins (Apple, e-mail, Google) valem. Falta confirmar: ligada por padrão e antes da loja. A Política de Privacidade depende disso.
 4. **4.3b** (revogar token da Apple): obrigatória antes da loja; ele cria a chave `.p8`.
 5. **Onda D:** Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha.
 6. Depois: convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS (atalhos propostos não convenceram).
