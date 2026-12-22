@@ -22,14 +22,14 @@ Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Pró
 7. **Depois:** assinatura (StoreKit 2), Android, avisos de avanço (`docs/ideias.md`), SDK do iOS 27 antes de abril/2027 (ITMS-90725).
 
 ## Pausa para reorganizar (22/12/2026)
-Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias de 22/12/2026"). Ordem proposta, para casar com o que já estava:
-1. **Onda A (pequena):** sem "Já tenho um backup" nas Boas-vindas, "Novo plano" em botão flutuante "+", frase na hora da recaída. Protótipo primeiro; sai como 1.5.5.
-2. **Teste maior dele** (1.5.0 a 1.5.5), com backup antes.
-3. **Criptografia:** auditoria e proposta prontas em `docs/criptografia.md` (22/12). Recomendação: endurecer já (E0) e, antes da loja, cifra no app com chave automática no Keychain/Block Store e chave de recuperação (E1 a E5). Decidido em 22/12: fazer completo (com chave de recuperação), pensando no Android futuro. A chave fica no Keychain/Block Store do aparelho, não no método de login; todos os logins (Apple, e-mail, Google) valem. Falta confirmar: ligada por padrão e antes da loja. A Política de Privacidade depende disso.
+Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias de 22/12/2026"). **Decidido em 22/12: uma versão grande só (1.6.0), com um teste dele no final, já com a criptografia.** Fazemos por ondas (cada uma compila no CI), mas ele só testa no fim; TestFlight sai quando o conjunto estiver pronto. Ordem:
+1. **Onda A:** sem "Já tenho um backup" nas Boas-vindas, "Novo plano" em botão flutuante "+", frase na hora da recaída; mais o endurecimento barato (E0). Protótipo primeiro.
+2. **Onda B, Ajustes reorganizado:** juntar "Minha conta" e "Meus dados" numa tela só ("Conta e dados"), revisando cada opção e tirando o que não faz mais sentido (proposta em conversa, aguarda aprovação dele). A chave de recuperação entra nessa tela.
+3. **Criptografia (E1 a E3):** `docs/criptografia.md`. Feita completa, com chave de recuperação, pensando no Android futuro. A chave fica no Keychain (iCloud) / Block Store, não no método de login; todos os logins valem. Tela de digitar a chave só aparece se a conta já tem dados e o aparelho não tem a chave. Backup (Meus dados > Exportar) antes do E3, que migra as contas de teste. Falta confirmar: ligada por padrão e antes da loja (assumido que sim).
 4. **4.3b** (revogar token da Apple): obrigatória antes da loja; ele cria a chave `.p8`.
-5. **Onda D:** Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha.
-6. Depois: convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS (atalhos propostos não convenceram).
-Decisões pendentes dele: anel por meta (com "faltam X") ou outro; desenho do Diário.
+5. **Teste grande único** (1.5.0 a 1.6.0, com backup antes): faixa branca nas Boas-vindas, Voltar do guia logado, "Usar outra conta", confete uma vez por meta, portão do login, exclusão com Apple, mais tudo da criptografia (aparelho novo, chave errada, sair e entrar, "Começar de novo"). Ele já testou excluir conta, criar de novo e importar backup (ok).
+6. Depois: **Onda D** (Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha), convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS.
+Decisões pendentes dele: anel por meta (com "faltam X") ou outro; desenho do Diário; Ajustes reorganizado (Onda B).
 
 ## Revisão do fluxo de conta (18/12/2026, após 1.5.1)
 Corrigido na 1.5.2: "Apagar tudo" removido (um botão só: **Excluir conta e dados**, Ajustes > Conta); Boas-vindas já logado com "Usar outra conta" (antes a pessoa ficava presa: os Ajustes só existem depois do guia); Sair e Excluir agora esquecem o aceite e o "Entrou com" da conta anterior e o som desligado; protótipo de Boas-vindas igualado ao app.
