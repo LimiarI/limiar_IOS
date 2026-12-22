@@ -88,38 +88,3 @@ struct NomeView: View {
         .voltarComGesto(voltar)
     }
 }
-
-/// Exportar e importar ficam juntos para economizar espaço em Ajustes.
-struct MeusDadosView: View {
-    @EnvironmentObject private var nav: Navegador
-
-    var body: some View {
-        VStack(spacing: 0) {
-            Cabecalho(titulo: "Meus dados") { nav.fluxo = nil }
-            ScrollView {
-                Cartao {
-                    linha("square.and.arrow.up", "Exportar meus dados", .exportar)
-                    Divider().overlay(Color.linha)
-                    linha("square.and.arrow.down", "Importar backup", .importar)
-                }
-                .padding(18)
-            }
-        }
-        .background(Color.fundo.ignoresSafeArea())
-        .voltarComGesto { nav.fluxo = nil }
-    }
-
-    private func linha(_ icone: String, _ nome: String, _ destino: Fluxo) -> some View {
-        Button { nav.fluxo = destino } label: {
-            HStack(spacing: 12) {
-                Selo(icone: icone)
-                Text(nome).font(.subheadline).foregroundStyle(Color.texto)
-                Spacer()
-                Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
-            }
-            .padding(.vertical, 11)
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-    }
-}

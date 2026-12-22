@@ -582,14 +582,23 @@ enum Documento {
 
 struct DocumentoView: View {
     let tipo: Documento
+    var aceitoEm: Date?
     let voltar: () -> Void
+
+    private var cabecalho: String {
+        guard tipo == .termos, let aceitoEm else { return "Resumo provisório" }
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "pt_BR")
+        f.dateFormat = "dd/MM/yyyy"
+        return "Resumo provisório · aceito em \(f.string(from: aceitoEm))"
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             Cabecalho(titulo: tipo.titulo, voltar: voltar)
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Resumo provisório").font(.footnote).foregroundStyle(Color.apagado).padding(.leading, 4)
+                    Text(cabecalho).font(.footnote).foregroundStyle(Color.apagado).padding(.leading, 4)
                     ForEach(Array(tipo.pontos.enumerated()), id: \.offset) { _, ponto in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(ponto.0).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
@@ -626,7 +635,7 @@ struct ContaRaiz: View {
         .onAppear {
             guard !iniciou else { return }
             iniciou = true
-            emFluxo = conta.sessao == nil
+            emFluxo = Configuracao.contaDisponivel && conta.sessao == nil
         }
     }
 }
@@ -646,19 +655,11 @@ struct MinhaContaView: View {
     var body: some View {
         switch sub {
         case .nenhum: principal
-        case .termos: DocumentoView(tipo: .termos) { sub = .nenhum }
+        case .termos: DocumentoView(tipo: .termos, aceitoEm: conta.aceitoEm) { sub = .nenhum }
         case .privacidade: DocumentoView(tipo: .privacidade) { sub = .nenhum }
         case .sair: sair
         case .excluir: excluir
         }
-    }
-
-    private var aceite: String {
-        guard let d = conta.aceitoEm else { return "Pendente" }
-        let f = DateFormatter()
-        f.locale = Locale(identifier: "pt_BR")
-        f.dateFormat = "dd/MM/yyyy"
-        return f.string(from: d)
     }
 
     private var ultimaSync: String {
@@ -671,43 +672,47 @@ struct MinhaContaView: View {
 
     private var principal: some View {
         VStack(spacing: 0) {
-            Cabecalho(titulo: "Conta") { nav.fluxo = nil }
+            Cabecalho(titulo: "Conta e dados") { nav.fluxo = nil }
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Cartao {
-                        HStack(spacing: 12) {
-                            Selo(icone: "envelope")
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("E-mail").font(.subheadline).foregroundStyle(Color.texto)
-                                Text(conta.email.isEmpty ? "Oculto pela Apple" : conta.email)
-                                    .font(.footnote).foregroundStyle(Color.apagado)
-                                    .lineLimit(1).truncationMode(.middle)
+                    if conta.sessao != nil {
+                        Cartao {
+                            HStack(spacing: 12) {
+                                Selo(icone: "envelope")
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Entrou com").font(.subheadline).foregroundStyle(Color.texto)
+                                    Text(conta.email.isEmpty ? "\(conta.provedor) · e-mail oculto" : "\(conta.provedor) · \(conta.email)")
+                                        .font(.footnote).foregroundStyle(Color.apagado)
+                                        .lineLimit(1).truncationMode(.middle)
+                                }
+                                Spacer(minLength: 0)
                             }
-                            Spacer(minLength: 0)
+                            .padding(.vertical, 11)
+                            .accessibilityElement(children: .combine)
+                            Divider().overlay(Color.linha)
+                            Linha(icone: "icloud", nome: "Última sincronização", valor: ultimaSync)
                         }
-                        .padding(.vertical, 11)
-                        .accessibilityElement(children: .combine)
-                        Divider().overlay(Color.linha)
-                        Linha(icone: "person", nome: "Entrou com", valor: conta.provedor)
-                        Divider().overlay(Color.linha)
-                        Linha(icone: "icloud", nome: "Última sincronização", valor: ultimaSync)
-                        Divider().overlay(Color.linha)
-                        Linha(icone: "checkmark", nome: "Termos aceitos", valor: aceite)
+                        if let erro = loja.erroSync {
+                            AvisoAmbar(texto: "Última tentativa não terminou. \(erro)")
+                        }
                     }
-                    if let erro = loja.erroSync {
-                        AvisoAmbar(texto: "Última tentativa não terminou. \(erro)")
-                    }
-                    Text("Seus dados ficam neste iPhone e na sua conta. Sem internet, o app continua funcionando e sincroniza quando a conexão voltar.")
-                        .modifier(Apoio())
-                        .padding(.horizontal, 4)
+                    titulo("Seus dados")
                     Cartao {
-                        toque("doc.text", "Termos de Uso") { sub = .termos }
+                        toque("square.and.arrow.up", "Exportar meus dados") { nav.fluxo = .exportar }
                         Divider().overlay(Color.linha)
-                        toque("lock", "Política de Privacidade") { sub = .privacidade }
-                        Divider().overlay(Color.linha)
-                        toque("rectangle.portrait.and.arrow.right", "Sair da conta") { sub = .sair }
-                        Divider().overlay(Color.linha)
-                        toque("trash", "Excluir conta e dados") { sub = .excluir }
+                        toque("square.and.arrow.down", "Importar backup") { nav.fluxo = .importar }
+                    }
+                    if conta.sessao != nil {
+                        Cartao {
+                            toque("doc.text", "Termos de Uso") { sub = .termos }
+                            Divider().overlay(Color.linha)
+                            toque("lock", "Política de Privacidade") { sub = .privacidade }
+                        }
+                        Cartao {
+                            toque("rectangle.portrait.and.arrow.right", "Sair da conta") { sub = .sair }
+                            Divider().overlay(Color.linha)
+                            toque("trash", "Excluir conta e dados") { sub = .excluir }
+                        }
                     }
                 }
                 .padding(18)
@@ -715,6 +720,10 @@ struct MinhaContaView: View {
         }
         .background(Color.fundo.ignoresSafeArea())
         .voltarComGesto { nav.fluxo = nil }
+    }
+
+    private func titulo(_ texto: String) -> some View {
+        Text(texto).font(.caption.weight(.semibold)).foregroundStyle(Color.apagado).padding(.leading, 14)
     }
 
     /// Só sai depois de guardar tudo na conta; sem internet, não tira nada do aparelho.
@@ -799,7 +808,7 @@ struct MinhaContaView: View {
                 Text("Excluir conta?").modifier(Titulo()).font(.title.bold())
                 Text("Sua conta e seus registros serão apagados, também deste iPhone. Esta ação é permanente.")
                     .modifier(Apoio()).multilineTextAlignment(.center)
-                Text("Quer uma cópia? Exporte em Meus dados.")
+                Text("Quer uma cópia? Exporte antes, em Conta e dados.")
                     .font(.footnote).foregroundStyle(Color.apagado).multilineTextAlignment(.center)
                 if let avisoExcluir { AvisoAmbar(texto: avisoExcluir) }
             }

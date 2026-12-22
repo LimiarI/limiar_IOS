@@ -47,21 +47,19 @@ struct PlanosView: View {
                             .tint(Color.destaque)
                     }
                 }
+                // Espaço para o botão flutuante não cobrir o último plano.
+                Color.clear.frame(height: 72)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+                    .listRowInsets(EdgeInsets())
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
-            Button {
+        }
+        .overlay(alignment: .bottomTrailing) {
+            BotaoFlutuante(icone: "plus", nome: "Novo plano") {
                 nav.fluxo = .plano(Plano(se: "", entao: ""), novo: true)
-            } label: {
-                Text("Novo plano")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.sobreDestaque)
-                    .padding(.horizontal, 28)
-                    .frame(minHeight: 44)
-                    .background(Color.destaque, in: Capsule())
             }
-            .buttonStyle(EncolheAoToque())
-            .padding(.bottom, 10)
         }
         .alert("Apagar este plano?", isPresented: Binding(
             get: { paraApagar != nil }, set: { if !$0 { paraApagar = nil } })) {

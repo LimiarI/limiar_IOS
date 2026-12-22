@@ -11,7 +11,6 @@ struct RaizView: View {
     /// Entrada obrigatória aberta: fica até o "Guardando seus dados" terminar, mesmo com a sessão já criada.
     @State private var portao = false
     @State private var trancado = false
-    @State private var importando = false
     @State private var iniciado = false
     /// Uma chamada automática ao Face ID por abertura; se a pessoa cancelar, fica o botão.
     @State private var pedir = false
@@ -86,12 +85,8 @@ struct RaizView: View {
             switch passo {
             case .boasVindas:
                 BoasVindasView(comecar: { passo = Configuracao.contaDisponivel && conta.sessao == nil ? .conta : .nome },
-                               importar: { importando = true },
                                emailConta: conta.email,
                                trocarConta: conta.sessao == nil ? nil : { usarOutraConta() })
-                    .sheet(isPresented: $importando) {
-                        ImportarView(voltar: { importando = false })
-                    }
             case .conta:
                 ContaFlow(voltar: { passo = .boasVindas }, concluir: { passo = .nome })
             case .nome:

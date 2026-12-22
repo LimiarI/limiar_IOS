@@ -2,7 +2,6 @@ import SwiftUI
 
 struct BoasVindasView: View {
     let comecar: () -> Void
-    var importar: (() -> Void)?
     /// Com conta aberta e sem dados neste iPhone: mostra qual é e deixa trocar (os Ajustes só existem depois do guia).
     var emailConta: String?
     var trocarConta: (() -> Void)?
@@ -65,12 +64,6 @@ struct BoasVindasView: View {
 
             Spacer(minLength: 24)
 
-            if let importar {
-                Button("Já tenho um backup", action: importar)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.apagado)
-                    .frame(minHeight: 44)
-            }
             RodapeMar(titulo: "Vamos começar", acao: comecar)
         }
         .background(Color.fundo.ignoresSafeArea())

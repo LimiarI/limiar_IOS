@@ -310,6 +310,16 @@ struct RegistroView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     if registro.tipo == .recaida {
+                        // Logo depois de recomeçar (o registro nasce na hora do recomeço).
+                        if Date().timeIntervalSince(registro.data) < 1800 {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Não precisa esperar amanhã.").font(.headline).foregroundStyle(Color.texto)
+                                Text("Recomeçar agora já conta.").font(.subheadline).foregroundStyle(Color.apagado)
+                            }
+                            .padding(14)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.suave, in: RoundedRectangle(cornerRadius: 20))
+                        }
                         let linhas = loja.dados.contexto(em: registro.data).linhasRecaida()
                         if !linhas.isEmpty {
                             VStack(alignment: .leading, spacing: 4) {

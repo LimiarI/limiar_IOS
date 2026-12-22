@@ -17,9 +17,10 @@ struct ProgressoView: View {
     }
 
     private var marcos: [(Marco, String)] {
-        let recorde = contagem.recorde(em: agora)
-        let feitos = Marcos.todos.filter { $0.segundos <= recorde }.suffix(2)
-        let proximos = Marcos.todos.filter { $0.segundos > recorde }.prefix(3)
+        // Seguem a contagem atual, como a próxima meta do Início; o que já foi alcançado fica no recorde e no total.
+        let atual = contagem.atual(em: agora)
+        let feitos = Marcos.todos.filter { $0.segundos <= atual }.suffix(2)
+        let proximos = Marcos.todos.filter { $0.segundos > atual }.prefix(3)
         return feitos.map { ($0, "feito") } + proximos.enumerated().map { ($0.element, $0.offset == 0 ? "o próximo" : "") }
     }
 
@@ -60,7 +61,7 @@ struct ProgressoView: View {
                     }
 
                     titulo("Marcos", chave: "marcos")
-                    explicacao("marcos", "Metas de tempo sem recaída. Cada uma é marcada como feita quando você chega nela; a próxima aparece no Início.")
+                    explicacao("marcos", "Metas de tempo sem recaída. Quando você recomeça, elas voltam a contar do começo; o que você já alcançou fica no recorde e no total.")
                     Cartao {
                         ForEach(marcos, id: \.0.nome) { marco, estado in
                             Linha(icone: estado == "feito" ? "checkmark" : "target", nome: marco.nome, valor: estado)

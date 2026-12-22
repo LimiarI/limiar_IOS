@@ -31,11 +31,8 @@ struct AjustesView: View {
                             get: { loja.dados.nomeDiscreto ?? false },
                             set: { loja.dados.nomeDiscreto = $0 }))
                     }
-                    grupo("Conta e dados") {
-                        if Configuracao.contaDisponivel {
-                            item("person", "Minha conta", conta.sessao == nil ? "Entrar" : "Conectado") { nav.fluxo = .conta }
-                        }
-                        item("externaldrive", "Meus dados") { nav.fluxo = .meusDados }
+                    grupo("Conta") {
+                        item("person", "Conta e dados", !Configuracao.contaDisponivel ? "" : conta.sessao == nil ? "Entrar" : "Conectado") { nav.fluxo = .conta }
                     }
                     Text("Limiar · versão \(versao)")
                         .font(.footnote)
