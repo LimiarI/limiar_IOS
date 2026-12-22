@@ -21,6 +21,16 @@ Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Pró
 6. **Loja e envio:** `docs/loja.md` (texto sem "dados só no aparelho", política, capturas, INPI, conta de demonstração para a revisão da Apple); beta externo; envio à revisão só com aprovação dele.
 7. **Depois:** assinatura (StoreKit 2), Android, avisos de avanço (`docs/ideias.md`), SDK do iOS 27 antes de abril/2027 (ITMS-90725).
 
+## Pausa para reorganizar (22/12/2026)
+Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias de 22/12/2026"). Ordem proposta, para casar com o que já estava:
+1. **Onda A (pequena):** sem "Já tenho um backup" nas Boas-vindas, "Novo plano" em botão flutuante "+", frase na hora da recaída. Protótipo primeiro; sai como 1.5.5.
+2. **Teste maior dele** (1.5.0 a 1.5.5), com backup antes.
+3. **Criptografia:** ele manda as anotações; avaliamos e decidimos o meio-termo (a Política de Privacidade depende disso).
+4. **4.3b** (revogar token da Apple): obrigatória antes da loja; ele cria a chave `.p8`.
+5. **Onda D:** Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha.
+6. Depois: convite do widget, aviso opcional 1 h depois da recaída, atalhos do SOS, documentação (Termos e Política reais).
+Decisões pendentes dele: anel por meta (com "faltam X") ou outro; desenho do Diário.
+
 ## Revisão do fluxo de conta (18/12/2026, após 1.5.1)
 Corrigido na 1.5.2: "Apagar tudo" removido (um botão só: **Excluir conta e dados**, Ajustes > Conta); Boas-vindas já logado com "Usar outra conta" (antes a pessoa ficava presa: os Ajustes só existem depois do guia); Sair e Excluir agora esquecem o aceite e o "Entrou com" da conta anterior e o som desligado; protótipo de Boas-vindas igualado ao app.
 Em aberto (ordem de importância):
