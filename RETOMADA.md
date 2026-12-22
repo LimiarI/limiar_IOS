@@ -23,6 +23,7 @@ Atualizado em 22/12/2026. App na **1.5.4** no TestFlight (1.5.3: confete e "Pró
 
 ## Pausa para reorganizar (22/12/2026)
 Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias de 22/12/2026"). **Decidido em 22/12: uma versão grande só (1.6.0), com um teste dele no final, já com a criptografia.** Fazemos por ondas (cada uma compila no CI), mas ele só testa no fim; TestFlight sai quando o conjunto estiver pronto. Ordem:
+**Estado em 22/12 (tarde):** já no código e compilando no CI (sem TestFlight, será a 1.6.0): Onda A (Boas-vindas sem backup, "+" em Planos, frase na recaída), tela única Conta e dados, marcos zerando com a contagem, traço 1,5 nos ícones do menu. Só protótipo, sem código: Diário e Momentos (Onda D; ele achou o Diário seco e o Calendário carregado, ajustes propostos), criptografia, 4.3b.
 1. **Onda A:** sem "Já tenho um backup" nas Boas-vindas, "Novo plano" em botão flutuante "+", frase na hora da recaída; mais o endurecimento barato (E0). Protótipo primeiro.
 2. **Onda D, Diário e Momentos (puxada para a versão grande em 22/12, antes da criptografia):** Diário só com anotações livres; recaída e vitória guardam um Momento ("Como foi?") que vai para Calendário (blocos separados), Padrões e SOS. Protótipo pronto, aguarda aprovação.
 3. **Onda B, Ajustes reorganizado:** juntar "Minha conta" e "Meus dados" numa tela só ("Conta e dados"), revisando cada opção e tirando o que não faz mais sentido (proposta em conversa, aguarda aprovação dele). A chave de recuperação entra nessa tela.
