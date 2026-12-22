@@ -47,7 +47,8 @@ flowchart LR
 | Vontade vencida (1 min ou mais no SOS) | SOS | Vitória, Diário, calendário | Prevenção de recaída | Vontades vencidas |
 | O que ajudou | Registro da onda | Próximo SOS ("Já funcionou com você") | Reforço de estratégia | — |
 | Pensamento e resposta | Registro | Próximo SOS, calendário | Reestruturação cognitiva | — |
-| Registro (sentimento, lugar) | Diário, SOS, recaída | Diário, calendário, Padrões do hábito | Análise funcional | Registros |
+| Momento (Como foi? após recaída ou vitória: sentimento, lugar, texto) | SOS, recaída | Calendário (Momentos), Padrões do hábito, SOS | Análise funcional | Registros |
+| Anotação livre (só texto) | Diário | Diário e Calendário (Anotações) | — (texto livre, exceção prevista) | Anotações |
 | Planos | Planos, Padrões | SOS (ativos) | Plano se-então | Plano feito |
 | Ações marcadas no SOS | Mais 5 minutos | Calendário, ordem das sugestões, "Já funcionou" | Enfrentamento | — |
 | Pessoa de confiança | Falar com alguém | Botão de ligar | Apoio social | — |
