@@ -50,7 +50,7 @@ flowchart TD
 | Voltar e Salvar retornam à tela de origem | Sem desvios |
 
 ## Retorno
-Pílula pequena e clara acima do menu inferior, por 3 s, com vibração leve. Em todas as telas, dá para dispensar na hora: arrastar para baixo ou para os lados (ou tocar). Se o arrasto for curto, ela volta ao lugar. Só aparece onde o efeito não é visível na própria tela (humor, vitória, plano feito, recaída desfeita e meta alcançada mostram o resultado no lugar). Meta alcançada troca a linha "próxima meta" por "Meta alcançada: X" (toque fecha). Recaída registrada mostra "Nova contagem iniciada · Desfazer" por 15 s no lugar de "Registrar recaída".
+Pílula pequena e clara acima do menu inferior, por 3 s, com vibração leve. Em todas as telas, dá para dispensar na hora: arrastar para baixo ou para os lados (ou tocar). Se o arrasto for curto, ela volta ao lugar. Só aparece onde o efeito não é visível na própria tela (humor, vitória, plano feito, recaída desfeita e meta alcançada mostram o resultado no lugar). Meta alcançada troca a linha "Próxima meta" por "Meta alcançada: X" (toque fecha). O confete cai uma vez por meta, na primeira vez que o Início a mostra, e some sozinho em cerca de 4 s (não depende de tocar); a linha continua até o toque. Sem confete com "Reduzir movimento". Recaída zera a conta de metas vistas. Recaída registrada mostra "Nova contagem iniciada · Desfazer" por 15 s no lugar de "Registrar recaída".
 No SOS: "Falar com alguém" aparece também quando a vontade está Forte ou Demais.
 
 ## Transições

@@ -38,6 +38,8 @@ struct Dados: Codable, Equatable {
     var contatoNome: String?
     var contatoFone: String?
     var marcoCelebrado: [String: Double]?
+    /// Meta cujo confete já caiu, por hábito. Só neste aparelho: o confete cai uma vez por meta.
+    var confeteVisto: [String: Double]?
     var avisoPadrao: Bool?
     /// Faixa em que a sugestão de plano foi dispensada hoje ("aaaa-mm-dd|faixa").
     var conviteDispensado: String?
@@ -274,6 +276,18 @@ struct Dados: Codable, Equatable {
         return marco
     }
 
+    /// Confete da meta: só na primeira vez que o Início a mostra.
+    func confetePendente(_ segundos: Double?) -> Double? {
+        guard let segundos, segundos > (confeteVisto?[habitoEmTela] ?? 0) else { return nil }
+        return segundos
+    }
+
+    mutating func confeteCaiu(_ segundos: Double) {
+        var mapa = confeteVisto ?? [:]
+        mapa[habitoEmTela] = segundos
+        confeteVisto = mapa
+    }
+
     mutating func celebrar(_ marco: Marco) {
         var mapa = marcoCelebrado ?? [:]
         mapa[habitoEmTela] = marco.segundos
@@ -292,6 +306,7 @@ struct Dados: Codable, Equatable {
         participar(em: agora)
         contagens?[habito]?.recair(em: agora)
         marcoCelebrado?[habito] = nil
+        confeteVisto?[habito] = nil
         let registro = Registro(data: contagens?[habito]?.inicio ?? agora, tipo: .recaida, habito: habito)
         registros = (registros ?? []) + [registro]
         return registro

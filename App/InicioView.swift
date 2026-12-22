@@ -3,6 +3,8 @@ import SwiftUI
 struct InicioView: View {
     @EnvironmentObject private var loja: Loja
     @EnvironmentObject private var nav: Navegador
+    /// Meta cujo confete está caindo agora (some sozinho; não depende de tocar em nada).
+    @State private var confeteDaMeta: Double?
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 1)) { relogio in
@@ -10,11 +12,22 @@ struct InicioView: View {
             if let contagem = loja.dados.contagens?[habito] {
                 inicio(habito, contagem, relogio.date)
                     .overlay {
-                        if let marco = loja.dados.metaNova(em: relogio.date) {
-                            Confete().id(marco.segundos)
-                        }
+                        if let seg = confeteDaMeta { Confete().id(seg) }
                     }
+                    .onAppear { soltarConfete(loja.dados.metaNova(em: relogio.date)?.segundos) }
+                    .onChange(of: loja.dados.metaNova(em: relogio.date)?.segundos) { _, novo in soltarConfete(novo) }
             }
+        }
+    }
+
+    /// Cai uma vez por meta, na primeira vez que o Início a mostra; some em seguida.
+    private func soltarConfete(_ meta: Double?) {
+        guard let seg = loja.dados.confetePendente(meta) else { return }
+        loja.dados.confeteCaiu(seg)
+        confeteDaMeta = seg
+        Task {
+            try? await Task.sleep(nanoseconds: UInt64((Confete.duracao + 0.3) * 1_000_000_000))
+            if confeteDaMeta == seg { confeteDaMeta = nil }
         }
     }
 
@@ -123,7 +136,7 @@ struct InicioView: View {
                     }
                     .accessibilityHint("Toque para fechar")
                 } else if let marco {
-                    Text("próxima meta: \(marco.nome)")
+                    Text("Próxima meta: \(marco.nome)")
                         .font(.subheadline.weight(.bold))
                         .foregroundStyle(Color.destaque)
                 }

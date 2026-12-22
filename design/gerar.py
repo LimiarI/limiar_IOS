@@ -498,7 +498,7 @@ class Component extends DCLogic {
       trocar: () => { const h = st.sel.habitos; if (h.length) this.setState({ habito: h[(Math.max(0, h.indexOf(st.habito)) + 1) % h.length] }); },
       dias: d, diasRotulo: d === 1 ? 'dia' : 'dias',
       relogio: p(Math.floor(s / 3600) % 24) + ':' + p(Math.floor(s / 60) % 60) + ':' + p(s % 60),
-      metaTxt: 'próxima meta: ' + m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1), pontaX: (118 + 108 * Math.sin(2 * Math.PI * Math.min(1, s / m[0]))).toFixed(1), pontaY: (118 - 108 * Math.cos(2 * Math.PI * Math.min(1, s / m[0]))).toFixed(1),
+      metaTxt: 'Próxima meta: ' + m[1], anel: (678.6 * (1 - Math.min(1, s / m[0]))).toFixed(1), pontaX: (118 + 108 * Math.sin(2 * Math.PI * Math.min(1, s / m[0]))).toFixed(1), pontaY: (118 - 108 * Math.cos(2 * Math.PI * Math.min(1, s / m[0]))).toFixed(1),
       pergunta: st.humor === undefined ? 'Como você está hoje?' : 'Hoje está ' + ['ótimo','bem','mais ou menos','difícil','pesado'][st.humor],
       linkResp: st.humor === 3, linkAjuda: st.humor === 4,
       ajudaInicio: () => ir('ajuda', { origem: 'inicio' }),
