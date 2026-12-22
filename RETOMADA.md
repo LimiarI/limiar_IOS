@@ -29,7 +29,7 @@ Ele pediu pausa para juntar ideias novas (detalhes em `docs/ideias.md`, "Ideias 
 4. **Criptografia (E1 a E3):** `docs/criptografia.md`. Feita completa, com chave de recuperação, pensando no Android futuro. A chave fica no Keychain (iCloud) / Block Store, não no método de login; todos os logins valem. Tela de digitar a chave só aparece se a conta já tem dados e o aparelho não tem a chave. Backup (Meus dados > Exportar) antes do E3, que migra as contas de teste. Falta confirmar: ligada por padrão e antes da loja (assumido que sim).
 5. **4.3b** (revogar token da Apple): obrigatória antes da loja; ele cria a chave `.p8`.
 6. **Teste grande único** (1.5.0 a 1.6.0, com backup antes): faixa branca nas Boas-vindas, Voltar do guia logado, "Usar outra conta", confete uma vez por meta, portão do login, exclusão com Apple, mais tudo da criptografia (aparelho novo, chave errada, sair e entrar, "Começar de novo"). Ele já testou excluir conta, criar de novo e importar backup (ok).
-7. Depois: **Onda D** (Diário livre x perguntas só em vitória e recaída; o que volta ao SOS vira escolha), convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS.
+7. Depois: convite do widget, documentação (Termos e Política reais). **Parados por ora (decisão dele):** aviso 1 h depois da recaída. **Em debate:** como segurar o impulso que não chega ao SOS.
 Decisões pendentes dele: anel por meta (com "faltam X") ou outro; desenho do Diário; Ajustes reorganizado (Onda B).
 
 ## Revisão do fluxo de conta (18/12/2026, após 1.5.1)
