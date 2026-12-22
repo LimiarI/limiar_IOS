@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Progresso (marcos: zerando) (escuro)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@700&display=swap" rel="stylesheet"><style>body{margin:0}</style></helmet>
+<dc-import name="Main" inicio="progresso2" tema="escuro" fixo="true" hint-size="390px,844px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+<script>(function(){var el,x0,y0;document.addEventListener("pointerdown",function(e){el=e.target.closest&&e.target.closest(".toast,.pill");if(el){x0=e.clientX;y0=e.clientY;el.style.transition="none";}});document.addEventListener("pointermove",function(e){if(!el)return;var dx=e.clientX-x0,dy=Math.max(0,e.clientY-y0);el.style.transform="translate("+dx+"px,"+dy+"px)";el.style.opacity=1-Math.min(.6,Math.max(Math.abs(dx),dy)/200);});document.addEventListener("pointerup",function(e){if(!el)return;var dx=e.clientX-x0,dy=e.clientY-y0;if(dy>40||Math.abs(dx)>60){el.style.transition="opacity .25s";el.style.opacity=0;var a=el;setTimeout(function(){a.style.display="none"},250);}else{el.style.transition="transform .2s, opacity .2s";el.style.transform="";el.style.opacity="";}el=null;});})();</script>
+</body>
+</html>
