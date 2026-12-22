@@ -33,7 +33,7 @@
 - **Convite do widget** depois do guia: cartão dentro do app (não notificação) com 3 passos curtos e as opções "Adicionar agora", "Agora não" e "Não mostrar mais"; volta espaçado (por exemplo, 3 e 10 dias) e para sozinho quando o widget já estiver na tela (o app consegue ver os widgets instalados). O iOS não deixa o app adicionar o widget sozinho.
 - **Frases de motivação a partir dos dados** (horários, SOS, recaídas): continua em "frases variadas" acima.
 
-**Criptografia (aguardando as anotações dele)**
+**Criptografia (analisada em `docs/criptografia.md`, aguardando decisões dele)**
 - Decisão atual (18/12): TLS e criptografia em repouso do Supabase, sem ponta a ponta. Ele quer um meio-termo simples. Critérios para avaliar as opções: perda de dados se esquecer a senha, vários aparelhos, esforço para a pessoa, e o que a Política de Privacidade vai dizer. Decidir **antes** da onda de documentação, porque a Política depende disso.
 
 ## Cuidados

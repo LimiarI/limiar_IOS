@@ -22,6 +22,7 @@ Conta (Apple e e-mail) e sincronização: os dados ficam no aparelho e numa cóp
 | [docs/conexoes.md](docs/conexoes.md) | O que a pessoa informa e onde volta |
 | [docs/base-psicologica.md](docs/base-psicologica.md) | Evidências e cuidados |
 | [docs/servidor.md](docs/servidor.md) | Conta, servidor e sincronização |
+| [docs/criptografia.md](docs/criptografia.md) | Auditoria e proposta de criptografia (só análise) |
 | [docs/loja.md](docs/loja.md) | Textos e checklist da App Store |
 | [docs/identidade.md](docs/identidade.md) | Marca, cores e fonte |
 | [docs/ideias.md](docs/ideias.md) | Ideias para depois |
