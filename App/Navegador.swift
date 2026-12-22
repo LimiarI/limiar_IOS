@@ -27,7 +27,7 @@ enum Fluxo: Equatable {
     case padroes
     case ofensiva
     case meusHabitos, meusMotivos, meusMomentos
-    case aparencia, lembretes, ajuda, exportar, importar, nome, conta
+    case aparencia, lembretes, ajuda, exportar, importar, nome, conta, chave, guardarChave
     case plano(Plano, novo: Bool)
 }
 
@@ -180,6 +180,10 @@ struct PrincipalView: View {
             NomeView(voltar: { nav.fluxo = nil })
         case .conta:
             ContaRaiz()
+        case .chave:
+            ChaveContaView()
+        case .guardarChave:
+            GuardeChaveView()
         case .ajuda:
             AjudaView(voltar: { nav.fluxo = nil }, respirar: { nav.fluxo = .respirar })
         case let .plano(plano, novo):

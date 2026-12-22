@@ -99,3 +99,5 @@ Toda informação recebe retorno na hora, no mesmo formato (`App/Retorno.swift`)
 | Usar outra conta (Boas-vindas, já logado) | Sai da conta, limpa o aparelho e abre Entrar ou criar conta; o e-mail da conta atual aparece acima como "Conectado como" | Evita ficar preso na conta errada; medir usos |
 
 - Diário (22/12): "Para começar" abre Nova anotação com a pergunta; "Há um mês" abre o dia no Calendário; "Seus últimos 7 dias" voltou no Progresso.
+
+- Chave de recuperação (E2, 22/12): criada e guardada no Keychain do iCloud (`GuardaChave`); "Chave de recuperação" em Conta e dados mostra as 12 palavras e copia (some do clipboard em 2 min); lembrete em Sair e Excluir; excluir conta apaga a chave do aparelho. A criação automática e o uso na sincronização vêm na E3.

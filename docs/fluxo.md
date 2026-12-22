@@ -89,3 +89,5 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - Erros em âmbar, sem vermelho.
 
 - Diário (22/12): só anotações livres; Momentos (recaída/vitória) aparecem no Calendário, Padrões e SOS. Padrões e "Seus últimos 7 dias" abrem/ficam no Progresso.
+
+- Chave (E2): Conta e dados > Chave de recuperação; "Guarde sua chave" (convite, só na E3); "Digitar a chave" (aparelho sem a chave, só na E3). Sair e Excluir lembram de ver a chave.

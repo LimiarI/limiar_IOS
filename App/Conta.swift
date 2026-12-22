@@ -196,7 +196,7 @@ final class Conta: ObservableObject {
     func excluirConta() async -> ErroAuth? {
         encerrando = true
         let erro = await executar { try await cliente.excluirConta() }
-        if erro == nil { esquecerDaConta() } else { encerrando = false }
+        if erro == nil { esquecerDaConta(); GuardaChave.atual.esquecer() } else { encerrando = false }
         return erro
     }
 

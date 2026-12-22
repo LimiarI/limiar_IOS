@@ -75,7 +75,7 @@ private struct CampoConta: View {
     }
 }
 
-private struct Medalha: View {
+struct Medalha: View {
     let icone: String
 
     var body: some View {
@@ -651,6 +651,7 @@ struct MinhaContaView: View {
     @State private var avisoSair: String?
     @State private var excluindo = false
     @State private var avisoExcluir: String?
+    @ObservedObject private var guarda = GuardaChave.atual
 
     var body: some View {
         switch sub {
@@ -698,6 +699,10 @@ struct MinhaContaView: View {
                     }
                     titulo("Seus dados")
                     Cartao {
+                        if conta.sessao != nil {
+                            toque("lock", "Chave de recuperação", valor: guarda.guardada ? nil : "Guardar") { nav.fluxo = .chave }
+                            Divider().overlay(Color.linha)
+                        }
                         toque("square.and.arrow.up", "Exportar meus dados") { nav.fluxo = .exportar }
                         Divider().overlay(Color.linha)
                         toque("square.and.arrow.down", "Importar backup") { nav.fluxo = .importar }
@@ -763,12 +768,13 @@ struct MinhaContaView: View {
         }
     }
 
-    private func toque(_ icone: String, _ nome: String, _ acao: @escaping () -> Void) -> some View {
+    private func toque(_ icone: String, _ nome: String, valor: String? = nil, _ acao: @escaping () -> Void) -> some View {
         Button(action: acao) {
             HStack(spacing: 12) {
                 Selo(icone: icone)
                 Text(nome).font(.subheadline.weight(.semibold)).foregroundStyle(Color.texto)
                 Spacer()
+                if let valor { Text(valor).font(.footnote).foregroundStyle(Color.apagado) }
                 Image(systemName: "chevron.right").font(.footnote).foregroundStyle(Color.apagado)
             }
             .frame(minHeight: 50)
@@ -783,6 +789,9 @@ struct MinhaContaView: View {
                 Text("Sair da conta?").modifier(Titulo()).font(.title.bold())
                 Text("Os dados deste iPhone serão removidos. Eles continuam na sua conta e voltam quando você entrar de novo.")
                     .modifier(Apoio()).multilineTextAlignment(.center)
+                Text("Sua chave de recuperação está guardada?")
+                    .font(.footnote).foregroundStyle(Color.apagado).multilineTextAlignment(.center)
+                Button("Ver minha chave") { nav.fluxo = .chave }.modifier(Link2())
                 if let avisoSair { AvisoAmbar(texto: avisoSair) }
             }
             .padding(.horizontal, 24)
@@ -810,6 +819,9 @@ struct MinhaContaView: View {
                     .modifier(Apoio()).multilineTextAlignment(.center)
                 Text("Quer uma cópia? Exporte antes, em Conta e dados.")
                     .font(.footnote).foregroundStyle(Color.apagado).multilineTextAlignment(.center)
+                Text("Sua chave de recuperação está guardada?")
+                    .font(.footnote).foregroundStyle(Color.apagado).multilineTextAlignment(.center)
+                Button("Ver minha chave") { nav.fluxo = .chave }.modifier(Link2())
                 if let avisoExcluir { AvisoAmbar(texto: avisoExcluir) }
             }
             .padding(.horizontal, 24)
