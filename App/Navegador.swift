@@ -224,7 +224,7 @@ struct BarraAbas: View {
     }
 }
 
-/// Ícone do menu: traço fino de 1,9 na grade de 24; ativo ganha miolo suave (Ajustes, um pouco mais forte).
+/// Ícone do menu: traço fino de 1,5 na grade de 24; ativo ganha miolo suave (Ajustes, um pouco mais forte).
 struct IconeAba: View {
     let aba: Aba
     let ativa: Bool
@@ -238,7 +238,7 @@ struct IconeAba: View {
             ForEach(Array(aba.tracos.enumerated()), id: \.offset) { _, d in
                 FormaSVG(d: d)
                     .stroke(ativa ? Color.destaque : Color.apagado,
-                            style: StrokeStyle(lineWidth: 1.9, lineCap: .round, lineJoin: .round))
+                            style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
             }
         }
         .frame(width: 24, height: 24)

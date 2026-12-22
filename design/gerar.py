@@ -191,7 +191,7 @@ def chips(g): return f'<div class="chips"><sc-for list="{{{{ g.{g} }}}}" as="c" 
 def blocos(g): return f'<div class="blocos"><sc-for list="{{{{ g.{g} }}}}" as="c" hint-placeholder-count="6"><button class="{{{{ c.bcls }}}}" aria-pressed="{{{{ c.sel }}}}" onClick="{{{{ c.tap }}}}"><b>{SVH("{{ c.d }}", 28)}</b>{{{{ c.texto }}}}</button></sc-for></div>'
 FACES2 = '<div class="faces"><sc-for list="{{ faces2 }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
 FACES = '<div class="faces"><sc-for list="{{ faces }}" as="f" hint-placeholder-count="5"><button class="{{ f.cls }}" aria-pressed="{{ f.sel }}" onClick="{{ f.tap }}"><span>' + SVH('{{ f.d }}', 28) + '</span>{{ f.l }}</button></sc-for></div>'
-# Ícones do menu: família Tabler (MIT), grade 24, traço 1,9. Ativo = mesmo desenho com miolo preenchido.
+# Ícones do menu: família Tabler (MIT), grade 24, traço 1,5. Ativo = mesmo desenho com miolo preenchido.
 TABIC = {
     'inicio': ('M5 12l-2 0l9 -9l9 9l-2 0v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z', ['M5 12l-2 0l9 -9l9 9l-2 0', 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7', 'M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6']),
     'planos': ('M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0 -18z', ['M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0', 'M12 7a5 5 0 1 0 5 5', 'M13 3.055a9 9 0 1 0 7.941 7.945', 'M15 6v3h3l3 -3h-3v-3l-3 3', 'M15 9l-3 3']),
@@ -202,7 +202,7 @@ TABIC = {
 def tabic(k, on):
     fill, tracos = TABIC[k]
     miolo = f'<path d="{fill}" fill="currentColor" fill-opacity="{'.5' if k == 'ajustes' else '.22'}" stroke="none"/>' if on else ''
-    return (f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" '
+    return (f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" '
             f'stroke-linecap="round" stroke-linejoin="round">{miolo}' + ''.join(f'<path d="{d}"/>' for d in tracos) + '</svg>')
 def abas5(a): return abas(a)
 def abas(a):
