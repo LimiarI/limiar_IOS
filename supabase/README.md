@@ -21,6 +21,9 @@ No SQL Editor, nesta ordem: `migrations/0003_excluir_conta.sql`, depois `testes/
 Receber itens não precisa de função: o app lê a tabela `itens` com a chave pública e o login da pessoa.
 Pendente para a exclusão completa: revogar o token da Apple (exige função do servidor com chave da Apple; ver RETOMADA).
 
+## Migração 0004 (itens cifrados)
+**Rodar antes de instalar a 1.6** (o app chama as duas funções novas). No SQL Editor, nesta ordem: `migrations/0004_cifrados.sql`, depois `testes/cifrados.sql` (esperado: `cifrados ok`). Não apaga nada: o app migra a conta sozinho e só então pede `limpar_itens_legiveis`.
+
 ## Testar no Postgres 16 local (a rede do Claude não alcança o Supabase)
 Criar um banco, rodar um stub com os roles `anon` e `authenticated`, o esquema `auth`, `auth.users` (id, instance_id, aud, role, email) e `auth.uid()` lendo `request.jwt.claims`; depois as migrações em ordem e os testes (`isolamento`, `aceites`, `exclusao`) com `ON_ERROR_STOP=1`. Todos terminam em ROLLBACK. Usar `{}` e não string vazia em `request.jwt.claims` no stub.
 

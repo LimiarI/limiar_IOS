@@ -91,3 +91,5 @@ Uma ação principal por tela; ações no alcance do polegar; alvos de 44 pt ou 
 - Diário (22/12): só anotações livres; Momentos (recaída/vitória) aparecem no Calendário, Padrões e SOS. Padrões e "Seus últimos 7 dias" abrem/ficam no Progresso.
 
 - Chave (E2): Conta e dados > Chave de recuperação; "Guarde sua chave" (convite, só na E3); "Digitar a chave" (aparelho sem a chave, só na E3). Sair e Excluir lembram de ver a chave.
+
+- Chave na sincronização (E3): conta nova ou antiga cria a chave no 1º uso e mostra "Guarde sua chave" (uma vez). Aparelho novo da mesma conta Apple recebe a chave pelo iCloud (espera até 5 s); sem ela, "Digite sua chave" (12 palavras). "Começar de novo" apaga os itens da conta no servidor (`recomecar_conta`).

@@ -52,7 +52,10 @@ public struct Cofre {
     }
 
     func selar(nome: String, conteudo: Data, nonce: AES.GCM.Nonce) throws -> (identificador: String, envelope: Envelope) {
-        let id = identificador(de: nome)
+        try selar(nome: nome, conteudo: conteudo, nonce: nonce, id: identificador(de: nome))
+    }
+
+    private func selar(nome: String, conteudo: Data, nonce: AES.GCM.Nonce, id: String) throws -> (identificador: String, envelope: Envelope) {
         let nomeBytes = Data(nome.utf8)
         guard nomeBytes.count <= UInt16.max else { throw Erro.envelopeInvalido }
         var aberto = Data([UInt8(nomeBytes.count >> 8), UInt8(nomeBytes.count & 0xff)])
@@ -75,19 +78,19 @@ public struct Cofre {
         let tamanho = Int(aberto[aberto.startIndex]) << 8 | Int(aberto[aberto.startIndex + 1])
         guard aberto.count >= 2 + tamanho,
               let nome = String(data: aberto.dropFirst(2).prefix(tamanho), encoding: .utf8) else { throw Erro.envelopeInvalido }
-        guard identificador(de: nome) == id else { throw Erro.naoConfere }
+        guard id == Cofre.nomeDoCadeado ? nome == id : identificador(de: nome) == id else { throw Erro.naoConfere }
         return (nome, Data(aberto.dropFirst(2 + tamanho)))
     }
 
-    /// O item-verificador da conta ("cadeado de teste").
-    public func cadeado() throws -> (identificador: String, envelope: Envelope) {
-        try selar(nome: Cofre.nomeDoCadeado, conteudo: Data("ok".utf8))
+    /// O item-verificador da conta ("cadeado de teste"). Fica sempre com o identificador literal
+    /// "cofre": assim um aparelho sem a chave consegue pedi-lo ao servidor.
+    public func cadeado() throws -> Envelope {
+        try selar(nome: Cofre.nomeDoCadeado, conteudo: Data("ok".utf8), nonce: AES.GCM.Nonce(), id: Cofre.nomeDoCadeado).envelope
     }
 
     /// Confere se esta chave abre o cadeado que a conta guardou.
     public func confere(cadeado envelope: Envelope) -> Bool {
-        let id = identificador(de: Cofre.nomeDoCadeado)
-        return (try? abrir(envelope, identificador: id))?.conteudo == Data("ok".utf8)
+        (try? abrir(envelope, identificador: Cofre.nomeDoCadeado))?.conteudo == Data("ok".utf8)
     }
 }
 

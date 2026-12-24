@@ -96,6 +96,8 @@ struct PrincipalView: View {
         .background(Color.fundo.ignoresSafeArea())
         .tint(Color.destaque)
         .environmentObject(nav)
+        .onAppear { convidarParaGuardarChave() }
+        .onChange(of: loja.convidarChave) { _, _ in convidarParaGuardarChave() }
         .onReceive(avisos.$destino) { destino in
             guard let destino else { return }
             switch destino {
@@ -110,13 +112,20 @@ struct PrincipalView: View {
     }
 
     /// Telas que têm regra própria para voltar (SOS, escolhas, plano) cuidam do gesto sozinhas.
+    /// A chave acabou de ser criada: mostra o convite uma vez, quando não há outra tela aberta.
+    private func convidarParaGuardarChave() {
+        guard loja.convidarChave, nav.fluxo == nil else { return }
+        loja.convidarChave = false
+        nav.fluxo = .guardarChave
+    }
+
     private func voltar(de fluxo: Fluxo) -> (() -> Void)? {
         switch fluxo {
         case .sos, .meusHabitos, .meusMotivos, .meusMomentos, .plano:
             return nil
         case .calendario:
             return { nav.fluxo = nil; nav.aba = .diario }
-        case .exportar, .importar:
+        case .exportar, .importar, .chave:
             return { nav.fluxo = .conta }
         default:
             return { nav.fluxo = nil }

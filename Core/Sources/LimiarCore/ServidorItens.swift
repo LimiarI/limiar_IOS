@@ -40,6 +40,16 @@ public enum ServidorItens {
         return PedidoHTTP(metodo: "GET", caminho: caminho)
     }
 
+    /// O cadeado fica com a chave literal "cofre": dá para pedir sem ter a chave de cifra.
+    public static func pedidoCadeado() -> PedidoHTTP {
+        PedidoHTTP(metodo: "GET", caminho: "/rest/v1/itens?chave=eq.cofre&select=chave,valor,apagado,atualizado_ms,dispositivo,recebido_em")
+    }
+
+    /// Funções do servidor sem argumento (migração 0004).
+    public static func pedidoFuncao(_ nome: String) -> PedidoHTTP {
+        PedidoHTTP(metodo: "POST", caminho: "/rest/v1/rpc/\(nome)", corpo: Data("{}".utf8), token: nil)
+    }
+
     static func texto(_ data: Date) -> String {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
@@ -88,6 +98,7 @@ public enum ServidorItens {
         let msg = (obj["message"] as? String) ?? (obj["msg"] as? String) ?? ""
         if (obj["code"] as? String) == "42501" || msg.contains("aceite pendente") { return .aceitePendente }
         if r.status == 401 || (obj["code"] as? String) == "PGRST301" { return .sessaoExpirada }
+        if (obj["code"] as? String) == "PGRST202" { return .servidor("falta rodar a migração 0004 no servidor") }
         return .servidor(msg.isEmpty ? "HTTP \(r.status)" : msg)
     }
 }
@@ -124,6 +135,23 @@ public final class ClienteItens {
             cursor = u
         }
         return (todos, ultimo)
+    }
+
+    public func buscarCadeado(token: String) async throws -> Cofre.Envelope? {
+        let r = try await enviar(ServidorItens.pedidoCadeado(), token: token)
+        return CifraSync.cadeado(em: try ServidorItens.lerRecebidos(r).itens)
+    }
+
+    /// Apaga do servidor o que ainda estiver legível (depois de enviar tudo cifrado).
+    public func limparLegiveis(token: String) async throws {
+        let r = try await enviar(ServidorItens.pedidoFuncao("limpar_itens_legiveis"), token: token)
+        guard (200..<300).contains(r.status) else { throw ServidorItens.erro(de: r) }
+    }
+
+    /// "Começar de novo": apaga todos os itens da conta no servidor.
+    public func recomecar(token: String) async throws {
+        let r = try await enviar(ServidorItens.pedidoFuncao("recomecar_conta"), token: token)
+        guard (200..<300).contains(r.status) else { throw ServidorItens.erro(de: r) }
     }
 
     public func enviar(_ itens: [ItemSync], token: String) async throws {

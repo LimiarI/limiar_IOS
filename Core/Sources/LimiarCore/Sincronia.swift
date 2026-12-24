@@ -37,6 +37,8 @@ public struct EstadoSync: Codable, Equatable {
     public var usuario: String?
     /// Última sincronização completa.
     public var ultima: Date?
+    /// A conta já foi migrada para o formato cifrado (e os itens legíveis do servidor, apagados).
+    public var cifrado: Bool?
 
     public init() {}
 }

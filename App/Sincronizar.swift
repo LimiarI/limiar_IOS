@@ -119,6 +119,27 @@ final class Sincronizador {
     }
 
     var pendentes: Int { Sincronia.pendentes(estado).count }
+    var cifrado: Bool { estado.cifrado == true }
+    var nomesConhecidos: [String] { Array(estado.itens.keys) }
+
+    func marcarCifrado() {
+        estado.cifrado = true
+        gravar()
+    }
+
+    /// O servidor não tem mais (ou nunca teve) o que este aparelho "já enviou": tudo volta para a fila.
+    func reenviarTudo() {
+        estado.enviados = [:]
+        gravar()
+    }
+
+    /// "Começar de novo": a conta no servidor está vazia, então este aparelho recomeça o envio e a leitura.
+    func recomecarEnvio() {
+        estado.enviados = [:]
+        estado.cursor = nil
+        estado.cifrado = nil
+        gravar()
+    }
     var ultima: Date? { estado.ultima }
 
     /// Primeira vez com esta conta neste aparelho: o que foi "enviado" para outra conta não vale.
@@ -128,6 +149,7 @@ final class Sincronizador {
         estado.enviados = [:]
         estado.cursor = nil
         estado.ultima = nil
+        estado.cifrado = nil
         gravar()
     }
 

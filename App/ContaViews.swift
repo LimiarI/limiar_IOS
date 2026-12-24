@@ -523,9 +523,17 @@ struct ContaFlow: View {
         .task(id: tentativa) {
             await conta.registrarAceites()
             var ok = false
-            for _ in 0..<6 {
+            var tentativas = 0
+            while tentativas < 6 {
                 ok = await loja.sincronizar(conta: conta)
-                if ok || !loja.sincronizando && loja.erroSync != nil { break }
+                if ok { break }
+                // Falta a chave: a tela de digitar está por cima; espera a pessoa resolver e tenta de novo.
+                if loja.precisaChave {
+                    while loja.precisaChave { try? await Task.sleep(for: .seconds(1)) }
+                    continue
+                }
+                if !loja.sincronizando && loja.erroSync != nil { break }
+                tentativas += 1
                 try? await Task.sleep(for: .seconds(1))
             }
             guard ok else {

@@ -106,9 +106,8 @@ final class CofreTests: XCTestCase {
     func testCadeado() throws {
         let cofre = try Cofre(entropia: entropia)
         let c = try cofre.cadeado()
-        XCTAssertEqual(c.identificador, cofre.identificador(de: "cofre"))
-        XCTAssertTrue(cofre.confere(cadeado: c.envelope))
-        XCTAssertFalse(try Cofre(entropia: ChaveDeRecuperacao.nova()).confere(cadeado: c.envelope))
+        XCTAssertTrue(cofre.confere(cadeado: c))
+        XCTAssertFalse(try Cofre(entropia: ChaveDeRecuperacao.nova()).confere(cadeado: c))
     }
 
     func testEnvelopeViraJSON() throws {

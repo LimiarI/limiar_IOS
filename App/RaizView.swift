@@ -20,6 +20,12 @@ struct RaizView: View {
         ZStack {
             tela
             RetornoView()
+            if conta.sessao != nil && loja.precisaChave {
+                ChaveEntrarView(
+                    confirmar: { await loja.informarChave($0, conta: conta) },
+                    comecarDeNovo: { Task { _ = await loja.recomecarConta(conta: conta) } })
+                    .transition(.opacity)
+            }
             if trancado {
                 BloqueioView(entrar: destrancar)
             }

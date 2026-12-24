@@ -433,6 +433,10 @@ final class Loja: ObservableObject {
     private var emSincronia = false
     /// Por que a última sincronização não terminou (nil se deu certo). Aparece na tela, para sabermos o motivo.
     @Published var erroSync: String?
+    /// A conta tem dados cifrados e este aparelho não tem a chave: pedir as 12 palavras.
+    @Published var precisaChave = false
+    /// A chave acabou de ser criada: convidar a pessoa a guardá-la.
+    @Published var convidarChave = false
     var sincronizando: Bool { emSincronia }
     /// Preenchido quando a ação da vez foi a primeira participação do dia.
     private var ofensivaDoDia: String?
@@ -501,6 +505,7 @@ final class Loja: ObservableObject {
     }
 
     /// Contra o servidor: baixa o que veio de outros aparelhos e envia a fila. Verdadeiro se nada ficou pendente.
+    /// Tudo o que vai e volta passa pelo `Cofre` (criptografia no aparelho, ver docs/criptografia.md).
     @MainActor
     func sincronizar(conta: Conta) async -> Bool {
         guard !emSincronia else { return false }
@@ -511,18 +516,63 @@ final class Loja: ObservableObject {
         if conta.aceitoEm == nil { await conta.registrarAceites() }
         sincronizador.entrarNaConta(usuario)
         let servidor = ClienteItens(transporte: TransporteSupabase())
+        let guarda = GuardaChave.atual
         do {
+            // 1. A chave: a conta já tem cadeado? Então esta chave precisa abri-lo.
+            let cadeado = try await servidor.buscarCadeado(token: token)
+            let cofre: Cofre
+            if let cadeado {
+                guarda.atualizar()
+                // Um aparelho novo pode estar esperando a chave chegar do iCloud.
+                var espera = 0
+                while guarda.entropia == nil && espera < 5 {
+                    try? await Task.sleep(for: .seconds(1))
+                    guarda.atualizar()
+                    espera += 1
+                }
+                guard let c = guarda.cofre, c.confere(cadeado: cadeado) else {
+                    precisaChave = true
+                    erroSync = "Falta a chave de recuperação."
+                    return false
+                }
+                cofre = c
+            } else {
+                guarda.atualizar()
+                let criada = guarda.entropia == nil
+                guarda.garantir()
+                guard let c = guarda.cofre else { erroSync = "Não foi possível criar a chave."; return false }
+                cofre = c
+                try await servidor.enviar([CifraSync.itemCadeado(c, dispositivo: sincronizador.dispositivo)], token: token)
+                if criada && !guarda.guardada { convidarChave = true }
+            }
+            precisaChave = false
+
+            // 2. Baixar e abrir.
             let busca = try await servidor.buscar(desde: sincronizador.cursorComFolga, token: token)
+            let aberto = CifraSync.abrir(busca.itens, com: cofre, nomes: sincronizador.nomesConhecidos)
+            if aberto.falhas > 0 { erroSync = "Alguns dados não abriram com esta chave."; return false }
             let novo = dados.contagens == nil && !dados.guiaConcluido
-            if sincronizador.receber(busca.itens, ultimo: busca.ultimo, aparelhoNovo: novo) {
+            if sincronizador.receber(aberto.itens, ultimo: busca.ultimo, aparelhoNovo: novo) {
                 dados.aplicar(sincronizador.dadosDoEstado)
                 Avisos.reagendar(dados)
             }
+
+            // 3. Conta ainda no formato antigo: tudo vai de novo, agora cifrado.
+            let migrar = !sincronizador.cifrado
+            if migrar { sincronizador.reenviarTudo() }
+
+            // 4. Enviar a fila, cifrada.
             while true {
                 let lote = sincronizador.proximoLote()
                 if lote.isEmpty { break }
-                try await servidor.enviar(lote, token: token)
+                try await servidor.enviar(CifraSync.cifrar(lote, com: cofre), token: token)
                 sincronizador.confirmar(lote)
+            }
+
+            // 5. Só depois de tudo cifrado no servidor, apagar o que ficou legível.
+            if migrar {
+                try await servidor.limparLegiveis(token: token)
+                sincronizador.marcarCifrado()
             }
             sincronizador.concluiu()
             erroSync = nil
@@ -541,6 +591,36 @@ final class Loja: ObservableObject {
             erroSync = "Erro: \(error)"
             return false
         }
+    }
+
+    /// A pessoa digitou as 12 palavras: vale se abrirem o cadeado da conta.
+    @MainActor
+    func informarChave(_ entropia: Data, conta: Conta) async -> Bool {
+        guard let token = await conta.token(),
+              let cadeado = try? await ClienteItens(transporte: TransporteSupabase()).buscarCadeado(token: token),
+              let cofre = try? Cofre(entropia: entropia), cofre.confere(cadeado: cadeado) else { return false }
+        GuardaChave.atual.adotar(entropia)
+        GuardaChave.atual.marcarGuardada()
+        precisaChave = false
+        Task { _ = await sincronizar(conta: conta) }
+        return true
+    }
+
+    /// "Começar de novo": apaga os dados da conta no servidor e cria uma chave nova.
+    @MainActor
+    func recomecarConta(conta: Conta) async -> Bool {
+        guard let token = await conta.token() else { return false }
+        do {
+            try await ClienteItens(transporte: TransporteSupabase()).recomecar(token: token)
+        } catch {
+            erroSync = "Não deu para apagar agora. Confira a conexão."
+            return false
+        }
+        GuardaChave.atual.esquecer()
+        sincronizador.recomecarEnvio()
+        precisaChave = false
+        Task { _ = await sincronizar(conta: conta) }
+        return true
     }
 
     var pendentesNaConta: Int { sincronizador.pendentes }
